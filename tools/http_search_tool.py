@@ -1,11 +1,20 @@
-"""HTTP Search Tool for Finance Deep Research Agent."""
+"""HTTP Search Tool for Finance Deep Research Agent.
+
+优化版本：
+1. 使用 logging 替代 print
+2. 异常时返回空列表，不产生 SEARCH_ERROR
+"""
 
 import time
 import uuid
+import logging
 import requests
 from typing import Any, Dict, List, Optional
 
 from finance_deep_research.schemas import SearchResult
+
+# 配置logger
+logger = logging.getLogger(__name__)
 
 
 class HttpSearchTool:
@@ -42,8 +51,7 @@ class HttpSearchTool:
         timeout = self.config.get("timeout", 10)
         params = self._build_params(query)
 
-        print(f"DEBUG HttpSearchTool: {self.name} - method={method}, url={url}")
-        print(f"DEBUG HttpSearchTool: {self.name} - params={params}")
+        logger.debug(f"{self.name} - method={method}, url={url}, params={params}")
 
         try:
             if method == "GET":
@@ -54,30 +62,15 @@ class HttpSearchTool:
             else:
                 raise ValueError(f"Unsupported method: {method}")
 
-            print(f"DEBUG HttpSearchTool: {self.name} - status_code={response.status_code}")
+            logger.debug(f"{self.name} - status_code={response.status_code}")
             response.raise_for_status()
             raw_data = response.json()
-            print(f"DEBUG HttpSearchTool: {self.name} - response keys={list(raw_data.keys()) if isinstance(raw_data, dict) else 'list'}")
+            logger.debug(f"{self.name} - response keys={list(raw_data.keys()) if isinstance(raw_data, dict) else 'list'}")
 
         except Exception as e:
-            print(f"DEBUG HttpSearchTool: {self.name} - ERROR: {str(e)}")
-            # Return error result instead of crashing
-            return [
-                SearchResult(
-                    doc_id=str(uuid.uuid4()),
-                    source_tool=self.name,
-                    sub_question_id=sub_question_id,
-                    query=query,
-                    title="SEARCH_ERROR",
-                    content=f"{self.name} search failed: {str(e)}",
-                    metadata={
-                        "error": True,
-                        "tool": self.name,
-                        "query": query,
-                        "exception": str(e)
-                    }
-                )
-            ]
+            # 搜索异常时返回空列表，不再产生 SEARCH_ERROR 文档
+            logger.warning(f"Search tool {self.name} failed for query '{query[:50]}...': {str(e)}")
+            return []
 
         return self._parse_response(
             raw_data=raw_data,
@@ -134,18 +127,10 @@ class HttpSearchTool:
         Returns:
             List of SearchResult objects
         """
-        print(f"DEBUG _parse_response: raw_data type={type(raw_data)}, keys={list(raw_data.keys()) if isinstance(raw_data, dict) else 'N/A'}")
-
-        # Check if data has hits
-        if isinstance(raw_data, dict):
-            data = raw_data.get("data")
-            if data:
-                print(f"DEBUG _parse_response: data type={type(data)}, keys={list(data.keys()) if isinstance(data, dict) else 'N/A'}")
-                hits = data.get("hits") if isinstance(data, dict) else None
-                print(f"DEBUG _parse_response: hits={hits}, type={type(hits)}, len={len(hits) if isinstance(hits, list) else 'N/A'}")
+        logger.debug(f"_parse_response: raw_data type={type(raw_data)}")
 
         items = self._extract_items(raw_data)
-        print(f"DEBUG _parse_response: extracted items count={len(items)}")
+        logger.debug(f"_parse_response: extracted {len(items)} items")
 
         results = []
         for item in items[:top_k]:
@@ -162,7 +147,6 @@ class HttpSearchTool:
 
             # Handle list content (e.g., highlightBodys is a list of dicts)
             if isinstance(content, list):
-                # Try to extract text from list of dicts with highlightBody field
                 if content and isinstance(content[0], dict):
                     content = " ".join(
                         str(c.get("highlightBody", ""))
@@ -170,7 +154,6 @@ class HttpSearchTool:
                         if isinstance(c, dict) and c.get("highlightBody")
                     )
                 else:
-                    # Fallback: convert list to string
                     content = " ".join(str(c) for c in content)
                 if not content:
                     content = str(item)
@@ -227,8 +210,6 @@ class HttpSearchTool:
         Returns:
             List of item dictionaries
         """
-        print(f"DEBUG _extract_items: raw_data={raw_data}")
-
         if isinstance(raw_data, list):
             return raw_data
 
@@ -240,12 +221,12 @@ class HttpSearchTool:
         if data and isinstance(data, dict):
             hits = data.get("hits")
             if hits and isinstance(hits, list):
-                print(f"DEBUG _extract_items: Found data.hits with {len(hits)} items")
+                logger.debug(f"_extract_items: Found data.hits with {len(hits)} items")
                 return hits
             # Also check dataitems for indicator_keyword
             dataitems = data.get("dataitems")
             if dataitems and isinstance(dataitems, list):
-                print(f"DEBUG _extract_items: Found data.dataitems with {len(dataitems)} items")
+                logger.debug(f"_extract_items: Found data.dataitems with {len(dataitems)} items")
                 return dataitems
 
         # Try common keys for result lists
@@ -253,7 +234,7 @@ class HttpSearchTool:
             value = raw_data.get(key)
 
             if isinstance(value, list):
-                print(f"DEBUG _extract_items: Found {key} with {len(value)} items")
+                logger.debug(f"_extract_items: Found {key} with {len(value)} items")
                 return value
 
             if isinstance(value, dict):
@@ -261,7 +242,7 @@ class HttpSearchTool:
                 if nested:
                     return nested
 
-        print(f"DEBUG _extract_items: No items found")
+        logger.debug("_extract_items: No items found")
         return []
 
     def _get_first_existing(self, item: Dict[str, Any], keys: List[str]) -> Optional[Any]:
