@@ -1,7 +1,8 @@
 {
     "dockerfile_lines": [],
     "graphs": {
-      "Deep Researcher": "./src/open_deep_research/deep_researcher.py:deep_researcher"
+      "Deep Researcher": "./src/open_deep_research/deep_researcher.py:deep_researcher",
+      "Finance Deep Research": "./src/finance_deep_research/finance_graph.py:finance_deep_researcher"
     },
     "python_version": "3.11",
     "env": "./.env",

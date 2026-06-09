@@ -1,0 +1,1394 @@
+{
+  "question": "紫金矿业为什么上涨这么多",
+  "normalized_question": "紫金矿业近期股价显著上涨的原因是什么",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:34:49.638626",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "紫金矿业近期股价显著上涨的原因是什么",
+          "question_type": "reasoning",
+          "intent": "分析紫金矿业股价上涨的驱动因素",
+          "entities": [
+            {
+              "name": "紫金矿业",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "紫金矿业近期发布的业绩或经营数据是否超预期？",
+              "reason": "股价上涨可能受公司自身业绩或经营状况驱动",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 业绩 超预期 利润 增长",
+                "news_keyword": "紫金矿业 业绩 增长 公告 近期",
+                "indicator_keyword": "紫金矿业 净利润 增长率",
+                "report_semantic": [
+                  "紫金矿业业绩超预期对股价的推动"
+                ],
+                "news_semantic": [
+                  "紫金矿业2024年业绩大幅增长"
+                ],
+                "meeting_semantic": "紫金矿业业绩交流 管理层解读",
+                "announcement_semantic": "紫金矿业 年度报告 业绩预告"
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "黄金、铜等核心金属价格近期走势如何？",
+              "reason": "紫金矿业作为矿业公司，其股价与金铜价格高度相关",
+              "tool_queries": {
+                "report_keyword": "黄金 铜 价格 上涨 驱动 因素",
+                "news_keyword": "国际金价 上涨 铜价 创新高",
+                "indicator_keyword": "COMEX黄金 LME铜 现货金价",
+                "report_semantic": [
+                  "黄金价格近期大幅上涨的原因分析"
+                ],
+                "news_semantic": [
+                  "黄金价格突破历史新高"
+                ],
+                "meeting_semantic": "铜价走势 产业观点 调研",
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "紫金矿业近期是否有重大订单、并购或产能扩张公告？",
+              "reason": "重大利好公告可能直接催化股价上涨",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 收购 矿产 项目 产能",
+                "news_keyword": "紫金矿业 并购 新矿 公告",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "紫金矿业并购活动及其对估值影响"
+                ],
+                "news_semantic": [
+                  "紫金矿业完成海外矿产收购"
+                ],
+                "meeting_semantic": "紫金矿业项目并购进展 机构调研",
+                "announcement_semantic": "紫金矿业 重大资产重组 投资项目 产能扩建"
+              }
+            },
+            {
+              "sub_question_id": "SQ4",
+              "sub_question": "近期是否有行业政策或宏观环境利好矿业板块？",
+              "reason": "政策和宏观环境变化可能带动整个板块估值提升",
+              "tool_queries": {
+                "report_keyword": "有色金属 产业政策 利好 矿业",
+                "news_keyword": "矿业 政策 扶持 降息 利好",
+                "indicator_keyword": "美元指数 联邦基金利率 通胀预期",
+                "report_semantic": [
+                  "宏观政策对有色金属行业的影响"
+                ],
+                "news_semantic": [
+                  "央行降息提升黄金股吸引力"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ5",
+              "sub_question": "机构或市场对紫金矿业的观点是否转向积极？",
+              "reason": "评级上调或目标价提高能吸引资金流入",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 评级 上调 目标价",
+                "news_keyword": "紫金矿业 机构 看好 目标价",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "紫金矿业最新券商评级与投资逻辑"
+                ],
+                "news_semantic": [
+                  "多家券商调升紫金矿业目标价"
+                ],
+                "meeting_semantic": "紫金矿业 机构交流 专家推荐",
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ6",
+              "sub_question": "近期是否有其他新闻事件催化紫金矿业股价？",
+              "reason": "突发事件或市场情绪可能推动股价短期波动",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 事件 驱动 催化",
+                "news_keyword": "紫金矿业 股价 上涨 原因 新闻",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "近期事件驱动紫金矿业股价的分析"
+                ],
+                "news_semantic": [
+                  "紫金矿业股价异动 市场反应"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "紫金矿业 股票异常波动 风险提示"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"紫金矿业近期股价显著上涨的原因是什么\",\"question_type\":\"reasoning\",\"intent\":\"分析紫金矿业股价上涨的驱动因素\",\"entities\":[{\"name\":\"紫金矿业\",\"type\":\"company\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"紫金矿业近期发布的业绩或经营数据是否超预期？\",\"reason\":\"股价上涨可能受公司自身业绩或经营状况驱动\",\"tool_queries\":{\"report_keyword\":\"紫金矿业 业绩 超预期 利润 增长\",\"news_keyword\":\"紫金矿业 业绩 增长 公告 近期\",\"indicator_keyword\":\"紫金矿业 净利润 增长率\",\"report_semantic\":[\"紫金矿业业绩超预期对股价的推动\"],\"news_semantic\":[\"紫金矿业2024年业绩大幅增长\"],\"meeting_semantic\":\"紫金矿业业绩交流 管理层解读\",\"announcement_semantic\":\"紫金矿业 年度报告 业绩预告\"}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"黄金、铜等核心金属价格近期走势如何？\",\"reason\":\"紫金矿业作为矿业公司，其股价与金铜价格高度相关\",\"tool_queries\":{\"report_keyword\":\"黄金 铜 价格 上涨 驱动 因素\",\"news_keyword\":\"国际金价 上涨 铜价 创新高\",\"indicator_keyword\":\"COMEX黄金 LME铜 现货金价\",\"report_semantic\":[\"黄金价格近期大幅上涨的原因分析\"],\"news_semantic\":[\"黄金价格突破历史新高\"],\"meeting_semantic\":\"铜价走势 产业观点 调研\",\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ3\",\"sub_question\":\"紫金矿业近期是否有重大订单、并购或产能扩张公告？\",\"reason\":\"重大利好公告可能直接催化股价上涨\",\"tool_queries\":{\"report_keyword\":\"紫金矿业 收购 矿产 项目 产能\",\"news_keyword\":\"紫金矿业 并购 新矿 公告\",\"indicator_keyword\":null,\"report_semantic\":[\"紫金矿业并购活动及其对估值影响\"],\"news_semantic\":[\"紫金矿业完成海外矿产收购\"],\"meeting_semantic\":\"紫金矿业项目并购进展 机构调研\",\"announcement_semantic\":\"紫金矿业 重大资产重组 投资项目 产能扩建\"}},{\"sub_question_id\":\"SQ4\",\"sub_question\":\"近期是否有行业政策或宏观环境利好矿业板块？\",\"reason\":\"政策和宏观环境变化可能带动整个板块估值提升\",\"tool_queries\":{\"report_keyword\":\"有色金属 产业政策 利好 矿业\",\"news_keyword\":\"矿业 政策 扶持 降息 利好\",\"indicator_keyword\":\"美元指数 联邦基金利率 通胀预期\",\"report_semantic\":[\"宏观政策对有色金属行业的影响\"],\"news_semantic\":[\"央行降息提升黄金股吸引力\"],\"meeting_semantic\":null,\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ5\",\"sub_question\":\"机构或市场对紫金矿业的观点是否转向积极？\",\"reason\":\"评级上调或目标价提高能吸引资金流入\",\"tool_queries\":{\"report_keyword\":\"紫金矿业 评级 上调 目标价\",\"news_keyword\":\"紫金矿业 机构 看好 目标价\",\"indicator_keyword\":null,\"report_semantic\":[\"紫金矿业最新券商评级与投资逻辑\"],\"news_semantic\":[\"多家券商调升紫金矿业目标价\"],\"meeting_semantic\":\"紫金矿业 机构交流 专家推荐\",\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ6\",\"sub_question\":\"近期是否有其他新闻事件催化紫金矿业股价？\",\"reason\":\"突发事件或市场情绪可能推动股价短期波动\",\"tool_queries\":{\"report_keyword\":\"紫金矿业 事件 驱动 催化\",\"news_keyword\":\"紫金矿业 股价 上涨 原因 新闻\",\"indicator_keyword\":null,\"report_semantic\":[\"近期事件驱动紫金矿业股价的分析\"],\"news_semantic\":[\"紫金矿业股价异动 市场反应\"],\"meeting_semantic\":null,\"announcement_semantic\":\"紫金矿业 股票异常波动 风险提示\"}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:35:07.470887",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "紫金矿业近期股价显著上涨的原因是什么",
+          "question_type": "reasoning",
+          "intent": "分析紫金矿业股价上涨的驱动因素",
+          "entities": [
+            {
+              "name": "紫金矿业",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "紫金矿业近期发布的业绩或经营数据是否超预期？",
+              "reason": "股价上涨可能受公司自身业绩或经营状况驱动",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 业绩 超预期 利润 增长",
+                "news_keyword": "紫金矿业 业绩 增长 公告 近期",
+                "indicator_keyword": "紫金矿业 净利润 增长率",
+                "report_semantic": [
+                  "紫金矿业业绩超预期对股价的推动"
+                ],
+                "news_semantic": [
+                  "紫金矿业2024年业绩大幅增长"
+                ],
+                "meeting_semantic": "紫金矿业业绩交流 管理层解读",
+                "announcement_semantic": "紫金矿业 年度报告 业绩预告"
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "黄金、铜等核心金属价格近期走势如何？",
+              "reason": "紫金矿业作为矿业公司，其股价与金铜价格高度相关",
+              "tool_queries": {
+                "report_keyword": "黄金 铜 价格 上涨 驱动 因素",
+                "news_keyword": "国际金价 上涨 铜价 创新高",
+                "indicator_keyword": "COMEX黄金 LME铜 现货金价",
+                "report_semantic": [
+                  "黄金价格近期大幅上涨的原因分析"
+                ],
+                "news_semantic": [
+                  "黄金价格突破历史新高"
+                ],
+                "meeting_semantic": "铜价走势 产业观点 调研",
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "紫金矿业近期是否有重大订单、并购或产能扩张公告？",
+              "reason": "重大利好公告可能直接催化股价上涨",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 收购 矿产 项目 产能",
+                "news_keyword": "紫金矿业 并购 新矿 公告",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "紫金矿业并购活动及其对估值影响"
+                ],
+                "news_semantic": [
+                  "紫金矿业完成海外矿产收购"
+                ],
+                "meeting_semantic": "紫金矿业项目并购进展 机构调研",
+                "announcement_semantic": "紫金矿业 重大资产重组 投资项目 产能扩建"
+              }
+            },
+            {
+              "sub_question_id": "SQ4",
+              "sub_question": "近期是否有行业政策或宏观环境利好矿业板块？",
+              "reason": "政策和宏观环境变化可能带动整个板块估值提升",
+              "tool_queries": {
+                "report_keyword": "有色金属 产业政策 利好 矿业",
+                "news_keyword": "矿业 政策 扶持 降息 利好",
+                "indicator_keyword": "美元指数 联邦基金利率 通胀预期",
+                "report_semantic": [
+                  "宏观政策对有色金属行业的影响"
+                ],
+                "news_semantic": [
+                  "央行降息提升黄金股吸引力"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ5",
+              "sub_question": "机构或市场对紫金矿业的观点是否转向积极？",
+              "reason": "评级上调或目标价提高能吸引资金流入",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 评级 上调 目标价",
+                "news_keyword": "紫金矿业 机构 看好 目标价",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "紫金矿业最新券商评级与投资逻辑"
+                ],
+                "news_semantic": [
+                  "多家券商调升紫金矿业目标价"
+                ],
+                "meeting_semantic": "紫金矿业 机构交流 专家推荐",
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ6",
+              "sub_question": "近期是否有其他新闻事件催化紫金矿业股价？",
+              "reason": "突发事件或市场情绪可能推动股价短期波动",
+              "tool_queries": {
+                "report_keyword": "紫金矿业 事件 驱动 催化",
+                "news_keyword": "紫金矿业 股价 上涨 原因 新闻",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "近期事件驱动紫金矿业股价的分析"
+                ],
+                "news_semantic": [
+                  "紫金矿业股价异动 市场反应"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "紫金矿业 股票异常波动 风险提示"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 161
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:35:09.869517",
+      "node_start_timestamp": "2026-06-08T16:35:07.474477",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 60,
+        "node_total_time": 2.39503812789917,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 30,
+            "api_time": 0.23349881172180176
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 29,
+            "api_time": 0.2506132125854492
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 30,
+            "api_time": 0.31441569328308105
+          },
+          {
+            "sub_question_id": "SQ4",
+            "doc_count": 23,
+            "api_time": 1.0284569263458252
+          },
+          {
+            "sub_question_id": "SQ5",
+            "doc_count": 24,
+            "api_time": 0.3060901165008545
+          },
+          {
+            "sub_question_id": "SQ6",
+            "doc_count": 25,
+            "api_time": 0.2618849277496338
+          }
+        ],
+        "api_total_time": 2.3949596881866455
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:36:13.496968",
+      "node_start_timestamp": "2026-06-08T16:35:09.870952",
+      "action": {
+        "processed_sub_questions": 6,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 20,
+        "node_total_time": 63.62601447105408,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 40.395890951156616
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 63.614821910858154
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "llm_time": 28.567146062850952
+          },
+          {
+            "sub_question_id": "SQ4",
+            "doc_count": 10,
+            "llm_time": 23.821133375167847
+          },
+          {
+            "sub_question_id": "SQ5",
+            "doc_count": 10,
+            "llm_time": 26.17737340927124
+          },
+          {
+            "sub_question_id": "SQ6",
+            "doc_count": 10,
+            "llm_time": 20.743768453598022
+          }
+        ],
+        "llm_total_time": 203.32013416290283,
+        "wall_clock_llm_time": 63.62565636634827
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:37:47.213066",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据覆盖了业绩超预期、重大并购、政策利好、机构积极观点及业绩催化事件，但针对核心金属价格近期走势（SQ2）缺乏具体的黄金、铜价格数据或明确的价格大幅上涨分析，影响对最直接股价驱动因素的充分解释，需进一步搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_371b5773",
+                "E_SQ1_4d1c343f",
+                "E_SQ1_e9786e3a",
+                "E_SQ1_1906f69e",
+                "E_SQ1_0da3c47c"
+              ],
+              "reason": "多条证据显示2025年年报及2026年一季度净利润同比大幅增长，业绩符合或略超预期，充分覆盖公司自身业绩驱动。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_1dfb27d6",
+                "E_SQ2_0a75a50b",
+                "E_SQ2_68e24b7f"
+              ],
+              "reason": "现有证据仅从侧面提及铜价上涨、情绪回暖或巴里克季报中可能包含实现价格数据，但未提供黄金、铜近期价格的具体数值或明确的大幅上涨趋势分析，且缺少黄金价格突破历史新高的直接信息，不足以充分回答金属价格走势。"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_9afda138",
+                "E_SQ3_20ecc2b9",
+                "E_SQ3_8447f0dd"
+              ],
+              "reason": "明确报道拟280亿元收购联合黄金、多项并购与产能扩张规划，覆盖重大订单与产能扩张。"
+            },
+            {
+              "sub_question_id": "SQ4",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ4_e8b7a0df",
+                "E_SQ4_973386d4",
+                "E_SQ4_c243bb6a"
+              ],
+              "reason": "提供矿产资源法实施条例、降息周期及央行增储等宏观与产业政策利好。"
+            },
+            {
+              "sub_question_id": "SQ5",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ5_82c0889f",
+                "E_SQ5_8ab9570d",
+                "E_SQ5_31876a69"
+              ],
+              "reason": "多家券商上调目标价并重申买入评级，表明机构观点转向积极。"
+            },
+            {
+              "sub_question_id": "SQ6",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ6_2a61a6c8",
+                "E_SQ6_6603b394",
+                "E_SQ6_8e4bbff7"
+              ],
+              "reason": "年报及一季报发布、业绩创历史新高等事件构成直接催化。"
+            }
+          ],
+          "covered_aspects": [
+            "公司业绩超预期增长",
+            "重大并购与产能扩张",
+            "行业政策与宏观利好",
+            "机构评级上调",
+            "业绩发布等催化事件"
+          ],
+          "missing_aspects": [
+            "近期黄金、铜等核心金属价格的具体走势及大幅上涨的明确证据"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "补充黄金、铜价格近期大幅上涨的具体数据或分析报告，以明确金铜价格驱动对紫金矿业股价的影响。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ_next1",
+                "sub_question": "近期黄金、铜价格是否大幅上涨？核心驱动因素是什么？",
+                "reason": "原SQ2缺乏具体价格数据和明确上涨趋势，需针对性搜索金价创新高、铜价飙升等近期新闻或报告",
+                "tool_queries": {
+                  "report_keyword": "黄金 铜 价格 创新高 近期 驱动",
+                  "news_keyword": "金价 突破 历史新高 铜价 上涨",
+                  "indicator_keyword": "COMEX黄金 价格 现货黄金 LME铜 价格",
+                  "report_semantic": [
+                    "黄金价格近期大幅上涨的原因分析",
+                    "铜价近期上涨趋势及供需分析"
+                  ],
+                  "news_semantic": [
+                    "黄金价格突破历史新高",
+                    "铜价创近期新高"
+                  ],
+                  "meeting_semantic": "黄金铜价格走势 专家观点",
+                  "announcement_semantic": null
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:37:47.214631",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ_next1",
+              "sub_question": "近期黄金、铜价格是否大幅上涨？核心驱动因素是什么？",
+              "reason": "原SQ2缺乏具体价格数据和明确上涨趋势，需针对性搜索金价创新高、铜价飙升等近期新闻或报告",
+              "tool_queries": {
+                "report_keyword": "黄金 铜 价格 创新高 近期 驱动",
+                "news_keyword": "金价 突破 历史新高 铜价 上涨",
+                "indicator_keyword": "COMEX黄金 价格 现货黄金 LME铜 价格",
+                "report_semantic": [
+                  "黄金价格近期大幅上涨的原因分析",
+                  "铜价近期上涨趋势及供需分析"
+                ],
+                "news_semantic": [
+                  "黄金价格突破历史新高",
+                  "铜价创近期新高"
+                ],
+                "meeting_semantic": "黄金铜价格走势 专家观点",
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:37:50.229021",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ_next1",
+              "sub_question": "近期黄金、铜价格是否大幅上涨？核心驱动因素是什么？",
+              "reason": "原SQ2缺乏具体价格数据和明确上涨趋势，需针对性搜索金价创新高、铜价飙升等近期新闻或报告",
+              "tool_queries": {
+                "report_keyword": "黄金 铜 价格 创新高 近期 驱动",
+                "news_keyword": "金价 突破 历史新高 铜价 上涨",
+                "indicator_keyword": "COMEX黄金 价格 现货黄金 LME铜 价格",
+                "report_semantic": [
+                  "黄金价格近期大幅上涨的原因分析",
+                  "铜价近期上涨趋势及供需分析"
+                ],
+                "news_semantic": [
+                  "黄金价格突破历史新高",
+                  "铜价创近期新高"
+                ],
+                "meeting_semantic": "黄金铜价格走势 专家观点",
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 38
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:37:53.090326",
+      "node_start_timestamp": "2026-06-08T16:37:50.230533",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 10,
+        "node_total_time": 2.8597843647003174,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ_next1",
+            "doc_count": 38,
+            "api_time": 2.8597521781921387
+          }
+        ],
+        "api_total_time": 2.8597521781921387
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:38:36.442917",
+      "node_start_timestamp": "2026-06-08T16:37:53.091697",
+      "action": {
+        "processed_sub_questions": 1,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 3,
+        "node_total_time": 43.35121989250183,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ_next1",
+            "doc_count": 10,
+            "llm_time": 43.347877740859985
+          }
+        ],
+        "llm_total_time": 43.347877740859985,
+        "wall_clock_llm_time": 43.351147174835205
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:39:35.235497",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "原问题核心意图（分析紫金矿业近期股价上涨的驱动因素）已被充分覆盖。每个必要子问题均有高质量证据支持：SQ1公司业绩方面，2025年报和2026年一季报均显示业绩超预期增长；SQ2及SQ_next1金铜价格方面，证据明确显示黄金屡创新高、铜价上涨，并揭示了地缘政治风险、供给收缩、美元信用担忧等核心驱动因素；SQ3并购公告方面，有280亿元收购联合黄金、马诺诺锂矿项目投产等重大利好；SQ4行业政策方面，有矿产资源法实施条例、广西矿业权整合等政策利好；SQ5机构观点方面，美银、汇丰等多家机构上调目标价并维持买入评级；SQ6事件催化方面，年报和一季报业绩发布构成直接催化剂。证据之间不存在冲突，各维度相互支撑，可形成完整的因果解释。当前为第2轮搜索，尚未达到max_search_rounds上限，信息已足够充分且具体，可以给出高质量回答。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_371b5773",
+                "E_SQ1_4d1c343f",
+                "E_SQ1_e9786e3a",
+                "E_SQ1_1906f69e",
+                "E_SQ1_0da3c47c"
+              ],
+              "reason": "多条证据覆盖2025年全年归母净利润同比+61.55%、2026年一季度归母净利润同比+98%，业绩持续超预期，直接回答公司经营层面的上涨驱动"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_1dfb27d6",
+                "E_SQ2_0a75a50b",
+                "E_SQ2_68e24b7f"
+              ],
+              "reason": "证据提供黄金、铜实现价格大幅上涨的量化数据，以及铜供给端收缩、情绪回暖等基本面信息"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_9afda138",
+                "E_SQ3_20ecc2b9",
+                "E_SQ3_8447f0dd"
+              ],
+              "reason": "280亿元收购联合黄金、赤峰黄金并购、马诺诺锂矿2026年投产等重大产能扩张公告均有明确证据支撑"
+            },
+            {
+              "sub_question_id": "SQ4",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ4_e8b7a0df",
+                "E_SQ4_973386d4",
+                "E_SQ4_c243bb6a"
+              ],
+              "reason": "矿产资源法实施条例出台、降息周期与央行增储的宏观利好、广西矿业权整合提升行业集中度等政策面利好均有覆盖"
+            },
+            {
+              "sub_question_id": "SQ5",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ5_82c0889f",
+                "E_SQ5_8ab9570d",
+                "E_SQ5_31876a69"
+              ],
+              "reason": "美银上调目标价至37港元并定为首选、汇丰认为铜股存在买入机会并维持买入评级，机构观点明确转向积极"
+            },
+            {
+              "sub_question_id": "SQ6",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ6_2a61a6c8",
+                "E_SQ6_6603b394",
+                "E_SQ6_8e4bbff7"
+              ],
+              "reason": "2025年年报和2026年一季报发布、券商上调目标价并强调抗周期属性等事件催化均有直接证据"
+            },
+            {
+              "sub_question_id": "SQ_next1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next1_0ff7716f",
+                "E_SQ_next1_9c954b86",
+                "E_SQ_next1_e5941e9a"
+              ],
+              "reason": "补充证据明确给出金价屡创新高（COMEX黄金等品种）、铜价上涨的具体行情，并揭示地缘政治风险（美欧格陵兰岛争端）、美元信用担忧、智利罢工致供给收缩等核心驱动因素"
+            }
+          ],
+          "covered_aspects": [
+            "公司业绩超预期驱动（2025年全年及2026年一季度净利润大幅增长）",
+            "核心金属价格大幅上涨驱动（黄金屡创新高、铜价飙升及供给收缩逻辑）",
+            "重大并购与产能扩张催化剂（289亿元收购联合黄金、马诺诺锂矿投产）",
+            "行业政策与宏观环境利好（矿产资源法条例、降息周期、央行增储）",
+            "机构评级上调与资金流入（美银、汇丰上调目标价，维持买入/首选评级）",
+            "业绩发布会及公告事件催化（年报、一季报发布直接提振市场情绪）",
+            "金铜价格上涨的核心驱动因素（地缘政治风险、美元信用担忧、供给收缩、工业需求增长）"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "一、核心金属价格大幅上涨是首要驱动因素：国际金价屡创新高，铜价受供给收缩（智利罢工）和结构性需求支撑飙升至历史高位，紫金矿业作为金铜双主业龙头直接受益",
+            "二、公司业绩持续超预期强化市场信心：2025年归母净利润同比+61.55%，2026年一季度同比+98%，量价齐升逻辑持续兑现，展现强抗周期属性与成长力",
+            "三、重大并购与产能扩张打开中长期成长空间：拟280亿元收购联合黄金（非洲三座大型金矿年产量超10吨）、马诺诺锂矿2026年6月投产（规划碳酸锂当量12万吨），金铜锂三轮驱动格局成型",
+            "四、行业政策与宏观环境共振：矿产资源法实施条例出台强化资源安全溢价，全球降息周期与央行增储为金价提供底部支撑，国内矿业权整合提升行业集中度利好龙头企业",
+            "五、机构共识转向积极吸引增量资金：美银将紫金矿业H股目标价上调至37港元并定为首选股，汇丰认为中国铜股存在买入机会并维持紫金买入评级，估值修复与盈利上调形成戴维斯双击",
+            "六、业绩发布会及公告事件形成直接催化：2025年年报及2026年一季报发布窗口期，盈利超预期叠加券商密集上调目标价，短期情绪集中释放推升股价"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "一、核心金属价格大幅上涨是首要驱动因素：国际金价屡创新高，铜价受供给收缩（智利罢工）和结构性需求支撑飙升至历史高位，紫金矿业作为金铜双主业龙头直接受益",
+      "二、公司业绩持续超预期强化市场信心：2025年归母净利润同比+61.55%，2026年一季度同比+98%，量价齐升逻辑持续兑现，展现强抗周期属性与成长力",
+      "三、重大并购与产能扩张打开中长期成长空间：拟280亿元收购联合黄金（非洲三座大型金矿年产量超10吨）、马诺诺锂矿2026年6月投产（规划碳酸锂当量12万吨），金铜锂三轮驱动格局成型",
+      "四、行业政策与宏观环境共振：矿产资源法实施条例出台强化资源安全溢价，全球降息周期与央行增储为金价提供底部支撑，国内矿业权整合提升行业集中度利好龙头企业",
+      "五、机构共识转向积极吸引增量资金：美银将紫金矿业H股目标价上调至37港元并定为首选股，汇丰认为中国铜股存在买入机会并维持紫金买入评级，估值修复与盈利上调形成戴维斯双击",
+      "六、业绩发布会及公告事件形成直接催化：2025年年报及2026年一季报发布窗口期，盈利超预期叠加券商密集上调目标价，短期情绪集中释放推升股价"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_371b5773",
+        "document_index": 0,
+        "source_doc_id": "8542100",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "第一看点：2025财年<em>收益</em>符合<em>预期</em>我们的初步看法：<em>紫金矿业</em>2025财年净<em>利润</em>（NPAT）为518亿元人民币（同比<em>增长</em>62%），处于此前预告的510亿-520亿元区间的上限，这得益于稳健的产量<em>增长</em>以及强劲的铜、黄金价格。2025年第四季度净<em>利润</em>为139亿元人民币（同比<em>",
+        "title": "紫金矿业（601899）：紫金矿业;初步解读：2025财年盈利符合预期",
+        "reason_to_keep": "文档0提供2025财年净利润符合预期，增速62%",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_4d1c343f",
+        "document_index": 1,
+        "source_doc_id": "8625896",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "第一印象：26财年第一季度<em>收益</em>符合<em>预期</em>；销量提升将推动26财年进一步<em>增长</em>**我们的初步看法：**<em>紫金矿业</em>2026年一季度净<em>利润</em>达200亿元（同比+98%，环比+44%），符合<em>预期</em>（摩根大通预测：200亿元），占摩根大通/彭博一致<em>预期</em>2026年全年<em>业绩</em>的24",
+        "title": "紫金矿业（601899）：紫金矿业/紫金黄金\\n初步解读：2026年第一季度盈利符合预期；产量提升将推动2026财年进一步增长",
+        "reason_to_keep": "文档1提供2026年一季度业绩符合预期，利润同比+98%",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_e9786e3a",
+        "document_index": 2,
+        "source_doc_id": "8625828",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "花旗观点：<em>紫金矿业</em>公布2026年一季度净<em>利润</em>为人民币200.79亿元，同比<em>增长</em>98%，环比增长44%，占我们全年<em>预期</em>的26%，也占彭博一致<em>预期</em>的26%，略高于我们的<em>预期</em>，受益于成本低于<em>预期</em>及公允价值<em>收益</em>高于<em>预期</em>。一季度公允价值<em>收益",
+        "title": "紫金矿业（02899）：紫金矿业（2899.HK）；2026年第一季度净利润因强劲价格同比增长98%；维持买入评级",
+        "reason_to_keep": "文档2提供2026年一季度略超预期，利润同比+98%",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_1906f69e",
+        "document_index": 3,
+        "source_doc_id": "8902783",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>紫金矿业</em>公布2026年第一季度归属于母公司净<em>利润</em>（按中国企业会计准则）为201亿元人民币，每股收益为0.755元人民币，同比分别<em>增长</em>98%和97%。剔除主要为公允价值变动<em>收益</em>的一次性<em>收益</em>后，2026年第一季度经常性净<em>利润</em>（按中国企业会计准则）为189亿元人民币，同比<em>增长</em>88",
+        "title": "紫金矿业（02899）：紫金矿业（2899.HK）业绩点评：2026年第一季度业绩符合预期；产量增长基本符合预期；基于具吸引力的估值维持买入评级",
+        "reason_to_keep": "文档3提供2026年一季度业绩符合预期，经常性利润同比+88%",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_0da3c47c",
+        "document_index": 4,
+        "source_doc_id": "8627221",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "结果与<em>预期</em>相比如何？<em>紫金矿业</em>于4月21日公布2026年第一季度<em>业绩</em>，实现归属于股东的净<em>利润</em>201亿元人民币（同比<em>增长</em>98%）。该<em>业绩</em>占瑞银全年<em>预期</em>的24%，符合瑞银<em>预期</em>，同时占汤森路透统计的市场共识的26%。<em>业绩</em>发布之际，<em>紫金矿业",
+        "title": "紫金矿业（02899）：首次解读\\n紫金矿业集团- H股\\n2026年第一季度-符合预期的又一份不错的季度业绩",
+        "reason_to_keep": "文档4提供2026年一季度业绩符合预期，展现持续盈利增长",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_1dfb27d6",
+        "document_index": 0,
+        "source_doc_id": "8411787",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "增长主要源于以下项目：收购/处置收益11.46亿美元，主要涉及出售Hemlo金矿、Tongon金矿权益及Alturas项目，同时包含2025年12月16日重新获得Loulo-Gounkoto矿区控制权的会计影响；部分被以下项目抵消：2025年第四季度其他费用调整5.59亿美元，主要涉及2025年11月向马里政府支付的和解款项，以及重获Loulo-Gounkoto控制权时因购买<em>价格</em>",
+        "title": "有色金属：海外季报：巴里克 2025Q4 黄金产/销量环比分别增加 5%/15% 至 27.09/29.86 吨，铜产销量环比分别增加 13%/29%至 6.2/6.7 万吨，调整后的净利润环比增长 79%至 17.54 亿美元",
+        "reason_to_keep": "文档0包含2025年黄金、铜实现价格大幅上涨的具体数据，直接回答价格走势",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_0a75a50b",
+        "document_index": 1,
+        "source_doc_id": "8904701",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>铜</em>基本面数据【宏观及行业新闻】宏观方面，特朗普：与伊朗谈判进展“非常顺利”，距签协议已“非常接近”，海上封锁或持续到9月。美众议院通过决议，限制特朗普对伊动武权力。以总理称与特朗普有“战术分歧”但核心目标一致，鲁比奥重申美对伊军事行动结束，以军称在黎“没有停火可言” 美国5月ISM服务业PMI超预期回升，<em>价格</em>支付分项指数创4年新高。美国5月ADP新增就业12.2",
+        "title": "铜：美元回升，限制价格上涨",
+        "reason_to_keep": "文档1提供铜市基本面数据及供给端信息，可辅助判断近期市场状态",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_68e24b7f",
+        "document_index": 2,
+        "source_doc_id": "8728791",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "【宏观及行业新闻】宏观方面，伊朗外交部：伊方提议“并不过分”，美国坚持“不合理要求”，谈判优先事项是结束战争，浓缩铀问题适时作出决定；伊议长：伊方“14点提案”无替代方案；伊官员：伊美就浓缩铀处置方式存在严重分歧。特朗普：伊方回应愚蠢、停火协议“岌岌可危”，尚未决定是否重启“自由计划”",
+        "title": "铜：情绪回暖，价格上涨",
+        "reason_to_keep": "文档2标题表明铜价上涨且情绪回暖，与子问题相关",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ3_9afda138",
+        "document_index": 7,
+        "source_doc_id": "231332908",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "紫金矿业矿产金产量约90吨,若整合联合黄金产能,2029年其黄金板块总量有望突破115吨,进一步逼近全球第一梯队。",
+        "title": "紫金矿业拟斥资280亿元收购联合黄金 标的在非洲的三座大型金矿年产金超10吨",
+        "reason_to_keep": "直接报道紫金矿业拟280亿元收购联合黄金，系重大并购公告",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_20ecc2b9",
+        "document_index": 2,
+        "source_doc_id": "8570136",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>紫金矿业</em>发布2025年年报公司2025年实现营业收入3490.79亿元，同比+14.96%；实现归母净利润517.77亿元，同比+61.55%。单25Q4实现营业收入948.80亿元，同比+29.54%，环比+9.70%；实现归母净利润139.14亿元，同比+80.86%，环比-4.52%。金、铜、银量价齐增公司2025年矿产金收入646.75亿元，同比+83.25%；矿产铜",
+        "title": "紫金矿业（601899）：内生外延助力金矿增长，战略金属蓄势待发",
+        "reason_to_keep": "详细阐述近期多项并购（赤峰黄金、联合黄金）及产能扩张规划",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_8447f0dd",
+        "document_index": 0,
+        "source_doc_id": "8910324",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "此前，钴、锗及钶钽铁矿已被纳入战略<em>矿产</em>清单。此次政策出台正值刚果（金）锂矿开发加速阶段，刚果东南部地区蕴藏全球最大的硬岩锂矿床之一，并于今年首次进入规模化开采阶段。<em>紫金矿业</em>马诺诺锂矿东北部<em>项目</em>计划于2026年6月投产，据<em>紫金矿业</em>官方信息，<em>项目</em>采选主流程已全面贯通，2026年预计实现碳酸锂当量12万吨，2028",
+        "title": "有色金属行业周报：刚果资源收益诉求增强，关键资源安全溢价抬升",
+        "reason_to_keep": "介绍刚果（金）马诺诺锂矿项目投产计划与产能规划",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ4_e8b7a0df",
+        "document_index": 0,
+        "source_doc_id": "8781603",
+        "source_tool": "report_keyword",
+        "rerank_score": -0.10552971810102463,
+        "content_preview": "在2026年5月国务院常委会通过的《中华人民共和国矿产资源法实施条例（草案）》明确要依法加强矿产资源全链条管理，科学确定战略性矿产资源目录，完善资源储备和应急制度，全面提高矿产资源安全保障水平。重点ETF：将A股相关<em>矿业</em>公司涉及到的ETF基金按照所跟踪的指数名称、规模大小，梳理出了A股相关矿产资源主题ETF，共有十只ETF。在海外地区冲突不断、原油价格高位震荡、经济增速放缓、下游",
+        "title": "资源主题ETF报告：提高矿产资源保障水平",
+        "reason_to_keep": "包含矿产资源法实施条例等产业政策利好，直接回答子问题",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ4_973386d4",
+        "document_index": 1,
+        "source_doc_id": "8196525_5_537.69_0",
+        "source_tool": "news_semantic",
+        "rerank_score": -0.6049120426177979,
+        "content_preview": "\n长期来看，“降息交易”+“特朗普2.0”双主线将在2025年持续催化，保护主义+大国博弈背景下，央行增储将对金价形成强有力底部支撑，金价上行动能充足。美国就业市场与经济运行仍存在较强韧性，美联储本轮降息周期的时间或被就业韧性和通胀扰动拉长，但仍具备较大政策空间，增加了黄金的做多窗口期。“特朗普2.0”进入兑现阶段，“大而美”法案的签署以及未来对关税和地缘政治的干预或进一步导致美元信用降低和通胀上",
+        "title": null,
+        "reason_to_keep": "分析降息周期与央行增储对金价的宏观利好",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ4_c243bb6a",
+        "document_index": 3,
+        "source_doc_id": "8723072",
+        "source_tool": "report_keyword",
+        "rerank_score": -2.310067892074585,
+        "content_preview": "到2027年底，力争全区采矿权数量由现在的2612个减少至1800个以内，大中型矿山比例从目前的61%提升至80%以上。“小散乱”企业综合治理方面，围绕矿产资源开采加工全链条，对未办理审批手续、违规生产经营、不符合规划和<em>产业政策</em>的企业通过关停取缔、整合重组、升级改造等方式进行分类处置，用3至5个月时间，对纳入关停取缔的应关尽关，初步转变<em>矿业</em>开发领域“小散乱”现象",
+        "title": "广西关键金属产业发展集团开启南丹资源整合",
+        "reason_to_keep": "广西矿业权整合政策提升行业集中度，属于产业政策利好",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ5_82c0889f",
+        "document_index": 0,
+        "source_doc_id": "6513241",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "江西铜业鉴于以下因素，我们对江西铜业（JXC）给出买入<em>评级</em>：1）供应短缺推动铜价<em>上涨</em>：我们的全球大宗商品团队将2026年和2027年的铜价预测从10,188美元/吨<em>上调</em>至11,313美元/吨，从12,000美元/吨<em>上调</em>至13,500美元/吨；2）估值不高：江西铜业2026财年预期市盈率为9.4倍，市净率为0.9倍，与中国同行的",
+        "title": "铜供应压力，上调25-27财年价格；将JXC评级上调至买入；上调紫金矿业/洛阳钼业目标价：将2026年价格预测上调至11.3千美元/吨，2027年上调至13.5千美元/吨",
+        "reason_to_keep": "美国银行报告上调紫金矿业H股目标价至37港元，重申为首选股，表明机构观点转向积极",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ5_8ab9570d",
+        "document_index": 1,
+        "source_doc_id": "6516042",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "因此，美国银行全球大宗商品团队将2026年和2027年的铜价预测从每吨10,188美元<em>上调</em>至11,313美元，从每吨12,000美元<em>上调</em>至13,500美元（大宗商品报告）。更看好铜矿企业，<em>上调</em><em>紫金矿业</em>（首选）和中国铜业的<em>评级</em>。<em>紫金矿业</em>：基于管理层对海外黄金资产的最新指引，我们将<em>紫金矿",
+        "title": "铜供应压力，上调2025-2027年价格；将JXC评级上调至买入；上调紫金矿业/洛阳钼业目标价：将2026年价格预测上调至11.3千美元/吨，2027年上调至13.5千美元/吨",
+        "reason_to_keep": "同一报告另一版本再次确认上调紫金目标价并上调盈利预测，强化积极评级",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ5_31876a69",
+        "document_index": 2,
+        "source_doc_id": "8750112",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "铜价已飙升至历史高位，因供应限制和结构性需求的支撑逻辑依然成立。中国铜类股的表现落后于铜价<em>上涨</em>，存在潜在的上行盈利风险，这为其创造了买入机会。我们看好中国黄金（CNM）、中国有色金属矿业公司（CMOC）、MMG及<em>紫金矿业</em>（Zijin）；因盈利预测<em>上调</em>，将中国黄金的目标价从14.10港元上调至18.60港元 <em>目标价</em>从14.10港",
+        "title": "中国铜行业；铜股落后于金属涨势，现买入机会",
+        "reason_to_keep": "汇丰银行报告认为中国铜股落后于铜价涨幅，紫金矿业估值具吸引力，维持买入评级，凸显买入机会",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ6_2a61a6c8",
+        "document_index": 0,
+        "source_doc_id": "8541489",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>事件</em>：2026年3月21日，公司发布2025年年报，2025年公司实现营收3490.79亿元，同增14.96%；归母净利润517.77亿元，同增61.55%，其中25Q4实现营收948.80亿元，同增29.54%；归母净利润139.14亿元，同增80.86%。黄金：量价齐升，全球龙头地位持续巩固，2025年贡献集团毛利的40.89% 铜：高基数下稳健增长，全球产能扩张路径清晰，2",
+        "title": "紫金矿业（601899）：金铜锂三轮驱动进阶，抗周期属性与成长力双强化",
+        "reason_to_keep": "年报发布，2025年归母净利润大增61.55%，构成业绩催化剂",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ6_6603b394",
+        "document_index": 1,
+        "source_doc_id": "8628220",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>事件</em>：2026年4月21日，公司发布2026年度一季报，26Q1公司实现营收984.89亿元，同比+24.79%，环比+3.81%；归母净利润200.79亿元，同比+97.50%，环比+44.31%。黄金：全球龙头地位持续巩固，抗周期能力持续强化。26Q1公司实现矿产金产量23.5吨，同比+23.2%，环比-4.5%。销量22.2吨，同比+22.8%，环比-3.3%，紫金黄金国际",
+        "title": "紫金矿业（601899）：2025 年一季报点评：金铜锂三轮驱动，抗周期属性与成长力双强化",
+        "reason_to_keep": "一季报发布，26Q1归母净利润同比+97.50%，盈利超预期驱动股价",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ6_8e4bbff7",
+        "document_index": 2,
+        "source_doc_id": "8589492",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "➢目标价47.70港元，维持买入评级：我们认为，当前市场对<em>紫金矿业</em>的估值仍带有较强的周期股烙印。然而，产量指引揭示了公司具备了成长股的特质。公司自主勘探与低成本运营能力构成了难以复制的护城河，确保公司在任何周期下都能维持较高的盈利水平。公司作为拥有庞大的海外资产的世界级矿企，是一家由确定性增量与卓越成本优势双轮<em>驱动</em>的投资标的。我们预测公司2026-2028年归母",
+        "title": "紫金矿业（02899）：业绩创历史新高，铜、金、锂三驾马车驱动矿业巨头新征程",
+        "reason_to_keep": "业绩创历史新高，券商上调目标价并维持买入，强化市场情绪催化",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ_next1_0ff7716f",
+        "document_index": 0,
+        "source_doc_id": "8358437",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": ":title#<em>铜</em>：智利罢工再起，供给继续收缩。铝：淡季不淡，国内累库幅度符合预期，海外库存极低，旺季将近，看好板块表现。贵金属：美欧格陵兰岛争端持续演绎，美联储新主席人选或比哈赛特更鸽派，<em>黄金</em>价格屡<em>创新</em><em>高</em>。<em>铜</em>：本周LME铜价+0.25%到12840.0美元/吨，沪<em>铜</em>+0.57到10.13万元",
+        "title": "有色金属周报：黄金屡创新高，继续看多锡、钨价格",
+        "reason_to_keep": "直接给出金价屡创新高、铜价上涨的具体数据，并指明地缘政治风险等核心驱动",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next1_9c954b86",
+        "document_index": 1,
+        "source_doc_id": "8893217",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>近期</em>油价已温和回落，有色商品对加息预期也基本脱敏，看好下半年工业金属+小金属基本面<em>驱动</em><em>价格</em>继续上行。目前我们看好稀土与AI新材料板块：1）稀土方面，供给硬约束+海内外需求提振+库存低位，或催化稀土涨价行情。近日，《北部湾经济区开放发展规划(征求意见稿)》公开征求意见，北部湾规划拟对稀土等金属收储，强调战略金属供应链安全。26年磁材需求或切换为海",
+        "title": "有色金属行业周报：多因素共振或推动稀土涨价，重视AI新材料配置",
+        "reason_to_keep": "强调金价中长期上涨趋势和铜价支撑，补充美元信用担忧等驱动因素",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next1_e5941e9a",
+        "document_index": 4,
+        "source_doc_id": "8891343",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "宏观博弈持续，<em>铜</em>铝<em>价格</em>震荡。1）<em>铜</em>：本周（2026.5.22-2026.5.28）铜价重心上移，沪<em>铜</em>收于104430元/吨。周内维持高位震荡运行，且临近月底，下游企业谨慎观望情绪仍存，采购需求依旧偏弱，部分持货商亦促成交无奈只能低价出货，现货升贴水进一步走跌；不过虽市场消费表现较为有限，但仓库到货亦相对较少，进口<em>铜</",
+        "title": "宏观扰动反复，静待边际催化",
+        "reason_to_keep": "分析近期金银震荡回调，揭示美伊谈判、通胀及美联储政策等博弈驱动",
+        "source_sub_question_id": "SQ_next1"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "紫金矿业近期股价显著上涨的原因是什么",
+    "question_type": "reasoning"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_371b5773",
+      "document_index": 0,
+      "source_doc_id": "8542100",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "第一看点：2025财年<em>收益</em>符合<em>预期</em>我们的初步看法：<em>紫金矿业</em>2025财年净<em>利润</em>（NPAT）为518亿元人民币（同比<em>增长</em>62%），处于此前预告的510亿-520亿元区间的上限，这得益于稳健的产量<em>增长</em>以及强劲的铜、黄金价格。2025年第四季度净<em>利润</em>为139亿元人民币（同比<em>",
+      "title": "紫金矿业（601899）：紫金矿业;初步解读：2025财年盈利符合预期",
+      "reason_to_keep": "文档0提供2025财年净利润符合预期，增速62%",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_4d1c343f",
+      "document_index": 1,
+      "source_doc_id": "8625896",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "第一印象：26财年第一季度<em>收益</em>符合<em>预期</em>；销量提升将推动26财年进一步<em>增长</em>**我们的初步看法：**<em>紫金矿业</em>2026年一季度净<em>利润</em>达200亿元（同比+98%，环比+44%），符合<em>预期</em>（摩根大通预测：200亿元），占摩根大通/彭博一致<em>预期</em>2026年全年<em>业绩</em>的24",
+      "title": "紫金矿业（601899）：紫金矿业/紫金黄金\\n初步解读：2026年第一季度盈利符合预期；产量提升将推动2026财年进一步增长",
+      "reason_to_keep": "文档1提供2026年一季度业绩符合预期，利润同比+98%",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_e9786e3a",
+      "document_index": 2,
+      "source_doc_id": "8625828",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "花旗观点：<em>紫金矿业</em>公布2026年一季度净<em>利润</em>为人民币200.79亿元，同比<em>增长</em>98%，环比增长44%，占我们全年<em>预期</em>的26%，也占彭博一致<em>预期</em>的26%，略高于我们的<em>预期</em>，受益于成本低于<em>预期</em>及公允价值<em>收益</em>高于<em>预期</em>。一季度公允价值<em>收益",
+      "title": "紫金矿业（02899）：紫金矿业（2899.HK）；2026年第一季度净利润因强劲价格同比增长98%；维持买入评级",
+      "reason_to_keep": "文档2提供2026年一季度略超预期，利润同比+98%",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_1906f69e",
+      "document_index": 3,
+      "source_doc_id": "8902783",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>紫金矿业</em>公布2026年第一季度归属于母公司净<em>利润</em>（按中国企业会计准则）为201亿元人民币，每股收益为0.755元人民币，同比分别<em>增长</em>98%和97%。剔除主要为公允价值变动<em>收益</em>的一次性<em>收益</em>后，2026年第一季度经常性净<em>利润</em>（按中国企业会计准则）为189亿元人民币，同比<em>增长</em>88",
+      "title": "紫金矿业（02899）：紫金矿业（2899.HK）业绩点评：2026年第一季度业绩符合预期；产量增长基本符合预期；基于具吸引力的估值维持买入评级",
+      "reason_to_keep": "文档3提供2026年一季度业绩符合预期，经常性利润同比+88%",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_0da3c47c",
+      "document_index": 4,
+      "source_doc_id": "8627221",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "结果与<em>预期</em>相比如何？<em>紫金矿业</em>于4月21日公布2026年第一季度<em>业绩</em>，实现归属于股东的净<em>利润</em>201亿元人民币（同比<em>增长</em>98%）。该<em>业绩</em>占瑞银全年<em>预期</em>的24%，符合瑞银<em>预期</em>，同时占汤森路透统计的市场共识的26%。<em>业绩</em>发布之际，<em>紫金矿业",
+      "title": "紫金矿业（02899）：首次解读\\n紫金矿业集团- H股\\n2026年第一季度-符合预期的又一份不错的季度业绩",
+      "reason_to_keep": "文档4提供2026年一季度业绩符合预期，展现持续盈利增长",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_1dfb27d6",
+      "document_index": 0,
+      "source_doc_id": "8411787",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "增长主要源于以下项目：收购/处置收益11.46亿美元，主要涉及出售Hemlo金矿、Tongon金矿权益及Alturas项目，同时包含2025年12月16日重新获得Loulo-Gounkoto矿区控制权的会计影响；部分被以下项目抵消：2025年第四季度其他费用调整5.59亿美元，主要涉及2025年11月向马里政府支付的和解款项，以及重获Loulo-Gounkoto控制权时因购买<em>价格</em>",
+      "title": "有色金属：海外季报：巴里克 2025Q4 黄金产/销量环比分别增加 5%/15% 至 27.09/29.86 吨，铜产销量环比分别增加 13%/29%至 6.2/6.7 万吨，调整后的净利润环比增长 79%至 17.54 亿美元",
+      "reason_to_keep": "文档0包含2025年黄金、铜实现价格大幅上涨的具体数据，直接回答价格走势",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_0a75a50b",
+      "document_index": 1,
+      "source_doc_id": "8904701",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>铜</em>基本面数据【宏观及行业新闻】宏观方面，特朗普：与伊朗谈判进展“非常顺利”，距签协议已“非常接近”，海上封锁或持续到9月。美众议院通过决议，限制特朗普对伊动武权力。以总理称与特朗普有“战术分歧”但核心目标一致，鲁比奥重申美对伊军事行动结束，以军称在黎“没有停火可言” 美国5月ISM服务业PMI超预期回升，<em>价格</em>支付分项指数创4年新高。美国5月ADP新增就业12.2",
+      "title": "铜：美元回升，限制价格上涨",
+      "reason_to_keep": "文档1提供铜市基本面数据及供给端信息，可辅助判断近期市场状态",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_68e24b7f",
+      "document_index": 2,
+      "source_doc_id": "8728791",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "【宏观及行业新闻】宏观方面，伊朗外交部：伊方提议“并不过分”，美国坚持“不合理要求”，谈判优先事项是结束战争，浓缩铀问题适时作出决定；伊议长：伊方“14点提案”无替代方案；伊官员：伊美就浓缩铀处置方式存在严重分歧。特朗普：伊方回应愚蠢、停火协议“岌岌可危”，尚未决定是否重启“自由计划”",
+      "title": "铜：情绪回暖，价格上涨",
+      "reason_to_keep": "文档2标题表明铜价上涨且情绪回暖，与子问题相关",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ3_9afda138",
+      "document_index": 7,
+      "source_doc_id": "231332908",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "紫金矿业矿产金产量约90吨,若整合联合黄金产能,2029年其黄金板块总量有望突破115吨,进一步逼近全球第一梯队。",
+      "title": "紫金矿业拟斥资280亿元收购联合黄金 标的在非洲的三座大型金矿年产金超10吨",
+      "reason_to_keep": "直接报道紫金矿业拟280亿元收购联合黄金，系重大并购公告",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_20ecc2b9",
+      "document_index": 2,
+      "source_doc_id": "8570136",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>紫金矿业</em>发布2025年年报公司2025年实现营业收入3490.79亿元，同比+14.96%；实现归母净利润517.77亿元，同比+61.55%。单25Q4实现营业收入948.80亿元，同比+29.54%，环比+9.70%；实现归母净利润139.14亿元，同比+80.86%，环比-4.52%。金、铜、银量价齐增公司2025年矿产金收入646.75亿元，同比+83.25%；矿产铜",
+      "title": "紫金矿业（601899）：内生外延助力金矿增长，战略金属蓄势待发",
+      "reason_to_keep": "详细阐述近期多项并购（赤峰黄金、联合黄金）及产能扩张规划",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_8447f0dd",
+      "document_index": 0,
+      "source_doc_id": "8910324",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "此前，钴、锗及钶钽铁矿已被纳入战略<em>矿产</em>清单。此次政策出台正值刚果（金）锂矿开发加速阶段，刚果东南部地区蕴藏全球最大的硬岩锂矿床之一，并于今年首次进入规模化开采阶段。<em>紫金矿业</em>马诺诺锂矿东北部<em>项目</em>计划于2026年6月投产，据<em>紫金矿业</em>官方信息，<em>项目</em>采选主流程已全面贯通，2026年预计实现碳酸锂当量12万吨，2028",
+      "title": "有色金属行业周报：刚果资源收益诉求增强，关键资源安全溢价抬升",
+      "reason_to_keep": "介绍刚果（金）马诺诺锂矿项目投产计划与产能规划",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ4_e8b7a0df",
+      "document_index": 0,
+      "source_doc_id": "8781603",
+      "source_tool": "report_keyword",
+      "rerank_score": -0.10552971810102463,
+      "content_preview": "在2026年5月国务院常委会通过的《中华人民共和国矿产资源法实施条例（草案）》明确要依法加强矿产资源全链条管理，科学确定战略性矿产资源目录，完善资源储备和应急制度，全面提高矿产资源安全保障水平。重点ETF：将A股相关<em>矿业</em>公司涉及到的ETF基金按照所跟踪的指数名称、规模大小，梳理出了A股相关矿产资源主题ETF，共有十只ETF。在海外地区冲突不断、原油价格高位震荡、经济增速放缓、下游",
+      "title": "资源主题ETF报告：提高矿产资源保障水平",
+      "reason_to_keep": "包含矿产资源法实施条例等产业政策利好，直接回答子问题",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ4_973386d4",
+      "document_index": 1,
+      "source_doc_id": "8196525_5_537.69_0",
+      "source_tool": "news_semantic",
+      "rerank_score": -0.6049120426177979,
+      "content_preview": "\n长期来看，“降息交易”+“特朗普2.0”双主线将在2025年持续催化，保护主义+大国博弈背景下，央行增储将对金价形成强有力底部支撑，金价上行动能充足。美国就业市场与经济运行仍存在较强韧性，美联储本轮降息周期的时间或被就业韧性和通胀扰动拉长，但仍具备较大政策空间，增加了黄金的做多窗口期。“特朗普2.0”进入兑现阶段，“大而美”法案的签署以及未来对关税和地缘政治的干预或进一步导致美元信用降低和通胀上",
+      "title": null,
+      "reason_to_keep": "分析降息周期与央行增储对金价的宏观利好",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ4_c243bb6a",
+      "document_index": 3,
+      "source_doc_id": "8723072",
+      "source_tool": "report_keyword",
+      "rerank_score": -2.310067892074585,
+      "content_preview": "到2027年底，力争全区采矿权数量由现在的2612个减少至1800个以内，大中型矿山比例从目前的61%提升至80%以上。“小散乱”企业综合治理方面，围绕矿产资源开采加工全链条，对未办理审批手续、违规生产经营、不符合规划和<em>产业政策</em>的企业通过关停取缔、整合重组、升级改造等方式进行分类处置，用3至5个月时间，对纳入关停取缔的应关尽关，初步转变<em>矿业</em>开发领域“小散乱”现象",
+      "title": "广西关键金属产业发展集团开启南丹资源整合",
+      "reason_to_keep": "广西矿业权整合政策提升行业集中度，属于产业政策利好",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ5_82c0889f",
+      "document_index": 0,
+      "source_doc_id": "6513241",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "江西铜业鉴于以下因素，我们对江西铜业（JXC）给出买入<em>评级</em>：1）供应短缺推动铜价<em>上涨</em>：我们的全球大宗商品团队将2026年和2027年的铜价预测从10,188美元/吨<em>上调</em>至11,313美元/吨，从12,000美元/吨<em>上调</em>至13,500美元/吨；2）估值不高：江西铜业2026财年预期市盈率为9.4倍，市净率为0.9倍，与中国同行的",
+      "title": "铜供应压力，上调25-27财年价格；将JXC评级上调至买入；上调紫金矿业/洛阳钼业目标价：将2026年价格预测上调至11.3千美元/吨，2027年上调至13.5千美元/吨",
+      "reason_to_keep": "美国银行报告上调紫金矿业H股目标价至37港元，重申为首选股，表明机构观点转向积极",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ5_8ab9570d",
+      "document_index": 1,
+      "source_doc_id": "6516042",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "因此，美国银行全球大宗商品团队将2026年和2027年的铜价预测从每吨10,188美元<em>上调</em>至11,313美元，从每吨12,000美元<em>上调</em>至13,500美元（大宗商品报告）。更看好铜矿企业，<em>上调</em><em>紫金矿业</em>（首选）和中国铜业的<em>评级</em>。<em>紫金矿业</em>：基于管理层对海外黄金资产的最新指引，我们将<em>紫金矿",
+      "title": "铜供应压力，上调2025-2027年价格；将JXC评级上调至买入；上调紫金矿业/洛阳钼业目标价：将2026年价格预测上调至11.3千美元/吨，2027年上调至13.5千美元/吨",
+      "reason_to_keep": "同一报告另一版本再次确认上调紫金目标价并上调盈利预测，强化积极评级",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ5_31876a69",
+      "document_index": 2,
+      "source_doc_id": "8750112",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "铜价已飙升至历史高位，因供应限制和结构性需求的支撑逻辑依然成立。中国铜类股的表现落后于铜价<em>上涨</em>，存在潜在的上行盈利风险，这为其创造了买入机会。我们看好中国黄金（CNM）、中国有色金属矿业公司（CMOC）、MMG及<em>紫金矿业</em>（Zijin）；因盈利预测<em>上调</em>，将中国黄金的目标价从14.10港元上调至18.60港元 <em>目标价</em>从14.10港",
+      "title": "中国铜行业；铜股落后于金属涨势，现买入机会",
+      "reason_to_keep": "汇丰银行报告认为中国铜股落后于铜价涨幅，紫金矿业估值具吸引力，维持买入评级，凸显买入机会",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ6_2a61a6c8",
+      "document_index": 0,
+      "source_doc_id": "8541489",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>事件</em>：2026年3月21日，公司发布2025年年报，2025年公司实现营收3490.79亿元，同增14.96%；归母净利润517.77亿元，同增61.55%，其中25Q4实现营收948.80亿元，同增29.54%；归母净利润139.14亿元，同增80.86%。黄金：量价齐升，全球龙头地位持续巩固，2025年贡献集团毛利的40.89% 铜：高基数下稳健增长，全球产能扩张路径清晰，2",
+      "title": "紫金矿业（601899）：金铜锂三轮驱动进阶，抗周期属性与成长力双强化",
+      "reason_to_keep": "年报发布，2025年归母净利润大增61.55%，构成业绩催化剂",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ6_6603b394",
+      "document_index": 1,
+      "source_doc_id": "8628220",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>事件</em>：2026年4月21日，公司发布2026年度一季报，26Q1公司实现营收984.89亿元，同比+24.79%，环比+3.81%；归母净利润200.79亿元，同比+97.50%，环比+44.31%。黄金：全球龙头地位持续巩固，抗周期能力持续强化。26Q1公司实现矿产金产量23.5吨，同比+23.2%，环比-4.5%。销量22.2吨，同比+22.8%，环比-3.3%，紫金黄金国际",
+      "title": "紫金矿业（601899）：2025 年一季报点评：金铜锂三轮驱动，抗周期属性与成长力双强化",
+      "reason_to_keep": "一季报发布，26Q1归母净利润同比+97.50%，盈利超预期驱动股价",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ6_8e4bbff7",
+      "document_index": 2,
+      "source_doc_id": "8589492",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "➢目标价47.70港元，维持买入评级：我们认为，当前市场对<em>紫金矿业</em>的估值仍带有较强的周期股烙印。然而，产量指引揭示了公司具备了成长股的特质。公司自主勘探与低成本运营能力构成了难以复制的护城河，确保公司在任何周期下都能维持较高的盈利水平。公司作为拥有庞大的海外资产的世界级矿企，是一家由确定性增量与卓越成本优势双轮<em>驱动</em>的投资标的。我们预测公司2026-2028年归母",
+      "title": "紫金矿业（02899）：业绩创历史新高，铜、金、锂三驾马车驱动矿业巨头新征程",
+      "reason_to_keep": "业绩创历史新高，券商上调目标价并维持买入，强化市场情绪催化",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ_next1_0ff7716f",
+      "document_index": 0,
+      "source_doc_id": "8358437",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": ":title#<em>铜</em>：智利罢工再起，供给继续收缩。铝：淡季不淡，国内累库幅度符合预期，海外库存极低，旺季将近，看好板块表现。贵金属：美欧格陵兰岛争端持续演绎，美联储新主席人选或比哈赛特更鸽派，<em>黄金</em>价格屡<em>创新</em><em>高</em>。<em>铜</em>：本周LME铜价+0.25%到12840.0美元/吨，沪<em>铜</em>+0.57到10.13万元",
+      "title": "有色金属周报：黄金屡创新高，继续看多锡、钨价格",
+      "reason_to_keep": "直接给出金价屡创新高、铜价上涨的具体数据，并指明地缘政治风险等核心驱动",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next1_9c954b86",
+      "document_index": 1,
+      "source_doc_id": "8893217",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>近期</em>油价已温和回落，有色商品对加息预期也基本脱敏，看好下半年工业金属+小金属基本面<em>驱动</em><em>价格</em>继续上行。目前我们看好稀土与AI新材料板块：1）稀土方面，供给硬约束+海内外需求提振+库存低位，或催化稀土涨价行情。近日，《北部湾经济区开放发展规划(征求意见稿)》公开征求意见，北部湾规划拟对稀土等金属收储，强调战略金属供应链安全。26年磁材需求或切换为海",
+      "title": "有色金属行业周报：多因素共振或推动稀土涨价，重视AI新材料配置",
+      "reason_to_keep": "强调金价中长期上涨趋势和铜价支撑，补充美元信用担忧等驱动因素",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next1_e5941e9a",
+      "document_index": 4,
+      "source_doc_id": "8891343",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "宏观博弈持续，<em>铜</em>铝<em>价格</em>震荡。1）<em>铜</em>：本周（2026.5.22-2026.5.28）铜价重心上移，沪<em>铜</em>收于104430元/吨。周内维持高位震荡运行，且临近月底，下游企业谨慎观望情绪仍存，采购需求依旧偏弱，部分持货商亦促成交无奈只能低价出货，现货升贴水进一步走跌；不过虽市场消费表现较为有限，但仓库到货亦相对较少，进口<em>铜</",
+      "title": "宏观扰动反复，静待边际催化",
+      "reason_to_keep": "分析近期金银震荡回调，揭示美伊谈判、通胀及美联储政策等博弈驱动",
+      "source_sub_question_id": "SQ_next1"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "紫金矿业近期股价显著上涨的原因是什么",
+      "question_type": "reasoning",
+      "intent": "分析紫金矿业股价上涨的驱动因素",
+      "entities": [
+        {
+          "name": "紫金矿业",
+          "type": "company"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "紫金矿业近期发布的业绩或经营数据是否超预期？",
+          "reason": "股价上涨可能受公司自身业绩或经营状况驱动",
+          "tool_queries": {
+            "report_keyword": "紫金矿业 业绩 超预期 利润 增长",
+            "news_keyword": "紫金矿业 业绩 增长 公告 近期",
+            "indicator_keyword": "紫金矿业 净利润 增长率",
+            "report_semantic": [
+              "紫金矿业业绩超预期对股价的推动"
+            ],
+            "news_semantic": [
+              "紫金矿业2024年业绩大幅增长"
+            ],
+            "meeting_semantic": "紫金矿业业绩交流 管理层解读",
+            "announcement_semantic": "紫金矿业 年度报告 业绩预告"
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "黄金、铜等核心金属价格近期走势如何？",
+          "reason": "紫金矿业作为矿业公司，其股价与金铜价格高度相关",
+          "tool_queries": {
+            "report_keyword": "黄金 铜 价格 上涨 驱动 因素",
+            "news_keyword": "国际金价 上涨 铜价 创新高",
+            "indicator_keyword": "COMEX黄金 LME铜 现货金价",
+            "report_semantic": [
+              "黄金价格近期大幅上涨的原因分析"
+            ],
+            "news_semantic": [
+              "黄金价格突破历史新高"
+            ],
+            "meeting_semantic": "铜价走势 产业观点 调研",
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "sub_question": "紫金矿业近期是否有重大订单、并购或产能扩张公告？",
+          "reason": "重大利好公告可能直接催化股价上涨",
+          "tool_queries": {
+            "report_keyword": "紫金矿业 收购 矿产 项目 产能",
+            "news_keyword": "紫金矿业 并购 新矿 公告",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "紫金矿业并购活动及其对估值影响"
+            ],
+            "news_semantic": [
+              "紫金矿业完成海外矿产收购"
+            ],
+            "meeting_semantic": "紫金矿业项目并购进展 机构调研",
+            "announcement_semantic": "紫金矿业 重大资产重组 投资项目 产能扩建"
+          }
+        },
+        {
+          "sub_question_id": "SQ4",
+          "sub_question": "近期是否有行业政策或宏观环境利好矿业板块？",
+          "reason": "政策和宏观环境变化可能带动整个板块估值提升",
+          "tool_queries": {
+            "report_keyword": "有色金属 产业政策 利好 矿业",
+            "news_keyword": "矿业 政策 扶持 降息 利好",
+            "indicator_keyword": "美元指数 联邦基金利率 通胀预期",
+            "report_semantic": [
+              "宏观政策对有色金属行业的影响"
+            ],
+            "news_semantic": [
+              "央行降息提升黄金股吸引力"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ5",
+          "sub_question": "机构或市场对紫金矿业的观点是否转向积极？",
+          "reason": "评级上调或目标价提高能吸引资金流入",
+          "tool_queries": {
+            "report_keyword": "紫金矿业 评级 上调 目标价",
+            "news_keyword": "紫金矿业 机构 看好 目标价",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "紫金矿业最新券商评级与投资逻辑"
+            ],
+            "news_semantic": [
+              "多家券商调升紫金矿业目标价"
+            ],
+            "meeting_semantic": "紫金矿业 机构交流 专家推荐",
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ6",
+          "sub_question": "近期是否有其他新闻事件催化紫金矿业股价？",
+          "reason": "突发事件或市场情绪可能推动股价短期波动",
+          "tool_queries": {
+            "report_keyword": "紫金矿业 事件 驱动 催化",
+            "news_keyword": "紫金矿业 股价 上涨 原因 新闻",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "近期事件驱动紫金矿业股价的分析"
+            ],
+            "news_semantic": [
+              "紫金矿业股价异动 市场反应"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": "紫金矿业 股票异常波动 风险提示"
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ_next1",
+          "sub_question": "近期黄金、铜价格是否大幅上涨？核心驱动因素是什么？",
+          "reason": "原SQ2缺乏具体价格数据和明确上涨趋势，需针对性搜索金价创新高、铜价飙升等近期新闻或报告",
+          "tool_queries": {
+            "report_keyword": "黄金 铜 价格 创新高 近期 驱动",
+            "news_keyword": "金价 突破 历史新高 铜价 上涨",
+            "indicator_keyword": "COMEX黄金 价格 现货黄金 LME铜 价格",
+            "report_semantic": [
+              "黄金价格近期大幅上涨的原因分析",
+              "铜价近期上涨趋势及供需分析"
+            ],
+            "news_semantic": [
+              "黄金价格突破历史新高",
+              "铜价创近期新高"
+            ],
+            "meeting_semantic": "黄金铜价格走势 专家观点",
+            "announcement_semantic": null
+          }
+        }
+      ]
+    }
+  ]
+}

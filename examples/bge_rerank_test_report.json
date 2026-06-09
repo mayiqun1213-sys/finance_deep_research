@@ -1,0 +1,912 @@
+{
+  "test_time": "2026-06-08T11:19:39.387005",
+  "api_url": "http://10.10.201.101:5600/getBgeRank",
+  "timeout": 20,
+  "single_call_test": {
+    "success": true,
+    "elapsed_time": 0.1293339729309082,
+    "input_doc_count": 10,
+    "output_doc_count": 10,
+    "results": [
+      {
+        "doc_id": "doc_1",
+        "title": "商络电子2025年网络通信业务收入大幅增长",
+        "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+        "source_tool": "report_semantic",
+        "rerank_score": 8.126937866210938
+      },
+      {
+        "doc_id": "doc_4",
+        "title": "商络电子调研纪要",
+        "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+        "source_tool": "report_semantic",
+        "rerank_score": 1.9138412475585938
+      },
+      {
+        "doc_id": "doc_8",
+        "title": "立功科技业务介绍",
+        "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+        "source_tool": "report_semantic",
+        "rerank_score": -0.7069085240364075
+      },
+      {
+        "doc_id": "doc_5",
+        "title": "电子分销行业业绩综述",
+        "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+        "source_tool": "news_semantic",
+        "rerank_score": -0.8545596599578857
+      },
+      {
+        "doc_id": "doc_2",
+        "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+        "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+        "source_tool": "news_semantic",
+        "rerank_score": -2.0129737854003906
+      },
+      {
+        "doc_id": "doc_3",
+        "title": "通信行业需求结构变化分析",
+        "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+        "source_tool": "report_semantic",
+        "rerank_score": -3.6177265644073486
+      },
+      {
+        "doc_id": "doc_7",
+        "title": "5G基站建设进展",
+        "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+        "source_tool": "news_semantic",
+        "rerank_score": -7.344386577606201
+      },
+      {
+        "doc_id": "doc_9",
+        "title": "光模块出货量数据",
+        "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+        "source_tool": "indicator_keyword",
+        "rerank_score": -8.069273948669434
+      },
+      {
+        "doc_id": "doc_6",
+        "title": "数据中心交换机市场份额分析",
+        "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+        "source_tool": "report_semantic",
+        "rerank_score": -8.327546119689941
+      },
+      {
+        "doc_id": "doc_10",
+        "title": "AI算力需求分析",
+        "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+        "source_tool": "report_semantic",
+        "rerank_score": -9.914874076843262
+      }
+    ],
+    "error": null,
+    "query": "商络电子2025年网络通信业务收入增长81.9%的原因是什么？"
+  },
+  "doc_count_test": [
+    {
+      "success": true,
+      "elapsed_time": 0.11807656288146973,
+      "input_doc_count": 1,
+      "output_doc_count": 1,
+      "results": [
+        {
+          "doc_id": "doc_1",
+          "title": "商络电子2025年网络通信业务收入大幅增长",
+          "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+          "source_tool": "report_semantic",
+          "rerank_score": 8.126937866210938
+        }
+      ],
+      "error": null,
+      "doc_count": 1
+    },
+    {
+      "success": true,
+      "elapsed_time": 0.1342606544494629,
+      "input_doc_count": 3,
+      "output_doc_count": 3,
+      "results": [
+        {
+          "doc_id": "doc_1",
+          "title": "商络电子2025年网络通信业务收入大幅增长",
+          "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+          "source_tool": "report_semantic",
+          "rerank_score": 8.126937866210938
+        },
+        {
+          "doc_id": "doc_2",
+          "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+          "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+          "source_tool": "news_semantic",
+          "rerank_score": -2.0129737854003906
+        },
+        {
+          "doc_id": "doc_3",
+          "title": "通信行业需求结构变化分析",
+          "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+          "source_tool": "report_semantic",
+          "rerank_score": -3.6177265644073486
+        }
+      ],
+      "error": null,
+      "doc_count": 3
+    },
+    {
+      "success": true,
+      "elapsed_time": 0.1546163558959961,
+      "input_doc_count": 5,
+      "output_doc_count": 5,
+      "results": [
+        {
+          "doc_id": "doc_1",
+          "title": "商络电子2025年网络通信业务收入大幅增长",
+          "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+          "source_tool": "report_semantic",
+          "rerank_score": 8.126937866210938
+        },
+        {
+          "doc_id": "doc_4",
+          "title": "商络电子调研纪要",
+          "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+          "source_tool": "report_semantic",
+          "rerank_score": 1.9138412475585938
+        },
+        {
+          "doc_id": "doc_5",
+          "title": "电子分销行业业绩综述",
+          "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+          "source_tool": "news_semantic",
+          "rerank_score": -0.8545596599578857
+        },
+        {
+          "doc_id": "doc_2",
+          "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+          "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+          "source_tool": "news_semantic",
+          "rerank_score": -2.0129737854003906
+        },
+        {
+          "doc_id": "doc_3",
+          "title": "通信行业需求结构变化分析",
+          "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+          "source_tool": "report_semantic",
+          "rerank_score": -3.6177265644073486
+        }
+      ],
+      "error": null,
+      "doc_count": 5
+    },
+    {
+      "success": true,
+      "elapsed_time": 0.18006610870361328,
+      "input_doc_count": 10,
+      "output_doc_count": 10,
+      "results": [
+        {
+          "doc_id": "doc_1",
+          "title": "商络电子2025年网络通信业务收入大幅增长",
+          "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+          "source_tool": "report_semantic",
+          "rerank_score": 8.126937866210938
+        },
+        {
+          "doc_id": "doc_4",
+          "title": "商络电子调研纪要",
+          "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+          "source_tool": "report_semantic",
+          "rerank_score": 1.9138412475585938
+        },
+        {
+          "doc_id": "doc_8",
+          "title": "立功科技业务介绍",
+          "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+          "source_tool": "report_semantic",
+          "rerank_score": -0.7069085240364075
+        },
+        {
+          "doc_id": "doc_5",
+          "title": "电子分销行业业绩综述",
+          "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+          "source_tool": "news_semantic",
+          "rerank_score": -0.8545596599578857
+        },
+        {
+          "doc_id": "doc_2",
+          "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+          "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+          "source_tool": "news_semantic",
+          "rerank_score": -2.0129737854003906
+        },
+        {
+          "doc_id": "doc_3",
+          "title": "通信行业需求结构变化分析",
+          "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+          "source_tool": "report_semantic",
+          "rerank_score": -3.6177265644073486
+        },
+        {
+          "doc_id": "doc_7",
+          "title": "5G基站建设进展",
+          "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+          "source_tool": "news_semantic",
+          "rerank_score": -7.344386577606201
+        },
+        {
+          "doc_id": "doc_9",
+          "title": "光模块出货量数据",
+          "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+          "source_tool": "indicator_keyword",
+          "rerank_score": -8.069273948669434
+        },
+        {
+          "doc_id": "doc_6",
+          "title": "数据中心交换机市场份额分析",
+          "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+          "source_tool": "report_semantic",
+          "rerank_score": -8.327546119689941
+        },
+        {
+          "doc_id": "doc_10",
+          "title": "AI算力需求分析",
+          "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+          "source_tool": "report_semantic",
+          "rerank_score": -9.914874076843262
+        }
+      ],
+      "error": null,
+      "doc_count": 10
+    },
+    {
+      "success": true,
+      "elapsed_time": 0.19537067413330078,
+      "input_doc_count": 20,
+      "output_doc_count": 20,
+      "results": [
+        {
+          "doc_id": "doc_1",
+          "title": "商络电子2025年网络通信业务收入大幅增长",
+          "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+          "source_tool": "report_semantic",
+          "rerank_score": 8.126937866210938
+        },
+        {
+          "doc_id": "doc_1",
+          "title": "商络电子2025年网络通信业务收入大幅增长",
+          "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+          "source_tool": "report_semantic",
+          "rerank_score": 8.126937866210938
+        },
+        {
+          "doc_id": "doc_4",
+          "title": "商络电子调研纪要",
+          "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+          "source_tool": "report_semantic",
+          "rerank_score": 1.9138412475585938
+        },
+        {
+          "doc_id": "doc_4",
+          "title": "商络电子调研纪要",
+          "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+          "source_tool": "report_semantic",
+          "rerank_score": 1.9138412475585938
+        },
+        {
+          "doc_id": "doc_8",
+          "title": "立功科技业务介绍",
+          "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+          "source_tool": "report_semantic",
+          "rerank_score": -0.7069085240364075
+        },
+        {
+          "doc_id": "doc_8",
+          "title": "立功科技业务介绍",
+          "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+          "source_tool": "report_semantic",
+          "rerank_score": -0.7069085240364075
+        },
+        {
+          "doc_id": "doc_5",
+          "title": "电子分销行业业绩综述",
+          "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+          "source_tool": "news_semantic",
+          "rerank_score": -0.8545596599578857
+        },
+        {
+          "doc_id": "doc_5",
+          "title": "电子分销行业业绩综述",
+          "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+          "source_tool": "news_semantic",
+          "rerank_score": -0.8545596599578857
+        },
+        {
+          "doc_id": "doc_2",
+          "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+          "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+          "source_tool": "news_semantic",
+          "rerank_score": -2.0129737854003906
+        },
+        {
+          "doc_id": "doc_2",
+          "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+          "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+          "source_tool": "news_semantic",
+          "rerank_score": -2.0129737854003906
+        },
+        {
+          "doc_id": "doc_3",
+          "title": "通信行业需求结构变化分析",
+          "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+          "source_tool": "report_semantic",
+          "rerank_score": -3.6177265644073486
+        },
+        {
+          "doc_id": "doc_3",
+          "title": "通信行业需求结构变化分析",
+          "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+          "source_tool": "report_semantic",
+          "rerank_score": -3.6177265644073486
+        },
+        {
+          "doc_id": "doc_7",
+          "title": "5G基站建设进展",
+          "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+          "source_tool": "news_semantic",
+          "rerank_score": -7.344386577606201
+        },
+        {
+          "doc_id": "doc_7",
+          "title": "5G基站建设进展",
+          "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+          "source_tool": "news_semantic",
+          "rerank_score": -7.344386577606201
+        },
+        {
+          "doc_id": "doc_9",
+          "title": "光模块出货量数据",
+          "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+          "source_tool": "indicator_keyword",
+          "rerank_score": -8.069273948669434
+        },
+        {
+          "doc_id": "doc_9",
+          "title": "光模块出货量数据",
+          "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+          "source_tool": "indicator_keyword",
+          "rerank_score": -8.069273948669434
+        },
+        {
+          "doc_id": "doc_6",
+          "title": "数据中心交换机市场份额分析",
+          "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+          "source_tool": "report_semantic",
+          "rerank_score": -8.327546119689941
+        },
+        {
+          "doc_id": "doc_6",
+          "title": "数据中心交换机市场份额分析",
+          "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+          "source_tool": "report_semantic",
+          "rerank_score": -8.327546119689941
+        },
+        {
+          "doc_id": "doc_10",
+          "title": "AI算力需求分析",
+          "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+          "source_tool": "report_semantic",
+          "rerank_score": -9.914874076843262
+        },
+        {
+          "doc_id": "doc_10",
+          "title": "AI算力需求分析",
+          "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+          "source_tool": "report_semantic",
+          "rerank_score": -9.914874076843262
+        }
+      ],
+      "error": null,
+      "doc_count": 20
+    }
+  ],
+  "serial_test": {
+    "results": [
+      {
+        "success": true,
+        "elapsed_time": 0.155958890914917,
+        "input_doc_count": 10,
+        "output_doc_count": 10,
+        "results": [
+          {
+            "doc_id": "doc_1",
+            "title": "商络电子2025年网络通信业务收入大幅增长",
+            "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+            "source_tool": "report_semantic",
+            "rerank_score": 8.126937866210938
+          },
+          {
+            "doc_id": "doc_4",
+            "title": "商络电子调研纪要",
+            "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.9138412475585938
+          },
+          {
+            "doc_id": "doc_8",
+            "title": "立功科技业务介绍",
+            "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+            "source_tool": "report_semantic",
+            "rerank_score": -0.7069085240364075
+          },
+          {
+            "doc_id": "doc_5",
+            "title": "电子分销行业业绩综述",
+            "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+            "source_tool": "news_semantic",
+            "rerank_score": -0.8545596599578857
+          },
+          {
+            "doc_id": "doc_2",
+            "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+            "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+            "source_tool": "news_semantic",
+            "rerank_score": -2.0129737854003906
+          },
+          {
+            "doc_id": "doc_3",
+            "title": "通信行业需求结构变化分析",
+            "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+            "source_tool": "report_semantic",
+            "rerank_score": -3.6177265644073486
+          },
+          {
+            "doc_id": "doc_7",
+            "title": "5G基站建设进展",
+            "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+            "source_tool": "news_semantic",
+            "rerank_score": -7.344386577606201
+          },
+          {
+            "doc_id": "doc_9",
+            "title": "光模块出货量数据",
+            "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+            "source_tool": "indicator_keyword",
+            "rerank_score": -8.069273948669434
+          },
+          {
+            "doc_id": "doc_6",
+            "title": "数据中心交换机市场份额分析",
+            "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+            "source_tool": "report_semantic",
+            "rerank_score": -8.327546119689941
+          },
+          {
+            "doc_id": "doc_10",
+            "title": "AI算力需求分析",
+            "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+            "source_tool": "report_semantic",
+            "rerank_score": -9.914874076843262
+          }
+        ],
+        "error": null,
+        "call_index": 1,
+        "query": "商络电子2025年网络通信业务收入增长81.9%的原因是什么？"
+      },
+      {
+        "success": true,
+        "elapsed_time": 0.1554887294769287,
+        "input_doc_count": 10,
+        "output_doc_count": 10,
+        "results": [
+          {
+            "doc_id": "doc_1",
+            "title": "商络电子2025年网络通信业务收入大幅增长",
+            "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+            "source_tool": "report_semantic",
+            "rerank_score": 8.126937866210938
+          },
+          {
+            "doc_id": "doc_8",
+            "title": "立功科技业务介绍",
+            "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+            "source_tool": "report_semantic",
+            "rerank_score": -0.7069085240364075
+          },
+          {
+            "doc_id": "doc_5",
+            "title": "电子分销行业业绩综述",
+            "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+            "source_tool": "news_semantic",
+            "rerank_score": -0.8545596599578857
+          },
+          {
+            "doc_id": "doc_4",
+            "title": "商络电子调研纪要",
+            "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.9138412475585938
+          },
+          {
+            "doc_id": "doc_2",
+            "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+            "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+            "source_tool": "news_semantic",
+            "rerank_score": -2.0129737854003906
+          },
+          {
+            "doc_id": "doc_3",
+            "title": "通信行业需求结构变化分析",
+            "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+            "source_tool": "report_semantic",
+            "rerank_score": -3.6177265644073486
+          },
+          {
+            "doc_id": "doc_7",
+            "title": "5G基站建设进展",
+            "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+            "source_tool": "news_semantic",
+            "rerank_score": -7.344386577606201
+          },
+          {
+            "doc_id": "doc_6",
+            "title": "数据中心交换机市场份额分析",
+            "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+            "source_tool": "report_semantic",
+            "rerank_score": -8.327546119689941
+          },
+          {
+            "doc_id": "doc_9",
+            "title": "光模块出货量数据",
+            "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+            "source_tool": "indicator_keyword",
+            "rerank_score": -8.069273948669434
+          },
+          {
+            "doc_id": "doc_10",
+            "title": "AI算力需求分析",
+            "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+            "source_tool": "report_semantic",
+            "rerank_score": -9.914874076843262
+          }
+        ],
+        "error": null,
+        "call_index": 2,
+        "query": "商络电子网络通信业务的主要客户有哪些？"
+      },
+      {
+        "success": true,
+        "elapsed_time": 0.1622943878173828,
+        "input_doc_count": 10,
+        "output_doc_count": 10,
+        "results": [
+          {
+            "doc_id": "doc_3",
+            "title": "通信行业需求结构变化分析",
+            "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+            "source_tool": "report_semantic",
+            "rerank_score": -3.6177265644073486
+          },
+          {
+            "doc_id": "doc_1",
+            "title": "商络电子2025年网络通信业务收入大幅增长",
+            "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+            "source_tool": "report_semantic",
+            "rerank_score": 8.126937866210938
+          },
+          {
+            "doc_id": "doc_9",
+            "title": "光模块出货量数据",
+            "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+            "source_tool": "indicator_keyword",
+            "rerank_score": -8.069273948669434
+          },
+          {
+            "doc_id": "doc_6",
+            "title": "数据中心交换机市场份额分析",
+            "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+            "source_tool": "report_semantic",
+            "rerank_score": -8.327546119689941
+          },
+          {
+            "doc_id": "doc_8",
+            "title": "立功科技业务介绍",
+            "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+            "source_tool": "report_semantic",
+            "rerank_score": -0.7069085240364075
+          },
+          {
+            "doc_id": "doc_7",
+            "title": "5G基站建设进展",
+            "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+            "source_tool": "news_semantic",
+            "rerank_score": -7.344386577606201
+          },
+          {
+            "doc_id": "doc_4",
+            "title": "商络电子调研纪要",
+            "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.9138412475585938
+          },
+          {
+            "doc_id": "doc_5",
+            "title": "电子分销行业业绩综述",
+            "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+            "source_tool": "news_semantic",
+            "rerank_score": -0.8545596599578857
+          },
+          {
+            "doc_id": "doc_10",
+            "title": "AI算力需求分析",
+            "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+            "source_tool": "report_semantic",
+            "rerank_score": -9.914874076843262
+          },
+          {
+            "doc_id": "doc_2",
+            "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+            "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+            "source_tool": "news_semantic",
+            "rerank_score": -2.0129737854003906
+          }
+        ],
+        "error": null,
+        "call_index": 3,
+        "query": "2025年通信行业下游需求情况如何？"
+      }
+    ],
+    "total_elapsed_time": 0.47383952140808105,
+    "avg_elapsed_time": 0.157946507136027,
+    "call_mode": "serial"
+  },
+  "concurrent_test": {
+    "results": [
+      {
+        "success": true,
+        "elapsed_time": 0.23392105102539062,
+        "input_doc_count": 10,
+        "output_doc_count": 10,
+        "results": [
+          {
+            "doc_id": "doc_1",
+            "title": "商络电子2025年网络通信业务收入大幅增长",
+            "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+            "source_tool": "report_semantic",
+            "rerank_score": 8.126937866210938
+          },
+          {
+            "doc_id": "doc_4",
+            "title": "商络电子调研纪要",
+            "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.9138412475585938
+          },
+          {
+            "doc_id": "doc_8",
+            "title": "立功科技业务介绍",
+            "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+            "source_tool": "report_semantic",
+            "rerank_score": -0.7069085240364075
+          },
+          {
+            "doc_id": "doc_5",
+            "title": "电子分销行业业绩综述",
+            "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+            "source_tool": "news_semantic",
+            "rerank_score": -0.8545596599578857
+          },
+          {
+            "doc_id": "doc_2",
+            "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+            "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+            "source_tool": "news_semantic",
+            "rerank_score": -2.0129737854003906
+          },
+          {
+            "doc_id": "doc_3",
+            "title": "通信行业需求结构变化分析",
+            "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+            "source_tool": "report_semantic",
+            "rerank_score": -3.6177265644073486
+          },
+          {
+            "doc_id": "doc_7",
+            "title": "5G基站建设进展",
+            "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+            "source_tool": "news_semantic",
+            "rerank_score": -7.344386577606201
+          },
+          {
+            "doc_id": "doc_9",
+            "title": "光模块出货量数据",
+            "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+            "source_tool": "indicator_keyword",
+            "rerank_score": -8.069273948669434
+          },
+          {
+            "doc_id": "doc_6",
+            "title": "数据中心交换机市场份额分析",
+            "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+            "source_tool": "report_semantic",
+            "rerank_score": -8.327546119689941
+          },
+          {
+            "doc_id": "doc_10",
+            "title": "AI算力需求分析",
+            "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+            "source_tool": "report_semantic",
+            "rerank_score": -9.914874076843262
+          }
+        ],
+        "error": null,
+        "call_index": 1,
+        "query": "商络电子2025年网络通信业务收入增长81.9%的原因是什么？"
+      },
+      {
+        "success": true,
+        "elapsed_time": 0.22221660614013672,
+        "input_doc_count": 10,
+        "output_doc_count": 10,
+        "results": [
+          {
+            "doc_id": "doc_1",
+            "title": "商络电子2025年网络通信业务收入大幅增长",
+            "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+            "source_tool": "report_semantic",
+            "rerank_score": 8.126937866210938
+          },
+          {
+            "doc_id": "doc_8",
+            "title": "立功科技业务介绍",
+            "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+            "source_tool": "report_semantic",
+            "rerank_score": -0.7069085240364075
+          },
+          {
+            "doc_id": "doc_5",
+            "title": "电子分销行业业绩综述",
+            "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+            "source_tool": "news_semantic",
+            "rerank_score": -0.8545596599578857
+          },
+          {
+            "doc_id": "doc_4",
+            "title": "商络电子调研纪要",
+            "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.9138412475585938
+          },
+          {
+            "doc_id": "doc_2",
+            "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+            "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+            "source_tool": "news_semantic",
+            "rerank_score": -2.0129737854003906
+          },
+          {
+            "doc_id": "doc_3",
+            "title": "通信行业需求结构变化分析",
+            "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+            "source_tool": "report_semantic",
+            "rerank_score": -3.6177265644073486
+          },
+          {
+            "doc_id": "doc_7",
+            "title": "5G基站建设进展",
+            "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+            "source_tool": "news_semantic",
+            "rerank_score": -7.344386577606201
+          },
+          {
+            "doc_id": "doc_6",
+            "title": "数据中心交换机市场份额分析",
+            "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+            "source_tool": "report_semantic",
+            "rerank_score": -8.327546119689941
+          },
+          {
+            "doc_id": "doc_9",
+            "title": "光模块出货量数据",
+            "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+            "source_tool": "indicator_keyword",
+            "rerank_score": -8.069273948669434
+          },
+          {
+            "doc_id": "doc_10",
+            "title": "AI算力需求分析",
+            "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+            "source_tool": "report_semantic",
+            "rerank_score": -9.914874076843262
+          }
+        ],
+        "error": null,
+        "call_index": 2,
+        "query": "商络电子网络通信业务的主要客户有哪些？"
+      },
+      {
+        "success": true,
+        "elapsed_time": 0.18761420249938965,
+        "input_doc_count": 10,
+        "output_doc_count": 10,
+        "results": [
+          {
+            "doc_id": "doc_3",
+            "title": "通信行业需求结构变化分析",
+            "content": "2025年通信行业需求从传统连接向高价值升级转变。5G基站总数突破规模覆盖，数据中心交换机需求持续增长，物联网连接数达到150亿台。",
+            "source_tool": "report_semantic",
+            "rerank_score": -3.6177265644073486
+          },
+          {
+            "doc_id": "doc_1",
+            "title": "商络电子2025年网络通信业务收入大幅增长",
+            "content": "商络电子发布2025年财报，网络通信业务收入同比增长81.9%，主要受益于下游数据中心、5G基站建设需求爆发，以及立功科技并表带来的协同效应。",
+            "source_tool": "report_semantic",
+            "rerank_score": 8.126937866210938
+          },
+          {
+            "doc_id": "doc_9",
+            "title": "光模块出货量数据",
+            "content": "2025年光模块出货量持续增长，数据中心需求驱动高速光模块市场。主要厂商产能扩充以满足需求。",
+            "source_tool": "indicator_keyword",
+            "rerank_score": -8.069273948669434
+          },
+          {
+            "doc_id": "doc_6",
+            "title": "数据中心交换机市场份额分析",
+            "content": "根据IDC数据，2025年数据中心交换机市场规模持续扩大，主要厂商份额分布。800G交换机需求增长，CPO技术成为新趋势。",
+            "source_tool": "report_semantic",
+            "rerank_score": -8.327546119689941
+          },
+          {
+            "doc_id": "doc_8",
+            "title": "立功科技业务介绍",
+            "content": "立功科技专注于网络通信领域，主要产品包括交换机、路由器等网络设备。2025年被商络电子纳入合并报表范围。",
+            "source_tool": "report_semantic",
+            "rerank_score": -0.7069085240364075
+          },
+          {
+            "doc_id": "doc_7",
+            "title": "5G基站建设进展",
+            "content": "截至2025年6月底，中国5G基站总数突破特定规模，覆盖全国98%以上的人口密集区域，5G用户规模达8.92亿。",
+            "source_tool": "news_semantic",
+            "rerank_score": -7.344386577606201
+          },
+          {
+            "doc_id": "doc_4",
+            "title": "商络电子调研纪要",
+            "content": "调研时间：2026-05-06。公司资产负债率在已披露的同业公司中处于偏高水平，负债率上升主要由业务高速增长驱动。2025年度，公司将立功科技纳入资产负债表合并范围，但利润表暂未合并。",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.9138412475585938
+          },
+          {
+            "doc_id": "doc_5",
+            "title": "电子分销行业业绩综述",
+            "content": "商络电子前三季度营业收入为61.9亿元，同比增长32.8%；归母净利润为1.41亿元，同比增长164.3%。电子分销公司业绩呈现较快增长，表明电子产业全面复苏。",
+            "source_tool": "news_semantic",
+            "rerank_score": -0.8545596599578857
+          },
+          {
+            "doc_id": "doc_10",
+            "title": "AI算力需求分析",
+            "content": "AI应用规模起量之年，互联网公司继续增强AI资本开支投入。数据中心、算力基础设施需求爆发式增长。",
+            "source_tool": "report_semantic",
+            "rerank_score": -9.914874076843262
+          },
+          {
+            "doc_id": "doc_2",
+            "title": "顺络电子业绩创新高，新兴战略市场强劲增长",
+            "content": "顺络电子2025年上半年实现营收32.24亿元，同比+19.80%，在AI+应用、汽车电子、数据中心等新兴战略市场实现了持续强劲的高速增长。",
+            "source_tool": "news_semantic",
+            "rerank_score": -2.0129737854003906
+          }
+        ],
+        "error": null,
+        "call_index": 3,
+        "query": "2025年通信行业下游需求情况如何？"
+      }
+    ],
+    "total_elapsed_time": 0.23525595664978027,
+    "avg_elapsed_time": 0.214583953221639,
+    "max_elapsed_time": 0.23392105102539062,
+    "call_mode": "concurrent",
+    "max_concurrent": 5
+  }
+}

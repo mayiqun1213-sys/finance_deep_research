@@ -1,0 +1,2284 @@
+{
+  "test_config": {
+    "input_file": "/datayes_data/yiqun.ma/scripts_data/fine_filter/question_seed_fine.keep.jsonl",
+    "num_questions": 12,
+    "random_select": false,
+    "max_parallel": 3,
+    "use_fast_config": false,
+    "total_questions_loaded": 12
+  },
+  "summary": {
+    "total_time": 1522.19447,
+    "successful_count": 12,
+    "failed_count": 0,
+    "average_time_per_question": 305.2376845,
+    "questions_per_minute": 0.4730013242000544
+  },
+  "results": [
+    {
+      "sample_id": "128",
+      "question": "判断今日大华股份的收盘价格和走势",
+      "question_length": 16,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:16:51.664818",
+      "end_time": "2026-06-08T17:20:10.538603",
+      "wall_clock_time": 198.873785,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "告知用户未获取到2026年6月5日大华股份的具体收盘价和实时走势数据",
+          "说明系统当前返回的指标仅记录指标项，不包含数值",
+          "引用近期可用的估值信息：券商目标价下调至20.8元，2025年及26Q1业绩情况，为股价背景提供参考",
+          "建议用户通过行情终端获取精确数据"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_fe1b6348",
+            "document_index": 0,
+            "source_doc_id": "8618893",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.9716222286224365,
+            "content_preview": "年报点评半导体2026年4月19日│中国内地<em>大华股份</em>发布2025年报和26Q1财报，2025年实现营收327.44亿元（yoy+1.75%），归母净利38.58亿元（yoy+32.77%），扣非净利27.30亿元（yoy+16.28%）。26Q1实现营收69.02亿元（yoy+10.33%），归母净利6.98亿元（yoy+6.81%） <em>股价</em>走势图经营预测指标与估",
+            "title": "大华股份（002236）：26Q1收入、利润实现高质量开局",
+            "reason_to_keep": "包含大华股份最新财务数据及股价走势图表，反映近期走势",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_b5a25323",
+            "document_index": 1,
+            "source_doc_id": "6321461_0_0_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 2.1622180938720703,
+            "content_preview": "2025-08-18_财通证券_张益敏,杨烨,吴姣晨_Company Research_Event Review_大华股份（002236）：聚焦高质量增长，把握经济与技术的共振机遇_事件：1H2025，公司实现营收151.81亿元，同比+2.12%；实现归母净利润24.76亿元，同比+36.80%；扣非归母净利润17.96亿元，同比+1.91%。经营整体呈现逐步企稳、健康发展的态势：2025上半年",
+            "title": null,
+            "reason_to_keep": "分析大华股份半年度业绩与股价表现，提供走势背景",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_6bd6062d",
+            "document_index": 2,
+            "source_doc_id": "6321461_0_0_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 2.1622180938720703,
+            "content_preview": "2025-08-18_财通证券_张益敏,杨烨,吴姣晨_Company Research_Event Review_大华股份（002236）：聚焦高质量增长，把握经济与技术的共振机遇_事件：1H2025，公司实现营收151.81亿元，同比+2.12%；实现归母净利润24.76亿元，同比+36.80%；扣非归母净利润17.96亿元，同比+1.91%。经营整体呈现逐步企稳、健康发展的态势：2025上半年",
+            "title": null,
+            "reason_to_keep": "与文档1内容一致，作为补充证据支撑走势分析",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_0e507108",
+            "document_index": 0,
+            "source_doc_id": "8758643",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.508056879043579,
+            "content_preview": "大华技术股份有限公司（<em>002236</em>.SZ）的风险收益已更新。变更原因我们在更新2025年第四季度和2026年第一季度的业绩后对预测进行了微调，这导致我们对2026/27年每股收益（EPS）预测分别出现-0.65%/-3.97%的变动。我们同时发布了2028年的盈利预测。模型调整后，我们将目标价下调4.6%至20.8元人民币，主要原因是2025-25年预期的收益复合年增长率从13%",
+            "title": "大华股份（002236）：风险回报更新",
+            "reason_to_keep": "文档0包含大华股份最新风险回报分析，提及收盘价概念与目标价估值",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_130910cf",
+            "document_index": 1,
+            "source_doc_id": "1ebef30c-9287-434b-b17a-0114a9c9f7a9",
+            "source_tool": "indicator_keyword",
+            "rerank_score": 3.0349647998809814,
+            "content_preview": "{'itemID': 'fdmt_item_rrp_COM0001010303120022362200010001', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '大华股份:市场表现指标:收盘价(不复权)', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-06-05T20:15:20.00",
+            "title": null,
+            "reason_to_keep": "文档1提供大华股份收盘价（不复权）指标，可用于查询当日具体数据",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_d0c4950d",
+            "document_index": 2,
+            "source_doc_id": "41cbd6b9-5553-4d1f-816b-4f67991e8d86",
+            "source_tool": "indicator_keyword",
+            "rerank_score": 2.9814000129699707,
+            "content_preview": "{'itemID': 'fdmt_item_rrp_COM0001010303120022362200010015', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '大华股份:市场表现指标:收盘价(后复权)', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-06-05T20:15:21.00",
+            "title": null,
+            "reason_to_keep": "文档2提供收盘价（后复权）指标，辅助判断价格走势",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next2_fd96f31c",
+            "document_index": 0,
+            "source_doc_id": "7266f70d-fb08-4c41-848d-45c928700d00",
+            "source_tool": "indicator_keyword",
+            "rerank_score": 3.5191080570220947,
+            "content_preview": "{'itemID': 'fdmt_item_rrp_COM0001010303120022362200010001', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '大华股份:市场表现指标:收盘价(不复权)', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-06-05T20:15:20.00",
+            "title": null,
+            "reason_to_keep": "2026-06-05的不复权收盘价指标，可获取当日收盘价",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_98357880",
+            "document_index": 1,
+            "source_doc_id": "2a330dcb-21cb-4ba8-9c01-f9ee152423d3",
+            "source_tool": "indicator_keyword",
+            "rerank_score": 3.3756747245788574,
+            "content_preview": "{'itemID': 'fdmt_item_rrp_COM0001010303120022362200010015', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '大华股份:市场表现指标:收盘价(后复权)', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-06-05T20:15:21.00",
+            "title": null,
+            "reason_to_keep": "2026-06-05的后复权收盘价指标，可获取当日收盘价",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_2847335c",
+            "document_index": 2,
+            "source_doc_id": "44111139-6f81-45c0-96e4-86d60c1b0de7",
+            "source_tool": "indicator_keyword",
+            "rerank_score": 3.365239143371582,
+            "content_preview": "{'itemID': 'fdmt_item_rrp_COM0001010303120022362200010014', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '大华股份:市场表现指标:收盘价(前复权)', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-06-05T20:15:21.00",
+            "title": null,
+            "reason_to_keep": "2026-06-05的前复权收盘价指标，可获取当日收盘价",
+            "source_sub_question_id": "SQ_next2"
+          }
+        ],
+        "limitations": [
+          "2026年6月5日大华股份具体收盘价",
+          "当日涨跌幅",
+          "当日分时走势或盘面描述",
+          "当日成交概况"
+        ],
+        "normalized_question": "查询大华股份今日收盘价格及走势",
+        "question_type": "factoid"
+      }
+    },
+    {
+      "sample_id": "129",
+      "question": "A股上市公司中和索辰科技类似业务的有哪些？尤其是深度参与物理AI建设的",
+      "question_length": 35,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:16:52.922605",
+      "end_time": "2026-06-08T17:18:56.452510",
+      "wall_clock_time": 123.529905,
+      "trajectory_count": 6,
+      "total_rounds": 1,
+      "final_answer": {
+        "answer_outline": [
+          "一、索辰科技业务与物理AI定位：工程仿真天工平台+物理AI开物平台，2025年物理AI收入约0.58亿元，应用于低空等领域",
+          "二、A股业务相似且深度参与物理AI建设的公司：",
+          " 1. 中控技术：流程工业自动化与工业软件，融入AI与物理仿真",
+          " 2. 能科科技：智能制造与数字孪生，物理AI世界模型相关",
+          " 3. 中望软件：CAx/仿真软件，向物理AI工具层延伸",
+          " 4. 凡拓数创：数字孪生与空间智能，物理AI场景构建",
+          " 5. 五一视界（若上市）：数字孪生平台，但非A股，仅作参考",
+          "三、各公司的物理AI参与模式与相关动态",
+          "四、总结：这些公司都在工业软件或仿真基础上，通过数字孪生、AI求解器、空间智能等路径深度介入物理AI建设"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_8a6bcc89",
+            "document_index": 0,
+            "source_doc_id": "8706787",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2025年，公司实现营收4.66亿元，同增23.0%；归母净利0.32亿元，同减24.0%；扣非归母净利0.27亿元，同减25.5%。2026Q1公司营收0.39亿元，同增1.7%；归母净利-0.34亿元，亏损规模同比扩大。公司聚焦以工程<em>仿真</em>软件为核心的天工平台和以<em>物理</em><em>AI</em>为核心的开物平台，通过产业并购持续完善产业链<em>布局</em>。维持",
+            "title": "索辰科技（688507）：营收增长稳健，物理AI加速落地",
+            "reason_to_keep": "文档0详细说明索辰科技以工程仿真为核心的天工平台和以物理AI为核心的开物平台，以及2025年物理AI收入0.58亿元和并购布局",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_d0824b66",
+            "document_index": 1,
+            "source_doc_id": "8744922",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>物理</em>场设计、<em>仿真</em>、优化和训练，并应用于工业装备的研制和部署，推动工业装备设计、研发和制造的智能化升级。2025年，公司<em>物理</em><em>AI</em>突破低空领域应用，率先形成落地收入，全年来自开物平台（<em>物理</em><em>AI</em>核心）的收入达5816万元。高效整合产业，持续推进战略<em>布局</em>。2025年，公司通过自主技",
+            "title": "索辰科技（688507）：营收增长稳健，物理AI实现落地收入",
+            "reason_to_keep": "文档1补充开物平台实现低空领域落地收入5816万元、员工持股计划单独考核物理AI业务营收，体现战略重心",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_55392962",
+            "document_index": 2,
+            "source_doc_id": "8843368",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>主营业务</em>收入约12.49%，其中开物-工程<em>仿真</em>软件收入4,039.04万元、占比8.67%，开物-<em>仿真</em>产品开发收入1,776.85万元、占比3.81%。<em>索辰</em>开物平台基于生成式<em>物理</em><em>AI</em>技术和实景渲染技术，应用于工业装备的研制和部署“营造·万象”融合空间生成与<em>物理</em>法则，具备跨模",
+            "title": "物理AI：AI革命下一站",
+            "reason_to_keep": "文档2从行业视角将索辰科技定位为以物理AI为核心驱动力，列出物理AI系列产品和2025年开物收入占比12.49%",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_773c4435",
+            "document_index": 0,
+            "source_doc_id": "8898617",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>物理</em><em>AI</em>正在从两个维度拉动<em>工业</em><em>软件</em>需求。1）<em>仿真</em>训练直接需求。<em>物理</em><em>AI</em>的训练数据中，<em>仿真</em>合成数据需要<em>CAE</em>求解器提供精确的<em>物理</em>一致性。每一台部署的<em>物理</em><em>AI</em>设备背后，都对应着数千小时的<",
+            "title": "在时间的折痕处：物理AI",
+            "reason_to_keep": "文档0明确列出了国内仿真平台玩家（如索辰科技、五一视界等）并点明物理AI工具层机会",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_b900180f",
+            "document_index": 2,
+            "source_doc_id": "8843368",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "随着大语言模型向现实世界延展，<em>物理</em><em>AI</em>有望与大语言模型共同构建下一代世界模型，打开自动驾驶、机器人、<em>工业</em><em>软件</em>和空间智能等场景的长期成长空间。模型快速迭代背景下，<em>工业</em><em>软件</em>是壁垒最高、最不易被通用模型直接替代的<em>软件</em>场景之一，而<em>物理</em><em>AI</em>的兴起",
+            "title": "物理AI：AI革命下一站",
+            "reason_to_keep": "文档2直接给出了A股工业软件中深度参与物理AI的标的清单，如中控技术、能科科技、中望软件等",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_6b415c91",
+            "document_index": 4,
+            "source_doc_id": "8787007",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>AI</em>模型，可从大量现实数据中学习<em>物理</em>世界的动态特性（几何、运动、<em>物理</em>定律），从而使其能生成逼真的<em>物理</em>感知场景，以用于训练<em>物理</em><em>AI</em>。空间智能指的是智能体在三维空间中感知、理解、推理、决策、交互的能力。需要多模态融合能力、<em>物理</em>一致性能力、时空连贯性、语义-几何二维表征。本质上是",
+            "title": "世界模型和空间智能铸基，推动物理AI发展",
+            "reason_to_keep": "文档4列出了世界模型与物理AI相关的A股公司，包括能科科技、凡拓数创等，与问题高度契合",
+            "source_sub_question_id": "SQ2"
+          }
+        ],
+        "limitations": [],
+        "normalized_question": "A股中与索辰科技业务类似且深度参与物理AI建设的上市公司有哪些",
+        "question_type": "comparison"
+      }
+    },
+    {
+      "sample_id": "131",
+      "question": "养老金融相关政策支持",
+      "question_length": 10,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:16:52.925534",
+      "end_time": "2026-06-08T17:20:16.430859",
+      "wall_clock_time": 203.505325,
+      "trajectory_count": 6,
+      "total_rounds": 1,
+      "final_answer": {
+        "answer_outline": [
+          "养老金融总体框架：养老服务体系（9073等模式）、国务院密集出台支持养老产业政策、金融支持政策方向（如人社部扩大基本养老保险投资、探索默认投资机制）。",
+          "个人养老金制度及税收优惠：2024年底全面实施，覆盖城镇职工和城乡居民基本养老保险参保者；每年1.2万元缴费限额可在税前扣除，领取时按3%税率缴税；政策扩围有助于增加长期资金入市和居民参与度。",
+          "养老金融产品创新支持：个人养老金产品体系扩容（基金、理财、保险）；政策鼓励养老目标基金、养老理财试点扩展；保险产品创新（如递延型养老保险、养老保险IRR结构化分层）等。"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_a0bfd41a",
+            "document_index": 0,
+            "source_doc_id": "4548553",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>养老</em>，3%的老年人入住<em>养老</em>服务机构集中<em>养老</em>。与‚9073‛等模式相对应，北京地区提出“9064”的<em>养老</em>模式，还有专家提出‚9802‛模式（即98%居家社区<em>养老</em>，2%机构<em>养老</em>），进一步强化居家社区<em>养老</em>在<em>养老</em>服务体系中的基础性位臵。近年随着<em>养老</em",
+            "title": "银发经济系列：老龄蓝海市场潜力凸显，朗高养老等企业如何抢占先机？",
+            "reason_to_keep": "文档0概述了养老服务体系基本框架及国务院密集发布的涵盖金融支持等内容的养老产业政策框架",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_91789637",
+            "document_index": 1,
+            "source_doc_id": "8218474",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "事件：11月27日国务院<em>政策</em>例行吹风会提及，《关于增强消费品供需适配性进一步促进消费<em>政策</em>措施》将家电、家居纳入重点发力领域，将聚焦绿色、智能等方向，促进家电家居消费。针对老年用品、智能网联汽车、消费电子等领域设定打造万亿级消费领域的目标，并且将会同有关部门加强<em>养老</em>服务机器人和适老鞋服等产品研发，持续推进互联网应用及智能终端适老化改造，展现出对",
+            "title": "供需格局改善，政策支持下关注智能养老家居产品",
+            "reason_to_keep": "文档1提供了2025年国务院政策例行吹风会关于智能养老家居产品等具体政策支持方向的信息",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_2646d25e",
+            "document_index": 4,
+            "source_doc_id": "6253931",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "其他<em>养老</em><em>金融</em>动态跟踪海外<em>养老</em><em>金融</em><em>政策</em>及投资管理动态：1）美国NCPERS称，DB型<em>养老金</em>比DC型<em>养老金</em>更能<em>支持</em>经济增长2）加拿大LaCaisse对英国核电站投资17亿英镑3）丹麦学者<em>养老金</em>成为第三家重新投 第二，要求参与<em>政策</",
+            "title": "养老金融周报（2025.07.21-2025.07.27）：英国养老金成立GGIC以求参与政策制定",
+            "reason_to_keep": "文档4直接整理了国内养老金融政策动态，包括人社部扩大基本养老保险投资、探索默认投资机制等核心动向",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_f98756be",
+            "document_index": 0,
+            "source_doc_id": "5861927",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "事件：12月12日，人力资源社会保障部等五部门联合发布《关于全面实施<em>个人</em><em>养老金</em><em>制度</em>的通知》，宣布自2024年12月15日起，在中国境内参加城镇职工基本养老保险或者城乡居民基本养老保险的劳动者，均可以参加<em>个人</em><em>养老金</em><em>制度</em>。点评：背景：<em>政策</em>层面高度重视多支柱<em>养老金</em",
+            "title": "《关于全面实施个人养老金制度的通知》点评：个人养老金全国推行，长期资金入市有望加速",
+            "reason_to_keep": "详细说明个人养老金税收优惠政策（1.2万/年限额税前扣除、领取时3%税率）及近期制度变化",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_08009bac",
+            "document_index": 1,
+            "source_doc_id": "5865465",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2.3综合服务<em>个人</em><em>养老金</em><em>制度</em>全面实施在即。试点两年有余的<em>个人</em><em>养老金</em>业务即将迎来扩围，相关部门将就<em>个人</em><em>养老金</em><em>制度</em>全面实施进行动员部署。此次扩围后的<em>个人</em><em>养老金</em><em>制度</em>相关<em>政策</em>可能迎来一些优化。",
+            "title": "中央经济工作会议提出扩大服务消费，毛戈平正式挂牌上市",
+            "reason_to_keep": "明确指出个人养老金制度将全面实施，并提及受访者对税收优惠政策的期待与需求",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_1fbdde94",
+            "document_index": 2,
+            "source_doc_id": "6756612",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "此外，本周<em>个人</em><em>养老金</em><em>税收</em><em>优惠</em><em>制度</em>也扩至全国。我们预计该<em>政策</em>也将带来<em>个人</em><em>养老金</em>规模的增长，如善加引导，也将成为市场增量资金来源。同时，本周利率的快速下降，也使得市场更为担忧保险公司的利差损问题 12月12日，中央经济工作会议要求实施更加积极的财政政策，提高财",
+            "title": "每日报告回放",
+            "reason_to_keep": "提及个人养老金税收优惠制度扩至全国，预计带来规模增长和增量资金",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ3_e58cda91",
+            "document_index": 0,
+            "source_doc_id": "8772393",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "❑市场概况：全国推广后进入提质增效阶段，<em>产品</em>体系继续扩容。（1）<em>政策</em>与制度衔接：2026年以来，个人<em>养老</em>金市场重心从制度扩围转向<em>产品</em>供给、账户活跃与长期配置；（2）<em>产品</em>供给：截至2026年5月19日，全国个人<em>养老</em>金在售<em>产品</em>总量达810只，其中<em>基金</em>类318只",
+            "title": "个人养老金产品季度跟踪（2026年一季度）：基金权益配置边际提升，理财稳健扩容",
+            "reason_to_keep": "文档0系统梳理个人养老金产品供给和政策衔接，直接覆盖养老理财、养老目标基金与养老保险创新",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_4152d3a9",
+            "document_index": 3,
+            "source_doc_id": "8847539",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "宏观-罗丹：4月经济数据；策略-陈星宇：6月行业比较与配置观点；固收-张伟：流动性拐点何时出现；银行-戴甜甜：从存款到<em>基金</em>：银行<em>理财</em>的再配置之路；地产-李盛天：四月房地产数据的特点；资配-王武蕾：个人<em>养老</em>金账户<em>产品</em>及配置行为追踪；ESG-麦元勋：国内ESG投资<em>产品</em>跟踪。❑【宏观-罗丹】4月经济数据4月经济较一",
+            "title": "电话会议纪要（20260524）：总量的视野",
+            "reason_to_keep": "文档3专节分析个人养老金账户的基金、理财、保险产品配置与创新方向",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_2e9f6e76",
+            "document_index": 4,
+            "source_doc_id": "8722477",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "据普益标准监测数据，2026年4月20日至4月30日双周内，银行<em>理财</em>市场新发产品数量合计1188只，较上一统计周期（2026年4月6日至4月19日）的1270只下降了6.46%，主要受季末冲量后资金回流带来的滞后影响，叠加五一假期压缩实际发行工作日，阶段性制约<em>产品</em>发行进度，市场整体上新节奏边际放缓。新发市场结构特征进一步强化，固定收益类主导、中期限占优、理财公",
+            "title": "理财产品跟踪报告 2026 年第 6 期（4 月 20 日-4 月 30 日）：节前理财新发收敛，基金集中放量，保险IRR结构化分层延续",
+            "reason_to_keep": "文档4详细讨论养老目标FOF产品及保险IRR结构化分层，反映产品创新与政策影响",
+            "source_sub_question_id": "SQ3"
+          }
+        ],
+        "limitations": [],
+        "normalized_question": "养老金融相关政策支持",
+        "question_type": "policy"
+      }
+    },
+    {
+      "sample_id": "132",
+      "question": "养老产业的融资现状",
+      "question_length": 9,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:18:56.453299",
+      "end_time": "2026-06-08T17:27:47.556922",
+      "wall_clock_time": 531.103623,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "养老产业融资总体规模与增长趋势：信贷规模高速增长（养老产业贷款同比+26.3%），保险资金股权投资大幅扩张（2025年险资LP出资超千亿，同比+55.85%），银发经济市场规模达7万亿提供融资需求基础",
+          "细分领域融资格局：智慧养老与医疗健康管理占据融资事件主导（2023上半年25起中19起），养老院行业投融资活跃度近年波动但金额上升，养老地产通过REITs试点寻求突破",
+          "融资渠道多元化创新：银行信贷保持两位数高增，5000亿服务消费与养老再贷款定向支持，养老REITs首发培育启动，养老服务信托等创新工具出现，政府专项债支持养老服务基建",
+          "政策环境持续优化：五篇大文章框架下养老金融定位明确，多元化投融资体系构建，地方政府出台银发经济促进措施",
+          "近期投融资典型案例：深圳作为科技近亿元融资发力智能养老机器人，养老院行业A轮投资占比58%，美国NHP转型养老社区IPO案例",
+          "融资面临的挑战与趋势：养老护理员供给缺口与床位不足反映融资需求旺盛，融资渠道从单一信贷向股权、REITs、专项债多元化演进"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_7ed95de5",
+            "document_index": 2,
+            "source_doc_id": "6521498_15_140.38_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 1.6198989152908325,
+            "content_preview": "\n服务消费方面，通过推动相关服务供给规模提高和质量提升，将在很大程度上释放相关服务消费需求。据《2024养老护理员职业现状调查研究报告》，中国养老护理员供给缺口达550万人，新增老年护理员的流失率为40%至50%。同时，机构养老供给不足。2024年末全国养老服务床位799.1万张，与《“十四五”国家老龄事业发展和养老服务体系规划》提出的2025年养老服务床位总量达到900万张以上仍有差距。而据艾媒",
+            "title": null,
+            "reason_to_keep": "文档2包含银发经济规模预测和多元化投融资政策方向，反映养老产业融资需求与趋势",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_42f8ef31",
+            "document_index": 5,
+            "source_doc_id": "7621676_10_401.94_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 1.3036693334579468,
+            "content_preview": "\n推动建立以政府投入为引导、企业投入为主体的多元化投融资体系。统筹现有资金渠道，对符合条件的新型城市基础设施建设项目予以支持，鼓励地方通过以奖代补等方式强化政策引导。\n支持符合条件的项目发行基础设施领域不动产投资信托基金（REITs）。在不新增地方政府隐性债务的前提下，鼓励银行业金融机构按照市场化、法治化原则投放信贷。加强项目全生命周期管理，提高资金使用效益。\n3、民政部在11个地区开展养老R",
+            "title": null,
+            "reason_to_keep": "文档5介绍养老REITs首发培育和多元化投融资体系，体现融资渠道创新与试点进展",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_705d7f81",
+            "document_index": 9,
+            "source_doc_id": "7599403_10_312.30_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 0.8393545150756836,
+            "content_preview": "\n七．行业概况.\n7.1证券.\n图表6：2025年11月3日至11月7日券商板块涨幅前五名（收盘价：元）\n图表7：2025年11月7日券商板块A/H溢价（收盘价：元）\n图表8：七天质押式回购加权利率\n图表9：沪深300指数和中证综合债（净价）指数\n图表10：券商股票质押交易参考市值\n图表11：股票两融余额及周度环比\n图表12：IPO及增发承销金额\n图表13：债券承销金额\n7.2保险.\n图表14：券",
+            "title": null,
+            "reason_to_keep": "文档9提及金融科技监管沙盒首次设立养老金融主题，提升养老产业融资可得性，反映融资模式创新趋势",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_5cafd621",
+            "document_index": 0,
+            "source_doc_id": "8805615",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "50岁以上银发人群人均使用APP&小程序个数单位：[小时/月]50岁以上银发人群线上消费行为，2023.09中国银发人群消费特征及趋势：消费结构多元化银发消费正由基础<em>养老</em><em>服务</em>体系及基本生活需求的满足，向多元化、差异化的高层次消费需求转变，从产品消费向<em>服务</em>消费升级。❑银发人群的消费结构逐渐从日常生存型需求向追求悦己型和文化休闲型等精神消费层面转变",
+            "title": "2022年中国银发经济市场概览：银发经济“加快崛起”，文旅市场“热辣滚烫”",
+            "reason_to_keep": "文档0直接给出2023上半年细分领域融资事件分布（医疗健康管理等占25起中的19起）",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_06de1782",
+            "document_index": 2,
+            "source_doc_id": "8738574",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "一季度国内生产总值（GDP）同比增长5%。3月末社会<em>融资</em>规模存量、广义货币供应量（M2）同比分别增长7.9%和8.5%，社会<em>融资</em>条件较为宽松。社会综合<em>融资</em>成本处于历史较低水平，3月新发放企业贷款利率、个人住房贷款利率均在3.1%左右。信贷结构继续优化，3月末科技贷款、绿色贷款、普惠贷款、<em>养老产业</em>贷款、数字经济产业贷款分别同比增",
+            "title": "《2026年第一季度中国货币政策执行报告》解读：一季度绿色贷款高增 17.6%，支持工具与标准制度稳步完善",
+            "reason_to_keep": "文档2提供养老产业贷款宏观增速数据（同比+26.3%），反映融资规模增长",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_ecc7ac3e",
+            "document_index": 4,
+            "source_doc_id": "8652471",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "•广义的银发经济包括<em>养老</em>事业和<em>养老产业</em>。其中，<em>养老</em>事业是政府主导、以保障老年人基本权益为核心普惠性、基础性、兜底性公共服务；<em>养老产业</em>则是面向老年群体个性化、多样化、品质化需求发展的市场化、经营性产业，是对<em>养老</em>事业的延伸、补充和反哺。•本报告将老年阶段与备老阶段相关经济活动统筹纳入研究范围，涵盖<em>养老</",
+            "title": "2026年中国银发经济产业研究报告：需求分层与供给升级交织，数字技术与人文关怀共筑新生态",
+            "reason_to_keep": "文档4梳理了养老产业细分领域结构（智慧养老、养老服务、老年健康等）",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ3_752708cd",
+            "document_index": 0,
+            "source_doc_id": "8716208",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2025年12月31日，证监会发布《中国证监会关于推出商业不动产投资信托基金试点的公告》（以下简称“《公告》”），商业不动产<em>REITs</em>试点正式启动，符合条件的市场主体可直接向证监会、交易所申报。公告从产品定义、基金注册及运营管理要求、发挥基金管理人和专业机构作用、强化监管责任等方面，明确商业不动产<em>REITs</em>核心制度安排，为商业不动产<em>REITs</em>",
+            "title": "保险资产管理业创新型产品1季度观察与展望：产品端资产支持计划规模跃居首位，投资端可深化布局先进制造、科技创新领域",
+            "reason_to_keep": "文档0包含养老产业股权融资具体数据及REITs试点政策",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_70fa235f",
+            "document_index": 1,
+            "source_doc_id": "8886640",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "置，2025年（截至12月19日），保险机构作为机构LP向私募<em>股权</em>基金出资合计达1097.56亿元，较2024年同期增长55.85%，行业龙头中国人寿在2026年初接连披露两则重磅投资公告，拟出资40亿元参与成立汇智长三角（上海）私募基金，聚焦长三角地区人工智能领域科技创新、产业升级新机遇，投资于成长期<em>股权</em>类资产，拟出资84.915亿元参与成立北京国寿<em>养",
+            "title": "非银金融行业点评：险资积极投资科技赛道，服务国家战略同时分享发展红利",
+            "reason_to_keep": "文档1包含养老产业股权投资基金的直接案例和具体金额",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_0dbd39ba",
+            "document_index": 6,
+            "source_doc_id": "225477262",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "出台《关于构建绿色金融体系的指导意见》《关于银行业保险业做好金融“五篇大文章”的指导意见》《关于资本市场做好金融“五篇大文章”的实施意见》等政策文件。“建融智医”平台是建行践行“金融为民”初心的一个缩影。",
+            "title": "做好“五篇大文章” 推动金融高质量发展（高质量发展故事汇·第13期）",
+            "reason_to_keep": "文档6明确提及养老产业股债融资和REITs政策支持",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ4_7cf63b5d",
+            "document_index": 0,
+            "source_doc_id": "8749321",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "基本观点：总体上看，受稳增长需求不高，经济转型升级，企业和居民融资需求较弱，以及融资替代等影响，4月新增贷款出现历史罕见的负值，新增社融同比少增。不过，受股市上涨带动非银存款大幅多增带动，4月末M2增速加快，超出市场预期。需要指出的是，当前货币<em>金融</em>的重点是做好五篇大文章，我们估计4月末科技贷款、绿色贷款、普惠贷款、<em>养老产业</em>贷款、数字经济产业贷款余额还会保持两位数",
+            "title": "2026年4月金融数据点评：4月新增人民币贷款出现历史罕见的负值，非银存款多增推高M2增速",
+            "reason_to_keep": "提及养老产业贷款两位数高增，反映结构性货币政策支持",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_de2b814c",
+            "document_index": 1,
+            "source_doc_id": "8738574",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>金融</em>资源向绿色领域集中的趋势持续强化。分用途看，基础设施绿色升级贷款、能源绿色低碳转型贷款、生态保护修复和利用贷款余额分别为21.53万亿元、8.74万亿元、5.4万亿元。绿色贷款（同比+17.6%）与科技贷款（同比+13.7%）、普惠贷款（同比+10.5%）、<em>养老产业</em>贷款（同比+26.3%）和数字经济产业贷款（同比+22.4%）共同构成“五篇大文章”信贷结构优",
+            "title": "《2026年第一季度中国货币政策执行报告》解读：一季度绿色贷款高增 17.6%，支持工具与标准制度稳步完善",
+            "reason_to_keep": "包含养老产业贷款同比+26.3%、结构性货币政策工具余额4.3万亿等具体政策数据",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_be7a1671",
+            "document_index": 4,
+            "source_doc_id": "8805615",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2024年1月国务院办公厅印发《关于发展银发经济增进老年人福祉的意见》2024年3月广州开发区管委会广州市黄埔区人民政府印发《广州开发区（黄埔区）促进银发经济高质量发展若干措施》该《意见》是中国首个以“银发经济”命名的<em>政策</em><em>文件</em>，亦是推动银发经济发展的纲领性<em>文件</em>。<em>政策</em>明确要加快银发经济规模化、标准化、集群化和品牌化发展，丰富老年",
+            "title": "2022年中国银发经济市场概览：银发经济“加快崛起”，文旅市场“热辣滚烫”",
+            "reason_to_keep": "梳理了2024年银发经济政策文件及地方养老金融措施",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_46f640b8",
+            "document_index": 9,
+            "source_doc_id": "237187539",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "《中共中央国务院关于深化养老服务改革发展的意见》发布,其中明确提出,大力发展养老金融,通过地方政府专项债券等资金渠道,支持符合条件的养老服务基础设施建设,积极满足养老服务机构信贷融资需求。",
+            "title": "2025年好新闻 | 新浪财经：聚焦“银发经济”——多家银行积极布局养老金融赛道，信贷业务重点圈定",
+            "reason_to_keep": "明确引用《中共中央国务院关于深化养老服务改革发展的意见》中养老金融与专项债支持措施",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ5_3ee846a1",
+            "document_index": 0,
+            "source_doc_id": "8586704",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2）结合债券发行：公司的债券<em>融资</em>策略演变与其发展战略路径高度协同，系<em>典型</em>的科技企业资本结构升级路径，核心在于公司并非初创即依赖债务<em>融资</em>，而是随技术壁垒构建、行业地位跃迁，逐步将债券市场锻造为匹配战略节奏的重要<em>融资</em>渠道。早期的技术奠基期间，公司基本以权益资本与内生现金流覆盖研发开支，更为依赖股权资本来支持GPU技术突破与AI应用",
+            "title": "债券“科技板”他山之石：海外科技巨头债券融资路径演变案例复盘之具身智能行业",
+            "reason_to_keep": "文档提供了具身智能行业债券融资案例，可作为养老产业融资路径的参考",
+            "source_sub_question_id": "SQ5"
+          },
+          {
+            "evidence_id": "E_SQ5_b04f6aff",
+            "document_index": 1,
+            "source_doc_id": "8625182",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2）结合债券发行：公司的债券<em>融资</em>策略演变与其发展路径之间呈现出<em>典型</em>的“战略驱动、<em>融资</em>赋能”关系。a）在早期的初创奠基阶段和专业化整合阶段，公司尚未涉足债券<em>融资</em>，基本以银行信贷、政策性金融支持以及股权<em>融资</em>等方式为主。b）直至进入高端材料深化阶段初期，公司开始尝试债券<em>融资</em>，但仅限于试探性起步，系",
+            "title": "固收深度报告：债券“科技板”他山之石：海外科技巨头债券融资路径演变案例复盘之新材料行业",
+            "reason_to_keep": "文档提供了新材料行业债券融资案例，展示了海外科技企业融资策略",
+            "source_sub_question_id": "SQ5"
+          },
+          {
+            "evidence_id": "E_SQ5_f4ff7336",
+            "document_index": 8,
+            "source_doc_id": "241916108",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "围绕科技金融、绿色金融、普惠金融、养老金融和数字金融“五篇大文章“,信用评级正持续提升专业化服务能力。”中证鹏元共计完成88只科技创新债券的评级工作,为相关企业债市融资提供了专业评级服务。",
+            "title": "媒体报道 | 以评级力量写好金融“五篇大文章” 中证鹏元持续提升服务实体经济能力",
+            "reason_to_keep": "文档提及养老金融在“五篇大文章”中的定位，为养老产业融资提供宏观背景",
+            "source_sub_question_id": "SQ5"
+          },
+          {
+            "evidence_id": "E_SQ_next1_0e5aa9a8",
+            "document_index": 0,
+            "source_doc_id": "6521498_15_140.38_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 3.096160650253296,
+            "content_preview": "\n服务消费方面，通过推动相关服务供给规模提高和质量提升，将在很大程度上释放相关服务消费需求。据《2024养老护理员职业现状调查研究报告》，中国养老护理员供给缺口达550万人，新增老年护理员的流失率为40%至50%。同时，机构养老供给不足。2024年末全国养老服务床位799.1万张，与《“十四五”国家老龄事业发展和养老服务体系规划》提出的2025年养老服务床位总量达到900万张以上仍有差距。而据艾媒",
+            "title": null,
+            "reason_to_keep": "文档0提供了银发经济整体规模（7万亿元）及2035年展望，为融资需求提供市场背景",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_544b2385",
+            "document_index": 3,
+            "source_doc_id": "8886640",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.3178436756134033,
+            "content_preview": "行业正系统性加大私募股权LP布局力度，围绕科创等硬科技赛道进行战略资产配置，<em>2025</em>年（截至12月19日），保险机构作为机构LP向私募股权基金出资合计达1097.56亿元，较<em>2024</em>年同期增长55.85%，行业龙头中国人寿在2026年初接连披露两则重磅投资公告，拟出资40亿元参与成立汇智长三角（上海）私募基金，聚焦长三角地区人工智能领域科技创新、产业升级新机遇，",
+            "title": "非银金融行业点评：险资积极投资科技赛道，服务国家战略同时分享发展红利",
+            "reason_to_keep": "文档3包含保险资金2025年养老产业股权投资具体金额及同比增长55.85%的量化数据",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_c6f71351",
+            "document_index": 9,
+            "source_doc_id": "8749321",
+            "source_tool": "report_keyword",
+            "rerank_score": 0.5203341841697693,
+            "content_preview": "总体上看，受稳增长需求不高，经济转型升级，企业和居民<em>融资</em>需求较弱，以及<em>融资</em>替代等影响，4月新增贷款出现历史罕见的负值，新增社融同比少增。不过，当前货币金融的重点是做好五篇大文章，我们估计4月末科技贷款、绿色贷款、普惠贷款、<em>养老产业</em>贷款、数字经济产业贷款余额还会保持两位数高增，企业贷款成本也将延续下行势头。整体而言，当前金融数据呈现总量趋稳、结构",
+            "title": "2026年4月金融数据点评：4月新增人民币贷款出现历史罕见的负值，非银存款多增推高M2增速",
+            "reason_to_keep": "文档9指出养老产业贷款余额保持两位数高增，反映融资增长趋势",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next2_43e1fa1b",
+            "document_index": 1,
+            "source_doc_id": "7621676_10_401.94_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 1.4077284336090088,
+            "content_preview": "\n推动建立以政府投入为引导、企业投入为主体的多元化投融资体系。统筹现有资金渠道，对符合条件的新型城市基础设施建设项目予以支持，鼓励地方通过以奖代补等方式强化政策引导。\n支持符合条件的项目发行基础设施领域不动产投资信托基金（REITs）。在不新增地方政府隐性债务的前提下，鼓励银行业金融机构按照市场化、法治化原则投放信贷。加强项目全生命周期管理，提高资金使用效益。\n3、民政部在11个地区开展养老R",
+            "title": null,
+            "reason_to_keep": "民政部开展养老REITs首发培育及信贷产品创新，直接体现养老地产融资趋势",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_aba906e7",
+            "document_index": 4,
+            "source_doc_id": "8165291_12_643.85_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 0.9348915219306946,
+            "content_preview": "\nAI+养老：11月19日深圳作为科技完成近亿元新一轮融资，由产业资源类投资机构与机器人领域专业投资人联合领投，部分老股东跟投，资金将用于具身智能技术迭代、智能养老机器人工程化落地、养老场景规模化试点及市场布局。。作为科技2019年成立，专注失能老人智能护理领域，围绕失能老人六项护理需求，提供智能护理机器人与AI+智慧养老健康平台的全场景软硬件一体化解决方案。\n3.2.情绪价值之新消费服务跟踪.\n",
+            "title": null,
+            "reason_to_keep": "深圳作为科技完成近亿元融资，为智慧养老领域近期融资具体案例",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_40598e0e",
+            "document_index": 7,
+            "source_doc_id": "6240396_0_0_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 0.8183928728103638,
+            "content_preview": "2025-07-10_湘财证券_湘财证券研究所_Morning Research_Morning Meeting_湘财证券晨会纪要_主题：对近期重要经济金融新闻、行业事件、公司公告等进行点评时间：2025年7月10日8:50-9:30会议形式：腾讯会议参会人员：曹旭特仇华许雯王攀蒋栋张德燕轩鹏程文正平李杰王文瑞张智珑郭怡萍何超李育文李正威别璐莎邢维洁孙菲马丽明贺钰偲汪炜聂孟依顾华昊整理记录：邢维洁",
+            "title": null,
+            "reason_to_keep": "央行创设5000亿元服务消费与养老再贷款，为养老产业提供定向融资支持",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next3_7ba025b7",
+            "document_index": 0,
+            "source_doc_id": "8729384",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "本报告回顾并拓展了我们2021年的研究内容（详见2021年报告），该研究聚焦私人资本在上市房地产投资信托基金（<em>REITs</em>）平台中的作用。当时，我们的核心论点是：上市<em>REITs</em>虽拥有业内最强的房地产运营平台，但在获取机构资本方面，相较于私人房地产工具始终面临持续的竞争劣势。我们提出，第三方资本结构（包括开放式基金和大型合资企业）为顶尖<em>REITs</em>提",
+            "title": "美国房地产投资信托基金公开平台，私人资本：重新审视第三方资本作为增长驱动力",
+            "reason_to_keep": "文档0提及美国养老基金参与REITs合资企业及2025年凯雷与GIC组建合资企业的案例，反映了养老领域的融资行为",
+            "source_sub_question_id": "SQ_next3"
+          },
+          {
+            "evidence_id": "E_SQ_next3_424a4457",
+            "document_index": 1,
+            "source_doc_id": "8752674",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "乐观情景假设2026年每股FFO增长-22%、2027年增长+31%，主要由<em>2025</em>年IPO摊薄、OMF处置、SHOP投资以及全组合SS-NOI增长7%-8%推动。•悲观情景价值11.00美元：我们对悲观情景下2027年每股FFO（0.82美元）应用14倍FFO倍数。我们的倍数较更广泛的REIT集团NTMFFO倍数折价约28%，低于<em>养老</em>住宿<em>REITs</",
+            "title": "全国医疗保健地产公司（NHP）：向SHOP转型的验证故事；给予增持评级，目标价16美元",
+            "reason_to_keep": "文档1介绍了美国医疗保健REIT（NHP）2025年IPO及向养老社区转型的融资案例，是直接的养老企业融资事件",
+            "source_sub_question_id": "SQ_next3"
+          },
+          {
+            "evidence_id": "E_SQ_next3_cca24d56",
+            "document_index": 2,
+            "source_doc_id": "8762308",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "截至2026年4月，中国已发行<em>REITs</em>数量为82个，总市值为2136.60亿元（经汇率换算为311.33亿美元）。对比来看，中国<em>REITs</em>发展和美国在规模和数量上均存在较大差距。自1960年美国建立<em>REITs</em>制度以来，政策支持、资本来源拓展等因素促进了<em>REITs</em>市场的发展。1986年的税收改革法案扩大了<em>REITs</",
+            "title": "大金融赋能产业新活力：文商旅体展融合发展深度研究",
+            "reason_to_keep": "文档2综述了中国REITs市场与文商旅体展产业的股权融资工具，为养老企业利用REITs等工具融资提供了制度与市场背景",
+            "source_sub_question_id": "SQ_next3"
+          },
+          {
+            "evidence_id": "E_SQ_next4_5da6fa83",
+            "document_index": 0,
+            "source_doc_id": "8738574",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "一季度国内生产总值（GDP）同比增长5%。3月末社会<em>融资</em>规模存量、广义货币供应量（M2）同比分别增长7.9%和8.5%，社会<em>融资</em>条件较为宽松。社会综合<em>融资</em>成本处于历史较低水平，3月新发放企业贷款利率、个人住房贷款利率均在3.1%左右。信贷结构继续优化，3月末科技贷款、绿色贷款、普惠贷款、<em>养老产业</em>贷款、数字经济产业贷款分别同比增",
+            "title": "《2026年第一季度中国货币政策执行报告》解读：一季度绿色贷款高增 17.6%，支持工具与标准制度稳步完善",
+            "reason_to_keep": "给出了养老产业贷款同比增速（26.3%），可反映信贷融资端的变化趋势",
+            "source_sub_question_id": "SQ_next4"
+          },
+          {
+            "evidence_id": "E_SQ_next4_e710a56f",
+            "document_index": 1,
+            "source_doc_id": "8886640",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "行业正系统性加大私募股权LP布局力度，围绕科创等硬科技赛道进行战略资产配置，<em>2025</em>年（截至12月19日），保险机构作为机构LP向私募股权基金出资合计达1097.56<em>亿元</em>，较<em>2024</em>年同期增长55.85%，行业龙头中国人寿在2026年初接连披露两则重磅投资公告，拟出资40<em>亿元</em>参与成立汇智长三角（上海）私募基金，聚焦长三角地区人",
+            "title": "非银金融行业点评：险资积极投资科技赛道，服务国家战略同时分享发展红利",
+            "reason_to_keep": "提供了2025年险资向养老产业股权投资的出资规模（1097.56亿元）及同比增长55.85%的具体数字，直接体现直接融资规模与增速",
+            "source_sub_question_id": "SQ_next4"
+          },
+          {
+            "evidence_id": "E_SQ_next4_73606851",
+            "document_index": 2,
+            "source_doc_id": "8748410",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "。3月末人民币贷款余额同比增长5.7%，信贷结构适配高质量发展持续优化，3月末科技贷款、绿色贷款、普惠贷款、<em>养老产业</em>贷款、数字经济产业贷款分别同比增长13.7%、17.6%、10.5%、26.3%、22.4%，均保持两位数增长且持续高于全部贷款增速。夯实重点银行监管，复盘海外多元利率体系专栏1和专栏2针对金融监管与市场定价的制度提出了适应环境的发展方向 总的看，国际上主要经济体贷",
+            "title": "贷款利率边际趋稳",
+            "reason_to_keep": "同样引用了养老产业贷款增速（26.3%），与文档0相互印证信贷融资增长态势",
+            "source_sub_question_id": "SQ_next4"
+          },
+          {
+            "evidence_id": "E_SQ_next5_f70eb37c",
+            "document_index": 0,
+            "source_doc_id": "8805615",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "中国银发经济的投资热点集中在智慧养老服务以及与养老紧密相关的泛科技领域，而高品质银发旅游产品的供给仍显不足，这成为制约银发旅游市场进一步发展的关键因素。据AgeClub，2023上半年老年市场相关的<em>融资</em>事件共计25起，其中医疗及健康管理、康复护理及辅具、<em>养老</em>照护<em>服务</em>三大类别占据了绝大多数，共计19起，而文旅相关<em>融资</em><em>案例",
+            "title": "2022年中国银发经济市场概览：银发经济“加快崛起”，文旅市场“热辣滚烫”",
+            "reason_to_keep": "直接提供养老服务细分领域融资事件及分布数据，包含具体案例和类别划分",
+            "source_sub_question_id": "SQ_next5"
+          },
+          {
+            "evidence_id": "E_SQ_next5_d0786610",
+            "document_index": 5,
+            "source_doc_id": "151535003",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "随着我国人口老龄化程度的加深，以及养老院行业的不断发展和创新，养老院资本市场逐渐活跃起来。从融资看来，截止至2023年9月15日，我国养老机构行业共发生投融资事件31起，其中发生的A轮投资事件最多，达到18起，占比约为58.06%。",
+            "title": "【投融资】近三年我国养老院行业投融资金额逐年上升",
+            "reason_to_keep": "提供养老机构行业投融资金额趋势及融资轮次分布的具体数据，直接对应养老院融资规模",
+            "source_sub_question_id": "SQ_next5"
+          },
+          {
+            "evidence_id": "E_SQ_next5_5a1933b9",
+            "document_index": 7,
+            "source_doc_id": "150439137",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "根据IT桔子数据库，2018-2022年中国养老院融资活动数量总体波动下降，年融资事件数从2016年的7起波动下降至2022年的2起，行业融资活跃度持续下降。",
+            "title": "【投资视角】2023年中国养老院行业投融资现状及兼并重组分析 投融资活跃度持续下降",
+            "reason_to_keep": "提供养老院行业投融资活跃度及融资事件数量的历史趋势分析，可用于补充融资现状背景",
+            "source_sub_question_id": "SQ_next5"
+          },
+          {
+            "evidence_id": "E_SQ_next6_e2aae93a",
+            "document_index": 0,
+            "source_doc_id": "8906509",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "【基金研究】基金数据日跟踪刘鋆(S0530519090001)2026年6月4日，万得LOF基金价格指数：-0.35%；万得ETF基金价格指数：-0.68%；中证<em>REITs</em>全收益指数：+0.10%；上证50ETF华夏：-1.07%；沪深300ETF华泰柏瑞：-0.79%；中证500ETF南方：-0.08%；创业板50ETF华安：-0.99%；A500ETF华泰柏瑞：- <em>养",
+            "title": "财信证券晨会纪要",
+            "reason_to_keep": "文档0提及养老服务信托试点，属于养老金融创新融资示例",
+            "source_sub_question_id": "SQ_next6"
+          },
+          {
+            "evidence_id": "E_SQ_next6_3f1f1572",
+            "document_index": 1,
+            "source_doc_id": "8729384",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "本报告回顾并拓展了我们2021年的研究内容（详见2021年报告），该研究聚焦私人资本在上市房地产投资信托基金（<em>REITs</em>）平台中的作用。当时，我们的核心论点是：上市<em>REITs</em>虽拥有业内最强的房地产运营平台，但在获取机构资本方面，相较于私人房地产工具始终面临持续的竞争劣势。我们提出，第三方资本结构（包括开放式基金和大型合资企业）为顶尖<em>REITs</em>提",
+            "title": "美国房地产投资信托基金公开平台，私人资本：重新审视第三方资本作为增长驱动力",
+            "reason_to_keep": "文档1阐述REITs与养老基金资本合作，提供国际养老REITs间接参考",
+            "source_sub_question_id": "SQ_next6"
+          },
+          {
+            "evidence_id": "E_SQ_next6_06c4f39e",
+            "document_index": 2,
+            "source_doc_id": "8752674",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "乐观情景假设2026年每股FFO增长-22%、2027年增长+31%，主要由<em>2025</em>年IPO摊薄、OMF处置、SHOP投资以及全组合SS-NOI增长7%-8%推动。•悲观情景价值11.00美元：我们对悲观情景下2027年每股FFO（0.82美元）应用14倍FFO倍数。我们的倍数较更广泛的REIT集团NTMFFO倍数折价约28%，低于<em>养老</em>住宿<em>REITs</",
+            "title": "全国医疗保健地产公司（NHP）：向SHOP转型的验证故事；给予增持评级，目标价16美元",
+            "reason_to_keep": "文档2分析养老社区REITs公司NHP，展现养老房地产股权融资与上市案例",
+            "source_sub_question_id": "SQ_next6"
+          }
+        ],
+        "limitations": [
+          "养老产业年度融资总额绝对值（如2023-2025年每年全行业融资总金额数据）",
+          "中国本土养老企业股权融资、REITs发行、债券融资的具体案例金额与发行详情",
+          "各融资渠道（股权、债权、REITs、政府资金）的占比结构量化数据"
+        ],
+        "normalized_question": "养老产业融资现状分析",
+        "question_type": "information"
+      }
+    },
+    {
+      "sample_id": "135",
+      "question": "目前市场上重仓量子计算产业链的基金有哪些？",
+      "question_length": 21,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:20:10.539564",
+      "end_time": "2026-06-08T17:25:17.507345",
+      "wall_clock_time": 306.967781,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "量子计算产业链核心上市公司为国盾量子（688027），覆盖量子计算全产业链",
+          "目前未搜索到公募基金重仓持有国盾量子或量子计算产业链公司的具体明细",
+          "可提供信息：国盾量子参与设立了中电信量子产业创业投资基金，但该基金为产业投资基金而非公募基金",
+          "建议用户通过基金季度报告中的重仓股明细或专业金融数据终端查询重仓国盾量子的基金"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_dedc6818",
+            "document_index": 0,
+            "source_doc_id": "8478950",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2025年第四季度以来，全球<em>量子</em><em>计算</em>领域迎来了多项突破性进展，技术成熟度和产业化进程显著加速。本篇报告通过IonQ与本源<em>量子</em>两家企业梳理了<em>量子</em><em>计算</em><em>产业链</em>，建议关注超导<em>量子</em>芯片系统、<em>量子</em><em>计算</em>测控系统、<em>量子计算</em>环境支撑和<e",
+            "title": "量子系列报告（二）：掘金量子计算，四大核心环节投资全景",
+            "reason_to_keep": "文档0明确指出国盾量子是量子计算产业链最具代表性的上市公司，覆盖芯片、测控、环境支撑等核心环节",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_31144fc7",
+            "document_index": 1,
+            "source_doc_id": "8496047",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "二、关注<em>量子计算</em>机整机和<em>核心</em>硬件环节2.1<em>量子计算</em>机上游包括测控系统、<em>量子</em>比特环境、<em>量子</em>芯片<em>量子</em><em>计算</em><em>产业链</em>上游包括<em>量子</em>比特测控系统、<em>量子</em>比特环境、<em>量子</em>芯片等。量子比特测控系统：测控系统是实现量子比特操",
+            "title": "量子计算系列二：技术、产业与政策共振，看好整机和核心硬件",
+            "reason_to_keep": "文档1详细说明国盾量子在量子计算核心零部件、整机、云平台等环节的深度参与，是核心上市公司",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_a3c664b5",
+            "document_index": 3,
+            "source_doc_id": "8891818",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图1：公司股权结构（截至2026年第一季度）表3：公司管理团队国盾<em>量子</em>具备<em>量子</em>科技全<em>产业链</em>布局能力。作为国内首家<em>量子</em>科技领域<em>上市公司</em>，同时作为全球少数业务覆盖<em>量子</em>通信、<em>量子</em><em>计算</em>及<em>量子</em>精密测量的企业，国盾<em>量子</em>凭借先发优势构",
+            "title": "国盾量子（688027）：一体两翼筑牢根基，量子科技产业纵深拓疆",
+            "reason_to_keep": "文档3为国盾量子公司深度报告，全面展示其作为A股首家量子科技上市公司的全产业链布局能力",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_5d2fca4c",
+            "document_index": 5,
+            "source_doc_id": "240009668",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "进口煤炭价格走高,导致4月进口煤与国内市场煤价出现倒挂,不少原本海外购煤为主的企业纷纷转向国内市场采购。",
+            "title": "【按语（下）】追“光”出泡沫 指数等新高",
+            "reason_to_keep": "文档5提及量子计算机‘本源悟空-180’的相关进展，提供量子计算产业链信息",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_c879088f",
+            "document_index": 6,
+            "source_doc_id": "239699894",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "随着伊朗战争持续压制海湾国家的石油出口并迫使更多产能关闭,OPEC上月原油产量为36年来新低。美伊达成协议希望挫伤美元,美元指数回落至逾两月低位,离岸人民币盘中涨超200点,突破6.81至三周高位。",
+            "title": "5.7犀牛财经早报：全球存储芯片龙头股价创新高",
+            "reason_to_keep": "文档6提到量子计算在模拟蛋白质和药物研发方面的应用，反映产业链动态",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_a7b91cdb",
+            "document_index": 7,
+            "source_doc_id": "237587157",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "登录新浪财经APP 搜索查看更多考评等级 特朗普称美国对伊朗的战争已经结束 美国总统特朗普在最新采访中表示,美国对伊朗的战争已经“结束”。认购超1000倍,“杭州六小龙”第一股来了 4月14日,“杭州六小龙”之一群核科技港股IPO申购收官。",
+            "title": "财经早报：霍尔木兹海峡恢复部分通航 人民币汇率创三年来新高丨2026年4月15日",
+            "reason_to_keep": "文档7报道英伟达发布开源量子AI模型，突破量子计算难题，与产业链相关",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_next_8acbec43",
+            "document_index": 0,
+            "source_doc_id": "8891818",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>国盾</em><em>量子</em>成立于2009年，技术源自中国科学技术大学，长期深耕<em>量子</em>信息技术领域；2025年1月，公司在完成向中电信<em>量子</em>集团（中国电信全资子公司）21.86%股份的定向增发后，正式成为国资央企控股企业。公司以中科大深厚科研积淀与核心研发团队实力为根基，叠加“国家队”入股带来的政企资源与资金加持，有望凭借多重协同优势，持续领跑<em",
+            "title": "国盾量子（688027）：一体两翼筑牢根基，量子科技产业纵深拓疆",
+            "reason_to_keep": "文档0为招商证券关于国盾量子（688027）的深度研报，详述量子计算产业链布局，虽未直接列出重仓基金，但提供了核心标的业务背景",
+            "source_sub_question_id": "SQ2_next"
+          },
+          {
+            "evidence_id": "E_SQ2_next_78d16bb9",
+            "document_index": 4,
+            "source_doc_id": "8649919",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2026年一季度<em>基金</em><em>重仓</em>股中，<em>持仓</em>市值前四的港股分别为腾讯控股、阿里巴巴-W、中国海洋石油、长飞光纤光缆，<em>持仓</em>规模均在100亿元以上，其中腾讯控股和阿里巴巴-W相对上季度<em>持仓</em>规模均减少了100亿以上。2026年一季度十大<em>重仓</em>股中QDII基金持有最多的五大港股为腾讯控股、阿里巴巴-W、华住集团",
+            "title": "2026年一季报公募基金十大重仓股持仓分析",
+            "reason_to_keep": "文档4为长江证券计算机行业2026Q1基金持仓分析，行业覆盖量子计算相关标的，可能隐含部分持仓变化信息",
+            "source_sub_question_id": "SQ2_next"
+          },
+          {
+            "evidence_id": "E_SQ2_next_4bf8470a",
+            "document_index": 5,
+            "source_doc_id": "242379758",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "拟与关联方中电信量子企业管理、电信投资及其他各方共同出资设立“中电信量子产业创业投资基金”,投资各方合计认缴出资额为人民币15亿元,其中公司拟以自有资金出资人民币3亿元,占量子基金份额的比例为20%。",
+            "title": "国盾量子：拟与关联方中电信量子企业管理、电信投资及其他各方共同出资设立“中电信量子产业创业投资基金（有限合伙）”，投资各方合计认缴出资额为人民币15亿元，其中公司拟以自有资金出资人民币3亿元，占量子基金份额的比例为20%。",
+            "reason_to_keep": "文档5为国盾量子设立中电信量子产业创业投资基金的公告，提及基金名称与出资结构，侧面反映量子产业链的基金参与情况",
+            "source_sub_question_id": "SQ2_next"
+          },
+          {
+            "evidence_id": "E_SQ3_fund_holding_bedad83d",
+            "document_index": 0,
+            "source_doc_id": "8738256",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图：IBMNighthawk图：<em>2025</em>年全球<em>量子</em>计算云平台使用率<em>国盾</em><em>量子</em>：国内龙头，<em>量子</em>计算业务开始放量科大<em>国盾量子</em>技术股份有限公司（简称：<em>国盾</em><em>量子</em>）成立于2009年，主要从事<em>量子</em>通信、<em>量子</em>计算、<em>量子</em>",
+            "title": "量子计算行业：产业化提速，空间广阔，政策助力",
+            "reason_to_keep": "行业报告提及国盾量子是量子计算龙头，提供公司背景",
+            "source_sub_question_id": "SQ3_fund_holding"
+          },
+          {
+            "evidence_id": "E_SQ3_fund_holding_333221ca",
+            "document_index": 3,
+            "source_doc_id": "8909511",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "3.2.<em>国盾</em><em>量子</em>：关于与专业投资机构共同投资<em>基金</em>暨关联交易的公告科大<em>国盾量子</em>技术股份有限公司（以下简称“公司”）拟与关联方中电信<em>量子</em>（北京）企业管理合伙企业（有限合伙）（以下简称“中电信<em>量子</em>企业管理”）、中国电信集团投资有限公司（以下简称“电信投资”）及其他各方共同出资设立“中电信<em>量",
+            "title": "商业航天周报（20260601-20260605）：SpaceX 更新招股书，商业航天蓄势待发",
+            "reason_to_keep": "公告提及国盾量子参与设立量子基金，涉及基金相关近况",
+            "source_sub_question_id": "SQ3_fund_holding"
+          },
+          {
+            "evidence_id": "E_SQ3_fund_holding_a454af2c",
+            "document_index": 5,
+            "source_doc_id": "242379758",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "拟与关联方中电信量子企业管理、电信投资及其他各方共同出资设立“中电信量子产业创业投资基金”,投资各方合计认缴出资额为人民币15亿元,其中公司拟以自有资金出资人民币3亿元,占量子基金份额的比例为20%。",
+            "title": "国盾量子：拟与关联方中电信量子企业管理、电信投资及其他各方共同出资设立“中电信量子产业创业投资基金（有限合伙）”，投资各方合计认缴出资额为人民币15亿元，其中公司拟以自有资金出资人民币3亿元，占量子基金份额的比例为20%。",
+            "reason_to_keep": "新闻公告显示国盾量子出资3亿元参与量子产业创业基金，属近期基金关联动态",
+            "source_sub_question_id": "SQ3_fund_holding"
+          }
+        ],
+        "limitations": [
+          "重仓量子计算产业链的公募基金具体名单",
+          "持仓量和持仓市值数据"
+        ],
+        "normalized_question": "市场上重仓量子计算产业链的基金有哪些",
+        "question_type": "list"
+      }
+    },
+    {
+      "sample_id": "140",
+      "question": "永赢先锋半导体智选混合-A\n(025208)分析",
+      "question_length": 24,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:20:16.431438",
+      "end_time": "2026-06-08T17:26:31.733380",
+      "wall_clock_time": 375.301942,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "基金定位与规模：永赢先锋半导体智选混合-A(025208)是永赢智选系列中的半导体赛道工具型产品，2026Q1规模增长超60亿元，为当季规模增长最多的主动权益基金之一。",
+          "业绩表现：2026Q1依托半导体板块景气行情，收益率超过20%，在科技通信主动型基金中收益领先，表现出高弹性。",
+          "持仓与赛道聚焦：从产业链分类看，该基金在半导体上游/中游环节（如存储）持仓占比排名靠前，行业配置高度集中，为博取产业Beta的工具。",
+          "基金经理参考：虽然证据未明确公示该基金当前基金经理，但相关报道表明永赢智选系列部分产品由李文宾管理，李文宾过往管理的成长风格产品（如万家成长优选、永赢科技驱动）展现出较强的牛市进攻能力和优秀同类排名，其代表产品任职期间年化收益率12.81%，同类排名前1.11%，风控指标良好。",
+          "风险特征（间接参考）：参考李文宾管理的永赢科技驱动，截至材料时点最大回撤-23.75%，年化波动率38.66%，夏普比率1.85。鉴于该基金赛道更纯、弹性更大，预计波动率和回撤水平可能偏高，属高风险收益特征产品。",
+          "机构评价：华创、天风、招商等券商在2026Q1季报点评中均将该基金作为规模与业绩亮点提及，认为受益于半导体高景气行情，是永赢智选系列成功案例之一，但未给出后市具体操作建议。",
+          "综合结论：该基金为高风险、高弹性的半导体工具型产品，适合作为卫星仓位配置，需承受较大波动，投资者需关注半导体行业周期和集中度风险。"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_a0668cda",
+            "document_index": 0,
+            "source_doc_id": "6257154_0_0_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 4.402061939239502,
+            "content_preview": "2025-07-29_财信证券_刘鋆_Fund Research_Fund Updates_永赢智选系列产品跟踪_投资要点永赢智选系列产品概况根据相关基金定期报告，永赢智选系列是聚焦新质生产力的工具型产品系列，所布局行业具有高成长性特征，是有锐度的赔率型资产，配置上更适合做卫星仓位。目前永赢在管产品总规模5457.91亿元，其中主动管理型权益类产品规模412.91亿元、总规模占比约7.57%。主动",
+            "title": null,
+            "reason_to_keep": "包含智选系列投资聚焦，明确该基金对应半导体设备方向，与投资范围相关",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_2595e050",
+            "document_index": 1,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 4.002251625061035,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "提及该基金2026Q1依托半导体行情实现大幅规模增量，提供规模变化信息",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_94c8804c",
+            "document_index": 6,
+            "source_doc_id": "8651410",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.5592713356018066,
+            "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+            "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+            "reason_to_keep": "提供2026Q1单季度规模增长60亿元以上的具体数据，补充规模增长量化信息",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_927dfcda",
+            "document_index": 0,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.7644009590148926,
+            "content_preview": "“<em>智选</em>”系列标签被市场认可，在单季度<em>业绩</em>排名并非处在同类排名全列的情况下，系列产品仍然实现了186.3亿的规模增量。“<em>智选</em>”系列采取科技赛道全覆盖的“重点赛道、重点产品”布局思路，围绕<em>半导体</em>、先进制造、科技产业、高端装备等热门成长赛道形成完整矩阵。该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "文档0明确指出2026Q1永赢先锋半导体智选业绩表现突出，包含业绩定性信息",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_4eb22256",
+            "document_index": 1,
+            "source_doc_id": "8304983_7_659.83_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 2.6869122982025146,
+            "content_preview": "\n从2025年永赢基金不同系列产品的规模增长来看，主要来自于存量基金，智选系列贡献了大部分的规模增长。智选系列共16只产品，2025年规模增长576亿元，最新规模合计接近620亿元，占其全部主动权益基金产品线的66%。其他系列产品也取得了一定增长，全基系列中，高楠管理的永赢睿信年内规模增加超过130亿元，产品参与了AI、创新药、有色、新消费等多个方向的投资机会，截至11月末取得接近90%回报，业绩",
+            "title": null,
+            "reason_to_keep": "文档1描述永赢智选系列整体规模高增长及业绩弹性，为该基金业绩提供策略背景",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_caa70fe5",
+            "document_index": 2,
+            "source_doc_id": "8738572",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.421576976776123,
+            "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+            "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+            "reason_to_keep": "文档2将该基金列为半导体上游持仓排名靠前产品，反映其赛道聚焦与行业地位",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ3_9a9d8022",
+            "document_index": 1,
+            "source_doc_id": "8738572",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.082838296890259,
+            "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+            "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+            "reason_to_keep": "文档1提及永赢先锋半导体智选A在半导体产业链细分环节持仓占比排名，可推断其行业配置方向",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_2a42c87c",
+            "document_index": 2,
+            "source_doc_id": "8635723",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.9494478702545166,
+            "content_preview": "✓资金净流出：从具体产品来看，国泰中证畜牧养殖ETF、中银创新医疗、华夏中证动漫游戏ETF、华泰柏瑞中证光伏产业ETF、易方达国防军工、永赢中证沪深港黄金产业股票ETF、易方达中证香港证券投资主题ETF、鹏华碳中和主题、工银国证港股通科技ETF、<em>永赢先</em>进制造<em>智选</em>、浦银安盛ESG责任投资等基金在各自的行业主题赛道中资金净流出规模相对较大。表16：各主要行业主题赛道",
+            "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+            "reason_to_keep": "文档2表明该基金一季度收益率超20%，在科技通信基金中收益领先，反映其重仓半导体",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_ad9910ef",
+            "document_index": 4,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 2.8220672607421875,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档4说明永赢先锋半导体智选是半导体赛道工具型产品，行业高度集中于半导体板块",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ4_8e504d8d",
+            "document_index": 0,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 3.814296007156372,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档0直接提及永赢先锋半导体智选的产品表现，并关联李文宾管理的其他产品",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_a1956675",
+            "document_index": 3,
+            "source_doc_id": "8338696_8_401.81_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 2.7289109230041504,
+            "content_preview": "\n而在2024年9月任职后至2025年底的这轮整体牛市中，基金经理在同类成长风格的产品样本中排名表现依然持续领先，继续展示了市场向上时的业绩进攻性。\n2025年全年收益率75.07%，超越中证800成长27.41%，同类排名前13.23%。\n3.2初探超额来源：行业配置贡献6成+选股交易贡献近4成.\n通过业绩归因，初步探析李文宾先生的代表产品如何跑赢成长指数。采用中证800成长指数作为基准指数，利",
+            "title": null,
+            "reason_to_keep": "文档3分析李文宾过往业绩，有助于评估投资能力",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_0a033beb",
+            "document_index": 7,
+            "source_doc_id": "8651410",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.474379777908325,
+            "content_preview": "3、2026Q1规模增长最多的主动权益<em>基金</em>：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只<em>基金</em>单季度规模都增长了60亿元以上。仓位与配置：1、公募主动权益<em>",
+            "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+            "reason_to_keep": "文档7说明永赢智选系列多为新生代基金经理，提供基金经理背景信息",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ5_ba63e302",
+            "document_index": 0,
+            "source_doc_id": "8338696_7_503.83_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 3.156726121902466,
+            "content_preview": "\n3.1.2相比同风格选手：进攻锐度更突出，牛市排名始终前30%.\n从代表产品来看，万家成长优选A在李文宾先生管理期间的业绩表现优秀，任职期间的年化收益率为12.81%，超越中证800成长18.73%，在同类基金中排在前1.11%。从风险指标来看，万家成长优选A的最大回撤、波动率和夏普比率表现同样优秀。李文宾先生任职期间的最大回撤为-48.45%，年化波动率为27.82%，夏普比率为0.54，回撤",
+            "title": null,
+            "reason_to_keep": "基金经理李文宾另一只产品永赢科技驱动A的具体风险指标（最大回撤-23.75%、波动率38.66%、夏普1.85）可作为同经理管理的半导体智选产品的风险参考",
+            "source_sub_question_id": "SQ5"
+          },
+          {
+            "evidence_id": "E_SQ5_d18976a7",
+            "document_index": 1,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 2.906383752822876,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "提及永赢先锋半导体智选2026Q1在半导体高景气行情中净值涨幅可观且规模大增，可间接反映该基金的高波动与高弹性特征",
+            "source_sub_question_id": "SQ5"
+          },
+          {
+            "evidence_id": "E_SQ5_79498245",
+            "document_index": 2,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.7194323539733887,
+            "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "再次确认永赢先锋半导体智选业绩表现突出并实现规模增量，支撑对其风险收益特征的推断",
+            "source_sub_question_id": "SQ5"
+          },
+          {
+            "evidence_id": "E_SQ6_30a957b5",
+            "document_index": 1,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.743007183074951,
+            "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "华创证券报告明确提到2026Q1永赢先锋半导体智选业绩突出，收获可观净值涨幅与规模增量",
+            "source_sub_question_id": "SQ6"
+          },
+          {
+            "evidence_id": "E_SQ6_84e94b08",
+            "document_index": 6,
+            "source_doc_id": "8651410",
+            "source_tool": "report_keyword",
+            "rerank_score": 1.55751633644104,
+            "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+            "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+            "reason_to_keep": "天风证券报告指出该基金为2026Q1规模增长最多的主动权益基金之一，单季度增超60亿",
+            "source_sub_question_id": "SQ6"
+          },
+          {
+            "evidence_id": "E_SQ6_462fc9f4",
+            "document_index": 7,
+            "source_doc_id": "8635723",
+            "source_tool": "report_keyword",
+            "rerank_score": 1.122148036956787,
+            "content_preview": "图13：医药生物基金主动&被动季度业绩表现表5：2026年一季度收益率表现较优的医药生物基金概览图14：一级行业指数&宽基指数&科技通信行业基金季度收益表现2026年一季度，科技通信基金整体表现一般，不同产品业绩差异较大。其中，表现相对较优的产品如下表所示。主动型基金中，红土创新新科技和<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>收益领先，一季度收益率",
+            "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+            "reason_to_keep": "招商证券点评该基金2026Q1收益率超20%，在科技通信主动型基金中收益领先",
+            "source_sub_question_id": "SQ6"
+          },
+          {
+            "evidence_id": "E_SQ_next1_723b18cd",
+            "document_index": 0,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 3.977044105529785,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档0提及该基金2026Q1在智选系列中获得规模增量，提供间接规模变化信息",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_5e70d143",
+            "document_index": 2,
+            "source_doc_id": "8738572",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.018772840499878,
+            "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+            "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+            "reason_to_keep": "文档2直接列出该基金在存储半导体细分持仓中的排名，出现基金完整名称",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_e72cfb61",
+            "document_index": 3,
+            "source_doc_id": "8651410",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.1688311100006104,
+            "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度<em>规模</em>增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度<em>规模</em>都增长了60亿元以上。（2）2026Q1<em>规模</",
+            "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+            "reason_to_keep": "文档3明确指出该基金是2026Q1规模增长超60亿元的主动权益基金之一，提供相对规模增长数据",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next2_ab38d36d",
+            "document_index": 2,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.193248748779297,
+            "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "文档2指出2026Q1永赢先锋半导体智选业绩表现突出，收获可观净值涨幅",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_ad4971b2",
+            "document_index": 4,
+            "source_doc_id": "8651410",
+            "source_tool": "report_keyword",
+            "rerank_score": 1.7531861066818237,
+            "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+            "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+            "reason_to_keep": "文档4显示该基金为2026Q1规模增长最多的主动权益基金之一，侧面印证业绩优异",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_e54b62c0",
+            "document_index": 6,
+            "source_doc_id": "8635723",
+            "source_tool": "report_keyword",
+            "rerank_score": 1.1180399656295776,
+            "content_preview": "图13：医药生物基金主动&被动季度业绩表现表5：2026年一季度<em>收益</em>率表现较优的医药生物基金概览图14：一级行业指数&宽基指数&科技通信行业基金季度<em>收益</em>表现2026年一季度，科技通信基金整体表现一般，不同产品业绩差异较大。其中，表现相对较优的产品如下表所示。主动型基金中，红土创新新科技和<em>永赢</em><em>先锋</em><em>半导体</em><em>",
+            "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+            "reason_to_keep": "文档6明确提到2026年一季度该基金收益领先，收益率超20%，同类排名靠前",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next3_1c2517f0",
+            "document_index": 2,
+            "source_doc_id": "8738572",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.605630397796631,
+            "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+            "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+            "reason_to_keep": "文档2提及永赢先锋半导体智选A在半导体产业链上游/中游细分环节的持仓占比排名，间接反映行业配置方向",
+            "source_sub_question_id": "SQ_next3"
+          },
+          {
+            "evidence_id": "E_SQ_next3_02468394",
+            "document_index": 4,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 2.386955738067627,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档4提到该基金在2026Q1依托半导体板块高景气实现净值涨幅和规模增量，佐证其行业配置聚焦半导体",
+            "source_sub_question_id": "SQ_next3"
+          },
+          {
+            "evidence_id": "E_SQ_next3_a772d19c",
+            "document_index": 5,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.28617525100708,
+            "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "文档5同样强调该基金在半导体行情中的突出表现，隐含其重仓股行业集中度较高",
+            "source_sub_question_id": "SQ_next3"
+          },
+          {
+            "evidence_id": "E_SQ_next4_ae966274",
+            "document_index": 0,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 4.12030553817749,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档0直接提及永赢先锋半导体智选在2026Q1的业绩表现及智选系列相关基金经理信息",
+            "source_sub_question_id": "SQ_next4"
+          },
+          {
+            "evidence_id": "E_SQ_next4_ea568746",
+            "document_index": 1,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 4.12030553817749,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档1内容与文档0一致，给出该基金规模增量及与李文宾管理产品的关联线索",
+            "source_sub_question_id": "SQ_next4"
+          },
+          {
+            "evidence_id": "E_SQ_next4_486c2447",
+            "document_index": 2,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.9496450424194336,
+            "content_preview": "❑主动权益<em>基金</em>份额变动迎来边际改善。权益市场波动下，主动权益<em>基金</em>实现整体份额增长492亿份，74家机构实现份额增长，在新发<em>基金</em>的助力下，一改2025年的负增长趋势。<em>永赢</em><em>基金</em>延续“重点行业、重点产品”的核心布局，Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>业绩表",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "文档2明确提及永赢先锋半导体智选业绩突出，并指出李文宾为智选系列部分产品的基金经理，间接关联",
+            "source_sub_question_id": "SQ_next4"
+          },
+          {
+            "evidence_id": "E_SQ_next5_6d2fe39b",
+            "document_index": 0,
+            "source_doc_id": "8338696_7_503.83_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 3.6414880752563477,
+            "content_preview": "\n3.1.2相比同风格选手：进攻锐度更突出，牛市排名始终前30%.\n从代表产品来看，万家成长优选A在李文宾先生管理期间的业绩表现优秀，任职期间的年化收益率为12.81%，超越中证800成长18.73%，在同类基金中排在前1.11%。从风险指标来看，万家成长优选A的最大回撤、波动率和夏普比率表现同样优秀。李文宾先生任职期间的最大回撤为-48.45%，年化波动率为27.82%，夏普比率为0.54，回撤",
+            "title": null,
+            "reason_to_keep": "文档0虽为同经理管理的另一产品风险指标，但最大回撤、波动率、夏普比率数据可作为间接参考",
+            "source_sub_question_id": "SQ_next5"
+          },
+          {
+            "evidence_id": "E_SQ_next5_4228344e",
+            "document_index": 1,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.570838212966919,
+            "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "文档1提及永赢先锋半导体智选一季度业绩突出，反映其高成长高波动特征，对风险判断有侧面支撑",
+            "source_sub_question_id": "SQ_next5"
+          },
+          {
+            "evidence_id": "E_SQ_next5_5d715733",
+            "document_index": 2,
+            "source_doc_id": "8772202_20_76.16_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 2.4411466121673584,
+            "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+            "title": null,
+            "reason_to_keep": "文档2进一步描述该基金规模大幅增长，从市场认可角度间接体现其弹性特征",
+            "source_sub_question_id": "SQ_next5"
+          },
+          {
+            "evidence_id": "E_SQ_next6_e82ccf2e",
+            "document_index": 4,
+            "source_doc_id": "8772202",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.676180839538574,
+            "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em>智选依托<em>半导体</em>板块高景气行情，在智选系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造智选（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢</em>基金一季度规模增量，并非仅依靠智选系列等赛道",
+            "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+            "reason_to_keep": "华创证券报告指出永赢先锋半导体智选2026Q1业绩突出，规模大增，是永赢基金重点布局产品的成功案例",
+            "source_sub_question_id": "SQ_next6"
+          },
+          {
+            "evidence_id": "E_SQ_next6_b253f74f",
+            "document_index": 8,
+            "source_doc_id": "8651410",
+            "source_tool": "report_keyword",
+            "rerank_score": 1.5096220970153809,
+            "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见智选、<em>永赢</em>高端装备智选、<em>永赢</em><em>先锋</em><em>半导体</em>智选、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分别为华夏中证电网设备主题ETF、<em>永赢</em>",
+            "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+            "reason_to_keep": "天风证券季报分析显示该基金为2026Q1规模增长最多的主动权益基金之一，单季度规模增长超60亿元",
+            "source_sub_question_id": "SQ_next6"
+          },
+          {
+            "evidence_id": "E_SQ_next6_303468e3",
+            "document_index": 9,
+            "source_doc_id": "234853186",
+            "source_tool": "news_keyword",
+            "rerank_score": -0.2136324793100357,
+            "content_preview": "2025年度复盘：破雾重光，价值重铸",
+            "title": "中金2026年展望 | 主动权益基金：数往知来，乘势启程",
+            "reason_to_keep": "中金公司2026年展望中提到该基金2025Q4单季度扩容量级近90亿元，市场认可度较高",
+            "source_sub_question_id": "SQ_next6"
+          }
+        ],
+        "limitations": [
+          "基金成立日期、管理费率、最新资产净值等基础合约信息",
+          "近1月、3月、6月及同年至今的精确阶段回报与同类排名",
+          "最新前十大重仓股具体名称与持仓比例",
+          "现任基金经理姓名（是否确为李文宾）、任职日期及本基金管理期业绩",
+          "本基金自身的最大回撤、年化波动率、夏普比率等风险量化指标",
+          "对半导体行业的近期展望及对该基金未来表现的具体研判"
+        ],
+        "normalized_question": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-",
+        "question_type": null
+      }
+    },
+    {
+      "sample_id": "141",
+      "question": "艾罗能源的主营业务、核心投资亮点",
+      "question_length": 16,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:25:17.508092",
+      "end_time": "2026-06-08T17:29:53.690315",
+      "wall_clock_time": 276.182223,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "主营业务：储能逆变器、并网逆变器、储能电池及储能系统，覆盖户用、工商业、大型地面电站，以及热泵等新产品，形成多元能源解决方案。",
+          "行业背景：全球储能需求高景气，海外尤其是欧洲市场需求旺盛，行业规模预计持续高增。",
+          "核心投资亮点：1）高海外营收占比，聚焦欧洲等高价值市场；2）工商储持续放量，大储加速布局，新项目投产在即；3）订单与营收快速增长，2026年Q1营收同比增82%；4）产品竞争力与技术壁垒体现。",
+          "主要风险：海外需求不及预期、竞争加剧、新产品推进不及预期、原材料价格上涨、汇率波动等。"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_6cd2d9a7",
+            "document_index": 0,
+            "source_doc_id": "48022300_96",
+            "source_tool": "announcement_semantic",
+            "rerank_score": 4.13096809387207,
+            "content_preview": "{'id': '48022300_96', 'research_id': '48022300', 'researchId': 48022300, 'child_para': '艾罗能源:2025年年度报告 \\n 公司主营产品包括储能逆变器、并网逆变器、储能电池和储能系统产品，具体包含户用储能系统及产品、工商业储能系统、大型地面电站储能系统、并网逆变器、热泵产品等，上述产品涵盖了电力电子、储能技术、",
+            "title": null,
+            "reason_to_keep": "2025年年报明确列出储能逆变器、并网逆变器、储能电池及储能系统等主营产品",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_4b8bbc36",
+            "document_index": 1,
+            "source_doc_id": "48022322_27",
+            "source_tool": "announcement_semantic",
+            "rerank_score": 3.8836655616760254,
+            "content_preview": "{'id': '48022322_27', 'research_id': '48022322', 'researchId': 48022322, 'child_para': '艾罗能源:2025年年度报告摘要 \\n 公司主营产品包括储能逆变器、并网逆变器、储能电池和储能系统产品，具体包含户用储能系统及产品、工商业储能系统、大型地面电站储能系统、并网逆变器、热泵产品等，上述产品涵盖了电力电子、储能技",
+            "title": null,
+            "reason_to_keep": "年报摘要直接重复主营产品描述，增强可靠性",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_094f3370",
+            "document_index": 2,
+            "source_doc_id": "8681231",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.9245073795318604,
+            "content_preview": "进入到2026年，公司将在大型储能系统、热泵等新产品上持续发力，针对大储领域配套开发的电池仓容量覆盖4.17～5MWh、储能逆变器和变压器柜功率覆盖2～7.5MW，对应的大型储能系统及热泵智慧<em>能源</em>系统研发生产项目计划于2026下半年陆续投产，有望为公司后续成长注入新动能。投资要点：预计公司2026-2028年实现营收分别为74.04亿元、98.12亿元和118.92亿元，实现归母",
+            "title": "艾罗能源（688717）：工商储持续放量，大储加速布局",
+            "reason_to_keep": "券商点评虽侧重新品，但涵盖户储、工商储、大储等完整业务矩阵，支撑主营业务判断",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_bba48428",
+            "document_index": 0,
+            "source_doc_id": "8745070",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "本报告回顾了德业股份、固德威、锦浪科技、科士达、<em>艾罗</em><em>能源</em>5家企业2025年和2026Q1的业绩情况，上述企业为户储工商储环节在A股上市的主要企业。2025年，5家户储工商储企业营业收入均呈现正增长，4家企业归母净利润呈现正向增长。2026年第一季度，5家企业中，4家营业收入同比正增长；4家归母净利润同比获得正向增长（含扭亏为盈）。第一季度，德业股份、<em>艾罗",
+            "title": "户储主要企业2025年报和26Q1业绩综述：业绩表现亮眼，比较优势各异",
+            "reason_to_keep": "行业比较显示公司高海外营收占比、聚焦欧洲市场、储能业务占比高",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_bdc2e7ad",
+            "document_index": 1,
+            "source_doc_id": "8758846",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>艾罗</em><em>能源</em>发布2025年年报及2026年一季报，2025年公司实现收入40.82亿元，同比增长33%；归母净利1.21亿元，同比下降41%；其中，2025Q4实现收入10.54亿元，同比增长58%，环比下降14%；归母净利-0.29亿元。2026Q1实现收入14.53亿元，同比增长82%，环比增长38%；归母净利0.67亿元，同比增长45%，环比转正 邬博华SAC",
+            "title": "艾罗能源（688717）：汇兑影响Q1利润释放，户储景气下期待Q2拐点",
+            "reason_to_keep": "公司业绩点评给出具体增长数据和盈利预测，明确投资逻辑",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_a996b882",
+            "document_index": 8,
+            "source_doc_id": "184804712",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "根据公司的发展战略规划，为进一步完善公司产业布局，公司拟在桐庐经济开发区购买土地使用权用于投资建设大型储能系统及智慧能源系统研发生产项目，并就本项目与桐庐经济开发区管理委员会签订《投资协议书》。",
+            "title": "艾罗能源(688717.SH)：拟投资不低于10.5亿元建设大型储能系统及智慧能源系统研发生产项目",
+            "reason_to_keep": "公告显示公司投资10.5亿元建设大型储能系统项目，体现成长扩张",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ3_0dd16ec7",
+            "document_index": 0,
+            "source_doc_id": "8681231",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.87530517578125,
+            "content_preview": "进入到2026年，公司将在大型储能系统、热泵等新产品上持续发力，针对大储领域配套开发的电池仓容量覆盖4.17～5MWh、储能逆变器和变压器柜功率覆盖2～7.5MW，对应的大型储能系统及热泵智慧<em>能源</em>系统研发生产项目计划于2026下半年陆续投产，有望为公司后续成长注入新动能。投资要点：预计公司2026-2028年实现营收分别为74.04亿元、98.12亿元和118.92亿元，实现归母",
+            "title": "艾罗能源（688717）：工商储持续放量，大储加速布局",
+            "reason_to_keep": "直接列出需求不及预期、竞争恶化、新产品推进不及预期、原材料上涨四大风险，并提及汇兑损失影响",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_6e43b777",
+            "document_index": 1,
+            "source_doc_id": "8708876",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.158536434173584,
+            "content_preview": "盈利预测与投资评级：考虑汇率带来的业绩不确定性，我们下调26-27年盈利预测，预计公司26~27年归母净利润分别为7.8/11.9亿元（26-27年前值8.1/12.8亿元），新增预计28年归母净利润13.8亿元，26~28年归母净利润同比+544%/53%/16%。考虑公司业务布局逐步完善，工商储及大储为重要增长极，维持“买入”评级。<em>风险</em>提示：需求不及预期，竞争加剧，费用大幅提",
+            "title": "艾罗能源（688717）：澳欧需求带动26Q1收入同比大幅增长，毛利率同环比提升",
+            "reason_to_keep": "明确提示汇率不确定性、竞争加剧、费用大幅提升等风险",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_af05f6d2",
+            "document_index": 2,
+            "source_doc_id": "8747705",
+            "source_tool": "report_keyword",
+            "rerank_score": 2.959099531173706,
+            "content_preview": "根据公司援引伍德麦肯兹预计，到2034年全球储能累计装机规模将达到1545GW，较当前水平增长近六倍，储能已成为全球<em>能源</em>转型的关键要素。截至25年底，公司已取得了全球多个地区和国家超过3000项认证，产品销售区域覆盖全球130多个国家，有望充分受益于行业需求爆发。<em>风险</em>提示：政策<em>风险</em>；竞争加剧；行业需求下滑；技术进步不及预期；汇率波动 Q1营收规",
+            "title": "艾罗能源（688717）：Q1营收规模高速成长，海外市场需求旺盛",
+            "reason_to_keep": "涵盖政策风险、竞争加剧、行业需求下滑、技术进步不及预期、汇率波动五类风险",
+            "source_sub_question_id": "SQ3"
+          }
+        ],
+        "limitations": [],
+        "normalized_question": "艾罗能源的主营业务与核心投资亮点",
+        "question_type": "investment_analysis"
+      }
+    },
+    {
+      "sample_id": "142",
+      "question": "艾罗能源2026年Q1的营收和利润情况",
+      "question_length": 19,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:26:31.734936",
+      "end_time": "2026-06-08T17:28:27.742073",
+      "wall_clock_time": 116.007137,
+      "trajectory_count": 6,
+      "total_rounds": 1,
+      "final_answer": {
+        "answer_outline": [
+          "艾罗能源2026年一季度实现营业收入14.53亿元，同比增长81.97%（约82%），环比增长38%",
+          "实现归母净利润6664.34万元（约0.67亿元），同比增长45.05%",
+          "利润增速低于收入增速主要受汇兑损益等因素影响",
+          "整体业绩在户储需求景气下显著复苏"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_ee9ee930",
+            "document_index": 1,
+            "source_doc_id": "239150574",
+            "source_tool": "news_keyword",
+            "rerank_score": 5.2519683837890625,
+            "content_preview": "艾罗能源4月28日晚间发布2026年一季度报告,公司一季度实现营业收入14.53亿元,同比增长81.97%。归母净利润6664.34万元,同比增长45.05%。",
+            "title": "艾罗能源：一季度营收净利大比例增长",
+            "reason_to_keep": "新闻直接披露2026Q1营收14.53亿元",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_110e1ab1",
+            "document_index": 2,
+            "source_doc_id": "8758846",
+            "source_tool": "report_keyword",
+            "rerank_score": 5.197526931762695,
+            "content_preview": "<em>艾罗</em><em>能源</em>发布2025年年报及2026年一季报，2025年公司实现<em>收入</em>40.82亿元，同比增长33%；归母净利1.21亿元，同比下降41%；其中，2025Q4实现<em>收入</em>10.54亿元，同比增长58%，环比下降14%；归母净利-0.29亿元。<em>2026Q1</em>实现<em>收入</em>14.53亿元，同比增长82%，环比",
+            "title": "艾罗能源（688717）：汇兑影响Q1利润释放，户储景气下期待Q2拐点",
+            "reason_to_keep": "研报提供2026Q1营收14.53亿元及同比环比分析",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_70c33b90",
+            "document_index": 3,
+            "source_doc_id": "8708876",
+            "source_tool": "report_keyword",
+            "rerank_score": 4.65185546875,
+            "content_preview": "事件：1）公司发布25年报：公司25年营收40.8亿元，同比+32.8%，归母净利润1.2亿元，同比-40.6%，扣非净利润0.7亿元，同比-50.7%，毛利率32%，同比-6.2pct，归母净利率3%，同比-3.7pct",
+            "title": "艾罗能源（688717）：澳欧需求带动26Q1收入同比大幅增长，毛利率同环比提升",
+            "reason_to_keep": "研报给出2026Q1营收14.5亿元及同环比增速",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_0a6cb4d0",
+            "document_index": 0,
+            "source_doc_id": "184730_25",
+            "source_tool": "meeting_semantic",
+            "rerank_score": 4.703753471374512,
+            "content_preview": "我们预计公司今年的这个利润的话，是有望做到16到20亿左右这样子的体谅，目前的话也是建议关注然后接下来的话，由我们梁老师来继续给各位领导汇报好的，谢谢朱老师接下来我再汇报一下艾罗能源和鹏辉能源这两家公司首先看爱罗就是众多雇主公司里面相比，我觉得爱罗他今年的这个锐度，这个阿尔法我觉得还是非常强的主要体现在两个方面，一方面就是他自己这个主业互属的这个收入结构里面，欧洲以及澳洲的这个敞口还是非常大的比如",
+            "title": null,
+            "reason_to_keep": "预测公司2026年全年利润16-20亿元，反映盈利预期",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_caf9c4df",
+            "document_index": 1,
+            "source_doc_id": "8758846",
+            "source_tool": "report_keyword",
+            "rerank_score": 4.696183681488037,
+            "content_preview": "<em>艾罗</em><em>能源</em>发布2025年年报及2026年一季报，2025年公司实现收入40.82亿元，同比增长33%；归母净利1.21亿元，同比下降41%；其中，2025Q4实现收入10.54亿元，同比增长58%，环比下降14%；归母净利-0.29亿元。<em>2026Q1</em>实现收入14.53亿元，同比增长82%，环比增长38%；归母净利0.67亿元，同比增长45%，环比",
+            "title": "艾罗能源（688717）：汇兑影响Q1利润释放，户储景气下期待Q2拐点",
+            "reason_to_keep": "直接披露2026Q1归母净利润0.67亿元，同比增长45%",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_8c9779da",
+            "document_index": 2,
+            "source_doc_id": "8473014_15_391.89_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 4.541262626647949,
+            "content_preview": "\n行业.\n推荐个股及其他点评.\n艾罗能源（688717）：2025年业绩快报点评：Q4业绩短期承压，静待26年储能放量拐点.\n投资要点事件：公司发布2025年业绩快报，预计实现营业收入40.8亿元，同比增长32.9%；归母净利润1.16亿元，同比下降43.2%。单Q4来看，公司实现营收10.5亿元，同环比+58.3%/-13.7%；归母净利润-3460万元，同比减少7773万元，环比减少4315万",
+            "title": null,
+            "reason_to_keep": "预计2026Q1总出货达18亿元，侧面反映业务景气度",
+            "source_sub_question_id": "SQ2"
+          }
+        ],
+        "limitations": [],
+        "normalized_question": "艾罗能源2026年第一季度营业收入和利润情况",
+        "question_type": "factual"
+      }
+    },
+    {
+      "sample_id": "143",
+      "question": "艾罗能源的投资风险",
+      "question_length": 9,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:27:47.558471",
+      "end_time": "2026-06-08T17:33:41.947843",
+      "wall_clock_time": 354.389372,
+      "trajectory_count": 11,
+      "total_rounds": 2,
+      "final_answer": {
+        "answer_outline": [
+          "财务表现风险：2025年收入增长但净利润大幅下滑，四季度陷入亏损，汇兑损失加重盈利负担",
+          "行业竞争风险：户储行业竞争加剧，价格战挤压利润空间",
+          "政策与贸易风险：海外市场受贸易关税及补贴政策变化冲击",
+          "经营与事件风险：上市后业绩跳水、高管减持等负面事件冲击信心"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_46372c46",
+            "document_index": 0,
+            "source_doc_id": "8697960",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "2025年除微逆外，绝大部分公司全年收入已实现同比增长，平均增速为12%，增速排在前三的公司分别为<em>艾罗</em><em>能源</em>（33%）、固德威（32%）、科士达（27%）。•1Q26大部分逆变器&储能公司收入保持强劲增长。Q1行业景气度延续，带动逆变器&储能公司收入持续攀升。1Q26大部分公司收入已实现同比增长，平均增速达41%，增速排在前三的公司分别为禾迈股份（194%）、<e",
+            "title": "光储2025&26Q1业绩总结：光伏底部夯实储能高景气延续",
+            "reason_to_keep": "文档0显示艾罗能源2025年收入增速33%，2026Q1收入增速82%，可反映经营波动风险",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_94180c58",
+            "document_index": 2,
+            "source_doc_id": "8749592",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>风险</em>提示：宏观政策超预期紧缩，基建投资低于预期等。公司首次覆盖：<em>艾罗</em><em>能源</em>（688717）《Q1<em>营收</em>规模高速成长，海外市场需求旺盛》2026-05-14投资建议：我们预计公司2026-2028年的归母净利润分别为7.85/10.68/13.71亿元，EPS分别为4.91/6.68/8.57元 根据公司援引伍德麦肯兹预计，到203",
+            "title": "每日报告精选",
+            "reason_to_keep": "文档2直接列出艾罗能源风险提示：政策、竞争加剧、需求下滑等",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_e9017e7d",
+            "document_index": 7,
+            "source_doc_id": "212745647",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "预计到2025年，公司的逆变器产能将扩大至现有产能的四倍，储能电池产能将扩大三倍以上。对于许映童的人事变动，坊间有传闻和“251”事件有关，这起发生在2018年至2019年期间的法律纠纷事件轰动一时，对当事双方都产生了深远的影响。",
+            "title": "思格新能源的这一场狂飙",
+            "reason_to_keep": "文档7报道艾罗能源上市后业绩跳水、净利预减八成、高管减持等负面事件",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_96359cbf",
+            "document_index": 0,
+            "source_doc_id": "8759533_11_415.13_1",
+            "source_tool": "report_semantic",
+            "rerank_score": 0.3938652575016022,
+            "content_preview": "\n监管风险：太阳能需求历来受到政府监管和补贴的支撑。近年来我们看到，中国的政策调整不仅影响定价，还波及项目时间安排和整体规模。该行业还面临来自全球贸易和关税问题的重大阻力。美国对从中国进口的某些光伏电池和组件征收进口关税，降低了SMA的盈利能力。补贴减少、政策支持发生变化，或关税和贸易争端进一步升级，都可能影响公司的收入和整体盈利潜力。管理层依靠临时员工来快速适应短期市场波动，能在几周内以1:2的",
+            "title": null,
+            "reason_to_keep": "文档0系统阐述了行业监管、竞争、贸易政策风险，对回答外部竞争与政策环境具有直接参考价值",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_62c16545",
+            "document_index": 1,
+            "source_doc_id": "6363221_11_366.44_1",
+            "source_tool": "report_semantic",
+            "rerank_score": 0.28172144293785095,
+            "content_preview": "\n价格目标面临的风险.\n战略风险.\n监管风险：太阳能需求历来受到政府法规和补贴的推动。政策的变化，就像我们在2018年年中看到的中国那样，不仅影响了定价，还使一些项目放缓，并影响了总体产量。该行业还受到全球贸易和关税问题带来的重大不利影响。美国对从中国进口的某些光伏电池和组件征收关税，降低了SMA的盈利能力。补贴减少、政策支持变化或关税及贸易争端进一步升级，可能会影响公司的收入和整体盈利潜力。管理",
+            "title": null,
+            "reason_to_keep": "文档1与文档0结构类似，补充了政策变化、关税争端及逆变器竞争格局的具体事实",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_a0ba6884",
+            "document_index": 2,
+            "source_doc_id": "8089217_11_415.13_1",
+            "source_tool": "report_semantic",
+            "rerank_score": 0.05532219260931015,
+            "content_preview": "\n监管风险：太阳能需求历来受到政府法规和补贴的推动。政策的变化，就像我们在2018年年中看到的中国那样，不仅影响了价格，还使一些项目放缓，并影响了总体产量。该行业还受到全球贸易和关税问题带来的重大阻力。美国对从中国进口的某些光伏电池和组件征收关税，降低了SMA的盈利能力。补贴减少、政策支持变化或关税及贸易争端进一步升级，可能会影响公司的收入和整体盈利潜力。管理层依靠临时员工来迅速适应短期市场波动，",
+            "title": null,
+            "reason_to_keep": "文档2再次确认了全球贸易壁垒、补贴退坡及同质化竞争风险，可作为可靠证据支撑",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ3_9c63d43f",
+            "document_index": 0,
+            "source_doc_id": "8745070",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "户储企业<em>2025</em>和2026Q1业绩：营收和盈利整体向好。本报告回顾了德业股份、固德威、锦浪科技、科士达、<em>艾罗</em><em>能源</em>5家企业<em>2025</em>年和2026Q1的业绩情况，上述企业为户储工商储环节在A股上市的主要企业。<em>2025</em>年，5家户储工商储企业营业收入均呈现正增长，4家企业归母净利润呈现正向增长。2026年第一季度，5",
+            "title": "户储主要企业2025年报和26Q1业绩综述：业绩表现亮眼，比较优势各异",
+            "reason_to_keep": "提供行业对比毛利率、净利率及境外业务数据，反映艾罗能源盈利能力与竞争地位",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_c3ce2f6e",
+            "document_index": 1,
+            "source_doc_id": "8697960",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "•分环节看，硅料环节25H2毛利率有所修复，但收储预期变化导致26Q1硅料价格下降，部分企业出货量降至较低水平导致摊销大幅提升；硅片环节25Q3受益硅料涨价盈利改善，25Q4、26Q1盈利下滑至较低水平；26Q1头部电池片企业凭借成本管控、海外渠道等优势，盈利能力逐步修复；26Q1一体化组件受益退税取消拉动海外抢装，盈利有所改善。辅材方面，<em>2025</em>年绝大部分逆变器&储能公司收入实",
+            "title": "光储2025&26Q1业绩总结：光伏底部夯实储能高景气延续",
+            "reason_to_keep": "披露行业财务趋势及艾罗能源2025年收入增速排名，辅助评估经营压力与行业景气度",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ3_f315ac61",
+            "document_index": 3,
+            "source_doc_id": "8758846",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>艾罗</em><em>能源</em>发布<em>2025</em>年年报及2026年一季报，<em>2025</em>年公司实现收入40.82亿元，同比增长33%；归母净利1.21亿元，同比下降41%；其中，2025Q4实现收入10.54亿元，同比增长58%，环比下降14%；归母净利-0.29亿元。2026Q1实现收入14.53亿元，同比增长82%，环比增长38%；归母净利0.67亿元，同",
+            "title": "艾罗能源（688717）：汇兑影响Q1利润释放，户储景气下期待Q2拐点",
+            "reason_to_keep": "直接提供艾罗能源2025年报及2026Q1具体财务数据（营收、净利、毛利率、存货、汇兑损失），揭示核心财务风险",
+            "source_sub_question_id": "SQ3"
+          },
+          {
+            "evidence_id": "E_SQ4_aa08d933",
+            "document_index": 0,
+            "source_doc_id": "6365330_1_533.71_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 4.708230018615723,
+            "content_preview": "\n毛利率及费用率基本稳定，存货增长较快。2Q25公司毛利率为36.5%，同比下降0.4ppt，基本维持稳定；销售/管理/财务/研发费用率分别为15.8%/5.5%/-13.0%/18.6%，分别环比+1.9ppt/-0.5ppt/-2.5ppt/+2.1ppt；费用率整体稳定。2Q25公司净利润率9.5%，同比+1.8ppt。公司目前在手订单较为饱满、下半年需求或逐步增长，公司已做更多存货，1H2",
+            "title": null,
+            "reason_to_keep": "文档0包含公司业务布局和行业竞争加剧风险，可说明竞争地位",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_69c6f72b",
+            "document_index": 1,
+            "source_doc_id": "8466448",
+            "source_tool": "report_keyword",
+            "rerank_score": 4.127446174621582,
+            "content_preview": "受益于澳、乌户储需求爆发，东欧需求旺盛，英国政策推动下需求进一步提升，户储厂商26年出货均有望高增，我们预计26年固德威户储pcs翻倍增长，电池包翻2-3倍增长，德业户储pcs有望同增40%+，电池包翻倍增长，<em>艾罗</em><em>能源</em>我们预计户储增长30%+，整体出货增长80%。此外，工商储及大储行业需求爆发，全球需求有望同增50%+，各家工商储及大储业务受益出货预期高增，成为",
+            "title": "海外户储专题：澳洲欧洲引领新增长，多维布局龙头重拾成长",
+            "reason_to_keep": "文档1明确指出竞争加剧与价格战风险，并给出艾罗出货增长预期",
+            "source_sub_question_id": "SQ4"
+          },
+          {
+            "evidence_id": "E_SQ4_50feb658",
+            "document_index": 2,
+            "source_doc_id": "8578444",
+            "source_tool": "report_keyword",
+            "rerank_score": 3.0415353775024414,
+            "content_preview": "图、国内<em>出口</em>北美洲<em>逆变器</em>总金额图、国内<em>出口</em>欧洲<em>逆变器</em>总金额图、国内<em>出口</em>大洋洲<em>逆变器</em>总金额图、国内<em>出口</em>拉丁美洲<em>逆变器</em>总金额图、国内<em>出口</em>非洲<em>逆变器</em>总金额03欧洲：2024-2025年以来大储占比显著提升近几年欧盟储能装机市",
+            "title": "储能专题研究报告：地缘冲突强化能源自主需求，2026储能各细分赛道景气上行",
+            "reason_to_keep": "文档2风险提示中涉及海外贸易政策变动，可反映贸易壁垒压力",
+            "source_sub_question_id": "SQ4"
+          }
+        ],
+        "limitations": [],
+        "normalized_question": "艾罗能源的投资风险分析",
+        "question_type": "risk_analysis"
+      }
+    },
+    {
+      "sample_id": "144",
+      "question": "诺和诺德礼来 有采购国内这些公司的减肥药原料药吗 翰宇药业 诺泰生物",
+      "question_length": 34,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:28:27.742558",
+      "end_time": "2026-06-08T17:34:26.303396",
+      "wall_clock_time": 358.560838,
+      "trajectory_count": 11,
+      "total_rounds": 2,
+      "final_answer": {
+        "answer_outline": [
+          "诺和诺德和礼来均未采购翰宇药业、诺泰生物的减肥药原料药",
+          "诺和诺德司美格鲁肽原料药均为内部生产，不外包",
+          "礼来主要将多肽原料药外包给药明康德等头部CDMO，未涉及翰宇药业和诺泰生物",
+          "翰宇药业官方表示诺和诺德工厂停工对其无影响，佐证无直接供应关系；其多肽原料药主要供应其他仿制药企业",
+          "诺泰生物在分析师会议中明确说明目前未与诺和诺德或礼来发生合作"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_1c26b9ae",
+            "document_index": 2,
+            "source_doc_id": "8908904",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+            "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+            "reason_to_keep": "文档2明确指出诺和诺德所有原料药均为内部生产，不外包，直接回答采购可能性",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_86376e8f",
+            "document_index": 5,
+            "source_doc_id": "230533239",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "外界推测,翰宇药业的“神秘客户”应当是有过合作基础的诺和诺德公司。翰宇药业还在一直增加原料药产能,部分新建产线已于本月正式投产。翰宇药业借助向“美国客户”销售GLP-1原料药产品的优势,开始在行业里确立供应商的地位。",
+            "title": "中国药企拿下诺和诺德订单？涉1.8亿元GLP-1原料药",
+            "reason_to_keep": "文档5报道翰宇药业可能获得诺和诺德GLP-1原料药订单，直接涉及采购关系推测",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_b1df96d8",
+            "document_index": 9,
+            "source_doc_id": "152153805",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "此事件使得市场担忧诺和诺德工厂或将停工整顿。如果诺和诺德工厂停工或将利好国内 多肽药 物的出口。诺和诺德工厂若停工对公司多肽类 原料药 不会有影响。",
+            "title": "翰宇药业：诺和诺德工厂若停工对公司多肽类原料药不会产生影响",
+            "reason_to_keep": "文档9显示翰宇药业官方否认与诺和诺德合作，提供相反立场的直接证据",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_3dcfa1d3",
+            "document_index": 0,
+            "source_doc_id": "8782444",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "由于口服司美格鲁肽产品对活性API用量较大，且司美格鲁肽为长肽产品，其在<em>原料药</em>合成、长链修饰、纯化放大、口服递送、片剂工艺、质量一致性等方面大规模生产要求均较高：1）有真实的多肽规模化能力；2）有司美/GLP-1相关DMF或国际认证；3）有长链修饰和纯化放大经验；4）有商业化供货或MNC合作基础。细分领域多肽CDMO龙头受益确定性较高包括<em>诺泰生物</em>、<em>翰宇药",
+            "title": "医药行业周报 20260517：口服减重药物进入放量期，供应链应该如何前瞻配置？",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_a995c1ef",
+            "document_index": 1,
+            "source_doc_id": "8910541",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "该领域的领跑者之一华东医药在5月末的股东大会上表示，由于中国国家药监局（NMPA）的相关规定，其司美格鲁肽仿制药要到2027年4月之后才能上市，这也印证了专利期延长的有效性。与此同时，<em>翰宇药业</em>最近也提交了一项生物类似药的上市申请（与科伦博泰合作开发），预计将作为<em>原料药</em>供应商。注：原文中“CSFTA”结合中国医药监管语境，通常指“国家药品监督管理局（NMPA）”相",
+            "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_3086e753",
+            "document_index": 2,
+            "source_doc_id": "8586475",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "从个股来看，海泰信光（75.3%）、津药批准小分子口服GLP-1受体激动剂Orforglipron用药业（38.8%）和双鹭药业（35.9%）涨幅居前，*ST长药（-19.4%）、华兰股份（-15.1%）和科源制药（-13.1%）跌幅居前。2)<em>减肥药</em>步入口服时代。4月1日，<em>礼来</em>宣布FDA正式于成人超重及肥胖症治疗。Orforglipron是目前唯一获批的小分子且",
+            "title": "医药生物行业周报（4月第1周）：减肥药步入口服时代",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ_next1_e1d5ebf7",
+            "document_index": 0,
+            "source_doc_id": "8910541",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "Ozempic（司美格鲁肽）仿制药在加拿大、印度和巴西的问世，为我们了解“糖尿病肥胖症市场”的未来<em>提供</em>了线索，这对原研企业（<em>诺和诺德</em>、<em>礼来</em>及其他品牌公司）、仿制药企业、CDMO（<em>合同</em>研发生产组织）以及API/器械供应商都将产生影响。我们借助摩根士丹利研究的全球布局，获取司美格鲁肽仿制药对各地区市场影响的相关洞察。<em>诺和诺",
+            "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+            "reason_to_keep": "确认翰宇药业为司美格鲁肽API供应商",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_13afdf46",
+            "document_index": 1,
+            "source_doc_id": "8782444",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "口服司美格鲁肽的障碍在于较低的生物利用度，口服司美格鲁肽的生物利用度约0.8%~1.4%，因此口服司美格鲁肽需要更大的司美格鲁肽活性成分摄入量，司美格鲁肽注射版剂量为2.4mg/周，而口服版为25mg/天，因此口服剂型产品的快速商业化放量对司美格鲁肽的<em>原料药</em>稳定<em>供应</em>要求更高。<em>诺和诺德</em>的Capex近年呈现出快速扩张的趋势，公司Capex从2021",
+            "title": "医药行业周报 20260517：口服减重药物进入放量期，供应链应该如何前瞻配置？",
+            "reason_to_keep": "建议关注翰宇药业作为多肽API龙头",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_1c2b301d",
+            "document_index": 2,
+            "source_doc_id": "8908904",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+            "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+            "reason_to_keep": "提供全球多肽API供需背景",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next2_f4e1acc6",
+            "document_index": 0,
+            "source_doc_id": "8910541",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "Ozempic（司美格鲁肽）仿制药在加拿大、印度和巴西的问世，为我们了解“糖尿病肥胖症市场”的未来<em>提供</em>了线索，这对原研企业（<em>诺和诺德</em>、<em>礼来</em>及其他品牌公司）、仿制药企业、CDMO（<em>合同</em>研发生产组织）以及API/器械供应商都将产生影响。我们借助摩根士丹利研究的全球布局，获取司美格鲁肽仿制药对各地区市场影响的相关洞察。<em>诺和诺",
+            "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+            "reason_to_keep": "文档0显示诺泰生物是司美格鲁肽原料药主要出口商，但未提及直接供应诺和诺德或礼来",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_ab0685ae",
+            "document_index": 1,
+            "source_doc_id": "8908904",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+            "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+            "reason_to_keep": "文档1指出诺和诺德原料药自产、礼来主要外包给药明康德等，未提及诺泰生物作为供应商",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_a087b792",
+            "document_index": 3,
+            "source_doc_id": "8747916",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>诺泰生物</em>分析师会议调研日期：2026年05月13日调研行业：医疗服务参与调研的机构：网上投资者等【洞见趋势研判未来】扫码关注公众号，解锁百篇免费报告洞见研报全面覆盖各行各业商业投资领域行业研究报告、行业报告，320万+报告，900万+数据图表，依托海量宏观策略、行业发展规划、上市公司、蓝白皮书等研究报告，致力于为投资者、咨询顾问、商业分析师<em>提供</em>便捷全面，实时及专",
+            "title": "诺泰生物分析师会议",
+            "reason_to_keep": "文档3诺泰生物分析师会议明确回答：目前未与诺和诺德或礼来发生合作",
+            "source_sub_question_id": "SQ_next2"
+          }
+        ],
+        "limitations": [],
+        "normalized_question": "诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药",
+        "question_type": "fact"
+      }
+    },
+    {
+      "sample_id": "145",
+      "question": "汇顶科技2026年营业收入的预测",
+      "question_length": 16,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:29:53.691165",
+      "end_time": "2026-06-08T17:35:00.214044",
+      "wall_clock_time": 306.522879,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "说明未检索到公开的2026年全年营收预测具体数值",
+          "提供2026年第一季度实际营收及同比环比变化",
+          "指出超声波指纹业务短期承压，分析师下调盈利预期",
+          "结合2025年营收增长态势和2026Q1的下滑，推测2026年全年营收可能面临增长压力或小幅下降",
+          "引用公司提质增效行动方案，表明管理层努力稳定经营的意图",
+          "给出结论：在没有明确预测值的情况下，2026年营收预计难以维持2025年的高增长，但具体数值需关注后续定期报告或分析师更新"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_26d0522a",
+            "document_index": 5,
+            "source_doc_id": "242497934",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "汇顶科技公告,公司制定《2026年度“提质增效重回报”行动方案》,聚焦主营业务提升经营质量,持续增强核心竞争力,加快新质生产力发展。通过现金分红、股份回购及增持等措施提升投资者回报,并加强信息披露与投资者沟通。",
+            "title": "汇顶科技：发布2026年度“提质增效重回报”行动方案",
+            "reason_to_keep": "文档5发布2026年度经营行动方案，隐含发展目标",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_533b13c4",
+            "document_index": 7,
+            "source_doc_id": "242087788",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "公司管理层高度重视全体股东的利益和投资回报,持续通过权益分派、股东增持、股份回购等多种措施提振市场信心、回报股东。",
+            "title": "汇顶科技：截至2026年4月底已累计回购约2.21亿元",
+            "reason_to_keep": "文档7提及管理层重视回报及回购措施，反映经营信心",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_b9f23bec",
+            "document_index": 8,
+            "source_doc_id": "241499102",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "汇顶科技近日发布2025年度财务报告,显示公司在研发创新与市场拓展方面取得显著进展。归属于母公司股东的净利润达8.37亿元,同比增幅达38.66%。",
+            "title": "汇顶科技2025年营收净利双增 研发投入微涨但研发人员规模有所缩减",
+            "reason_to_keep": "文档8提供2025年营收数据，可作为2026年预测的参考基准",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_c376f782",
+            "document_index": 2,
+            "source_doc_id": "8729192",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图表23：我们预计蒙太奇公司在2025财年至2028财年期间的营收复合年增长率为35%。蒙太奇-利润表（2024财年至2028财年预估）<em>汇顶科技</em>(<em>603160</em>CH，中性)第四季度25号业绩：盈利稳健，营收疲软<em>汇顶科技</em>近日公布了2025年第四季度及2026年第一季度业绩。2025年第四季度营收达12.2亿元，同比增长5%，但环比下降4%，较美银（",
+            "title": "中国半导体（港股/A股） 2025财年及2026年第一季度业绩综述：人工智能驱动的需求保持强劲",
+            "reason_to_keep": "包含汇顶科技2025Q4营收数据、超声波指纹业务占比及管理层2026指引",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_98ec4a72",
+            "document_index": 4,
+            "source_doc_id": "8558091",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图2：<em>汇顶科技</em>：预测修正2025年第四季度收益回顾估值方法我们将目标价从人民币62元下调至58元：这既反映了我们对盈利预测的下调，也因为我们将估值周期从2025年顺延至2026年。我们的目标价基于残差<em>收入</em>（RI）模型，使用我们的基准情景预测得出 风险回报——深圳<em>汇顶科技</em>股份有限公司（<em>603160</em>.SS）关键收益输入<em>驱动",
+            "title": "汇顶科技（603160）：短期压力仍存；给予减持评级",
+            "reason_to_keep": "直接分析汇顶科技业绩、超声波指纹驱动因素、管理层指引及海外扩张",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_deb53830",
+            "document_index": 6,
+            "source_doc_id": "226041594",
+            "source_tool": "news_keyword",
+            "rerank_score": null,
+            "content_preview": "近期一系列动态显示,AI发展的焦点正转向终端应用。OpenAI宣布与制造业巨头富士康合作,瞄准下一代AI基础设施硬件设计。“杀手级应用”何时到来成为AI端侧行业的普遍追问。",
+            "title": "决战端侧：AI应用加速“硬”着陆",
+            "reason_to_keep": "提及汇顶科技可能接到OpenAI端侧AI订单，为收入增长提供潜在新产品驱动",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ_next1_8fe90a2b",
+            "document_index": 1,
+            "source_doc_id": "8675743",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "有限公司、瑞芯微、兆易创新、紫光国微、北京君正、<em>汇顶科技</em>、卓胜微、圣邦股份、思瑞浦、矽力杰、中颖电子、全志科技、瑞芯微、兆易创新、紫光国微、北京君正、<em>汇顶科技</em>、卓胜微、圣邦股份、思瑞浦、矽力杰、中颖电子、全志科技、瑞芯微、兆易创新、紫光国微、北京君正、<em>汇顶科技</em>、卓胜微、圣邦股份、思瑞浦、矽力杰、中颖电子、全志科技、瑞芯微、兆易创新、紫光国微、北",
+            "title": "兆易创新（603986）：全线具备强劲定价能力",
+            "reason_to_keep": "文档2为花旗对汇顶科技2026Q1业绩点评，包含营收预期比较及盈利下修判断，可间接反映预测方向",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_4ee7ceb7",
+            "document_index": 2,
+            "source_doc_id": "8644444",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>汇顶科技</em>公布的<em>2026</em>年第一季度业绩远低于我们的预期。<em>2026</em>年第一季度<em>营收</em>同比下滑9%、环比下滑20%，至9.69<em>亿元</em>人民币，较花旗预期低26%。我们估算，受终端产品周期影响，其超声波指纹（FP）传感器出货量环比下滑近50%（同比增长25%），从2025年第四季度的近1600万台降至2026年第一季度的80",
+            "title": "汇顶科技（603160）：\\n2026年第一季度业绩不及预期，面临强劲行业逆风",
+            "reason_to_keep": "文档3为美银行业综述，明确提及下调汇顶科技2026-27财年盈利预测",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next1_fb53dff8",
+            "document_index": 3,
+            "source_doc_id": "8729192",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图表21：美国银行美国半导体团队预计，在智能体AI趋势的推动下，<em>2026</em>年英特尔（INTC）和超威半导体（AMD）的服务器CPU出货量将同比增长20%。服务器CPU出货量展望（单位：百万）：英特尔与超威半导体图表23：我们预计蒙太奇公司在2025财年至2028财年期间的营收复合年增长率为35%。蒙太奇-利润表（2024财年至2028财年预估）<em>汇顶科技</em>(<em>6",
+            "title": "中国半导体（港股/A股） 2025财年及2026年第一季度业绩综述：人工智能驱动的需求保持强劲",
+            "reason_to_keep": "文档1虽聚焦兆易创新，但提及汇顶科技在同类公司之列，提供行业背景参考",
+            "source_sub_question_id": "SQ_next1"
+          },
+          {
+            "evidence_id": "E_SQ_next2_77f161f0",
+            "document_index": 2,
+            "source_doc_id": "8729192",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>汇顶科技</em>(<em>603160</em>CH，中性)第四季度25号业绩：盈利稳健，<em>营收</em>疲软<em>汇顶科技</em>近日公布了2025年第四季度及2026年第一季度业绩。2025年第四季度营收达12.2<em>亿元</em>，同比增长5%，但环比下降4%，较美银（BankofAmerica）<em>预期</em>低22%。2025年第四季度净利润同比增长3%，至",
+            "title": "中国半导体（港股/A股） 2025财年及2026年第一季度业绩综述：人工智能驱动的需求保持强劲",
+            "reason_to_keep": "文档2提及调整汇顶科技2026-27财年盈利预期，可能隐含预测值",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_b7b06562",
+            "document_index": 3,
+            "source_doc_id": "8644444",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>汇顶科技</em>公布的2026年第一季度业绩远低于我们的<em>预期</em>。2026年第一季度<em>营收</em>同比下滑9%、环比下滑20%，至9.69<em>亿元</em>人民币，较花旗<em>预期</em>低26%。我们估算，受终端产品周期影响，其超声波指纹（FP）传感器出货量环比下滑近50%（同比增长25%），从2025年第四季度的近1600万台降至2026年第一季度的80",
+            "title": "汇顶科技（603160）：\\n2026年第一季度业绩不及预期，面临强劲行业逆风",
+            "reason_to_keep": "文档3直接分析汇顶科技2026Q1业绩并提及盈利预期下修，与2026年预测高度相关",
+            "source_sub_question_id": "SQ_next2"
+          },
+          {
+            "evidence_id": "E_SQ_next2_877d9556",
+            "document_index": 4,
+            "source_doc_id": "8552137",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "**花旗观点**<em>汇顶科技</em>发布的2025财年第四季度业绩低于市场及我们的<em>预期</em>。第四季度<em>营收</em>同比仅增长5%（环比下滑4%）至12<em>亿元</em>人民币，较彭博<em>一致</em><em>预期</em>及花旗预测分别低22%/21%。尽管我们估算其第四季度超声波指纹传感器出货量从第三季度的1200万件升至近1600万件，但超声波指纹技术也侵蚀",
+            "title": "汇顶科技（603160）：;智能手机市场环境严峻，2025年第四季度业绩不及预期",
+            "reason_to_keep": "文档4为汇顶科技近期业绩点评，含有市场一致预期对比，可能提供预测基准",
+            "source_sub_question_id": "SQ_next2"
+          }
+        ],
+        "limitations": [
+          "2026年全年营业收入的具体分析师一致预期数值（如Wind一致预期）",
+          "公司官方公布的2026年营业收入指引区间",
+          "券商研究报告中的2026年营收预测模型结果"
+        ],
+        "normalized_question": "汇顶科技2026年营业收入预测",
+        "question_type": "prediction"
+      }
+    },
+    {
+      "sample_id": "43",
+      "question": "5月8日到15日国内债券市场回顾\n信用债回顾",
+      "question_length": 22,
+      "success": true,
+      "error": null,
+      "start_time": "2026-06-08T17:33:41.950433",
+      "end_time": "2026-06-08T17:42:13.857837",
+      "wall_clock_time": 511.907404,
+      "trajectory_count": 16,
+      "total_rounds": 3,
+      "final_answer": {
+        "answer_outline": [
+          "一、2025年5月8日至15日国内债券市场整体概况（基于可参考背景）：资金面维持稳定，利率债收益率受经济数据影响出现窄幅波动，市场缺乏明确主线，曲线形态变动有限。",
+          "二、信用债市场部分交易日回顾：5月12日及15日异常成交数据显示，二永债部分个券净价上涨偏离较大，地产债在成交收益率高于4%的券种中排名靠前，信用债估值收益率变动集中在[-5,0)bp区间，非金信用债成交期限以2-3年为主。",
+          "三、需注意：上述信用债回顾仅为单个交易日片段，未能反映全周信用利差与行业全面表现，且利率债部分缺少该区间具体收益率数据与完整复盘，投资者应谨慎对待回顾结论的局限性。"
+        ],
+        "evidence_pool": [
+          {
+            "evidence_id": "E_SQ1_92797eb9",
+            "document_index": 0,
+            "source_doc_id": "6537935_3_43.48_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 5.658589839935303,
+            "content_preview": "\n目录.\n债券市场表现回顾.\n债券市场表现回顾.\n利率债市场本周走势回顾.\n5月经济数据喜忧参半，关税冲击下多项数据放缓，债市主线交易上不明朗，导致利率曲线陡峭化。10/30年期国债活跃券分别下行0.4/1.2个bps，1年期国债收益率下行4.6个bps。\n利率/信用市场本周走势回顾.\n利率债方面，5年及以内收益率普遍下行3-4bp，其中1年国债收益率突破1.40%的阻力线，来到1.36%",
+            "title": null,
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_19adc045",
+            "document_index": 1,
+            "source_doc_id": "6243185_0_0_0",
+            "source_tool": "report_semantic",
+            "rerank_score": 4.524961948394775,
+            "content_preview": "2025-07-20_浙商国际_曹潮_Bond Research_Bond Strategy_中债策略周报_　　中国债券场策略周报- 投资要点 　　中国债券市场表现回顾： 　　曲线略微陡峭化，周内长端利率呈现V型走势。长端方面，10年、30年国债活跃券分别下行0.2、0.3个bps至1.67%、1.88%，1年期国债下行2.8个bps至1.34%。 　　中国债券市场基本面、货币政策与资金面： 　　",
+            "title": null,
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ1_caed9c0c",
+            "document_index": 2,
+            "source_doc_id": "8672020_11_575.01_0",
+            "source_tool": "news_semantic",
+            "rerank_score": 4.034188747406006,
+            "content_preview": "\n16、【债券重大事件】天津海泰控股集团重要子公司海泰发展因信披违法收证监会天津局罚单；中国平煤神马控股集团子公司神马股份因信披违法违规被证监会立案；阳光城集团逾期债务及累计诉讼事项最新进展；成都天府新区投资集团董事长接受纪律审查和监察调查；郑州中瑞实业集团因信息披露违规被河南证监局出具警示函；江苏徐工工程机械租赁取消发行“26徐工租赁MTN006(绿色)”和“26徐工租赁MTN005(绿色)”；",
+            "title": null,
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+            "source_sub_question_id": "SQ1"
+          },
+          {
+            "evidence_id": "E_SQ2_3a4af8b2",
+            "document_index": 0,
+            "source_doc_id": "8751073",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "净价上涨成交二永债中，“25中行永续<em>债</em>01BC”估值价格偏离幅度较大；净价上涨成交商金债中，“25青岛农商三农<em>债</em>”估值价格偏离幅度靠前。成交收益率高于4%的个券中，地产<em>债</em>排名靠前。<em>信用</em><em>债</em>估值收益变动主要分布在[-5,0)区间。非金<em>信用</em><em>债</em>成交期限主要分布在2至3年，其中0.5",
+            "title": "信用债异常成交跟踪：5月15日信用债异常成交跟踪",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_3c81e93f",
+            "document_index": 1,
+            "source_doc_id": "8888058",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "净价上涨成交二永债中，“25湖南银行二级资本<em>债</em>01”估值价格偏离幅度较大；净价上涨成交商金债中，“25光大银行<em>债</em>01”估值价格偏离幅度靠前。成交收益率高于4%的个券中，地产<em>债</em>排名靠前。<em>信用</em><em>债</em>估值收益变动主要分布在[-5,0)区间。非金<em>信用</em><em>债</em>成交期限主要分布在2至3年，其中0",
+            "title": "信用债异常成交跟踪：5月28日信用债异常成交跟踪",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ2_d8e35330",
+            "document_index": 2,
+            "source_doc_id": "8876401",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "净价上涨成交二永债中，“25农行二级资本<em>债</em>03B(BC)”估值价格偏离幅度较大；净价上涨成交商金债中，“25北部湾银行科创债”估值价格偏离幅度靠前。成交收益率高于4%的个券中，地产<em>债</em>排名靠前。<em>信用</em><em>债</em>估值收益变动主要分布在[-5,0)区间。非金<em>信用</em><em>债</em>成交期限主要分布在2至3年，其中0.5年内品",
+            "title": "信用债异常成交跟踪：5月27日信用债异常成交跟踪",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+            "source_sub_question_id": "SQ2"
+          },
+          {
+            "evidence_id": "E_SQ1_v2_714930e0",
+            "document_index": 4,
+            "source_doc_id": "8752487",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "◼弱复苏和<em>资金面</em>收紧担忧，谁占上风？本周（2026.5.11-2026.5.15），10年期国债活跃券260005收益率从<em>5</em><em>月</em>9<em>日</em>的1.758%下行0.5bp至本周五的1.753%。<em>周度</em>复盘：周一（5.11），早盘市场对周末公布的进出口数据进行补充定价，<em>利率</em>出现上行。上午4月物价数据公布，P",
+            "title": "弱复苏和资金面收紧担忧，谁占上风？（2026年第18期）",
+            "reason_to_keep": "文档4提供了2026年5月11-15日的完整周度回顾，直接覆盖资金面、利率债走势及驱动因素",
+            "source_sub_question_id": "SQ1_v2"
+          },
+          {
+            "evidence_id": "E_SQ1_v2_980ce6e8",
+            "document_index": 0,
+            "source_doc_id": "8909888",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "<em>资金面</em>稳定为主。因此，对<em>债市</em>不构成利空，但是会约束<em>利率</em>的下行空间。10Y、30Y收益率在短暂向下突破1.7%、2.2%之后难以维持，下周可能继续获利回吐或窄幅波动。当前市场绝对价值较低，交易多考虑相对价值。下周关注：1）<em>资金面</em>2）<em>5</em><em>月</em>进出口、货币金融数据二、行情<em>回顾</em>与分析2",
+            "title": "国债周报：利率下行空间受约束",
+            "reason_to_keep": "文档0包含资金面稳定约束利率下行空间的分析，可用于参考",
+            "source_sub_question_id": "SQ1_v2"
+          },
+          {
+            "evidence_id": "E_SQ1_v2_fb1f13dd",
+            "document_index": 1,
+            "source_doc_id": "8893178",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "固定收益6<em>月</em><em>债市</em>行情可期，力推超长<em>债</em>——6<em>月</em><em>债市</em>投资策略：交易盘与配置盘共同驱动，<em>5</em><em>月</em><em>债市</em>行情较好。6<em>月</em><em>债市</em>行情仍可期：1）净息差企稳驱动A股银行板块26Q1利息净收入增速回升至7.2%，为近4年最高。2026年银行营",
+            "title": "华源晨会精粹20260531",
+            "reason_to_keep": "文档1回顾了5月债市行情先抑后扬的整体表现，提供背景",
+            "source_sub_question_id": "SQ1_v2"
+          },
+          {
+            "evidence_id": "E_SQ2_v2_b0e164c6",
+            "document_index": 0,
+            "source_doc_id": "8738815",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "净价上涨成交二永债中，“25恒丰银行二级资本<em>债</em>01”估值价格偏离幅度较大；净价上涨成交商金债中，“25光大银行绿债”估值价格偏离幅度靠前。成交收益率高于4%的个券中，地产<em>债</em>排名靠前。<em>信用</em><em>债</em>估值收益变动主要分布在[-5,0)区间。非金<em>信用</em><em>债</em>成交期限主要分布在2至3年，其中0.5年内品种折价成交",
+            "title": "信用债异常成交跟踪：5月12日信用债异常成交跟踪",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+            "source_sub_question_id": "SQ2_v2"
+          },
+          {
+            "evidence_id": "E_SQ2_v2_e9f23c82",
+            "document_index": 1,
+            "source_doc_id": "8909921",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图50：3年期企业债<em>信用</em><em>利差</em>走势（单位：%）表14：本周<em>城</em><em>投债</em><em>信用</em><em>利差</em>全面下行（单位：%，BP）4.6.等级<em>利差</em>图51：3年期<em>城</em><em>投债</em><em>信用</em><em>利差</em>走势（单位：%）表15：本周短融中票等级<em>利差</em>",
+            "title": "展望下半年，“股债双牛”还是“股债跷跷板”？（2026年第21期）",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+            "source_sub_question_id": "SQ2_v2"
+          },
+          {
+            "evidence_id": "E_SQ2_v2_3b2820c0",
+            "document_index": 2,
+            "source_doc_id": "8844600",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图表8：中短票、城投债中债收益率及周环比变化图表9：二永债中债收益率及周环比变化图表10：中短票、城投债中债利差及周环比变化图表11：二永债中债利差及周环比变化图表<em>12</em>：中短期票据收益率多数位于25分位值以下图表13：<em>城</em><em>投债</em>收益率多数位于25分位值以下图表14：中短票<em>利差</em>多数位于25分位值以下图表15：<em>城</em><e",
+            "title": "从年报看房企信用修复进展",
+            "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+            "source_sub_question_id": "SQ2_v2"
+          },
+          {
+            "evidence_id": "E_SQ1_v3_8733fecd",
+            "document_index": 0,
+            "source_doc_id": "8893223",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "今年4、<em>5</em><em>月</em>这轮债券收益率下行亦是如此。在收益率下行之初，推动收益率变化的因素只是<em>资金面</em>这一个；随着收益率的下行，市场中逐渐开始有了“待配置资金多”等逻辑；近一段时间，市场中又弥漫着“信贷需求差”的说法。倘若债券收益率进一步下行，恐怕难免有人会将<em>债券市场</em>与经济基本面联系起来。从历史经验看，DR等资金<em>利率</em>的变化",
+            "title": "2026年5月31日利率债观察：债券市场中的羊群效应",
+            "reason_to_keep": "提供利率债走势及资金面驱动分析，包含收益率下行与羊群效应讨论",
+            "source_sub_question_id": "SQ1_v3"
+          },
+          {
+            "evidence_id": "E_SQ1_v3_dc4eb54d",
+            "document_index": 1,
+            "source_doc_id": "8729515",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "图1：2026年4月DR007下破1.4%图2：2026年4同业存单收益率进一步下探1.3二级市场：曲线平坦化下移4<em>月</em><em>债市</em>收益率整体下行，超长<em>债</em>利差压缩。4月各期限国债收益率悉数下行，一是源于<em>资金面</em>持续宽松；二是受到3月经济数据降温的带动；三是源于对前期通胀预期进一步消化，30Y国债对通胀预期降温的反馈最为明显。此外，4月基金",
+            "title": "利率债5月投资策略展望：资金面是关键变量",
+            "reason_to_keep": "系统梳理利率债策略展望，涉及资金面、收益率变化和曲线形态",
+            "source_sub_question_id": "SQ1_v3"
+          },
+          {
+            "evidence_id": "E_SQ1_v3_9a90266e",
+            "document_index": 2,
+            "source_doc_id": "8748440",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "1、金融数据和<em>资金面</em>的关系今年4月末M2同比增长8.6%，增速较前一月提高了0.1个百分点；社融存量增长7.8%，增速较前一月下降了0.1个百分点。需要注意的是，社融和M2等指标的增长并不是越多便越好，而是做到社会融资规模、货币供应量增长同经济增长和价格总水平预期目标相匹配才是好。今年经济增长的预期目标是4.5%-5%，CPI涨幅的目标是2%左右 部分投资者注意到，今年4<em>",
+            "title": "2026年5月14日利率债观察：金融数据和资金面的关系",
+            "reason_to_keep": "分析金融数据与资金面的关系，包含DR利率和CD利率走势",
+            "source_sub_question_id": "SQ1_v3"
+          },
+          {
+            "evidence_id": "E_SQ2_v3_20bdfb7d",
+            "document_index": 0,
+            "source_doc_id": "8768620",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "——2026年4<em>月</em>非金<em>信用</em><em>债</em>市场回顾与展望核心观点⚫上月<em>信用</em><em>债</em>走势回顾：4月资金面极度宽松，叠加理财资金回流及固收+基金扩容推动非银配置力量增强，<em>信用</em><em>债</em>收益率陡峭化下行，<em>信用</em><em>利差</em>普遍压缩。目前中短久期多数品种<em>信用</em><em>",
+            "title": "2026年4月非金信用债市场回顾与展望：资产荒延续，信用利差保持低位",
+            "reason_to_keep": "2026年信用债市场回顾报告，涵盖信用利差、城投债和产业债分析，可提供利差变化和行业表现参考",
+            "source_sub_question_id": "SQ2_v3"
+          },
+          {
+            "evidence_id": "E_SQ2_v3_73c4fab2",
+            "document_index": 1,
+            "source_doc_id": "8769524",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "Shibor方面，上周3月期和1年期Shibor较前一周均无变动，二者间<em>利差</em>维持在6bp。一级市场上周<em>信用</em><em>债</em>发行继续降温，主要品种<em>信用</em><em>债</em>发行规模为903.39亿元，较前一周减少103.26亿元。分券种来看，上周主要券种发行规模多数减少，其中中期票据发行规模减少幅度较大。分行业来看，基础设施投融资行业日均发行规",
+            "title": "信用利差周报2026年第18期：信用债二级市场量价齐升，央行降准降息或更趋审慎",
+            "reason_to_keep": "2026年第18期信用利差周报，聚焦信用债二级市场量价、利差收窄幅度及城投/产业债发行变化，部分数据可类比参考",
+            "source_sub_question_id": "SQ2_v3"
+          },
+          {
+            "evidence_id": "E_SQ2_v3_a2ef7e0f",
+            "document_index": 2,
+            "source_doc_id": "8887118",
+            "source_tool": "report_keyword",
+            "rerank_score": null,
+            "content_preview": "本期要点市场动态熊猫<em>债</em>市场持续扩容，助力境内<em>信用</em><em>债</em>市场深化开放。2026年以来国内熊猫<em>债</em>市场规模大幅扩容，年内发行规模同比大幅增长，发行主体国别与类型不断丰富，市场逐步发展为全球化融资平台。本轮市场增长，得益于国内金融制度型开放深化、人民币融资成本优势及资本市场配套设施完善。熊猫<em>债</em>扩容补充了境内优质<em>信",
+            "title": "信用利差周报2026年第19期：熊猫债扩容助力深化市场开放，首批蓝色债券信用衍生品落地",
+            "reason_to_keep": "同为中诚信国际信用利差周报，包含信用债收益率下行、利差收窄及一级市场行业发行情况，补充周度跟踪信息",
+            "source_sub_question_id": "SQ2_v3"
+          }
+        ],
+        "limitations": [
+          "2025年5月8日至15日具体的资金利率（如DR007）走势",
+          "该时段内10年期国债收益率的确切数值和变化",
+          "信用利差、城投债和产业债的周度利差变化",
+          "该时段内的信用事件（违约、评级调整、取消发行等）",
+          "整体债券市场的周度完整复盘"
+        ],
+        "normalized_question": "回顾2025年5月8日至5月15日国内债券市场整体及信用债市场表现",
+        "question_type": "review"
+      }
+    }
+  ]
+}

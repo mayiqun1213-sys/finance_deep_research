@@ -1,0 +1,623 @@
+{
+  "question": "今年光伏组件出货量有多少了，预计全年可以达到多少？和去年情况对比，是怎么样的？",
+  "normalized_question": "2025年光伏组件当前出货量、全年预测出货量及与2024年的对比情况",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:51:41.610623",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "2025年光伏组件当前出货量、全年预测出货量及与2024年的对比情况",
+          "question_type": "comparison",
+          "intent": "用户希望了解2025年光伏组件出货量当前数据、全年预测以及与2024年出货量的对比情况",
+          "entities": [
+            {
+              "name": "光伏组件",
+              "type": "industry"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "2025年光伏组件当前累计出货量是多少",
+              "reason": "获取今年迄今出货量数据，作为对比基准",
+              "tool_queries": {
+                "report_keyword": "光伏组件 2025 出货量 累计",
+                "news_keyword": "2025年 光伏组件 出货量 公布",
+                "indicator_keyword": "光伏组件出货量",
+                "report_semantic": [
+                  "2025年光伏组件出货量累计数据"
+                ],
+                "news_semantic": [
+                  "2025年光伏组件出货量最新数据"
+                ],
+                "meeting_semantic": [
+                  "2025年光伏组件出货情况交流"
+                ],
+                "announcement_semantic": [
+                  "2025年光伏组件出货量公告"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "2025年光伏组件全年出货量预测",
+              "reason": "回答用户对全年出货量的预期",
+              "tool_queries": {
+                "report_keyword": "光伏组件 全年出货量 预测 2025",
+                "news_keyword": "2025年 光伏组件 出货量 预测 目标",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "光伏组件全年出货量预测 2025"
+                ],
+                "news_semantic": [
+                  "2025年光伏组件出货量预测值"
+                ],
+                "meeting_semantic": [
+                  "光伏组件全年出货预期 2025年 专家观点"
+                ],
+                "announcement_semantic": [
+                  "光伏组件 业绩指引 2025 出货量"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "2024年全年光伏组件出货量数据",
+              "reason": "提供去年基准用于对比增长",
+              "tool_queries": {
+                "report_keyword": "光伏组件 2024 年出货量 全年",
+                "news_keyword": "2024年 光伏组件 出货量 统计 公布",
+                "indicator_keyword": "光伏组件出货量",
+                "report_semantic": [
+                  "2024年光伏组件全年出货量"
+                ],
+                "news_semantic": [
+                  "2024年光伏组件出货量数据发布"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": [
+                  "2024年光伏组件出货量公告"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"2025年光伏组件当前出货量、全年预测出货量及与2024年的对比情况\",\"question_type\":\"comparison\",\"intent\":\"用户希望了解2025年光伏组件出货量当前数据、全年预测以及与2024年出货量的对比情况\",\"entities\":[{\"name\":\"光伏组件\",\"type\":\"industry\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"2025年光伏组件当前累计出货量是多少\",\"reason\":\"获取今年迄今出货量数据，作为对比基准\",\"tool_queries\":{\"report_keyword\":\"光伏组件 2025 出货量 累计\",\"news_keyword\":\"2025年 光伏组件 出货量 公布\",\"indicator_keyword\":\"光伏组件出货量\",\"report_semantic\":[\"2025年光伏组件出货量累计数据\"],\"news_semantic\":[\"2025年光伏组件出货量最新数据\"],\"meeting_semantic\":[\"2025年光伏组件出货情况交流\"],\"announcement_semantic\":[\"2025年光伏组件出货量公告\"]}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"2025年光伏组件全年出货量预测\",\"reason\":\"回答用户对全年出货量的预期\",\"tool_queries\":{\"report_keyword\":\"光伏组件 全年出货量 预测 2025\",\"news_keyword\":\"2025年 光伏组件 出货量 预测 目标\",\"indicator_keyword\":null,\"report_semantic\":[\"光伏组件全年出货量预测 2025\"],\"news_semantic\":[\"2025年光伏组件出货量预测值\"],\"meeting_semantic\":[\"光伏组件全年出货预期 2025年 专家观点\"],\"announcement_semantic\":[\"光伏组件 业绩指引 2025 出货量\"]}},{\"sub_question_id\":\"SQ3\",\"sub_question\":\"2024年全年光伏组件出货量数据\",\"reason\":\"提供去年基准用于对比增长\",\"tool_queries\":{\"report_keyword\":\"光伏组件 2024 年出货量 全年\",\"news_keyword\":\"2024年 光伏组件 出货量 统计 公布\",\"indicator_keyword\":\"光伏组件出货量\",\"report_semantic\":[\"2024年光伏组件全年出货量\"],\"news_semantic\":[\"2024年光伏组件出货量数据发布\"],\"meeting_semantic\":null,\"announcement_semantic\":[\"2024年光伏组件出货量公告\"]}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:22:53.321293",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "2025年光伏组件当前出货量、全年预测出货量及与2024年的对比情况",
+          "question_type": "comparison",
+          "intent": "用户希望了解2025年光伏组件出货量当前数据、全年预测以及与2024年出货量的对比情况",
+          "entities": [
+            {
+              "name": "光伏组件",
+              "type": "industry"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "2025年光伏组件当前累计出货量是多少",
+              "reason": "获取今年迄今出货量数据，作为对比基准",
+              "tool_queries": {
+                "report_keyword": "光伏组件 2025 出货量 累计",
+                "news_keyword": "2025年 光伏组件 出货量 公布",
+                "indicator_keyword": "光伏组件出货量",
+                "report_semantic": [
+                  "2025年光伏组件出货量累计数据"
+                ],
+                "news_semantic": [
+                  "2025年光伏组件出货量最新数据"
+                ],
+                "meeting_semantic": [
+                  "2025年光伏组件出货情况交流"
+                ],
+                "announcement_semantic": [
+                  "2025年光伏组件出货量公告"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "2025年光伏组件全年出货量预测",
+              "reason": "回答用户对全年出货量的预期",
+              "tool_queries": {
+                "report_keyword": "光伏组件 全年出货量 预测 2025",
+                "news_keyword": "2025年 光伏组件 出货量 预测 目标",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "光伏组件全年出货量预测 2025"
+                ],
+                "news_semantic": [
+                  "2025年光伏组件出货量预测值"
+                ],
+                "meeting_semantic": [
+                  "光伏组件全年出货预期 2025年 专家观点"
+                ],
+                "announcement_semantic": [
+                  "光伏组件 业绩指引 2025 出货量"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "2024年全年光伏组件出货量数据",
+              "reason": "提供去年基准用于对比增长",
+              "tool_queries": {
+                "report_keyword": "光伏组件 2024 年出货量 全年",
+                "news_keyword": "2024年 光伏组件 出货量 统计 公布",
+                "indicator_keyword": "光伏组件出货量",
+                "report_semantic": [
+                  "2024年光伏组件全年出货量"
+                ],
+                "news_semantic": [
+                  "2024年光伏组件出货量数据发布"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": [
+                  "2024年光伏组件出货量公告"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 94
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:22:54.319154",
+      "node_start_timestamp": "2026-06-08T16:22:53.324850",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 30,
+        "node_total_time": 0.9943013191223145,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 34,
+            "api_time": 0.3860483169555664
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 30,
+            "api_time": 0.30773353576660156
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 30,
+            "api_time": 0.30046987533569336
+          }
+        ],
+        "api_total_time": 0.9942517280578613
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:23:25.896325",
+      "node_start_timestamp": "2026-06-08T16:22:54.320683",
+      "action": {
+        "processed_sub_questions": 3,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 9,
+        "node_total_time": 31.575628757476807,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 29.54146671295166
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 31.564024925231934
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "llm_time": 22.932631969451904
+          }
+        ],
+        "llm_total_time": 84.0381236076355,
+        "wall_clock_llm_time": 31.575352430343628
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:24:07.264309",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "证据已覆盖全部三个子问题，提供了2025年1-12月累计出货量、头部企业全年出货量数据，2024年行业总量及对比数据，且证据之间无重大冲突，足以回答用户关于当前出货量、全年结果及同比对比的询问。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_d537408b",
+                "E_SQ1_7f859741",
+                "E_SQ1_77345148"
+              ],
+              "reason": "给出了2025年1-12月行业累计出货量约246.2GW，以及1-11月约233GW和隆基绿能超60GW等数据，可充分回答当前累计出货量。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_c1fcd161",
+                "E_SQ2_d475aa74",
+                "E_SQ2_e4d42476"
+              ],
+              "reason": "提供了晶科能源86.81GW、通威股份43.25GW、晶澳科技69.563GW等企业实际出货量数据，且行业累计数据已隐含全年结果，可回答全年出货情况。"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_2171add0",
+                "E_SQ3_dd580c5a",
+                "E_SQ3_091e093f"
+              ],
+              "reason": "明确给出2024年全年行业出货量约227GW及阿特斯31.1GW等数据，可为对比提供基准。"
+            }
+          ],
+          "covered_aspects": [
+            "2025年光伏组件当前累计出货量",
+            "2025年光伏组件全年出货量（实际数据）",
+            "2024年全年光伏组件出货量",
+            "2025年与2024年出货量对比及增长率"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "2025年中国光伏组件累计出货量约246.2GW",
+            "2024年全年出货量约227GW，同比增长约8.5%",
+            "头部企业2025年出货量：晶科能源86.81GW、晶澳科技69.563GW、通威股份43.25GW等，可辅助说明行业集中度",
+            "对比结论：2025年出货量同比实现中个位数增长，行业头部效应依然明显"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "2025年中国光伏组件累计出货量约246.2GW",
+      "2024年全年出货量约227GW，同比增长约8.5%",
+      "头部企业2025年出货量：晶科能源86.81GW、晶澳科技69.563GW、通威股份43.25GW等，可辅助说明行业集中度",
+      "对比结论：2025年出货量同比实现中个位数增长，行业头部效应依然明显"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_d537408b",
+        "document_index": 0,
+        "source_doc_id": "8359652",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>组件</em>涨价导致下游采购抵触，库存止降转增，海外也进入淡季，需求大幅下滑，企业下调排产计划。出口方面，根据中国海关出口数据显示，<em>2025</em>年12月，中国<em>光伏</em><em>组件</em>出口18.3亿美元，环比11月有所下降。根据<em>光伏</em>情报处测算，<em>2025</em>年12月，中国海关出口<em>组件</em>约19GW，环比11月下降",
+        "title": "氧化铝价格弱势难扭转，沪铝短期震荡蓄势中长期看涨",
+        "reason_to_keep": "文档0直接给出了2025年1-12月光伏组件累计出货量约246.2GW",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_7f859741",
+        "document_index": 1,
+        "source_doc_id": "8299006",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "出口方面，根据数据测算，<em>2025</em>年11月，中国海关出口<em>组件</em>约20GW，环比10月增长约3.7%。<em>2025</em>年1-11月中国<em>光伏</em><em>组件</em><em>累计</em><em>出货量</em>约233GW。海关总署数据显示，<em>2025</em>年11月<em>光伏组件</em>出口额24.12亿美元，同比增长34.08%",
+        "title": "春季躁动行情或提前上演，铝价延续偏强势头",
+        "reason_to_keep": "文档1给出了2025年1-11月累计出货量约233GW，数据可交叉验证",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_77345148",
+        "document_index": 2,
+        "source_doc_id": "8175860",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>出货量</em><em>累计</em>超过60GW，其中TOPCon<em>组件</em>占比70%左右，BC<em>组件</em>占比近25%，随着公司BC产能的持续释放，未来<em>出货量</em>占比将进一步提升。钙钛矿叠层技术作为下一代<em>光伏</em>技术，可通过钙钛矿与晶硅的叠层设计突破理论效率极限。<em>2025</em>年11月10日，隆基绿能公告称，其自主研发的晶硅",
+        "title": "电力设备及新能源行业2026年上半年投资策略：零碳纪元启华章曦源永续万代春",
+        "reason_to_keep": "文档2提供了头部企业隆基绿能前三季度累计出货量超60GW，可作为参照",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_c1fcd161",
+        "document_index": 0,
+        "source_doc_id": "8695921",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "事件：公司发布<em>2025</em>年年报&2026年一季报，<em>2025</em>年实现营业收入654.92亿元，同比-29.18%，实现归母净利润-68.82亿元，同比转亏；2026Q1实现营业收入122.48亿元，同比-11.52%，实现归母净利润-13.5亿元，同环比均减亏。<em>2025</em>年<em>组件</em><em>出货量</em>维持行业第一，2026Q1盈利能力",
+        "title": "晶科能源（688223）：2025年年报&2026年一季报点评：组件出货量稳居行业第一，预计2026年高功率组件出货占比超60%",
+        "reason_to_keep": "晶科能源2025年组件出货86.81GW，含2026年出货目标可作预测参照",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_d475aa74",
+        "document_index": 1,
+        "source_doc_id": "8695919",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "事件：公司发布<em>2025</em>年年报&2026年一季报，<em>2025</em>年实现营业收入841.28亿元，同比-8.55%，实现归母净利润-95.53亿元，同比亏损幅度扩大；2026Q1实现营业收入121.25亿元，同比-23.9%，实现归母净利润-24.44亿元，同环比均减亏。硅料及电池<em>出货量</em>稳居行业第一，2026Q1末货币资金超200亿元。（1）<em>20",
+        "title": "通威股份（600438）：2025年年报&2026年一季报点评：硅料&电池销量稳居行业第一，组件出货量进入全球前五",
+        "reason_to_keep": "通威股份2025年组件销量43.25GW，提供具体数据",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_e4d42476",
+        "document_index": 4,
+        "source_doc_id": "8751074",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "事件评论⚫<em>2025</em>年，晶澳充分发挥自身的全球市场营销服务网络优势和品牌优势，电池组件<em>出货量</em>保持行业前列，公司<em>全年</em>电池组件<em>出货量</em>69.563GW，其中<em>组件</em>海外占比51.29%。盈利层面，受行业影响压力延续，<em>全年</em>毛利率-2.1%。⚫2026Q1，受行业淡季影响，公司电池组件<em>出货量</em",
+        "title": "晶澳科技（002459）：2026Q1毛利率扭亏，创新力度持续加大",
+        "reason_to_keep": "晶澳科技2025年电池组件出货量69.563GW，提供可比数据",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ3_2171add0",
+        "document_index": 0,
+        "source_doc_id": "8359652",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "。根据<em>光伏</em>情报处测算，2025年12月，中国海关出口<em>组件</em>约19GW，环比11月下降约1GW。2025年1-12月，中国<em>光伏</em><em>组件</em>累计<em>出货量</em>约246.2GW，较<em>2024</em><em>年</em><em>全年</em>227GW增长8.5%。考虑到海外市场进入淡季，预计未来<em>光伏</em><em>",
+        "title": "氧化铝价格弱势难扭转，沪铝短期震荡蓄势中长期看涨",
+        "reason_to_keep": "提供2024年全年中国光伏组件累计出货量约227GW的行业总量数据",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_dd580c5a",
+        "document_index": 1,
+        "source_doc_id": "6068377",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "截至<em>2024</em>年底，公司旗下阿特斯储能科技储备潜在储能系统订单约79GWh；包含长期服务合同在内，已签署合同的在手订单金额约32亿美元。<em>组件</em>交付规模保持行业领先，海外产能布局稳步推进。<em>2024</em><em>年</em>公司<em>光伏</em><em>组件</em>产品实现营收314.8亿元，同比-25.6%；毛利率为12.8%，同比-3.0pct。",
+        "title": "阿特斯（688472）：大储打造第二增增长引擎，美国产能稳步推进",
+        "reason_to_keep": "提供阿特斯2024年全年光伏组件出货量31.1GW的公司层面数据",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_091e093f",
+        "document_index": 2,
+        "source_doc_id": "6071137",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "截至<em>2024</em>年底，公司旗下阿特斯储能科技储备潜在储能系统订单约79GWh；包含长期服务合同在内，已签署合同的在手订单金额约32亿美元。<em>组件</em>交付规模保持行业领先，海外产能布局稳步推进。<em>2024</em><em>年</em>公司<em>光伏</em><em>组件</em>产品实现营收314.8亿元，同比-25.6%；毛利率为12.8%，同比-3.0pct。",
+        "title": "山西证券研究早观点",
+        "reason_to_keep": "提供阿特斯2024年全年光伏组件出货量31.1GW的重复数据（与文档1一致），增加证据可靠性",
+        "source_sub_question_id": "SQ3"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "2025年光伏组件当前出货量、全年预测出货量及与2024年的对比情况",
+    "question_type": "comparison"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_d537408b",
+      "document_index": 0,
+      "source_doc_id": "8359652",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>组件</em>涨价导致下游采购抵触，库存止降转增，海外也进入淡季，需求大幅下滑，企业下调排产计划。出口方面，根据中国海关出口数据显示，<em>2025</em>年12月，中国<em>光伏</em><em>组件</em>出口18.3亿美元，环比11月有所下降。根据<em>光伏</em>情报处测算，<em>2025</em>年12月，中国海关出口<em>组件</em>约19GW，环比11月下降",
+      "title": "氧化铝价格弱势难扭转，沪铝短期震荡蓄势中长期看涨",
+      "reason_to_keep": "文档0直接给出了2025年1-12月光伏组件累计出货量约246.2GW",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_7f859741",
+      "document_index": 1,
+      "source_doc_id": "8299006",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "出口方面，根据数据测算，<em>2025</em>年11月，中国海关出口<em>组件</em>约20GW，环比10月增长约3.7%。<em>2025</em>年1-11月中国<em>光伏</em><em>组件</em><em>累计</em><em>出货量</em>约233GW。海关总署数据显示，<em>2025</em>年11月<em>光伏组件</em>出口额24.12亿美元，同比增长34.08%",
+      "title": "春季躁动行情或提前上演，铝价延续偏强势头",
+      "reason_to_keep": "文档1给出了2025年1-11月累计出货量约233GW，数据可交叉验证",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_77345148",
+      "document_index": 2,
+      "source_doc_id": "8175860",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>出货量</em><em>累计</em>超过60GW，其中TOPCon<em>组件</em>占比70%左右，BC<em>组件</em>占比近25%，随着公司BC产能的持续释放，未来<em>出货量</em>占比将进一步提升。钙钛矿叠层技术作为下一代<em>光伏</em>技术，可通过钙钛矿与晶硅的叠层设计突破理论效率极限。<em>2025</em>年11月10日，隆基绿能公告称，其自主研发的晶硅",
+      "title": "电力设备及新能源行业2026年上半年投资策略：零碳纪元启华章曦源永续万代春",
+      "reason_to_keep": "文档2提供了头部企业隆基绿能前三季度累计出货量超60GW，可作为参照",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_c1fcd161",
+      "document_index": 0,
+      "source_doc_id": "8695921",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "事件：公司发布<em>2025</em>年年报&2026年一季报，<em>2025</em>年实现营业收入654.92亿元，同比-29.18%，实现归母净利润-68.82亿元，同比转亏；2026Q1实现营业收入122.48亿元，同比-11.52%，实现归母净利润-13.5亿元，同环比均减亏。<em>2025</em>年<em>组件</em><em>出货量</em>维持行业第一，2026Q1盈利能力",
+      "title": "晶科能源（688223）：2025年年报&2026年一季报点评：组件出货量稳居行业第一，预计2026年高功率组件出货占比超60%",
+      "reason_to_keep": "晶科能源2025年组件出货86.81GW，含2026年出货目标可作预测参照",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_d475aa74",
+      "document_index": 1,
+      "source_doc_id": "8695919",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "事件：公司发布<em>2025</em>年年报&2026年一季报，<em>2025</em>年实现营业收入841.28亿元，同比-8.55%，实现归母净利润-95.53亿元，同比亏损幅度扩大；2026Q1实现营业收入121.25亿元，同比-23.9%，实现归母净利润-24.44亿元，同环比均减亏。硅料及电池<em>出货量</em>稳居行业第一，2026Q1末货币资金超200亿元。（1）<em>20",
+      "title": "通威股份（600438）：2025年年报&2026年一季报点评：硅料&电池销量稳居行业第一，组件出货量进入全球前五",
+      "reason_to_keep": "通威股份2025年组件销量43.25GW，提供具体数据",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_e4d42476",
+      "document_index": 4,
+      "source_doc_id": "8751074",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "事件评论⚫<em>2025</em>年，晶澳充分发挥自身的全球市场营销服务网络优势和品牌优势，电池组件<em>出货量</em>保持行业前列，公司<em>全年</em>电池组件<em>出货量</em>69.563GW，其中<em>组件</em>海外占比51.29%。盈利层面，受行业影响压力延续，<em>全年</em>毛利率-2.1%。⚫2026Q1，受行业淡季影响，公司电池组件<em>出货量</em",
+      "title": "晶澳科技（002459）：2026Q1毛利率扭亏，创新力度持续加大",
+      "reason_to_keep": "晶澳科技2025年电池组件出货量69.563GW，提供可比数据",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ3_2171add0",
+      "document_index": 0,
+      "source_doc_id": "8359652",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "。根据<em>光伏</em>情报处测算，2025年12月，中国海关出口<em>组件</em>约19GW，环比11月下降约1GW。2025年1-12月，中国<em>光伏</em><em>组件</em>累计<em>出货量</em>约246.2GW，较<em>2024</em><em>年</em><em>全年</em>227GW增长8.5%。考虑到海外市场进入淡季，预计未来<em>光伏</em><em>",
+      "title": "氧化铝价格弱势难扭转，沪铝短期震荡蓄势中长期看涨",
+      "reason_to_keep": "提供2024年全年中国光伏组件累计出货量约227GW的行业总量数据",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_dd580c5a",
+      "document_index": 1,
+      "source_doc_id": "6068377",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "截至<em>2024</em>年底，公司旗下阿特斯储能科技储备潜在储能系统订单约79GWh；包含长期服务合同在内，已签署合同的在手订单金额约32亿美元。<em>组件</em>交付规模保持行业领先，海外产能布局稳步推进。<em>2024</em><em>年</em>公司<em>光伏</em><em>组件</em>产品实现营收314.8亿元，同比-25.6%；毛利率为12.8%，同比-3.0pct。",
+      "title": "阿特斯（688472）：大储打造第二增增长引擎，美国产能稳步推进",
+      "reason_to_keep": "提供阿特斯2024年全年光伏组件出货量31.1GW的公司层面数据",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_091e093f",
+      "document_index": 2,
+      "source_doc_id": "6071137",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "截至<em>2024</em>年底，公司旗下阿特斯储能科技储备潜在储能系统订单约79GWh；包含长期服务合同在内，已签署合同的在手订单金额约32亿美元。<em>组件</em>交付规模保持行业领先，海外产能布局稳步推进。<em>2024</em><em>年</em>公司<em>光伏</em><em>组件</em>产品实现营收314.8亿元，同比-25.6%；毛利率为12.8%，同比-3.0pct。",
+      "title": "山西证券研究早观点",
+      "reason_to_keep": "提供阿特斯2024年全年光伏组件出货量31.1GW的重复数据（与文档1一致），增加证据可靠性",
+      "source_sub_question_id": "SQ3"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "2025年光伏组件当前出货量、全年预测出货量及与2024年的对比情况",
+      "question_type": "comparison",
+      "intent": "用户希望了解2025年光伏组件出货量当前数据、全年预测以及与2024年出货量的对比情况",
+      "entities": [
+        {
+          "name": "光伏组件",
+          "type": "industry"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "2025年光伏组件当前累计出货量是多少",
+          "reason": "获取今年迄今出货量数据，作为对比基准",
+          "tool_queries": {
+            "report_keyword": "光伏组件 2025 出货量 累计",
+            "news_keyword": "2025年 光伏组件 出货量 公布",
+            "indicator_keyword": "光伏组件出货量",
+            "report_semantic": [
+              "2025年光伏组件出货量累计数据"
+            ],
+            "news_semantic": [
+              "2025年光伏组件出货量最新数据"
+            ],
+            "meeting_semantic": [
+              "2025年光伏组件出货情况交流"
+            ],
+            "announcement_semantic": [
+              "2025年光伏组件出货量公告"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "2025年光伏组件全年出货量预测",
+          "reason": "回答用户对全年出货量的预期",
+          "tool_queries": {
+            "report_keyword": "光伏组件 全年出货量 预测 2025",
+            "news_keyword": "2025年 光伏组件 出货量 预测 目标",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "光伏组件全年出货量预测 2025"
+            ],
+            "news_semantic": [
+              "2025年光伏组件出货量预测值"
+            ],
+            "meeting_semantic": [
+              "光伏组件全年出货预期 2025年 专家观点"
+            ],
+            "announcement_semantic": [
+              "光伏组件 业绩指引 2025 出货量"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "sub_question": "2024年全年光伏组件出货量数据",
+          "reason": "提供去年基准用于对比增长",
+          "tool_queries": {
+            "report_keyword": "光伏组件 2024 年出货量 全年",
+            "news_keyword": "2024年 光伏组件 出货量 统计 公布",
+            "indicator_keyword": "光伏组件出货量",
+            "report_semantic": [
+              "2024年光伏组件全年出货量"
+            ],
+            "news_semantic": [
+              "2024年光伏组件出货量数据发布"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": [
+              "2024年光伏组件出货量公告"
+            ]
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1024 @@
+{
+  "question": "本部分梳理人工智能产业链各环节具有国资背景的企业。",
+  "normalized_question": "梳理人工智能产业链各环节中具有国资背景的企业",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:42:28.507003",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "梳理人工智能产业链各环节中具有国资背景的企业",
+          "question_type": "classification",
+          "intent": "用户希望梳理人工智能产业链上下游各环节，并找出其中具有国有资本背景的企业",
+          "entities": [],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "人工智能产业链包含哪些主要环节？",
+              "reason": "梳理国资背景企业前，需先明确产业链各环节的划分",
+              "tool_queries": {
+                "report_keyword": "人工智能 产业链 环节 上游 中游 下游",
+                "news_keyword": "人工智能 产业链 划分",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能产业链由哪些环节构成",
+                  "AI产业链上下游划分"
+                ],
+                "news_semantic": [
+                  "人工智能产业链主要环节"
+                ],
+                "meeting_semantic": "人工智能产业链环节 产业划分 专家讨论",
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "人工智能产业链各环节中有哪些企业具有国资背景？",
+              "reason": "在明确环节后，进一步查找各环节中的国资背景企业",
+              "tool_queries": {
+                "report_keyword": "人工智能 国资 国有企业 产业链 布局",
+                "news_keyword": "国资 人工智能 企业 背景 产业链",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能产业链上具有国有资本背景的企业",
+                  "国资在AI各环节的投资布局"
+                ],
+                "news_semantic": [
+                  "国资背景人工智能企业名单",
+                  "国有企业涉足人工智能领域"
+                ],
+                "meeting_semantic": "国资参与人工智能产业链 机构调研 专家观点",
+                "announcement_semantic": "国资控股 投资 人工智能 项目 公告"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\n  \"action\": \"search\",\n  \"normalized_question\": \"梳理人工智能产业链各环节中具有国资背景的企业\",\n  \"question_type\": \"classification\",\n  \"intent\": \"用户希望梳理人工智能产业链上下游各环节，并找出其中具有国有资本背景的企业\",\n  \"entities\": [],\n  \"time_scope\": null,\n  \"decomposition_needed\": true,\n  \"sub_questions\": [\n    {\n      \"sub_question_id\": \"SQ1\",\n      \"sub_question\": \"人工智能产业链包含哪些主要环节？\",\n      \"reason\": \"梳理国资背景企业前，需先明确产业链各环节的划分\",\n      \"tool_queries\": {\n        \"report_keyword\": \"人工智能 产业链 环节 上游 中游 下游\",\n        \"news_keyword\": \"人工智能 产业链 划分\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\n          \"人工智能产业链由哪些环节构成\",\n          \"AI产业链上下游划分\"\n        ],\n        \"news_semantic\": [\n          \"人工智能产业链主要环节\"\n        ],\n        \"meeting_semantic\": \"人工智能产业链环节 产业划分 专家讨论\",\n        \"announcement_semantic\": null\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ2\",\n      \"sub_question\": \"人工智能产业链各环节中有哪些企业具有国资背景？\",\n      \"reason\": \"在明确环节后，进一步查找各环节中的国资背景企业\",\n      \"tool_queries\": {\n        \"report_keyword\": \"人工智能 国资 国有企业 产业链 布局\",\n        \"news_keyword\": \"国资 人工智能 企业 背景 产业链\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\n          \"人工智能产业链上具有国有资本背景的企业\",\n          \"国资在AI各环节的投资布局\"\n        ],\n        \"news_semantic\": [\n          \"国资背景人工智能企业名单\",\n          \"国有企业涉足人工智能领域\"\n        ],\n        \"meeting_semantic\": \"国资参与人工智能产业链 机构调研 专家观点\",\n        \"announcement_semantic\": \"国资控股 投资 人工智能 项目 公告\"\n      }\n    }\n  ],\n  \"global_constraints\": {\n    \"time_scope\": null,\n    \"must_cover\": [],\n    \"avoid\": []\n  }\n}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:42:31.570676",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "梳理人工智能产业链各环节中具有国资背景的企业",
+          "question_type": "classification",
+          "intent": "用户希望梳理人工智能产业链上下游各环节，并找出其中具有国有资本背景的企业",
+          "entities": [],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "人工智能产业链包含哪些主要环节？",
+              "reason": "梳理国资背景企业前，需先明确产业链各环节的划分",
+              "tool_queries": {
+                "report_keyword": "人工智能 产业链 环节 上游 中游 下游",
+                "news_keyword": "人工智能 产业链 划分",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能产业链由哪些环节构成",
+                  "AI产业链上下游划分"
+                ],
+                "news_semantic": [
+                  "人工智能产业链主要环节"
+                ],
+                "meeting_semantic": "人工智能产业链环节 产业划分 专家讨论",
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "人工智能产业链各环节中有哪些企业具有国资背景？",
+              "reason": "在明确环节后，进一步查找各环节中的国资背景企业",
+              "tool_queries": {
+                "report_keyword": "人工智能 国资 国有企业 产业链 布局",
+                "news_keyword": "国资 人工智能 企业 背景 产业链",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能产业链上具有国有资本背景的企业",
+                  "国资在AI各环节的投资布局"
+                ],
+                "news_semantic": [
+                  "国资背景人工智能企业名单",
+                  "国有企业涉足人工智能领域"
+                ],
+                "meeting_semantic": "国资参与人工智能产业链 机构调研 专家观点",
+                "announcement_semantic": "国资控股 投资 人工智能 项目 公告"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 70
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:42:32.410167",
+      "node_start_timestamp": "2026-06-08T15:42:31.572484",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 0.837681770324707,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 30,
+            "api_time": 0.4435544013977051
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 40,
+            "api_time": 0.39409875869750977
+          }
+        ],
+        "api_total_time": 0.8376531600952148
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:43:06.548338",
+      "node_start_timestamp": "2026-06-08T15:42:32.411497",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 34.13684058189392,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 15.776417970657349
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 34.1260712146759
+          }
+        ],
+        "llm_total_time": 49.90248918533325,
+        "wall_clock_llm_time": 34.13672995567322
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:43:41.501147",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据中，产业链环节划分已有几个来源可以综合（如上游算力/电力、中游云计算/系统、下游应用软件/机器人，以及上游半导体芯片、中游AI服务器与智算中心、下游大模型等），但国资背景企业名单严重缺失。证据E_SQ2_9cc825d2的预览内容未显示具体企业名称，无法确认其是否真正包含名单；其他证据仅提及国资聚焦AI领域或改革背景，没有给出任何企业名称。按照标准，如果只能给出泛泛回答，应判断为search。因此需要继续搜索国资背景企业的具体名单。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_ab2b316f",
+                "E_SQ1_b5328f17"
+              ],
+              "reason": "已有多个来源描述了产业链环节划分，但不同来源的划分方式略有差异，可综合使用。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "未找到任何明确列出国资背景企业的证据。E_SQ2_9cc825d2的预览未显示名单，其他证据不提供具体企业。"
+            }
+          ],
+          "covered_aspects": [
+            "人工智能产业链上游、中游、下游的划分"
+          ],
+          "missing_aspects": [
+            "各环节具体的国资背景企业名单"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "直接搜索人工智能产业链各环节的国资背景企业名单，确保每个环节都有具体的企业实例。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ2A",
+                "sub_question": "人工智能产业链上游半导体芯片、算力等环节有哪些国资背景企业？",
+                "reason": "需要获得上游环节的国资企业具体名称",
+                "tool_queries": {
+                  "report_keyword": "国资 背景 半导体 芯片 AI 算力 企业",
+                  "news_keyword": "国资 背景 人工智能 芯片 企业 名单",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "人工智能上游国有控股企业",
+                    "国资背景AI芯片公司"
+                  ],
+                  "news_semantic": [
+                    "国资芯片企业人工智能"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": "国资 投资 半导体 AI 项目"
+                }
+              },
+              {
+                "sub_question_id": "SQ2B",
+                "sub_question": "人工智能产业链中游服务器、智算中心、云计算等环节有哪些国资背景企业？",
+                "reason": "需要获得中游环节的国资企业具体名称",
+                "tool_queries": {
+                  "report_keyword": "国资 背景 服务器 智算中心 云计算 企业",
+                  "news_keyword": "国资 云计算 智算中心 企业 名单",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "人工智能中游国有控股企业",
+                    "国资背景AI服务器公司"
+                  ],
+                  "news_semantic": [
+                    "国资智算中心人工智能企业"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": "国资 建设 智算中心 项目"
+                }
+              },
+              {
+                "sub_question_id": "SQ2C",
+                "sub_question": "人工智能产业链下游大模型、应用软件、机器人等环节有哪些国资背景企业？",
+                "reason": "需要获得下游环节的国资企业具体名称",
+                "tool_queries": {
+                  "report_keyword": "国资 背景 大模型 应用 机器人 企业",
+                  "news_keyword": "国资 大模型 公司 名单",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "人工智能下游国资企业",
+                    "国资背景AI应用公司"
+                  ],
+                  "news_semantic": [
+                    "国资机器人人工智能企业"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": "国资 大模型 投资 项目"
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:43:41.502594",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ2A",
+              "sub_question": "人工智能产业链上游半导体芯片、算力等环节有哪些国资背景企业？",
+              "reason": "需要获得上游环节的国资企业具体名称",
+              "tool_queries": {
+                "report_keyword": "国资 背景 半导体 芯片 AI 算力 企业",
+                "news_keyword": "国资 背景 人工智能 芯片 企业 名单",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能上游国有控股企业",
+                  "国资背景AI芯片公司"
+                ],
+                "news_semantic": [
+                  "国资芯片企业人工智能"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "国资 投资 半导体 AI 项目"
+              }
+            },
+            {
+              "sub_question_id": "SQ2B",
+              "sub_question": "人工智能产业链中游服务器、智算中心、云计算等环节有哪些国资背景企业？",
+              "reason": "需要获得中游环节的国资企业具体名称",
+              "tool_queries": {
+                "report_keyword": "国资 背景 服务器 智算中心 云计算 企业",
+                "news_keyword": "国资 云计算 智算中心 企业 名单",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能中游国有控股企业",
+                  "国资背景AI服务器公司"
+                ],
+                "news_semantic": [
+                  "国资智算中心人工智能企业"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "国资 建设 智算中心 项目"
+              }
+            },
+            {
+              "sub_question_id": "SQ2C",
+              "sub_question": "人工智能产业链下游大模型、应用软件、机器人等环节有哪些国资背景企业？",
+              "reason": "需要获得下游环节的国资企业具体名称",
+              "tool_queries": {
+                "report_keyword": "国资 背景 大模型 应用 机器人 企业",
+                "news_keyword": "国资 大模型 公司 名单",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能下游国资企业",
+                  "国资背景AI应用公司"
+                ],
+                "news_semantic": [
+                  "国资机器人人工智能企业"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "国资 大模型 投资 项目"
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:43:45.260629",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ2A",
+              "sub_question": "人工智能产业链上游半导体芯片、算力等环节有哪些国资背景企业？",
+              "reason": "需要获得上游环节的国资企业具体名称",
+              "tool_queries": {
+                "report_keyword": "国资 背景 半导体 芯片 AI 算力 企业",
+                "news_keyword": "国资 背景 人工智能 芯片 企业 名单",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能上游国有控股企业",
+                  "国资背景AI芯片公司"
+                ],
+                "news_semantic": [
+                  "国资芯片企业人工智能"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "国资 投资 半导体 AI 项目"
+              }
+            },
+            {
+              "sub_question_id": "SQ2B",
+              "sub_question": "人工智能产业链中游服务器、智算中心、云计算等环节有哪些国资背景企业？",
+              "reason": "需要获得中游环节的国资企业具体名称",
+              "tool_queries": {
+                "report_keyword": "国资 背景 服务器 智算中心 云计算 企业",
+                "news_keyword": "国资 云计算 智算中心 企业 名单",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能中游国有控股企业",
+                  "国资背景AI服务器公司"
+                ],
+                "news_semantic": [
+                  "国资智算中心人工智能企业"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "国资 建设 智算中心 项目"
+              }
+            },
+            {
+              "sub_question_id": "SQ2C",
+              "sub_question": "人工智能产业链下游大模型、应用软件、机器人等环节有哪些国资背景企业？",
+              "reason": "需要获得下游环节的国资企业具体名称",
+              "tool_queries": {
+                "report_keyword": "国资 背景 大模型 应用 机器人 企业",
+                "news_keyword": "国资 大模型 公司 名单",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "人工智能下游国资企业",
+                  "国资背景AI应用公司"
+                ],
+                "news_semantic": [
+                  "国资机器人人工智能企业"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "国资 大模型 投资 项目"
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 90
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:43:46.492958",
+      "node_start_timestamp": "2026-06-08T15:43:45.262488",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 30,
+        "node_total_time": 1.2304036617279053,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ2A",
+            "doc_count": 30,
+            "api_time": 0.3480832576751709
+          },
+          {
+            "sub_question_id": "SQ2B",
+            "doc_count": 30,
+            "api_time": 0.3428938388824463
+          },
+          {
+            "sub_question_id": "SQ2C",
+            "doc_count": 30,
+            "api_time": 0.539374828338623
+          }
+        ],
+        "api_total_time": 1.2303519248962402
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:44:28.458708",
+      "node_start_timestamp": "2026-06-08T15:43:46.494317",
+      "action": {
+        "processed_sub_questions": 3,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 9,
+        "node_total_time": 41.96438956260681,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ2A",
+            "doc_count": 10,
+            "llm_time": 23.065900564193726
+          },
+          {
+            "sub_question_id": "SQ2B",
+            "doc_count": 10,
+            "llm_time": 34.10708427429199
+          },
+          {
+            "sub_question_id": "SQ2C",
+            "doc_count": 10,
+            "llm_time": 41.95040035247803
+          }
+        ],
+        "llm_total_time": 99.12338519096375,
+        "wall_clock_llm_time": 41.96418237686157
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:45:02.035049",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "产业链划分已有充分证据支持，上游、中游、下游三个子问题均至少有一条高质量证据提供了具体的国资背景企业名称，证据之间无冲突，信息足以完成梳理，无需进一步搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ2A",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2A_cd9e5b73",
+                "E_SQ2A_55d7a01a",
+                "E_SQ2A_c36d86bb"
+              ],
+              "reason": "多份报告直接列出上游半导体芯片、算力环节的国资背景企业，如中国长城、澜起科技、中芯国际、怡亚通等，信息具体且互为补充。"
+            },
+            {
+              "sub_question_id": "SQ2B",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2B_f6bd3127",
+                "E_SQ2B_1b61e269",
+                "E_SQ2B_bcae8e4b"
+              ],
+              "reason": "报告和新闻明确给出中游服务器、智算中心、云计算环节的国资企业名单，包括中国联通、中国移动、中国长城、长飞光纤等，覆盖充分。"
+            },
+            {
+              "sub_question_id": "SQ2C",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2C_e24cad90",
+                "E_SQ2C_63a113b3",
+                "E_SQ2C_f0d723a1"
+              ],
+              "reason": "证据覆盖下游大模型、应用软件、机器人环节的国资背景企业，如中航电测、苏轴股份、长安汽车、义乌小商品城等，信息明确。"
+            }
+          ],
+          "covered_aspects": [
+            "人工智能产业链上游半导体芯片/算力环节国资企业",
+            "人工智能产业链中游服务器/智算中心/云计算环节国资企业",
+            "人工智能产业链下游大模型/应用/机器人环节国资企业",
+            "产业链环节划分基础信息"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "人工智能产业链一般可划分为上游（半导体芯片、算力）、中游（服务器、智算中心、云计算）、下游（大模型、应用软件、机器人）",
+            "上游国资背景企业举例：中芯国际、澜起科技、中国长城、怡亚通等",
+            "中游国资背景企业举例：中国联通、中国移动、中国电信、龙岗数据公司、长飞光纤等",
+            "下游国资背景企业举例：中航电测、苏轴股份、长安汽车、义乌小商品城等"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "人工智能产业链一般可划分为上游（半导体芯片、算力）、中游（服务器、智算中心、云计算）、下游（大模型、应用软件、机器人）",
+      "上游国资背景企业举例：中芯国际、澜起科技、中国长城、怡亚通等",
+      "中游国资背景企业举例：中国联通、中国移动、中国电信、龙岗数据公司、长飞光纤等",
+      "下游国资背景企业举例：中航电测、苏轴股份、长安汽车、义乌小商品城等"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_11034e80",
+        "document_index": 0,
+        "source_doc_id": "5693946",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "站在当前时间点，基金经理更为关注AI应用的投资机会，具体包括四个方向：一是AI大模型在端侧落地驱动AI硬件时代的开启，可关注电子半导体等；二是AI技术在智能驾驶领域的应用，如汽车智能驾驶<em>产业链</em>等；三是AI人形机器人；四是拥抱AI的软件公司。从中短期看，其更为关注前两个AI应用有望带来的投资机会。（上海证券报）➢华夏基金-李俊（2024-07-16）-谨慎乐观◒基金经理表示，展望今",
+        "title": "基金经理后市观点（20240715-20240718）",
+        "reason_to_keep": "明确指出人工智能产业链分为上游、中游和下游三个环节",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_ab2b316f",
+        "document_index": 1,
+        "source_doc_id": "8906398",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "心结论：①本轮科技行情经历最初的生成式AI题材发酵、到算力主线聚、再沿<em>上游</em><em>产业链</em>扩散。②科技内部关注度相对低的板块有：<em>上游</em>通用算、电力；<em>中游</em>云计算、系统；<em>下游</em>应用软件、机器人。③科技下半场围绕景气方向布局，光通信行情可能会延续，半导体、<em>上游</em>电力或受益景气扩，轮动视角看短期应用或拐头向上。轮科",
+        "title": "策略专题研究：聚光灯之外，哪些科技领域值得重视？",
+        "reason_to_keep": "将产业链分解为上游通用算力/电力、中游云计算/系统、下游应用软件/机器人等细分方向",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_b5328f17",
+        "document_index": 3,
+        "source_doc_id": "8839747",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "——央国企<em>人工智能</em>产业布局专题2026年5月22日，国家发展改革委表示正在谋划出台加快<em>人工智能</em>落地的配套文件，进一步强化关键要素保障，并持续推动央国企开放高价值应用场景。“<em>人工智能</em>+”正由顶层部署进入场景牵引、要素协同和<em>产业链</em>加速落地的新阶段，央国企有望依托技术攻关、基础设施、场景资源和资本平台，在<em>人工智能</em>赋",
+        "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+        "reason_to_keep": "明确划分硬件基础设施环节为上游半导体芯片、中游AI服务器与智算中心、下游大模型，并提及终端与应用环节",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_9cc825d2",
+        "document_index": 0,
+        "source_doc_id": "8839747",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "——央<em>国企</em><em>人工智能</em>产业<em>布局</em>专题2026年5月22日，国家发展改革委表示正在谋划出台加快<em>人工智能</em>落地的配套文件，进一步强化关键要素保障，并持续推动央<em>国企</em>开放高价值应用场景。“<em>人工智能</em>+”正由顶层部署进入场景牵引、要素协同和<em>产业链</em>加速落地的新阶段，央<em>国企</em>有望依",
+        "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+        "reason_to_keep": "直接提供各环节国资背景企业名单，回答子问题",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_bc7aaf72",
+        "document_index": 1,
+        "source_doc_id": "8888220",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "❖<em>国资</em>委立足四大抓手：上周国务院<em>国资</em>委立足人才、绿色、开放、管理四大抓手，推动央企落实国家战略。上海、湖北、贵州三地<em>国资</em>分别围绕科技创新、政绩教育与业务能力开展系列工作。❖央企集团多维发力：央企集团围绕安全生产、绿色转型与数智创新密集部署。航天科工调研六院，强调强军首责与安全生产；中国石油加快构建新型能源体系，推进CCUS全<em>产业链</e",
+        "title": "瞭望国资系列14：84家上市国资实施分红派息",
+        "reason_to_keep": "提及上海国资委聚焦人工智能等前沿领域，提供国资布局背景",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_f15dd7f1",
+        "document_index": 2,
+        "source_doc_id": "8911530",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "本报告导读:台积电预计2026年营收增长超过30%，<em>产业链</em>正向预期支撑半导体洁净室行情。政策优化重点支持提取住房公积金用于首套普通住房和第二套改善型住房消费。投资要点:进一步深化<em>国资</em><em>国企</em>改革方案已下发，公积金政策优化。(1)据证券时报5月31日，《关于进一步深化<em>国资</em><em>国企</em>改革的方案（2026—2029年）》已经",
+        "title": "产业链支撑洁净室景气度，关注公积金政策优化",
+        "reason_to_keep": "提及国资国企改革方案与培育新质生产力，间接支撑国资在科技领域参与",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2A_cd9e5b73",
+        "document_index": 0,
+        "source_doc_id": "8900888",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "公司为国内首家上市的供应链巨头，为快消、IT、通讯、医疗等多领域客户提供物流、仓储、分销、跨境等环节的全链路服务，自2018年深圳<em>国资</em>入主后产业资源持续赋能。近年，公司对供应链业务进行战略聚焦，同时向科技转型，以内生孵化+外部投资为驱动，积极布局存储产业链与<em>AI</em><em>算力</em>。结合公司转型进度，我们预计2026-2028年公司归母净利润分别为1.9/3.",
+        "title": "怡亚通（002183）：公司首次覆盖报告：供应链战略聚焦，科技转型构建增长飞轮",
+        "reason_to_keep": "直接列举了算力芯片和存储芯片领域的国资背景企业名单，如中国长城、澜起科技、中芯国际等，完全命中问题",
+        "source_sub_question_id": "SQ2A"
+      },
+      {
+        "evidence_id": "E_SQ2A_55d7a01a",
+        "document_index": 2,
+        "source_doc_id": "8839747",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "本部分梳理了人工智能产业链各环节具有<em>国资</em><em>背景</em>的代表性<em>企业</em>。1.硬件/基础设施环节（1）上游：<em>半导体</em>国有资本在<em>算力</em><em>芯片</em>和存储<em>芯片</em>的设计、制造和封测环节中均有布局，同时对于存在严重技术封锁的光刻和检测环节也有所涉及，但目前与海外前沿技术仍存在较大差距。具体来看，<em>算力</",
+        "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+        "reason_to_keep": "明确提及怡亚通自2018年深圳国资入主后积极布局存储产业链与AI算力，是上游环节的典型国资背景企业",
+        "source_sub_question_id": "SQ2A"
+      },
+      {
+        "evidence_id": "E_SQ2A_c36d86bb",
+        "document_index": 3,
+        "source_doc_id": "8909601",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "最近一年走势2.5亿元研发投入的战略方向（CPO/<em>算力</em><em>芯片</em>/异质集成）均属<em>半导体</em>测试前沿赛道，与<em>AI</em>/数据中心基础设施高度关联。配套融资实质是为菲莱入主日联后加速技术布局提供资金。4、光<em>芯片</em>测试龙头蓄势待发，卡位<em>AI</em><em>算力</em>时代核心赛道1）产品矩阵覆盖光<em>芯片</em>全",
+        "title": "日联科技（688531）：公司动态研究：拟收购菲莱测试,布局光通信与逻辑芯片测试黄金赛道",
+        "reason_to_keep": "提到张江火炬（上海国资）参与半导体芯片测试企业日联科技的配套融资，涉及AI算力芯片测试赛道",
+        "source_sub_question_id": "SQ2A"
+      },
+      {
+        "evidence_id": "E_SQ2B_f6bd3127",
+        "document_index": 0,
+        "source_doc_id": "8900888",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "（二）中游（集成与平台层）：将上游硬件集成为算力设备，并提供算力调度与服务。包括AI<em>服务器</em>、交换机、数据中心（AIDC/<em>智算</em><em>中心</em>）的集成与建设，以及算力租赁平台、<em>云计算</em>平台。（三）下游（应用与服务层）：算力的最终需求方与应用场景 3）第三方算力<em>中心</em>服务商和专业算力租赁公司，包括IDC服务商、AI算力服务商、产",
+        "title": "怡亚通（002183）：公司首次覆盖报告：供应链战略聚焦，科技转型构建增长飞轮",
+        "reason_to_keep": "文档列出了龙岗数据公司（区属国资平台）及三大运营商等国资背景企业",
+        "source_sub_question_id": "SQ2B"
+      },
+      {
+        "evidence_id": "E_SQ2B_1b61e269",
+        "document_index": 3,
+        "source_doc_id": "8839747",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "表3：半导体相关产业链（2）中游：AI<em>服务器</em>、AIDC及相关产业链在数据参数和AI算力大幅增长的<em>背景</em>下，我国东数西算工程全面启动，旨在构建数据中心、<em>云计算</em>、大数据一体化的新型算力网络体系。其中，AI<em>服务器</em>是一种专门设计用于执行人工智能、机器学习（ML）、深度学习（DL）等计算密集型任务的高性能<em>服务器</em>，与通用<",
+        "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+        "reason_to_keep": "文档明确给出中国长城、中国联通、长飞光纤等中游国企名单",
+        "source_sub_question_id": "SQ2B"
+      },
+      {
+        "evidence_id": "E_SQ2B_bcae8e4b",
+        "document_index": 9,
+        "source_doc_id": "219325648",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "在算网领域,中国移动开创性提出算力网络理念,引领算力网络从概念原型进入产业实践,推动传统的“云计算”向云和AI深度融合的“云智算”升级。",
+        "title": "中国移动交出“十四五”高质量答卷（附图片）",
+        "reason_to_keep": "文档介绍了中国移动的智算中心和云计算布局，属国资背景",
+        "source_sub_question_id": "SQ2B"
+      },
+      {
+        "evidence_id": "E_SQ2C_e24cad90",
+        "document_index": 0,
+        "source_doc_id": "8839747",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "随着<em>大</em><em>模型</em>参数规模提升、端侧智能产品落地和行业<em>应用</em>扩散，算力、存储、光通信、服务器、数据安全、智能终端和电力基础设施等环节均有望持续受益。❑国有资本正通过产业投资、基础设施建设和场景开放深度参与AI产业链布局。在硬件基础设施端，<em>国资</em><em>背景</em><em>企业</em>已覆盖算力芯片、存储芯片、AI服务器、光通信、数据中",
+        "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+        "reason_to_keep": "报告直接列出人形机器人及模型应用环节央国企名单，如中航电测、苏轴股份等",
+        "source_sub_question_id": "SQ2C"
+      },
+      {
+        "evidence_id": "E_SQ2C_63a113b3",
+        "document_index": 2,
+        "source_doc_id": "8909415",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "比亚迪入局人形<em>机器人</em>，车企在具身智能领域的布局加速。根据快科技消息，比亚迪集团执行副总裁李柯在《有请》专访中确认比亚迪正在开发人形<em>机器人</em>，确认比亚迪正全力自研人形<em>机器人</em>，初期将<em>应用</em>于全球4S门店担任导购接待，技术成熟后将在4S店面向消费者开售。除比亚迪外，小鹏、长安、广汽等车企也在加快布局人形<em>机器人</em>领域、试图",
+        "title": "汽车行业周报：车企5月销量快报发布，比亚迪入局人形机器人",
+        "reason_to_keep": "提到长安汽车等国资背景车企布局人形机器人，具体企业可识别",
+        "source_sub_question_id": "SQ2C"
+      },
+      {
+        "evidence_id": "E_SQ2C_f0d723a1",
+        "document_index": 6,
+        "source_doc_id": "242694623",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "如今,支撑起这些分散场景的“世界超市”——义乌小商品城,正试图在资本市场扬起一面更大的帆。小商品城全年营业收入达199.27亿元,归属母公司净利润42.04亿元,经营性现金流净额同比暴增134.43%至105.29亿元。",
+        "title": "7.5万商户撑起“世界超市”！义乌国资小商品城赴港IPO：告别“包租公”，靠数字贸易讲起新故事",
+        "reason_to_keep": "明确提及义乌国资小商品城联合推出AI大模型，属于大模型应用环节国资企业",
+        "source_sub_question_id": "SQ2C"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "梳理人工智能产业链各环节中具有国资背景的企业",
+    "question_type": "classification"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_11034e80",
+      "document_index": 0,
+      "source_doc_id": "5693946",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "站在当前时间点，基金经理更为关注AI应用的投资机会，具体包括四个方向：一是AI大模型在端侧落地驱动AI硬件时代的开启，可关注电子半导体等；二是AI技术在智能驾驶领域的应用，如汽车智能驾驶<em>产业链</em>等；三是AI人形机器人；四是拥抱AI的软件公司。从中短期看，其更为关注前两个AI应用有望带来的投资机会。（上海证券报）➢华夏基金-李俊（2024-07-16）-谨慎乐观◒基金经理表示，展望今",
+      "title": "基金经理后市观点（20240715-20240718）",
+      "reason_to_keep": "明确指出人工智能产业链分为上游、中游和下游三个环节",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_ab2b316f",
+      "document_index": 1,
+      "source_doc_id": "8906398",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "心结论：①本轮科技行情经历最初的生成式AI题材发酵、到算力主线聚、再沿<em>上游</em><em>产业链</em>扩散。②科技内部关注度相对低的板块有：<em>上游</em>通用算、电力；<em>中游</em>云计算、系统；<em>下游</em>应用软件、机器人。③科技下半场围绕景气方向布局，光通信行情可能会延续，半导体、<em>上游</em>电力或受益景气扩，轮动视角看短期应用或拐头向上。轮科",
+      "title": "策略专题研究：聚光灯之外，哪些科技领域值得重视？",
+      "reason_to_keep": "将产业链分解为上游通用算力/电力、中游云计算/系统、下游应用软件/机器人等细分方向",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_b5328f17",
+      "document_index": 3,
+      "source_doc_id": "8839747",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "——央国企<em>人工智能</em>产业布局专题2026年5月22日，国家发展改革委表示正在谋划出台加快<em>人工智能</em>落地的配套文件，进一步强化关键要素保障，并持续推动央国企开放高价值应用场景。“<em>人工智能</em>+”正由顶层部署进入场景牵引、要素协同和<em>产业链</em>加速落地的新阶段，央国企有望依托技术攻关、基础设施、场景资源和资本平台，在<em>人工智能</em>赋",
+      "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+      "reason_to_keep": "明确划分硬件基础设施环节为上游半导体芯片、中游AI服务器与智算中心、下游大模型，并提及终端与应用环节",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_9cc825d2",
+      "document_index": 0,
+      "source_doc_id": "8839747",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "——央<em>国企</em><em>人工智能</em>产业<em>布局</em>专题2026年5月22日，国家发展改革委表示正在谋划出台加快<em>人工智能</em>落地的配套文件，进一步强化关键要素保障，并持续推动央<em>国企</em>开放高价值应用场景。“<em>人工智能</em>+”正由顶层部署进入场景牵引、要素协同和<em>产业链</em>加速落地的新阶段，央<em>国企</em>有望依",
+      "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+      "reason_to_keep": "直接提供各环节国资背景企业名单，回答子问题",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_bc7aaf72",
+      "document_index": 1,
+      "source_doc_id": "8888220",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "❖<em>国资</em>委立足四大抓手：上周国务院<em>国资</em>委立足人才、绿色、开放、管理四大抓手，推动央企落实国家战略。上海、湖北、贵州三地<em>国资</em>分别围绕科技创新、政绩教育与业务能力开展系列工作。❖央企集团多维发力：央企集团围绕安全生产、绿色转型与数智创新密集部署。航天科工调研六院，强调强军首责与安全生产；中国石油加快构建新型能源体系，推进CCUS全<em>产业链</e",
+      "title": "瞭望国资系列14：84家上市国资实施分红派息",
+      "reason_to_keep": "提及上海国资委聚焦人工智能等前沿领域，提供国资布局背景",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_f15dd7f1",
+      "document_index": 2,
+      "source_doc_id": "8911530",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "本报告导读:台积电预计2026年营收增长超过30%，<em>产业链</em>正向预期支撑半导体洁净室行情。政策优化重点支持提取住房公积金用于首套普通住房和第二套改善型住房消费。投资要点:进一步深化<em>国资</em><em>国企</em>改革方案已下发，公积金政策优化。(1)据证券时报5月31日，《关于进一步深化<em>国资</em><em>国企</em>改革的方案（2026—2029年）》已经",
+      "title": "产业链支撑洁净室景气度，关注公积金政策优化",
+      "reason_to_keep": "提及国资国企改革方案与培育新质生产力，间接支撑国资在科技领域参与",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2A_cd9e5b73",
+      "document_index": 0,
+      "source_doc_id": "8900888",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "公司为国内首家上市的供应链巨头，为快消、IT、通讯、医疗等多领域客户提供物流、仓储、分销、跨境等环节的全链路服务，自2018年深圳<em>国资</em>入主后产业资源持续赋能。近年，公司对供应链业务进行战略聚焦，同时向科技转型，以内生孵化+外部投资为驱动，积极布局存储产业链与<em>AI</em><em>算力</em>。结合公司转型进度，我们预计2026-2028年公司归母净利润分别为1.9/3.",
+      "title": "怡亚通（002183）：公司首次覆盖报告：供应链战略聚焦，科技转型构建增长飞轮",
+      "reason_to_keep": "直接列举了算力芯片和存储芯片领域的国资背景企业名单，如中国长城、澜起科技、中芯国际等，完全命中问题",
+      "source_sub_question_id": "SQ2A"
+    },
+    {
+      "evidence_id": "E_SQ2A_55d7a01a",
+      "document_index": 2,
+      "source_doc_id": "8839747",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "本部分梳理了人工智能产业链各环节具有<em>国资</em><em>背景</em>的代表性<em>企业</em>。1.硬件/基础设施环节（1）上游：<em>半导体</em>国有资本在<em>算力</em><em>芯片</em>和存储<em>芯片</em>的设计、制造和封测环节中均有布局，同时对于存在严重技术封锁的光刻和检测环节也有所涉及，但目前与海外前沿技术仍存在较大差距。具体来看，<em>算力</",
+      "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+      "reason_to_keep": "明确提及怡亚通自2018年深圳国资入主后积极布局存储产业链与AI算力，是上游环节的典型国资背景企业",
+      "source_sub_question_id": "SQ2A"
+    },
+    {
+      "evidence_id": "E_SQ2A_c36d86bb",
+      "document_index": 3,
+      "source_doc_id": "8909601",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "最近一年走势2.5亿元研发投入的战略方向（CPO/<em>算力</em><em>芯片</em>/异质集成）均属<em>半导体</em>测试前沿赛道，与<em>AI</em>/数据中心基础设施高度关联。配套融资实质是为菲莱入主日联后加速技术布局提供资金。4、光<em>芯片</em>测试龙头蓄势待发，卡位<em>AI</em><em>算力</em>时代核心赛道1）产品矩阵覆盖光<em>芯片</em>全",
+      "title": "日联科技（688531）：公司动态研究：拟收购菲莱测试,布局光通信与逻辑芯片测试黄金赛道",
+      "reason_to_keep": "提到张江火炬（上海国资）参与半导体芯片测试企业日联科技的配套融资，涉及AI算力芯片测试赛道",
+      "source_sub_question_id": "SQ2A"
+    },
+    {
+      "evidence_id": "E_SQ2B_f6bd3127",
+      "document_index": 0,
+      "source_doc_id": "8900888",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "（二）中游（集成与平台层）：将上游硬件集成为算力设备，并提供算力调度与服务。包括AI<em>服务器</em>、交换机、数据中心（AIDC/<em>智算</em><em>中心</em>）的集成与建设，以及算力租赁平台、<em>云计算</em>平台。（三）下游（应用与服务层）：算力的最终需求方与应用场景 3）第三方算力<em>中心</em>服务商和专业算力租赁公司，包括IDC服务商、AI算力服务商、产",
+      "title": "怡亚通（002183）：公司首次覆盖报告：供应链战略聚焦，科技转型构建增长飞轮",
+      "reason_to_keep": "文档列出了龙岗数据公司（区属国资平台）及三大运营商等国资背景企业",
+      "source_sub_question_id": "SQ2B"
+    },
+    {
+      "evidence_id": "E_SQ2B_1b61e269",
+      "document_index": 3,
+      "source_doc_id": "8839747",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "表3：半导体相关产业链（2）中游：AI<em>服务器</em>、AIDC及相关产业链在数据参数和AI算力大幅增长的<em>背景</em>下，我国东数西算工程全面启动，旨在构建数据中心、<em>云计算</em>、大数据一体化的新型算力网络体系。其中，AI<em>服务器</em>是一种专门设计用于执行人工智能、机器学习（ML）、深度学习（DL）等计算密集型任务的高性能<em>服务器</em>，与通用<",
+      "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+      "reason_to_keep": "文档明确给出中国长城、中国联通、长飞光纤等中游国企名单",
+      "source_sub_question_id": "SQ2B"
+    },
+    {
+      "evidence_id": "E_SQ2B_bcae8e4b",
+      "document_index": 9,
+      "source_doc_id": "219325648",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "在算网领域,中国移动开创性提出算力网络理念,引领算力网络从概念原型进入产业实践,推动传统的“云计算”向云和AI深度融合的“云智算”升级。",
+      "title": "中国移动交出“十四五”高质量答卷（附图片）",
+      "reason_to_keep": "文档介绍了中国移动的智算中心和云计算布局，属国资背景",
+      "source_sub_question_id": "SQ2B"
+    },
+    {
+      "evidence_id": "E_SQ2C_e24cad90",
+      "document_index": 0,
+      "source_doc_id": "8839747",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "随着<em>大</em><em>模型</em>参数规模提升、端侧智能产品落地和行业<em>应用</em>扩散，算力、存储、光通信、服务器、数据安全、智能终端和电力基础设施等环节均有望持续受益。❑国有资本正通过产业投资、基础设施建设和场景开放深度参与AI产业链布局。在硬件基础设施端，<em>国资</em><em>背景</em><em>企业</em>已覆盖算力芯片、存储芯片、AI服务器、光通信、数据中",
+      "title": "央国企人工智能产业布局专题：央国企动态系列报告之64",
+      "reason_to_keep": "报告直接列出人形机器人及模型应用环节央国企名单，如中航电测、苏轴股份等",
+      "source_sub_question_id": "SQ2C"
+    },
+    {
+      "evidence_id": "E_SQ2C_63a113b3",
+      "document_index": 2,
+      "source_doc_id": "8909415",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "比亚迪入局人形<em>机器人</em>，车企在具身智能领域的布局加速。根据快科技消息，比亚迪集团执行副总裁李柯在《有请》专访中确认比亚迪正在开发人形<em>机器人</em>，确认比亚迪正全力自研人形<em>机器人</em>，初期将<em>应用</em>于全球4S门店担任导购接待，技术成熟后将在4S店面向消费者开售。除比亚迪外，小鹏、长安、广汽等车企也在加快布局人形<em>机器人</em>领域、试图",
+      "title": "汽车行业周报：车企5月销量快报发布，比亚迪入局人形机器人",
+      "reason_to_keep": "提到长安汽车等国资背景车企布局人形机器人，具体企业可识别",
+      "source_sub_question_id": "SQ2C"
+    },
+    {
+      "evidence_id": "E_SQ2C_f0d723a1",
+      "document_index": 6,
+      "source_doc_id": "242694623",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "如今,支撑起这些分散场景的“世界超市”——义乌小商品城,正试图在资本市场扬起一面更大的帆。小商品城全年营业收入达199.27亿元,归属母公司净利润42.04亿元,经营性现金流净额同比暴增134.43%至105.29亿元。",
+      "title": "7.5万商户撑起“世界超市”！义乌国资小商品城赴港IPO：告别“包租公”，靠数字贸易讲起新故事",
+      "reason_to_keep": "明确提及义乌国资小商品城联合推出AI大模型，属于大模型应用环节国资企业",
+      "source_sub_question_id": "SQ2C"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "梳理人工智能产业链各环节中具有国资背景的企业",
+      "question_type": "classification",
+      "intent": "用户希望梳理人工智能产业链上下游各环节，并找出其中具有国有资本背景的企业",
+      "entities": [],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "人工智能产业链包含哪些主要环节？",
+          "reason": "梳理国资背景企业前，需先明确产业链各环节的划分",
+          "tool_queries": {
+            "report_keyword": "人工智能 产业链 环节 上游 中游 下游",
+            "news_keyword": "人工智能 产业链 划分",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "人工智能产业链由哪些环节构成",
+              "AI产业链上下游划分"
+            ],
+            "news_semantic": [
+              "人工智能产业链主要环节"
+            ],
+            "meeting_semantic": "人工智能产业链环节 产业划分 专家讨论",
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "人工智能产业链各环节中有哪些企业具有国资背景？",
+          "reason": "在明确环节后，进一步查找各环节中的国资背景企业",
+          "tool_queries": {
+            "report_keyword": "人工智能 国资 国有企业 产业链 布局",
+            "news_keyword": "国资 人工智能 企业 背景 产业链",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "人工智能产业链上具有国有资本背景的企业",
+              "国资在AI各环节的投资布局"
+            ],
+            "news_semantic": [
+              "国资背景人工智能企业名单",
+              "国有企业涉足人工智能领域"
+            ],
+            "meeting_semantic": "国资参与人工智能产业链 机构调研 专家观点",
+            "announcement_semantic": "国资控股 投资 人工智能 项目 公告"
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ2A",
+          "sub_question": "人工智能产业链上游半导体芯片、算力等环节有哪些国资背景企业？",
+          "reason": "需要获得上游环节的国资企业具体名称",
+          "tool_queries": {
+            "report_keyword": "国资 背景 半导体 芯片 AI 算力 企业",
+            "news_keyword": "国资 背景 人工智能 芯片 企业 名单",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "人工智能上游国有控股企业",
+              "国资背景AI芯片公司"
+            ],
+            "news_semantic": [
+              "国资芯片企业人工智能"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": "国资 投资 半导体 AI 项目"
+          }
+        },
+        {
+          "sub_question_id": "SQ2B",
+          "sub_question": "人工智能产业链中游服务器、智算中心、云计算等环节有哪些国资背景企业？",
+          "reason": "需要获得中游环节的国资企业具体名称",
+          "tool_queries": {
+            "report_keyword": "国资 背景 服务器 智算中心 云计算 企业",
+            "news_keyword": "国资 云计算 智算中心 企业 名单",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "人工智能中游国有控股企业",
+              "国资背景AI服务器公司"
+            ],
+            "news_semantic": [
+              "国资智算中心人工智能企业"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": "国资 建设 智算中心 项目"
+          }
+        },
+        {
+          "sub_question_id": "SQ2C",
+          "sub_question": "人工智能产业链下游大模型、应用软件、机器人等环节有哪些国资背景企业？",
+          "reason": "需要获得下游环节的国资企业具体名称",
+          "tool_queries": {
+            "report_keyword": "国资 背景 大模型 应用 机器人 企业",
+            "news_keyword": "国资 大模型 公司 名单",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "人工智能下游国资企业",
+              "国资背景AI应用公司"
+            ],
+            "news_semantic": [
+              "国资机器人人工智能企业"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": "国资 大模型 投资 项目"
+          }
+        }
+      ]
+    }
+  ]
+}

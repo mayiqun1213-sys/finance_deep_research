@@ -1,0 +1,46 @@
+# Fast configuration for quick testing
+# 关键优化点：
+# 1. 减少搜索轮数 (max_search_rounds: 1)
+# 2. 减少子问题数量 (max_sub_questions: 2)
+# 3. 减少检索数量
+# 4. 开启并发搜索
+# 5. 使用更快的模型
+
+agent:
+  max_search_rounds: 1           # 只跑1轮，原来是3
+  max_sub_questions: 2           # 每轮最多2个子问题，原来是5
+  search_top_k_per_tool: 3       # 每个工具只取3条，原来是5
+  rerank_top_k_per_sub_question: 5  # rerank只取5条，原来是10
+  save_trajectory: true
+  trajectory_dir: "outputs/finance_trajectories"
+
+planner:
+  allow_null_tool_query: true
+  generate_global_query: true
+  max_structured_output_retries: 2
+
+selector:
+  min_support_level: 2
+  min_evidence_per_sub_question: 2  # 最少保留2条证据
+  max_evidence_per_sub_question: 3  # 最多保留3条证据
+
+judge:
+  conservative_stop: true
+  force_answer_on_max_round: true
+
+search:
+  concurrent: true               # 开启并发搜索！
+  timeout: 10                    # 减少超时时间
+  fail_fast: false
+
+model:
+  # 使用更快的模型
+  planner_model: "openai:deepseek-v4"      # 比 pro 版本更快
+  planner_model_max_tokens: 2000
+  selector_model: "openai:deepseek-v4"
+  selector_model_max_tokens: 1000
+  judge_model: "openai:deepseek-v4"
+  judge_model_max_tokens: 2000
+  answer_model: "openai:deepseek-v4"
+  answer_model_max_tokens: 1000
+  base_url: "http://llm-gateway.respool2.wmcloud-stg.com/api/v3"

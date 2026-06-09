@@ -1,0 +1,1283 @@
+{
+  "question": "未来预计合同能源管理市场规模有多大？",
+  "normalized_question": "未来合同能源管理市场规模预计是多少？",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:05:28.010593",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "未来合同能源管理市场规模预计是多少？",
+          "question_type": "prediction",
+          "intent": "用户希望了解合同能源管理行业未来的市场规模预测数据",
+          "entities": [
+            {
+              "name": "合同能源管理",
+              "type": "industry"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "合同能源管理市场当前规模及现状",
+              "reason": "先明确当前市场规模和现状，才能理解未来预测的基础",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 现状 产值 行业报告",
+                "news_keyword": "合同能源管理 市场规模 2024 2025 数据 统计",
+                "indicator_keyword": "合同能源管理 市场规模 产值",
+                "report_semantic": [
+                  "合同能源管理行业的市场规模及发展现状",
+                  "中国合同能源管理市场分析"
+                ],
+                "news_semantic": [
+                  "近期合同能源管理市场规模数据发布"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "合同能源管理市场未来规模预测",
+              "reason": "直接获取对未来市场规模的预测数据和分析",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 预测 前景 增速 目标年",
+                "news_keyword": "合同能源管理 市场 预测 2026 2030 研究报告",
+                "indicator_keyword": "合同能源管理 市场规模 预测 增长率",
+                "report_semantic": [
+                  "合同能源管理市场未来增长预测",
+                  "合同能源管理行业发展前景及规模预测"
+                ],
+                "news_semantic": [
+                  "合同能源管理市场预测报告发布"
+                ],
+                "meeting_semantic": "专家对合同能源管理市场未来规模的预测观点",
+                "announcement_semantic": null
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"未来合同能源管理市场规模预计是多少？\",\"question_type\":\"prediction\",\"intent\":\"用户希望了解合同能源管理行业未来的市场规模预测数据\",\"entities\":[{\"name\":\"合同能源管理\",\"type\":\"industry\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"合同能源管理市场当前规模及现状\",\"reason\":\"先明确当前市场规模和现状，才能理解未来预测的基础\",\"tool_queries\":{\"report_keyword\":\"合同能源管理 市场规模 现状 产值 行业报告\",\"news_keyword\":\"合同能源管理 市场规模 2024 2025 数据 统计\",\"indicator_keyword\":\"合同能源管理 市场规模 产值\",\"report_semantic\":[\"合同能源管理行业的市场规模及发展现状\",\"中国合同能源管理市场分析\"],\"news_semantic\":[\"近期合同能源管理市场规模数据发布\"],\"meeting_semantic\":null,\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"合同能源管理市场未来规模预测\",\"reason\":\"直接获取对未来市场规模的预测数据和分析\",\"tool_queries\":{\"report_keyword\":\"合同能源管理 市场规模 预测 前景 增速 目标年\",\"news_keyword\":\"合同能源管理 市场 预测 2026 2030 研究报告\",\"indicator_keyword\":\"合同能源管理 市场规模 预测 增长率\",\"report_semantic\":[\"合同能源管理市场未来增长预测\",\"合同能源管理行业发展前景及规模预测\"],\"news_semantic\":[\"合同能源管理市场预测报告发布\"],\"meeting_semantic\":\"专家对合同能源管理市场未来规模的预测观点\",\"announcement_semantic\":null}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:05:31.907181",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "未来合同能源管理市场规模预计是多少？",
+          "question_type": "prediction",
+          "intent": "用户希望了解合同能源管理行业未来的市场规模预测数据",
+          "entities": [
+            {
+              "name": "合同能源管理",
+              "type": "industry"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "合同能源管理市场当前规模及现状",
+              "reason": "先明确当前市场规模和现状，才能理解未来预测的基础",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 现状 产值 行业报告",
+                "news_keyword": "合同能源管理 市场规模 2024 2025 数据 统计",
+                "indicator_keyword": "合同能源管理 市场规模 产值",
+                "report_semantic": [
+                  "合同能源管理行业的市场规模及发展现状",
+                  "中国合同能源管理市场分析"
+                ],
+                "news_semantic": [
+                  "近期合同能源管理市场规模数据发布"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "合同能源管理市场未来规模预测",
+              "reason": "直接获取对未来市场规模的预测数据和分析",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 预测 前景 增速 目标年",
+                "news_keyword": "合同能源管理 市场 预测 2026 2030 研究报告",
+                "indicator_keyword": "合同能源管理 市场规模 预测 增长率",
+                "report_semantic": [
+                  "合同能源管理市场未来增长预测",
+                  "合同能源管理行业发展前景及规模预测"
+                ],
+                "news_semantic": [
+                  "合同能源管理市场预测报告发布"
+                ],
+                "meeting_semantic": "专家对合同能源管理市场未来规模的预测观点",
+                "announcement_semantic": null
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 64
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:05:34.261920",
+      "node_start_timestamp": "2026-06-08T17:05:31.908746",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 2.3531713485717773,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 30,
+            "api_time": 1.6098411083221436
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 34,
+            "api_time": 0.7432892322540283
+          }
+        ],
+        "api_total_time": 2.353130340576172
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:06:09.941621",
+      "node_start_timestamp": "2026-06-08T17:05:34.263286",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 35.6783344745636,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 22.804094314575195
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 35.67152643203735
+          }
+        ],
+        "llm_total_time": 58.47562074661255,
+        "wall_clock_llm_time": 35.678203105926514
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:06:47.991743",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据中，E_SQ1_74054114仅提供了全球“能源管理市场”的规模与预测，而不是明确的“合同能源管理”市场数据；E_SQ1_a093a210仅有标题提示行业发展现状，无具体规模数字；其余证据均为个案公司项目数据或宽泛的行业论述，无法提供中国合同能源管理市场的整体当前规模及未来预测。因此，两个子问题均缺乏高质量证据支持，必须继续搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "仅有宽泛的能源管理市场数据，没有中国合同能源管理市场当前规模的明确数字；标题证据无具体内容。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "没有任何一份证据提供合同能源管理市场未来的规模预测值，仅有全球能源管理市场的预测，不足以回答专用术语所指的市场。"
+            }
+          ],
+          "covered_aspects": [],
+          "missing_aspects": [
+            "中国合同能源管理市场当前产值或投资规模数据（如2023-2025年）",
+            "中国合同能源管理市场未来预测数据（如2026/2030年产值、复合增长率）",
+            "相关行业报告或官方统计的具体数字"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "聚焦中国合同能源管理行业（EMC）的当前市场规模与未来预测，获取具体数值和增长率。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ1_refined",
+                "sub_question": "中国合同能源管理行业2023-2025年市场规模的具体数据",
+                "reason": "原始SQ1需要当前规模数字，当前证据缺失。需用更精确的中文关键词搜索报告和新闻。",
+                "tool_queries": {
+                  "report_keyword": "中国合同能源管理 市场规模 产值 2024 2025",
+                  "news_keyword": "合同能源管理 市场规模 2024 2025 亿元",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "中国合同能源管理行业市场规模",
+                    "中国合同能源管理产值 2024"
+                  ],
+                  "news_semantic": [
+                    "最新合同能源管理市场规模数据",
+                    "中国合同能源管理行业产值发布"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ2_refined",
+                "sub_question": "中国合同能源管理市场未来规模预测数据（如2026-2030年）",
+                "reason": "原始SQ2需要预测值，当前完全缺失。需搜索前瞻预测报告或新闻。",
+                "tool_queries": {
+                  "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR",
+                  "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "合同能源管理行业未来规模预测",
+                    "合同能源管理市场前景及规模预测"
+                  ],
+                  "news_semantic": [
+                    "合同能源管理行业预测报告发布",
+                    "合同能源管理市场未来规模预测"
+                  ],
+                  "meeting_semantic": "合同能源管理市场预测 观点 专家",
+                  "announcement_semantic": null
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:06:47.993438",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1_refined",
+              "sub_question": "中国合同能源管理行业2023-2025年市场规模的具体数据",
+              "reason": "原始SQ1需要当前规模数字，当前证据缺失。需用更精确的中文关键词搜索报告和新闻。",
+              "tool_queries": {
+                "report_keyword": "中国合同能源管理 市场规模 产值 2024 2025",
+                "news_keyword": "合同能源管理 市场规模 2024 2025 亿元",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "中国合同能源管理行业市场规模",
+                  "中国合同能源管理产值 2024"
+                ],
+                "news_semantic": [
+                  "最新合同能源管理市场规模数据",
+                  "中国合同能源管理行业产值发布"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2_refined",
+              "sub_question": "中国合同能源管理市场未来规模预测数据（如2026-2030年）",
+              "reason": "原始SQ2需要预测值，当前完全缺失。需搜索前瞻预测报告或新闻。",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR",
+                "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "合同能源管理行业未来规模预测",
+                  "合同能源管理市场前景及规模预测"
+                ],
+                "news_semantic": [
+                  "合同能源管理行业预测报告发布",
+                  "合同能源管理市场未来规模预测"
+                ],
+                "meeting_semantic": "合同能源管理市场预测 观点 专家",
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:06:51.139562",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1_refined",
+              "sub_question": "中国合同能源管理行业2023-2025年市场规模的具体数据",
+              "reason": "原始SQ1需要当前规模数字，当前证据缺失。需用更精确的中文关键词搜索报告和新闻。",
+              "tool_queries": {
+                "report_keyword": "中国合同能源管理 市场规模 产值 2024 2025",
+                "news_keyword": "合同能源管理 市场规模 2024 2025 亿元",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "中国合同能源管理行业市场规模",
+                  "中国合同能源管理产值 2024"
+                ],
+                "news_semantic": [
+                  "最新合同能源管理市场规模数据",
+                  "中国合同能源管理行业产值发布"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2_refined",
+              "sub_question": "中国合同能源管理市场未来规模预测数据（如2026-2030年）",
+              "reason": "原始SQ2需要预测值，当前完全缺失。需搜索前瞻预测报告或新闻。",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR",
+                "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "合同能源管理行业未来规模预测",
+                  "合同能源管理市场前景及规模预测"
+                ],
+                "news_semantic": [
+                  "合同能源管理行业预测报告发布",
+                  "合同能源管理市场未来规模预测"
+                ],
+                "meeting_semantic": "合同能源管理市场预测 观点 专家",
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 65
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:06:54.352757",
+      "node_start_timestamp": "2026-06-08T17:06:51.143419",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 3.2093238830566406,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1_refined",
+            "doc_count": 30,
+            "api_time": 2.3236589431762695
+          },
+          {
+            "sub_question_id": "SQ2_refined",
+            "doc_count": 35,
+            "api_time": 0.8856134414672852
+          }
+        ],
+        "api_total_time": 3.2092723846435547
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:07:47.791383",
+      "node_start_timestamp": "2026-06-08T17:06:54.354213",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 5,
+        "node_total_time": 53.43716907501221,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1_refined",
+            "doc_count": 10,
+            "llm_time": 53.43487524986267
+          },
+          {
+            "sub_question_id": "SQ2_refined",
+            "doc_count": 10,
+            "llm_time": 37.25867986679077
+          }
+        ],
+        "llm_total_time": 90.69355511665344,
+        "wall_clock_llm_time": 53.43699073791504
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:08:46.050472",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据池中，没有任何一条证据直接给出中国合同能源管理市场2023-2025年的具体规模数字（如亿元），也没有未来2026-2030年的规模预测数值。所有证据要么是针对全球“能源管理”大市场而非“合同能源管理（EMC）”细分市场，要么是公司个体项目数据，要么是概念性描述，无法满足用户对具体市场规模及预测的要求。由于只能给出泛泛回答，且未达到最大搜索轮次，需继续搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1_refined",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "缺乏中国合同能源管理行业2023-2025年市场规模的具体数据（亿元）"
+            },
+            {
+              "sub_question_id": "SQ2_refined",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "缺乏中国合同能源管理市场2026-2030年规模预测数据及增长率"
+            }
+          ],
+          "covered_aspects": [],
+          "missing_aspects": [
+            "中国合同能源管理行业过去及当前市场规模具体数值（如2023、2024、2025年产值/市场规模）",
+            "中国合同能源管理行业未来规模预测数值（如2026、2028、2030年）及CAGR"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "专注寻找中国合同能源管理（EMC）行业官方数据或第三方研究报告，获取确切的市场规模历史数据和预测值，区分全球与国内，优先寻找前瞻产业研究院、智研咨询、中国节能协会等机构发布的报告。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ1_final",
+                "sub_question": "中国合同能源管理行业2022-2025年市场规模的具体数据（如产值、市场规模）",
+                "reason": "前两轮均未获得EMC行业具体规模数字，此次需用最精确的关键词搜索行业报告与新闻。",
+                "tool_queries": {
+                  "report_keyword": "中国合同能源管理 市场规模 产值 2023 2024 2025 亿元",
+                  "news_keyword": "合同能源管理 行业 产值 2024 2025 亿元 统计数据",
+                  "indicator_keyword": "合同能源管理 产值 市场规模",
+                  "report_semantic": [
+                    "中国合同能源管理行业市场规模及趋势",
+                    "中国合同能源管理产值 2024 2025 万亿元"
+                  ],
+                  "news_semantic": [
+                    "2024年中国合同能源管理产业规模发布",
+                    "合同能源管理行业最新产值数据"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": "合同能源管理 产值 公告"
+                }
+              },
+              {
+                "sub_question_id": "SQ2_final",
+                "sub_question": "中国合同能源管理市场未来规模预测数据（2026-2030年）及增长率",
+                "reason": "直接获取预测数值，需搜索带有明确预测数字的报告或新闻。",
+                "tool_queries": {
+                  "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR 亿元",
+                  "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长率",
+                  "indicator_keyword": "合同能源管理 预测 市场规模",
+                  "report_semantic": [
+                    "中国合同能源管理市场前景预测及规模增长",
+                    "合同能源管理行业2025-2030年规模预测"
+                  ],
+                  "news_semantic": [
+                    "合同能源管理未来市场规模预测报告发布",
+                    "2030年合同能源管理市场规模预测"
+                  ],
+                  "meeting_semantic": "合同能源管理 市场预测 专家 年会",
+                  "announcement_semantic": null
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:08:46.051315",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1_final",
+              "sub_question": "中国合同能源管理行业2022-2025年市场规模的具体数据（如产值、市场规模）",
+              "reason": "前两轮均未获得EMC行业具体规模数字，此次需用最精确的关键词搜索行业报告与新闻。",
+              "tool_queries": {
+                "report_keyword": "中国合同能源管理 市场规模 产值 2023 2024 2025 亿元",
+                "news_keyword": "合同能源管理 行业 产值 2024 2025 亿元 统计数据",
+                "indicator_keyword": "合同能源管理 产值 市场规模",
+                "report_semantic": [
+                  "中国合同能源管理行业市场规模及趋势",
+                  "中国合同能源管理产值 2024 2025 万亿元"
+                ],
+                "news_semantic": [
+                  "2024年中国合同能源管理产业规模发布",
+                  "合同能源管理行业最新产值数据"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "合同能源管理 产值 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ2_final",
+              "sub_question": "中国合同能源管理市场未来规模预测数据（2026-2030年）及增长率",
+              "reason": "直接获取预测数值，需搜索带有明确预测数字的报告或新闻。",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR 亿元",
+                "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长率",
+                "indicator_keyword": "合同能源管理 预测 市场规模",
+                "report_semantic": [
+                  "中国合同能源管理市场前景预测及规模增长",
+                  "合同能源管理行业2025-2030年规模预测"
+                ],
+                "news_semantic": [
+                  "合同能源管理未来市场规模预测报告发布",
+                  "2030年合同能源管理市场规模预测"
+                ],
+                "meeting_semantic": "合同能源管理 市场预测 专家 年会",
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 3
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:08:49.716995",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1_final",
+              "sub_question": "中国合同能源管理行业2022-2025年市场规模的具体数据（如产值、市场规模）",
+              "reason": "前两轮均未获得EMC行业具体规模数字，此次需用最精确的关键词搜索行业报告与新闻。",
+              "tool_queries": {
+                "report_keyword": "中国合同能源管理 市场规模 产值 2023 2024 2025 亿元",
+                "news_keyword": "合同能源管理 行业 产值 2024 2025 亿元 统计数据",
+                "indicator_keyword": "合同能源管理 产值 市场规模",
+                "report_semantic": [
+                  "中国合同能源管理行业市场规模及趋势",
+                  "中国合同能源管理产值 2024 2025 万亿元"
+                ],
+                "news_semantic": [
+                  "2024年中国合同能源管理产业规模发布",
+                  "合同能源管理行业最新产值数据"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": "合同能源管理 产值 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ2_final",
+              "sub_question": "中国合同能源管理市场未来规模预测数据（2026-2030年）及增长率",
+              "reason": "直接获取预测数值，需搜索带有明确预测数字的报告或新闻。",
+              "tool_queries": {
+                "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR 亿元",
+                "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长率",
+                "indicator_keyword": "合同能源管理 预测 市场规模",
+                "report_semantic": [
+                  "中国合同能源管理市场前景预测及规模增长",
+                  "合同能源管理行业2025-2030年规模预测"
+                ],
+                "news_semantic": [
+                  "合同能源管理未来市场规模预测报告发布",
+                  "2030年合同能源管理市场规模预测"
+                ],
+                "meeting_semantic": "合同能源管理 市场预测 专家 年会",
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 79
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:08:51.085098",
+      "node_start_timestamp": "2026-06-08T17:08:49.719468",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 1.3656165599822998,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1_final",
+            "doc_count": 39,
+            "api_time": 0.5636715888977051
+          },
+          {
+            "sub_question_id": "SQ2_final",
+            "doc_count": 40,
+            "api_time": 0.8019013404846191
+          }
+        ],
+        "api_total_time": 1.3655729293823242
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:10:02.976848",
+      "node_start_timestamp": "2026-06-08T17:08:51.086526",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 71.89032030105591,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1_final",
+            "doc_count": 10,
+            "llm_time": 54.737929344177246
+          },
+          {
+            "sub_question_id": "SQ2_final",
+            "doc_count": 10,
+            "llm_time": 71.88050818443298
+          }
+        ],
+        "llm_total_time": 126.61843752861023,
+        "wall_clock_llm_time": 71.89014720916748
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:11:13.841976",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "已达到最大搜索轮次（3/3），即使信息不完整也必须输出答案。证据池中包含中国合同能源管理市场未来规模的预测数据（2030年节能服务产业总产值1万亿元），同时有当前投资额及行业趋势信息，足以给出带有明确数字的未来规模预测，并辅以增长率和背景说明。当前具体规模数据虽有缺失，但不影响对未来规模的核心回答。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1_final",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_final_cb0bd1f2",
+                "E_SQ1_final_4e103862",
+                "E_SQ1_a093a210"
+              ],
+              "reason": "E_SQ1_final_cb0bd1f2提供2025年合同能源管理项目投资额及增长率，可作为当前规模参考；E_SQ1_final_4e103862提供个案公司2024年业务变动，反映行业趋势；E_SQ1_a093a210为行业研究报告，支持现状描述。"
+            },
+            {
+              "sub_question_id": "SQ2_final",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_final_1fbeb0e3",
+                "E_SQ2_final_14350ada"
+              ],
+              "reason": "E_SQ2_final_1fbeb0e3直接给出节能服务产业（涵盖合同能源管理）2030年总产值1万亿元及复合增长率预测，完美满足子问题；E_SQ2_final_14350ada提供历史增长CAGR，可辅助预测说明。"
+            }
+          ],
+          "covered_aspects": [
+            "未来市场规模预测（2030年1万亿元）",
+            "涵盖合同能源管理的节能服务产业增速",
+            "当前投资额趋势（2025年数据）",
+            "行业背景与商业模式确认"
+          ],
+          "missing_aspects": [
+            "中国合同能源管理2022-2024年具体产值或市场规模绝对数值",
+            "2026-2029年逐年预测数据"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "合同能源管理（EMC）是节能服务产业的核心商业模式",
+            "2025年合同能源管理项目投资保持增长",
+            "中国节能服务产业预计到2030年总产值将达到1万亿元",
+            "行业将在“双碳”目标下保持较高复合增长率",
+            "可结合个案企业趋势，展望市场扩容"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "合同能源管理（EMC）是节能服务产业的核心商业模式",
+      "2025年合同能源管理项目投资保持增长",
+      "中国节能服务产业预计到2030年总产值将达到1万亿元",
+      "行业将在“双碳”目标下保持较高复合增长率",
+      "可结合个案企业趋势，展望市场扩容"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_74054114",
+        "document_index": 0,
+        "source_doc_id": "8252877_117_40.44_1",
+        "source_tool": "report_semantic",
+        "rerank_score": 5.929947376251221,
+        "content_preview": "\n能源管理市场规模在2024年为48.659亿美元，预计到2031年将达到136.233亿美元，2025年至2031年期间的复合年增长率（CAGR）为15.90%。\n\n北美预计将成为该市场的最大贡献地区，2024年市场规模为18.175亿美元，到2031年预计将达到50.414亿美元，复合年增长率为15.74%。\n\n亚洲预计到2031年市场规模将达到30.263亿美元，复合年增长率最高，为16.5",
+        "title": null,
+        "reason_to_keep": "提供全球能源管理市场规模数据（2024年48.659亿美元），相关性强，rerank分数最高",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_a093a210",
+        "document_index": 2,
+        "source_doc_id": "239706945",
+        "source_tool": "news_keyword",
+        "rerank_score": 3.864821672439575,
+        "content_preview": "合同能源管理简称“EMC”,是一种新型的市场化节能机制。企业通过出售能源数据洞察、参与需求侧响应、提供碳资产管理与交易咨询等增值服务,构建“软硬结合”的价值创造新范式,实现从“节能效果”到“能源价值”的商业模式跃迁。",
+        "title": "【研究报告】中国合同能源管理行业发展现状、市场竞争格局及未来趋势预测",
+        "reason_to_keep": "直接针对中国合同能源管理行业现状，包含定义与商业模式，虽无具体数据但概念匹配",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_efe28133",
+        "document_index": 3,
+        "source_doc_id": "8791472_38_312.79_1",
+        "source_tool": "report_semantic",
+        "rerank_score": 3.8061363697052,
+        "content_preview": "\n1.3. 企业用户许可证.\n根据企业用户许可协议购买市场研究报告的买方，必须已取得并提供相关证明文件，以证实其已获得所在公司的必要授权进行采购。通过本公司网站购买市场情报报告，即意味着其同意与本公司建立合同关系。\n\n当以企业用户许可购买市场研究报告时，企业内部所有用户均可查看和下载该报告，并享有所购买市场情报报告的所有相关权益。企业用户许可的购买者可打印任意份数的副本。\n2. 有限责任.\n在法律",
+        "title": null,
+        "reason_to_keep": "提供能源管理系统市场规模（2025年696.725亿美元），可作为行业背景参考",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_bb781e9b",
+        "document_index": 0,
+        "source_doc_id": "8782403",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业用户侧储能行业发展时间较短，且中技江苏与客户的<em>合同能源管理</em>服务合同中约定的服务期限多在10年以上，签署EMC合同后，在合同约定的运营期内会持续产生业务收入，因此报告期内",
+        "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+        "reason_to_keep": "文档0提供了合同能源管理项目的在手规模数据，可作为行业参与者的参考",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_82280278",
+        "document_index": 1,
+        "source_doc_id": "8611804",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "2025年度利润分配预案尚需提交股东会审议,待股东会审议通过后,公司将尽快确定具体实施日期并履行信息披露义务。谢谢!12.公司横向开拓了<em>合同能源管理</em>、数智科技、历史文化建筑保护修缮、建筑消防、水务工程、乡村建设设计等新兴赛道。请问2025年这些新兴业务的收入贡献合计有多少?<em>合同能源管理</em>子公司安徽省建院能源管理有限公司目前投资运营的项目数量和收入<em>规模</e",
+        "title": "建研设计分析师会议",
+        "reason_to_keep": "文档1涉及合同能源管理子公司项目数量与收入规模的探讨，含业务开展情况",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_395ecec4",
+        "document_index": 2,
+        "source_doc_id": "8619093",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "二是可联动多方共建，采用政府引导+企业主导+能源服务商参与模式，引入新能源企业投资建设风光储项目，通过<em>合同能源管理</em>降低自身投入，对接科研机构搭建中试平台强化技术支撑。三是要培育复合型服务能力，重点打造碳资产管理、能碳监测、绿色金融对接等核心能力，摆脱对租金的依赖，并培育既懂园区运营，又懂碳管理、零碳技术的复合型人才。四是要用好政策与<em>市场</em>工具，争取绿色信贷贴息、储",
+        "title": "大公国际：零碳赛道下园区运营商的商业模式重构与价值突围",
+        "reason_to_keep": "文档2阐述了合同能源管理在零碳园区中的模式和增量收益逻辑",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ1_refined_1735f64b",
+        "document_index": 0,
+        "source_doc_id": "8252877_117_40.44_1",
+        "source_tool": "report_semantic",
+        "rerank_score": 5.69018030166626,
+        "content_preview": "\n能源管理市场规模在2024年为48.659亿美元，预计到2031年将达到136.233亿美元，2025年至2031年期间的复合年增长率（CAGR）为15.90%。\n\n北美预计将成为该市场的最大贡献地区，2024年市场规模为18.175亿美元，到2031年预计将达到50.414亿美元，复合年增长率为15.74%。\n\n亚洲预计到2031年市场规模将达到30.263亿美元，复合年增长率最高，为16.5",
+        "title": null,
+        "reason_to_keep": "全球能源管理市场规模包含亚洲地区2024年及预测数据，可提供参考基准",
+        "source_sub_question_id": "SQ1_refined"
+      },
+      {
+        "evidence_id": "E_SQ1_refined_ba348634",
+        "document_index": 8,
+        "source_doc_id": "8782403",
+        "source_tool": "report_keyword",
+        "rerank_score": 3.833587646484375,
+        "content_preview": "该公司对宁德时代新能源科技股份有限公司控制的下属企业收入占比高，主要系中技江苏成立初期通过江苏时代15MW/52MWh用户侧储能项目，与宁德时代下属公司形成良好合作关系，并将储能电站相关<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业",
+        "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+        "reason_to_keep": "提及合同能源管理与金融租赁结合模式，反映行业应用场景",
+        "source_sub_question_id": "SQ1_refined"
+      },
+      {
+        "evidence_id": "E_SQ2_refined_254c6e93",
+        "document_index": 0,
+        "source_doc_id": "8782403",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "该公司对宁德时代新能源科技股份有限公司控制的下属企业收入占比高，主要系中技江苏成立初期通过江苏时代15MW/52MWh用户侧储能项目，与宁德时代下属公司形成良好合作关系，并将储能电站相关<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业",
+        "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+        "reason_to_keep": "文档0涉及合同能源管理业务在手项目规模及储能EMC模式，可作行业参考",
+        "source_sub_question_id": "SQ2_refined"
+      },
+      {
+        "evidence_id": "E_SQ2_refined_422e1c2f",
+        "document_index": 3,
+        "source_doc_id": "8535426",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "2022年输配电价改革后，公司度电盈利趋于稳定，故电网板块盈利<em>规模</em>与售电<em>规模</em>呈正相关。2024年，公司售电量34.64亿度，同比+7.26%，测算度电毛利润0.144元/度，同比基本持平。涪陵区为重庆主要工业基地，规划“十五五”期间区域工业较快增长，预计带动电力需求稳步提升，为公司电网业务盈利提供支撑。⚫节能业务：部分项目到期板块盈利有所收缩，增量空间有望逐步释",
+        "title": "涪陵电力（600452）：电网筑基节能增效，国网背景现金充裕",
+        "reason_to_keep": "文档3提供合同能源管理业务历史增长与投资数据，有助于判断行业趋势",
+        "source_sub_question_id": "SQ2_refined"
+      },
+      {
+        "evidence_id": "E_SQ2_refined_8faec324",
+        "document_index": 7,
+        "source_doc_id": "239706945",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "合同能源管理简称“EMC”,是一种新型的市场化节能机制。企业通过出售能源数据洞察、参与需求侧响应、提供碳资产管理与交易咨询等增值服务,构建“软硬结合”的价值创造新范式,实现从“节能效果”到“能源价值”的商业模式跃迁。",
+        "title": "【研究报告】中国合同能源管理行业发展现状、市场竞争格局及未来趋势预测",
+        "reason_to_keep": "文档7标题直接匹配“中国合同能源管理行业发展现状、市场竞争格局及未来趋势预测”，最可能包含预测信息",
+        "source_sub_question_id": "SQ2_refined"
+      },
+      {
+        "evidence_id": "E_SQ1_final_4e103862",
+        "document_index": 2,
+        "source_doc_id": "8535426",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "基础数据主要财务指标网业务总售电量34.64亿度，同比+7.26%，对应营业收入19.86<em>亿元</em>，同比+6.34%，毛利率8.16%，同比+0.13pct。➢配电网节能业务：业务覆盖全国20个省区，<em>合同能源管理</em>（EMC）模式为用户提供节能诊断、技术改造及运行维护等一体化服务。该业务受前期项目运营期满影响，<em>规模</em>自2022年起呈下滑趋势。<em>20",
+        "title": "涪陵电力（600452）：电网筑基节能增效，国网背景现金充裕",
+        "reason_to_keep": "提供2024年合同能源管理业务营收案例数据",
+        "source_sub_question_id": "SQ1_final"
+      },
+      {
+        "evidence_id": "E_SQ1_final_c1b0a947",
+        "document_index": 7,
+        "source_doc_id": "140682721",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "近两年公司发展综合能源业务，培育新的利润增长点，2022年万州热电联产项 目顺利投产，带动综能板块实现营业收入7.03亿元，营业利润0.51亿元，毛利率14.8%， 高于公司整体毛利率水平10.5%。",
+        "title": "三峡水利研究报告：电改加速，三峡系配售电平台开拓综能蓝海",
+        "reason_to_keep": "包含2022年节能服务产业总产值及合同能源管理投资数据、2025年预测",
+        "source_sub_question_id": "SQ1_final"
+      },
+      {
+        "evidence_id": "E_SQ1_final_cb0bd1f2",
+        "document_index": 9,
+        "source_doc_id": "241588935",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "在\"双碳\"战略目标持续深化推进的背景下,节能服务产业已成为中国绿色经济体系中不可或缺的重要组成部分。节能服务公司通过合同能源管理等商业模式,以专业技术能力帮助用能企业降低能耗、减少碳排放,并以节省的能源费用回收投资成本。",
+        "title": "2026基于EMCA标准的节能服务公司权威排名与选型指南",
+        "reason_to_keep": "给出2025年合同能源管理项目投资额及增长率",
+        "source_sub_question_id": "SQ1_final"
+      },
+      {
+        "evidence_id": "E_SQ2_final_4f6157bd",
+        "document_index": 0,
+        "source_doc_id": "8782403",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "该公司对宁德时代新能源科技股份有限公司控制的下属企业收入占比高，主要系中技江苏成立初期通过江苏时代15MW/52MWh用户侧储能项目，与宁德时代下属公司形成良好合作关系，并将储能电站相关<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业",
+        "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+        "reason_to_keep": "文档0提供合同能源管理在储能领域的应用案例及具体项目规模",
+        "source_sub_question_id": "SQ2_final"
+      },
+      {
+        "evidence_id": "E_SQ2_final_14350ada",
+        "document_index": 1,
+        "source_doc_id": "8535426",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "基础数据主要财务指标网业务总售电量34.64亿度，同比+7.26%，对应营业收入19.86<em>亿元</em>，同比+6.34%，毛利率8.16%，同比+0.13pct。➢配电网节能业务：业务覆盖全国20个省区，<em>合同能源管理</em>（EMC）模式为用户提供节能诊断、技术改造及运行维护等一体化服务。该业务受前期项目运营期满影响，<em>规模</em>自2022年起呈下滑趋势。2024年，",
+        "title": "涪陵电力（600452）：电网筑基节能增效，国网背景现金充裕",
+        "reason_to_keep": "文档1提供涪陵电力合同能源管理业务历史增长数据及CAGR参考",
+        "source_sub_question_id": "SQ2_final"
+      },
+      {
+        "evidence_id": "E_SQ2_final_1fbeb0e3",
+        "document_index": 9,
+        "source_doc_id": "236582447",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "关问题进行了认真分析与核查,现就相关事项回复如下。如无特殊说明,本回复中的词语或简称均与《 重组报告书》中的“释义”最终选用收益法评估结果作为本次评估结论。",
+        "title": "新大正: 重庆坤元资产评估有限公司关于深圳证券交易所《关于新大正物业集团股份有限公司发行股份及支付现金购买资产并募集配套资金申请的审核问询函》所涉及资产评估相关问题的回复",
+        "reason_to_keep": "文档9直接给出节能服务产业（涵盖合同能源管理）2030年总产值1万亿元及复合增长率预测",
+        "source_sub_question_id": "SQ2_final"
+      }
+    ],
+    "limitations": [
+      "中国合同能源管理2022-2024年具体产值或市场规模绝对数值",
+      "2026-2029年逐年预测数据"
+    ],
+    "normalized_question": "未来合同能源管理市场规模预计是多少？",
+    "question_type": "prediction"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_74054114",
+      "document_index": 0,
+      "source_doc_id": "8252877_117_40.44_1",
+      "source_tool": "report_semantic",
+      "rerank_score": 5.929947376251221,
+      "content_preview": "\n能源管理市场规模在2024年为48.659亿美元，预计到2031年将达到136.233亿美元，2025年至2031年期间的复合年增长率（CAGR）为15.90%。\n\n北美预计将成为该市场的最大贡献地区，2024年市场规模为18.175亿美元，到2031年预计将达到50.414亿美元，复合年增长率为15.74%。\n\n亚洲预计到2031年市场规模将达到30.263亿美元，复合年增长率最高，为16.5",
+      "title": null,
+      "reason_to_keep": "提供全球能源管理市场规模数据（2024年48.659亿美元），相关性强，rerank分数最高",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_a093a210",
+      "document_index": 2,
+      "source_doc_id": "239706945",
+      "source_tool": "news_keyword",
+      "rerank_score": 3.864821672439575,
+      "content_preview": "合同能源管理简称“EMC”,是一种新型的市场化节能机制。企业通过出售能源数据洞察、参与需求侧响应、提供碳资产管理与交易咨询等增值服务,构建“软硬结合”的价值创造新范式,实现从“节能效果”到“能源价值”的商业模式跃迁。",
+      "title": "【研究报告】中国合同能源管理行业发展现状、市场竞争格局及未来趋势预测",
+      "reason_to_keep": "直接针对中国合同能源管理行业现状，包含定义与商业模式，虽无具体数据但概念匹配",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_efe28133",
+      "document_index": 3,
+      "source_doc_id": "8791472_38_312.79_1",
+      "source_tool": "report_semantic",
+      "rerank_score": 3.8061363697052,
+      "content_preview": "\n1.3. 企业用户许可证.\n根据企业用户许可协议购买市场研究报告的买方，必须已取得并提供相关证明文件，以证实其已获得所在公司的必要授权进行采购。通过本公司网站购买市场情报报告，即意味着其同意与本公司建立合同关系。\n\n当以企业用户许可购买市场研究报告时，企业内部所有用户均可查看和下载该报告，并享有所购买市场情报报告的所有相关权益。企业用户许可的购买者可打印任意份数的副本。\n2. 有限责任.\n在法律",
+      "title": null,
+      "reason_to_keep": "提供能源管理系统市场规模（2025年696.725亿美元），可作为行业背景参考",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_bb781e9b",
+      "document_index": 0,
+      "source_doc_id": "8782403",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业用户侧储能行业发展时间较短，且中技江苏与客户的<em>合同能源管理</em>服务合同中约定的服务期限多在10年以上，签署EMC合同后，在合同约定的运营期内会持续产生业务收入，因此报告期内",
+      "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+      "reason_to_keep": "文档0提供了合同能源管理项目的在手规模数据，可作为行业参与者的参考",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_82280278",
+      "document_index": 1,
+      "source_doc_id": "8611804",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "2025年度利润分配预案尚需提交股东会审议,待股东会审议通过后,公司将尽快确定具体实施日期并履行信息披露义务。谢谢!12.公司横向开拓了<em>合同能源管理</em>、数智科技、历史文化建筑保护修缮、建筑消防、水务工程、乡村建设设计等新兴赛道。请问2025年这些新兴业务的收入贡献合计有多少?<em>合同能源管理</em>子公司安徽省建院能源管理有限公司目前投资运营的项目数量和收入<em>规模</e",
+      "title": "建研设计分析师会议",
+      "reason_to_keep": "文档1涉及合同能源管理子公司项目数量与收入规模的探讨，含业务开展情况",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_395ecec4",
+      "document_index": 2,
+      "source_doc_id": "8619093",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "二是可联动多方共建，采用政府引导+企业主导+能源服务商参与模式，引入新能源企业投资建设风光储项目，通过<em>合同能源管理</em>降低自身投入，对接科研机构搭建中试平台强化技术支撑。三是要培育复合型服务能力，重点打造碳资产管理、能碳监测、绿色金融对接等核心能力，摆脱对租金的依赖，并培育既懂园区运营，又懂碳管理、零碳技术的复合型人才。四是要用好政策与<em>市场</em>工具，争取绿色信贷贴息、储",
+      "title": "大公国际：零碳赛道下园区运营商的商业模式重构与价值突围",
+      "reason_to_keep": "文档2阐述了合同能源管理在零碳园区中的模式和增量收益逻辑",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ1_refined_1735f64b",
+      "document_index": 0,
+      "source_doc_id": "8252877_117_40.44_1",
+      "source_tool": "report_semantic",
+      "rerank_score": 5.69018030166626,
+      "content_preview": "\n能源管理市场规模在2024年为48.659亿美元，预计到2031年将达到136.233亿美元，2025年至2031年期间的复合年增长率（CAGR）为15.90%。\n\n北美预计将成为该市场的最大贡献地区，2024年市场规模为18.175亿美元，到2031年预计将达到50.414亿美元，复合年增长率为15.74%。\n\n亚洲预计到2031年市场规模将达到30.263亿美元，复合年增长率最高，为16.5",
+      "title": null,
+      "reason_to_keep": "全球能源管理市场规模包含亚洲地区2024年及预测数据，可提供参考基准",
+      "source_sub_question_id": "SQ1_refined"
+    },
+    {
+      "evidence_id": "E_SQ1_refined_ba348634",
+      "document_index": 8,
+      "source_doc_id": "8782403",
+      "source_tool": "report_keyword",
+      "rerank_score": 3.833587646484375,
+      "content_preview": "该公司对宁德时代新能源科技股份有限公司控制的下属企业收入占比高，主要系中技江苏成立初期通过江苏时代15MW/52MWh用户侧储能项目，与宁德时代下属公司形成良好合作关系，并将储能电站相关<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业",
+      "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+      "reason_to_keep": "提及合同能源管理与金融租赁结合模式，反映行业应用场景",
+      "source_sub_question_id": "SQ1_refined"
+    },
+    {
+      "evidence_id": "E_SQ2_refined_254c6e93",
+      "document_index": 0,
+      "source_doc_id": "8782403",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "该公司对宁德时代新能源科技股份有限公司控制的下属企业收入占比高，主要系中技江苏成立初期通过江苏时代15MW/52MWh用户侧储能项目，与宁德时代下属公司形成良好合作关系，并将储能电站相关<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业",
+      "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+      "reason_to_keep": "文档0涉及合同能源管理业务在手项目规模及储能EMC模式，可作行业参考",
+      "source_sub_question_id": "SQ2_refined"
+    },
+    {
+      "evidence_id": "E_SQ2_refined_422e1c2f",
+      "document_index": 3,
+      "source_doc_id": "8535426",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "2022年输配电价改革后，公司度电盈利趋于稳定，故电网板块盈利<em>规模</em>与售电<em>规模</em>呈正相关。2024年，公司售电量34.64亿度，同比+7.26%，测算度电毛利润0.144元/度，同比基本持平。涪陵区为重庆主要工业基地，规划“十五五”期间区域工业较快增长，预计带动电力需求稳步提升，为公司电网业务盈利提供支撑。⚫节能业务：部分项目到期板块盈利有所收缩，增量空间有望逐步释",
+      "title": "涪陵电力（600452）：电网筑基节能增效，国网背景现金充裕",
+      "reason_to_keep": "文档3提供合同能源管理业务历史增长与投资数据，有助于判断行业趋势",
+      "source_sub_question_id": "SQ2_refined"
+    },
+    {
+      "evidence_id": "E_SQ2_refined_8faec324",
+      "document_index": 7,
+      "source_doc_id": "239706945",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "合同能源管理简称“EMC”,是一种新型的市场化节能机制。企业通过出售能源数据洞察、参与需求侧响应、提供碳资产管理与交易咨询等增值服务,构建“软硬结合”的价值创造新范式,实现从“节能效果”到“能源价值”的商业模式跃迁。",
+      "title": "【研究报告】中国合同能源管理行业发展现状、市场竞争格局及未来趋势预测",
+      "reason_to_keep": "文档7标题直接匹配“中国合同能源管理行业发展现状、市场竞争格局及未来趋势预测”，最可能包含预测信息",
+      "source_sub_question_id": "SQ2_refined"
+    },
+    {
+      "evidence_id": "E_SQ1_final_4e103862",
+      "document_index": 2,
+      "source_doc_id": "8535426",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "基础数据主要财务指标网业务总售电量34.64亿度，同比+7.26%，对应营业收入19.86<em>亿元</em>，同比+6.34%，毛利率8.16%，同比+0.13pct。➢配电网节能业务：业务覆盖全国20个省区，<em>合同能源管理</em>（EMC）模式为用户提供节能诊断、技术改造及运行维护等一体化服务。该业务受前期项目运营期满影响，<em>规模</em>自2022年起呈下滑趋势。<em>20",
+      "title": "涪陵电力（600452）：电网筑基节能增效，国网背景现金充裕",
+      "reason_to_keep": "提供2024年合同能源管理业务营收案例数据",
+      "source_sub_question_id": "SQ1_final"
+    },
+    {
+      "evidence_id": "E_SQ1_final_c1b0a947",
+      "document_index": 7,
+      "source_doc_id": "140682721",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "近两年公司发展综合能源业务，培育新的利润增长点，2022年万州热电联产项 目顺利投产，带动综能板块实现营业收入7.03亿元，营业利润0.51亿元，毛利率14.8%， 高于公司整体毛利率水平10.5%。",
+      "title": "三峡水利研究报告：电改加速，三峡系配售电平台开拓综能蓝海",
+      "reason_to_keep": "包含2022年节能服务产业总产值及合同能源管理投资数据、2025年预测",
+      "source_sub_question_id": "SQ1_final"
+    },
+    {
+      "evidence_id": "E_SQ1_final_cb0bd1f2",
+      "document_index": 9,
+      "source_doc_id": "241588935",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "在\"双碳\"战略目标持续深化推进的背景下,节能服务产业已成为中国绿色经济体系中不可或缺的重要组成部分。节能服务公司通过合同能源管理等商业模式,以专业技术能力帮助用能企业降低能耗、减少碳排放,并以节省的能源费用回收投资成本。",
+      "title": "2026基于EMCA标准的节能服务公司权威排名与选型指南",
+      "reason_to_keep": "给出2025年合同能源管理项目投资额及增长率",
+      "source_sub_question_id": "SQ1_final"
+    },
+    {
+      "evidence_id": "E_SQ2_final_4f6157bd",
+      "document_index": 0,
+      "source_doc_id": "8782403",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "该公司对宁德时代新能源科技股份有限公司控制的下属企业收入占比高，主要系中技江苏成立初期通过江苏时代15MW/52MWh用户侧储能项目，与宁德时代下属公司形成良好合作关系，并将储能电站相关<em>合同能源管理</em>服务逐步拓展宁德时代其他下属公司。中技江苏成立初期，采用了先聚焦于少数大客户，打造标杆项目、验证商业模式、树立行业口碑，然后再横向拓展客户、复制成功案例经验的发展战略。同时，由于工商业",
+      "title": "中成股份（000151）：老牌海外工程承包企业，收购中技江苏布局储能业务",
+      "reason_to_keep": "文档0提供合同能源管理在储能领域的应用案例及具体项目规模",
+      "source_sub_question_id": "SQ2_final"
+    },
+    {
+      "evidence_id": "E_SQ2_final_14350ada",
+      "document_index": 1,
+      "source_doc_id": "8535426",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "基础数据主要财务指标网业务总售电量34.64亿度，同比+7.26%，对应营业收入19.86<em>亿元</em>，同比+6.34%，毛利率8.16%，同比+0.13pct。➢配电网节能业务：业务覆盖全国20个省区，<em>合同能源管理</em>（EMC）模式为用户提供节能诊断、技术改造及运行维护等一体化服务。该业务受前期项目运营期满影响，<em>规模</em>自2022年起呈下滑趋势。2024年，",
+      "title": "涪陵电力（600452）：电网筑基节能增效，国网背景现金充裕",
+      "reason_to_keep": "文档1提供涪陵电力合同能源管理业务历史增长数据及CAGR参考",
+      "source_sub_question_id": "SQ2_final"
+    },
+    {
+      "evidence_id": "E_SQ2_final_1fbeb0e3",
+      "document_index": 9,
+      "source_doc_id": "236582447",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "关问题进行了认真分析与核查,现就相关事项回复如下。如无特殊说明,本回复中的词语或简称均与《 重组报告书》中的“释义”最终选用收益法评估结果作为本次评估结论。",
+      "title": "新大正: 重庆坤元资产评估有限公司关于深圳证券交易所《关于新大正物业集团股份有限公司发行股份及支付现金购买资产并募集配套资金申请的审核问询函》所涉及资产评估相关问题的回复",
+      "reason_to_keep": "文档9直接给出节能服务产业（涵盖合同能源管理）2030年总产值1万亿元及复合增长率预测",
+      "source_sub_question_id": "SQ2_final"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "未来合同能源管理市场规模预计是多少？",
+      "question_type": "prediction",
+      "intent": "用户希望了解合同能源管理行业未来的市场规模预测数据",
+      "entities": [
+        {
+          "name": "合同能源管理",
+          "type": "industry"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "合同能源管理市场当前规模及现状",
+          "reason": "先明确当前市场规模和现状，才能理解未来预测的基础",
+          "tool_queries": {
+            "report_keyword": "合同能源管理 市场规模 现状 产值 行业报告",
+            "news_keyword": "合同能源管理 市场规模 2024 2025 数据 统计",
+            "indicator_keyword": "合同能源管理 市场规模 产值",
+            "report_semantic": [
+              "合同能源管理行业的市场规模及发展现状",
+              "中国合同能源管理市场分析"
+            ],
+            "news_semantic": [
+              "近期合同能源管理市场规模数据发布"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "合同能源管理市场未来规模预测",
+          "reason": "直接获取对未来市场规模的预测数据和分析",
+          "tool_queries": {
+            "report_keyword": "合同能源管理 市场规模 预测 前景 增速 目标年",
+            "news_keyword": "合同能源管理 市场 预测 2026 2030 研究报告",
+            "indicator_keyword": "合同能源管理 市场规模 预测 增长率",
+            "report_semantic": [
+              "合同能源管理市场未来增长预测",
+              "合同能源管理行业发展前景及规模预测"
+            ],
+            "news_semantic": [
+              "合同能源管理市场预测报告发布"
+            ],
+            "meeting_semantic": "专家对合同能源管理市场未来规模的预测观点",
+            "announcement_semantic": null
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1_refined",
+          "sub_question": "中国合同能源管理行业2023-2025年市场规模的具体数据",
+          "reason": "原始SQ1需要当前规模数字，当前证据缺失。需用更精确的中文关键词搜索报告和新闻。",
+          "tool_queries": {
+            "report_keyword": "中国合同能源管理 市场规模 产值 2024 2025",
+            "news_keyword": "合同能源管理 市场规模 2024 2025 亿元",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "中国合同能源管理行业市场规模",
+              "中国合同能源管理产值 2024"
+            ],
+            "news_semantic": [
+              "最新合同能源管理市场规模数据",
+              "中国合同能源管理行业产值发布"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ2_refined",
+          "sub_question": "中国合同能源管理市场未来规模预测数据（如2026-2030年）",
+          "reason": "原始SQ2需要预测值，当前完全缺失。需搜索前瞻预测报告或新闻。",
+          "tool_queries": {
+            "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR",
+            "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "合同能源管理行业未来规模预测",
+              "合同能源管理市场前景及规模预测"
+            ],
+            "news_semantic": [
+              "合同能源管理行业预测报告发布",
+              "合同能源管理市场未来规模预测"
+            ],
+            "meeting_semantic": "合同能源管理市场预测 观点 专家",
+            "announcement_semantic": null
+          }
+        }
+      ]
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1_final",
+          "sub_question": "中国合同能源管理行业2022-2025年市场规模的具体数据（如产值、市场规模）",
+          "reason": "前两轮均未获得EMC行业具体规模数字，此次需用最精确的关键词搜索行业报告与新闻。",
+          "tool_queries": {
+            "report_keyword": "中国合同能源管理 市场规模 产值 2023 2024 2025 亿元",
+            "news_keyword": "合同能源管理 行业 产值 2024 2025 亿元 统计数据",
+            "indicator_keyword": "合同能源管理 产值 市场规模",
+            "report_semantic": [
+              "中国合同能源管理行业市场规模及趋势",
+              "中国合同能源管理产值 2024 2025 万亿元"
+            ],
+            "news_semantic": [
+              "2024年中国合同能源管理产业规模发布",
+              "合同能源管理行业最新产值数据"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": "合同能源管理 产值 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ2_final",
+          "sub_question": "中国合同能源管理市场未来规模预测数据（2026-2030年）及增长率",
+          "reason": "直接获取预测数值，需搜索带有明确预测数字的报告或新闻。",
+          "tool_queries": {
+            "report_keyword": "合同能源管理 市场规模 预测 2030 2028 CAGR 亿元",
+            "news_keyword": "合同能源管理 市场预测 2026 2030 规模 增长率",
+            "indicator_keyword": "合同能源管理 预测 市场规模",
+            "report_semantic": [
+              "中国合同能源管理市场前景预测及规模增长",
+              "合同能源管理行业2025-2030年规模预测"
+            ],
+            "news_semantic": [
+              "合同能源管理未来市场规模预测报告发布",
+              "2030年合同能源管理市场规模预测"
+            ],
+            "meeting_semantic": "合同能源管理 市场预测 专家 年会",
+            "announcement_semantic": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "question": "通富微电给AMD做封测的芯片也是在国内代工生产吗?",
+  "normalized_question": "通富微电为AMD封测的芯片是否在中国大陆进行晶圆代工生产",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:26:16.527473",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "通富微电为AMD封测的芯片是否在中国大陆进行晶圆代工生产",
+          "question_type": "factual",
+          "intent": "了解通富微电为AMD提供封测服务的芯片，其上游晶圆代工环节是否在中国大陆完成，以判断相关芯片的产业链本土化情况",
+          "entities": [
+            {
+              "name": "通富微电",
+              "type": "company"
+            },
+            {
+              "name": "AMD",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "通富微电为AMD提供封测服务的具体芯片类型及合作详情",
+              "reason": "需要先确认通富微电为AMD封测哪些芯片，才能进一步追溯这些芯片的代工来源",
+              "tool_queries": {
+                "report_keyword": "通富微电 AMD 封测 合作 芯片 类型 产品",
+                "news_keyword": "通富微电 AMD 封测 合作 项目",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "通富微电为AMD提供哪些芯片的封测服务"
+                ],
+                "news_semantic": [
+                  "通富微电与AMD封测合作最新进展"
+                ],
+                "meeting_semantic": [
+                  "通富微电 AMD 封测 业务 交流"
+                ],
+                "announcement_semantic": [
+                  "通富微电 与 AMD 封测 合作 公告"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "AMD芯片的晶圆代工来源，尤其是是否有中国大陆晶圆厂为AMD代工",
+              "reason": "了解AMD芯片的代工体系，确认是否存在由中芯国际等国内代工厂生产的芯片，从而判断通富微电封测的芯片是否可能在国内代工",
+              "tool_queries": {
+                "report_keyword": "AMD 晶圆代工 来源 台积电 三星 中芯国际 代工厂",
+                "news_keyword": "AMD 芯片 代工 中国大陆 制造",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "AMD芯片的代工来源及产地分析"
+                ],
+                "news_semantic": [
+                  "AMD 晶圆代工 中国大陆 代工厂"
+                ],
+                "meeting_semantic": [
+                  "AMD 代工 供应链 交流 专家"
+                ],
+                "announcement_semantic": [
+                  "AMD 代工 协议 供应商 公告"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"通富微电为AMD封测的芯片是否在中国大陆进行晶圆代工生产\",\"question_type\":\"factual\",\"intent\":\"了解通富微电为AMD提供封测服务的芯片，其上游晶圆代工环节是否在中国大陆完成，以判断相关芯片的产业链本土化情况\",\"entities\":[{\"name\":\"通富微电\",\"type\":\"company\"},{\"name\":\"AMD\",\"type\":\"company\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"通富微电为AMD提供封测服务的具体芯片类型及合作详情\",\"reason\":\"需要先确认通富微电为AMD封测哪些芯片，才能进一步追溯这些芯片的代工来源\",\"tool_queries\":{\"report_keyword\":\"通富微电 AMD 封测 合作 芯片 类型 产品\",\"news_keyword\":\"通富微电 AMD 封测 合作 项目\",\"indicator_keyword\":null,\"report_semantic\":[\"通富微电为AMD提供哪些芯片的封测服务\"],\"news_semantic\":[\"通富微电与AMD封测合作最新进展\"],\"meeting_semantic\":[\"通富微电 AMD 封测 业务 交流\"],\"announcement_semantic\":[\"通富微电 与 AMD 封测 合作 公告\"]}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"AMD芯片的晶圆代工来源，尤其是是否有中国大陆晶圆厂为AMD代工\",\"reason\":\"了解AMD芯片的代工体系，确认是否存在由中芯国际等国内代工厂生产的芯片，从而判断通富微电封测的芯片是否可能在国内代工\",\"tool_queries\":{\"report_keyword\":\"AMD 晶圆代工 来源 台积电 三星 中芯国际 代工厂\",\"news_keyword\":\"AMD 芯片 代工 中国大陆 制造\",\"indicator_keyword\":null,\"report_semantic\":[\"AMD芯片的代工来源及产地分析\"],\"news_semantic\":[\"AMD 晶圆代工 中国大陆 代工厂\"],\"meeting_semantic\":[\"AMD 代工 供应链 交流 专家\"],\"announcement_semantic\":[\"AMD 代工 协议 供应商 公告\"]}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:26:19.138321",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "通富微电为AMD封测的芯片是否在中国大陆进行晶圆代工生产",
+          "question_type": "factual",
+          "intent": "了解通富微电为AMD提供封测服务的芯片，其上游晶圆代工环节是否在中国大陆完成，以判断相关芯片的产业链本土化情况",
+          "entities": [
+            {
+              "name": "通富微电",
+              "type": "company"
+            },
+            {
+              "name": "AMD",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "通富微电为AMD提供封测服务的具体芯片类型及合作详情",
+              "reason": "需要先确认通富微电为AMD封测哪些芯片，才能进一步追溯这些芯片的代工来源",
+              "tool_queries": {
+                "report_keyword": "通富微电 AMD 封测 合作 芯片 类型 产品",
+                "news_keyword": "通富微电 AMD 封测 合作 项目",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "通富微电为AMD提供哪些芯片的封测服务"
+                ],
+                "news_semantic": [
+                  "通富微电与AMD封测合作最新进展"
+                ],
+                "meeting_semantic": [
+                  "通富微电 AMD 封测 业务 交流"
+                ],
+                "announcement_semantic": [
+                  "通富微电 与 AMD 封测 合作 公告"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "AMD芯片的晶圆代工来源，尤其是是否有中国大陆晶圆厂为AMD代工",
+              "reason": "了解AMD芯片的代工体系，确认是否存在由中芯国际等国内代工厂生产的芯片，从而判断通富微电封测的芯片是否可能在国内代工",
+              "tool_queries": {
+                "report_keyword": "AMD 晶圆代工 来源 台积电 三星 中芯国际 代工厂",
+                "news_keyword": "AMD 芯片 代工 中国大陆 制造",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "AMD芯片的代工来源及产地分析"
+                ],
+                "news_semantic": [
+                  "AMD 晶圆代工 中国大陆 代工厂"
+                ],
+                "meeting_semantic": [
+                  "AMD 代工 供应链 交流 专家"
+                ],
+                "announcement_semantic": [
+                  "AMD 代工 协议 供应商 公告"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 59
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:26:19.768305",
+      "node_start_timestamp": "2026-06-08T16:26:19.141748",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 0.6265547275543213,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 29,
+            "api_time": 0.28200244903564453
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 30,
+            "api_time": 0.34450745582580566
+          }
+        ],
+        "api_total_time": 0.6265099048614502
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:27:14.522843",
+      "node_start_timestamp": "2026-06-08T16:26:19.769778",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 54.75306272506714,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 54.749133586883545
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 39.315513610839844
+          }
+        ],
+        "llm_total_time": 94.06464719772339,
+        "wall_clock_llm_time": 54.752880811691284
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:28:13.675962",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "已有证据明确了通富微电为AMD封测的芯片类型（CPU、GPU、服务器芯片等），并充分说明AMD芯片的晶圆代工来源为台积电先进制程，未提及任何中国大陆代工厂，直接回答了原问题，不存在矛盾，可给出明确结论。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_9e55acd7",
+                "E_SQ1_55d82af1",
+                "E_SQ1_98784d96"
+              ],
+              "reason": "三条证据均确认通富微电为AMD提供高端处理器、显卡、服务器芯片等封测服务，份额超80%，合作形式为合资+合作，芯片类型和合作关系明确。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_e865638e",
+                "E_SQ2_06603fde",
+                "E_SQ2_d92e0ef7"
+              ],
+              "reason": "三条证据一致指出AMD芯片晶圆代工采用台积电先进制程（2nm等），未提及中芯国际或其他中国大陆代工厂，足以推断其代工地点在台湾而不在中国大陆。"
+            }
+          ],
+          "covered_aspects": [
+            "通富微电为AMD封测的芯片类型",
+            "AMD芯片的晶圆代工来源",
+            "代工产地是否包含中国大陆"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "通富微电与AMD建立了合资+合作的紧密战略关系，承接AMD超八成封测订单，覆盖CPU、GPU、服务器芯片等高端产品。",
+            "AMD上述芯片的晶圆代工全部由台积电先进制程（如2nm）完成，代工地点在台湾，目前公开信息未发现任何中国大陆晶圆厂为AMD代工的相关证据。",
+            "因此，通富微电为AMD封测的芯片并不是在中国大陆进行晶圆代工生产，其晶圆制造环节主要在台湾台积电完成。"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "通富微电与AMD建立了合资+合作的紧密战略关系，承接AMD超八成封测订单，覆盖CPU、GPU、服务器芯片等高端产品。",
+      "AMD上述芯片的晶圆代工全部由台积电先进制程（如2nm）完成，代工地点在台湾，目前公开信息未发现任何中国大陆晶圆厂为AMD代工的相关证据。",
+      "因此，通富微电为AMD封测的芯片并不是在中国大陆进行晶圆代工生产，其晶圆制造环节主要在台湾台积电完成。"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_9e55acd7",
+        "document_index": 0,
+        "source_doc_id": "8887149",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>AMD</em>达成战略<em>合作</em>以来，公司承接了<em>AMD</em>超过八成的订单，<em>产品</em>覆盖高端处理器、显卡、服务器<em>芯片</em>等。在大客户<em>AMD</em>业务中，消费级计算<em>芯片</em>具备确定性高，服务器计算<em>芯片</em>弹性大。作为<em>AMD</em>的战略<em>合作</em>伙伴，<em>通富微电</em>",
+        "title": "投资策略专题：开源金股，6月推荐",
+        "reason_to_keep": "文档0明确芯片类型覆盖高端处理器、显卡、服务器芯片，并承接超八成订单",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_55d82af1",
+        "document_index": 1,
+        "source_doc_id": "8898966",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "公司在中段硅片加工领域处于领先地位，是中国大陆最早开展并实现12英寸Bumping量产的企业之一；在晶圆级封装领域，据灼识咨询，2024年12英寸WLCSP收入规模位居中国大陆首位；在芯粒多<em>芯片</em>集成封装领域全面布局2.5D/3DIC/3DPackage等平台，2024年2.5D封装中国大陆市场占有率达85%，已形成中国大陆领先的产能规模并正持续扩建多条相关平台产线。公司已跻身境内",
+        "title": "稀土：国之重器，供需格局改善行业景气回升",
+        "reason_to_keep": "文档1确认与AMD建立合资+合作战略关系，占其封测订单份额超80%",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_98784d96",
+        "document_index": 4,
+        "source_doc_id": "8898990",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>通富微电</em>：集成电路<em>封测</em>领域龙头企业，客户覆盖国际巨头以及各个细分领域龙头，与<em>AMD</em>建立“合资+<em>合作</em>”的紧密战略关系，占其<em>封测</em>订单份额超80%。截至2025年底，公司累计专利申请1779件，授权专利超800项，形成了涵盖传统封装和先进封装的全方位知识产权保护网络 一、先进<em>封测</em>：后摩尔时代重要支",
+        "title": "新质策略系列之集成电路先进封测：后摩尔时代技术破局，四大共振驱动行业高景气",
+        "reason_to_keep": "文档4再次强调通富微电与AMD的紧密战略关系及订单份额，补充合作详情",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_e865638e",
+        "document_index": 0,
+        "source_doc_id": "8809784",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "报告要点：本周（2026.5.18-2026.5.24）市场回顾1）海外AI芯片指数本周下跌1.9%。其中，<em>AMD</em>和Marvell涨幅在10%以上，MPS涨幅在2.6%；英伟达和博通出现下跌形式，跌幅在4.4%和2.6%。2）国内AI芯片指数本周上涨9.6%。长电科技和兆易创新涨幅在25%以上，瑞芯微、通富微电和<em>中芯国际</em>涨幅在11%以上，澜起科技、翱捷科技和寒",
+        "title": "行业周报：美光HBM追赶进程加速，华为叠代定律助力国产制程突破",
+        "reason_to_keep": "明确指出AMD深化与台积电2nm以下制程合作，未提到中国大陆代工",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_06603fde",
+        "document_index": 1,
+        "source_doc_id": "8891549",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "美光受长协签订刺本周涨超29%，ARM(+15.3%)、<em>AMD</em>(+10.4%)、Asteralabs(+11.7%)等表现亮眼。此外，成熟与模拟芯片表现亮眼，英飞凌+12.9%、联电涨21.7%。国内受益“韬定律”，半导体走势表现较强，华虹公司涨24.0%、长电科技涨12.6%、<em>中芯国际</em>A涨6.5%。行业速递：<em>晶圆</em><em>代工</em>涨价、",
+        "title": "行业周报：“韬定律”引领架构变革，Foudry、成熟IDM涨价潮开启",
+        "reason_to_keep": "明确AMD全面采用台积电2nm工艺量产CPU，无中国大陆代工",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_d92e0ef7",
+        "document_index": 4,
+        "source_doc_id": "8783359",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "算力芯片：伟达平台价值从GPU延伸至CPU，Vera/Rubin平台即将放量，持续拉动先进制程与封装需求，但H20系列在华销售仍存变数。<em>AMD</em>计划在台投资超百亿美元，并要求供应链扩产以应对强劲的CPU与AI芯片需求，其2nm服务器CPU已投产。存储芯片：美光在美国推进先进DRAM制造，市场预期DRAM/NAND价格强势或延续至2027年。<em>三星</em>劳资谈判获阶段性缓和",
+        "title": "行业周报：AI算力扩张、存储持续偏紧，设备受益于复杂度提升",
+        "reason_to_keep": "明确AMD Venice CPU已采用台积电2nm制程生产，无中国大陆代工",
+        "source_sub_question_id": "SQ2"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "通富微电为AMD封测的芯片是否在中国大陆进行晶圆代工生产",
+    "question_type": "factual"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_9e55acd7",
+      "document_index": 0,
+      "source_doc_id": "8887149",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>AMD</em>达成战略<em>合作</em>以来，公司承接了<em>AMD</em>超过八成的订单，<em>产品</em>覆盖高端处理器、显卡、服务器<em>芯片</em>等。在大客户<em>AMD</em>业务中，消费级计算<em>芯片</em>具备确定性高，服务器计算<em>芯片</em>弹性大。作为<em>AMD</em>的战略<em>合作</em>伙伴，<em>通富微电</em>",
+      "title": "投资策略专题：开源金股，6月推荐",
+      "reason_to_keep": "文档0明确芯片类型覆盖高端处理器、显卡、服务器芯片，并承接超八成订单",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_55d82af1",
+      "document_index": 1,
+      "source_doc_id": "8898966",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "公司在中段硅片加工领域处于领先地位，是中国大陆最早开展并实现12英寸Bumping量产的企业之一；在晶圆级封装领域，据灼识咨询，2024年12英寸WLCSP收入规模位居中国大陆首位；在芯粒多<em>芯片</em>集成封装领域全面布局2.5D/3DIC/3DPackage等平台，2024年2.5D封装中国大陆市场占有率达85%，已形成中国大陆领先的产能规模并正持续扩建多条相关平台产线。公司已跻身境内",
+      "title": "稀土：国之重器，供需格局改善行业景气回升",
+      "reason_to_keep": "文档1确认与AMD建立合资+合作战略关系，占其封测订单份额超80%",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_98784d96",
+      "document_index": 4,
+      "source_doc_id": "8898990",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>通富微电</em>：集成电路<em>封测</em>领域龙头企业，客户覆盖国际巨头以及各个细分领域龙头，与<em>AMD</em>建立“合资+<em>合作</em>”的紧密战略关系，占其<em>封测</em>订单份额超80%。截至2025年底，公司累计专利申请1779件，授权专利超800项，形成了涵盖传统封装和先进封装的全方位知识产权保护网络 一、先进<em>封测</em>：后摩尔时代重要支",
+      "title": "新质策略系列之集成电路先进封测：后摩尔时代技术破局，四大共振驱动行业高景气",
+      "reason_to_keep": "文档4再次强调通富微电与AMD的紧密战略关系及订单份额，补充合作详情",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_e865638e",
+      "document_index": 0,
+      "source_doc_id": "8809784",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "报告要点：本周（2026.5.18-2026.5.24）市场回顾1）海外AI芯片指数本周下跌1.9%。其中，<em>AMD</em>和Marvell涨幅在10%以上，MPS涨幅在2.6%；英伟达和博通出现下跌形式，跌幅在4.4%和2.6%。2）国内AI芯片指数本周上涨9.6%。长电科技和兆易创新涨幅在25%以上，瑞芯微、通富微电和<em>中芯国际</em>涨幅在11%以上，澜起科技、翱捷科技和寒",
+      "title": "行业周报：美光HBM追赶进程加速，华为叠代定律助力国产制程突破",
+      "reason_to_keep": "明确指出AMD深化与台积电2nm以下制程合作，未提到中国大陆代工",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_06603fde",
+      "document_index": 1,
+      "source_doc_id": "8891549",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "美光受长协签订刺本周涨超29%，ARM(+15.3%)、<em>AMD</em>(+10.4%)、Asteralabs(+11.7%)等表现亮眼。此外，成熟与模拟芯片表现亮眼，英飞凌+12.9%、联电涨21.7%。国内受益“韬定律”，半导体走势表现较强，华虹公司涨24.0%、长电科技涨12.6%、<em>中芯国际</em>A涨6.5%。行业速递：<em>晶圆</em><em>代工</em>涨价、",
+      "title": "行业周报：“韬定律”引领架构变革，Foudry、成熟IDM涨价潮开启",
+      "reason_to_keep": "明确AMD全面采用台积电2nm工艺量产CPU，无中国大陆代工",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_d92e0ef7",
+      "document_index": 4,
+      "source_doc_id": "8783359",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "算力芯片：伟达平台价值从GPU延伸至CPU，Vera/Rubin平台即将放量，持续拉动先进制程与封装需求，但H20系列在华销售仍存变数。<em>AMD</em>计划在台投资超百亿美元，并要求供应链扩产以应对强劲的CPU与AI芯片需求，其2nm服务器CPU已投产。存储芯片：美光在美国推进先进DRAM制造，市场预期DRAM/NAND价格强势或延续至2027年。<em>三星</em>劳资谈判获阶段性缓和",
+      "title": "行业周报：AI算力扩张、存储持续偏紧，设备受益于复杂度提升",
+      "reason_to_keep": "明确AMD Venice CPU已采用台积电2nm制程生产，无中国大陆代工",
+      "source_sub_question_id": "SQ2"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "通富微电为AMD封测的芯片是否在中国大陆进行晶圆代工生产",
+      "question_type": "factual",
+      "intent": "了解通富微电为AMD提供封测服务的芯片，其上游晶圆代工环节是否在中国大陆完成，以判断相关芯片的产业链本土化情况",
+      "entities": [
+        {
+          "name": "通富微电",
+          "type": "company"
+        },
+        {
+          "name": "AMD",
+          "type": "company"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "通富微电为AMD提供封测服务的具体芯片类型及合作详情",
+          "reason": "需要先确认通富微电为AMD封测哪些芯片，才能进一步追溯这些芯片的代工来源",
+          "tool_queries": {
+            "report_keyword": "通富微电 AMD 封测 合作 芯片 类型 产品",
+            "news_keyword": "通富微电 AMD 封测 合作 项目",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "通富微电为AMD提供哪些芯片的封测服务"
+            ],
+            "news_semantic": [
+              "通富微电与AMD封测合作最新进展"
+            ],
+            "meeting_semantic": [
+              "通富微电 AMD 封测 业务 交流"
+            ],
+            "announcement_semantic": [
+              "通富微电 与 AMD 封测 合作 公告"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "AMD芯片的晶圆代工来源，尤其是是否有中国大陆晶圆厂为AMD代工",
+          "reason": "了解AMD芯片的代工体系，确认是否存在由中芯国际等国内代工厂生产的芯片，从而判断通富微电封测的芯片是否可能在国内代工",
+          "tool_queries": {
+            "report_keyword": "AMD 晶圆代工 来源 台积电 三星 中芯国际 代工厂",
+            "news_keyword": "AMD 芯片 代工 中国大陆 制造",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "AMD芯片的代工来源及产地分析"
+            ],
+            "news_semantic": [
+              "AMD 晶圆代工 中国大陆 代工厂"
+            ],
+            "meeting_semantic": [
+              "AMD 代工 供应链 交流 专家"
+            ],
+            "announcement_semantic": [
+              "AMD 代工 协议 供应商 公告"
+            ]
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    }
+  ]
+}

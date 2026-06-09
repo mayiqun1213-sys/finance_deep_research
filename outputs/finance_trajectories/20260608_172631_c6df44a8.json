@@ -1,0 +1,2184 @@
+{
+  "question": "永赢先锋半导体智选混合-A\n(025208)分析",
+  "normalized_question": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:20:44.823439",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-",
+          "sub_questions": []
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-A\",\"type\":\"fund\"},{\"name\":\"025208\",\"type\":\"fund_code\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"永赢先锋半导体智选混合-A(025208)基本资料与基金概况\",\"reason\":\"了解基金的类型、成立时间、规模、费率、基金经理等基础信息\",\"tool_queries\":{\"report_keyword\":\"永赢先锋半导体智选混合 025208 基金概况 产品资料\",\"news_keyword\":\"永赢先锋半导体智选混合 成立 基金经理 费率\",\"indicator_keyword\":null,\"report_semantic\":[\"永赢先锋半导体智选混合基金的产品设计特点与定位\"],\"news_semantic\":[\"永赢先锋半导体智选混合基金最新规模及基金经理变动\"],\"meeting_semantic\":null,\"announcement_semantic\":[\"永赢先锋半导体智选混合基金合同 招募说明书 基金经理公告\"]}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"永赢先锋半导体智选混合-A(025208)业绩表现与收益分析\",\"reason\":\"评估基金的历史业绩、回报率、风险调整收益以及与基准和同类基金比较\",\"tool_queries\":{\"report_keyword\":\"永赢先锋半导体智选混合 业绩 收益率 夏普比率 最大回撤\",\"news_keyword\":\"永赢先锋半导体智选混合 净值 回报 排名\",\"indicator_keyword\":\"基金净值 累计收益率 年化波动率 最大回撤 夏普比率\",\"report_semantic\":[\"永赢先锋半导体智选混合历史业绩回顾与归因分析\"],\"news_semantic\":[\"永赢先锋半导体智选混合近期净值变化与市场表现\"],\"meeting_semantic\":null,\"announcement_semantic\":[\"永赢先锋半导体智选混合季报 年报 业绩说明\"]}},{\"sub_question_id\":\"SQ3\",\"sub_question\":\"永赢先锋半导体智选混合-A(025208)投资策略与持仓分析\",\"reason\":\"分析基金的投资方向、重仓股、行业集中度、持仓风格及调仓情况\",\"tool_queries\":{\"report_keyword\":\"永赢先锋半导体智选混合 持仓 重仓股 行业配置 投资策略\",\"news_keyword\":\"永赢先锋半导体智选混合 重仓股 调仓 半导体 投资,\"indicator_keyword\":\"前十大重仓股 行业集中度 持股周转率\",\"report_semantic\":[\"永赢先锋半导体智选混合基金的投资策略与选股逻辑\"],\"news_semantic\":[\"永赢先锋半导体智选混合最新重仓股变化及市场影响\"],\"meeting_semantic\":[\"永赢基金 半导体 投资策略 调研观点\"],\"announcement_semantic\":[\"永赢先锋半导体智选混合季度持仓报告 投资组合公告\"]}},{\"sub_question_id\":\"SQ4\",\"sub_question\":\"永赢先锋半导体智选混合-A(025208)基金经理能力分析\",\"reason\":\"考察基金经理的从业背景、管理经验、投资理念及历史管理产品业绩\",\"tool_queries\":{\"report_keyword\":\"永赢先锋半导体智选混合 基金经理 管理经验 投资框架\",\"news_keyword\":\"永赢基金 半导体 基金经理 任职 变更\",\"indicator_keyword\":null,\"report_semantic\":[\"永赢先锋半导体智选基金经理投资能力与风格分析\"],\"news_semantic\":[\"永赢先锋半导体基金经理最新访谈或观点\"],\"meeting_semantic\":[\"永赢基金半导体基金经理调研交流观点\"],\"announcement_semantic\":[\"永赢先锋半导体智选混合基金经理变更公告 简历\"]}},{\"sub_question_id\":\"SQ5\",\"sub_question\":\"永赢先锋半导体智选混合-A(025208)风险与市场前景分析\",\"reason\":\"识别基金面临的市场风险、行业波动风险，并结合半导体行业前景综合评估\",\"tool_queries\":{\"report_keyword\":\"半导体行业 展望 风险 景气度 周期 国产替代\",\"news_keyword\":\"半导体 政策 周期 风险提示 市场波动\",\"indicator_keyword\":\"半导体行业景气指数 费城半导体指数 销售额增速 估值水平\",\"report_semantic\":[\"半导体行业当前周期位置与投资机会风险分析\"],\"news_semantic\":[\"半导体行业最新政策及市场风险事件\"],\"meeting_semantic\":[\"半导体产业趋势 机构风险观点 调研反馈\"],\"announcement_semantic\":null}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[\"基本资料\",\"业绩表现\",\"持仓分析\",\"基金经理\",\"风险评估\"],\"avoid\":[\"重复查询\",\"模糊评价\"]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:20:44.824867",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-",
+          "sub_questions": []
+        }
+      },
+      "observation": {
+        "raw_results_count": 0,
+        "error": "no sub_questions"
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:20:44.825971",
+      "node_start_timestamp": "2026-06-08T17:20:44.825947",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 0,
+        "node_total_time": 2.4318695068359375e-05,
+        "api_timings": [],
+        "api_total_time": 0
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:20:44.827031",
+      "node_start_timestamp": "2026-06-08T17:20:44.826998",
+      "action": {
+        "processed_sub_questions": 0,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 0,
+        "node_total_time": 3.2901763916015625e-05,
+        "llm_timings": [],
+        "llm_total_time": 0,
+        "wall_clock_llm_time": 9.5367431640625e-06
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:21:17.714698",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据池为空，没有任何关于基金永赢先锋半导体智选混合-A(025208)的有效信息，无法回答用户要求的多维度分析问题。同时尚未达到最大搜索轮数，需继续搜索。",
+          "coverage_by_sub_question": [],
+          "covered_aspects": [],
+          "missing_aspects": [
+            "基金概况（成立日期、规模、费率等）",
+            "业绩表现（近期与长期收益、同类排名）",
+            "投资策略与范围",
+            "持仓情况（重仓股、行业分布）",
+            "基金经理（背景、管理能力）",
+            "风险指标（波动率、最大回撤等）",
+            "市场评价与展望"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "获取基金基本资料、业绩数据、持仓、基金经理信息及近期公告评价。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ1",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)基金概况，包括成立日、规模、费率、投资目标与范围",
+                "reason": "基金分析基础信息",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 025208 概况",
+                  "news_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 基金合同 招募说明书"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 成立 规模 费率"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ2",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)业绩表现，包括近期回报、累计回报、同类排名",
+                "reason": "评估基金收益能力",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 025208 业绩 收益",
+                  "news_keyword": "永赢先锋半导体智选混合 业绩 排名",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 净值 回报 同类"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 涨幅 排名"
+                  ]
+                }
+              },
+              {
+                "sub_question_id": "SQ3",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)持仓情况，包括前十大重仓股、行业配置",
+                "reason": "了解基金投资风格和集中度",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 025208 持仓 重仓股",
+                  "news_keyword": "永赢先锋半导体智选混合 持仓 股票",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 年报 半年报 持仓"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 重仓 行业配置"
+                  ]
+                }
+              },
+              {
+                "sub_question_id": "SQ4",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)基金经理信息，包括姓名、经历、过往业绩",
+                "reason": "评估基金经理投资能力",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 基金经理",
+                  "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 基金经理 简历"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 基金经理 任职"
+                  ]
+                }
+              },
+              {
+                "sub_question_id": "SQ5",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)风险指标，如波动率、最大回撤、夏普比率",
+                "reason": "评估基金风险水平",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 025208 风险 波动率 最大回撤",
+                  "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 风险分析 指标"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 波动 回撤"
+                  ]
+                }
+              },
+              {
+                "sub_question_id": "SQ6",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)最新动态、机构观点与市场展望",
+                "reason": "提供当前投资参考",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 025208 点评 展望",
+                  "news_keyword": "永赢先锋半导体智选混合 观点 后市",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 后市 展望 评价"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 分析 推荐"
+                  ]
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:21:17.716096",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)基金概况，包括成立日、规模、费率、投资目标与范围",
+              "reason": "基金分析基础信息",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 概况",
+                "news_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金合同 招募说明书"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 成立 规模 费率"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)业绩表现，包括近期回报、累计回报、同类排名",
+              "reason": "评估基金收益能力",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 业绩 收益",
+                "news_keyword": "永赢先锋半导体智选混合 业绩 排名",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 净值 回报 同类"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 涨幅 排名"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)持仓情况，包括前十大重仓股、行业配置",
+              "reason": "了解基金投资风格和集中度",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 持仓 重仓股",
+                "news_keyword": "永赢先锋半导体智选混合 持仓 股票",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 年报 半年报 持仓"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 重仓 行业配置"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ4",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)基金经理信息，包括姓名、经历、过往业绩",
+              "reason": "评估基金经理投资能力",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 基金经理",
+                "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 简历"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 任职"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ5",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)风险指标，如波动率、最大回撤、夏普比率",
+              "reason": "评估基金风险水平",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 风险 波动率 最大回撤",
+                "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 风险分析 指标"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 波动 回撤"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ6",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)最新动态、机构观点与市场展望",
+              "reason": "提供当前投资参考",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 点评 展望",
+                "news_keyword": "永赢先锋半导体智选混合 观点 后市",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 后市 展望 评价"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 分析 推荐"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:21:22.742421",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)基金概况，包括成立日、规模、费率、投资目标与范围",
+              "reason": "基金分析基础信息",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 概况",
+                "news_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金合同 招募说明书"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 成立 规模 费率"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)业绩表现，包括近期回报、累计回报、同类排名",
+              "reason": "评估基金收益能力",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 业绩 收益",
+                "news_keyword": "永赢先锋半导体智选混合 业绩 排名",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 净值 回报 同类"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 涨幅 排名"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)持仓情况，包括前十大重仓股、行业配置",
+              "reason": "了解基金投资风格和集中度",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 持仓 重仓股",
+                "news_keyword": "永赢先锋半导体智选混合 持仓 股票",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 年报 半年报 持仓"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 重仓 行业配置"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ4",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)基金经理信息，包括姓名、经历、过往业绩",
+              "reason": "评估基金经理投资能力",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 基金经理",
+                "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 简历"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 任职"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ5",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)风险指标，如波动率、最大回撤、夏普比率",
+              "reason": "评估基金风险水平",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 风险 波动率 最大回撤",
+                "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 风险分析 指标"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 波动 回撤"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ6",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)最新动态、机构观点与市场展望",
+              "reason": "提供当前投资参考",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 点评 展望",
+                "news_keyword": "永赢先锋半导体智选混合 观点 后市",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 后市 展望 评价"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 分析 推荐"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 120
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:21:33.722362",
+      "node_start_timestamp": "2026-06-08T17:21:22.744893",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 60,
+        "node_total_time": 10.977466106414795,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 20,
+            "api_time": 1.5166399478912354
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 20,
+            "api_time": 1.8956682682037354
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 20,
+            "api_time": 1.8342134952545166
+          },
+          {
+            "sub_question_id": "SQ4",
+            "doc_count": 20,
+            "api_time": 1.8485491275787354
+          },
+          {
+            "sub_question_id": "SQ5",
+            "doc_count": 20,
+            "api_time": 2.255162477493286
+          },
+          {
+            "sub_question_id": "SQ6",
+            "doc_count": 20,
+            "api_time": 1.627145528793335
+          }
+        ],
+        "api_total_time": 10.977378845214844
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:22:36.959711",
+      "node_start_timestamp": "2026-06-08T17:21:33.723796",
+      "action": {
+        "processed_sub_questions": 6,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 18,
+        "node_total_time": 63.23591375350952,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 63.23271727561951
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 50.487346172332764
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "llm_time": 34.915539026260376
+          },
+          {
+            "sub_question_id": "SQ4",
+            "doc_count": 10,
+            "llm_time": 57.058244705200195
+          },
+          {
+            "sub_question_id": "SQ5",
+            "doc_count": 10,
+            "llm_time": 34.90225672721863
+          },
+          {
+            "sub_question_id": "SQ6",
+            "doc_count": 10,
+            "llm_time": 37.86289715766907
+          }
+        ],
+        "llm_total_time": 278.45900106430054,
+        "wall_clock_llm_time": 63.2355535030365
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:24:07.681414",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据多为定性描述，缺乏具体量化数据，多个子问题的核心要素缺失，无法形成完整的基金分析回答。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "insufficient",
+              "supporting_evidence_ids": [],
+              "reason": "缺少成立日期、具体规模数据、费率、投资目标与范围等基础信息。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "insufficient",
+              "supporting_evidence_ids": [],
+              "reason": "虽有业绩定性描述及一季度收益率超20%的片段，但缺少近期阶段回报、累计回报、同类排名等可比较的量化指标。"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "insufficient",
+              "supporting_evidence_ids": [],
+              "reason": "仅推断行业配置方向，未提供前十大重仓股名单及具体行业配置比例。"
+            },
+            {
+              "sub_question_id": "SQ4",
+              "status": "insufficient",
+              "supporting_evidence_ids": [],
+              "reason": "虽提及李文宾过往业绩，但未直接确认该基金当前基金经理姓名、任职经历及本基金管理业绩。"
+            },
+            {
+              "sub_question_id": "SQ5",
+              "status": "insufficient",
+              "supporting_evidence_ids": [],
+              "reason": "风险描述多为高弹性、高波动定性描述，或引用其他产品数据，缺少本基金最大回撤、波动率、夏普比率等具体风险指标。"
+            },
+            {
+              "sub_question_id": "SQ6",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ6_30a957b5",
+                "E_SQ6_462fc9f4",
+                "E_SQ6_84e94b08"
+              ],
+              "reason": "提供了2026Q1业绩亮点和规模增长，但缺少机构后市展望、具体持仓观点等深度分析。"
+            }
+          ],
+          "covered_aspects": [
+            "该基金属于永赢智选系列，聚焦半导体赛道",
+            "2026Q1净值涨幅可观，规模增长超60亿",
+            "在科技通信基金中收益领先"
+          ],
+          "missing_aspects": [
+            "基金成立日、最新规模、管理费率、投资目标与范围",
+            "近1月/3月/6月/今年以来/累计的具体回报率及同类排名",
+            "前十大重仓股及具体行业配置比例",
+            "基金经理姓名、任职日期、过往管理本基金的业绩",
+            "最大回撤、波动率、夏普比率等风险指标具体数值",
+            "机构对半导体赛道后市展望及对该基金的评价"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "补全基金概况、量化业绩、持仓明细、基金经理信息、风险指标及机构展望的具体数据。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ_next1",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)成立日期、最新规模、管理费率、投资目标与投资范围",
+                "reason": "获取基金基础信息",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+                  "news_keyword": "永赢先锋半导体智选混合 025208 成立",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 基金合同 招募说明书"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 成立 规模 费率"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ_next2",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)近期回报（近1月、3月、6月、今年以来）及同类排名",
+                "reason": "量化评估基金业绩",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 收益 排名",
+                  "news_keyword": "永赢先锋半导体智选混合 回报 同类排名",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 净值 阶段回报"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 排名 回报"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ_next3",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)最新前十大重仓股及行业配置比例",
+                "reason": "揭示投资组合及集中度",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 重仓股",
+                  "news_keyword": "永赢先锋半导体智选混合 持仓 重仓",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 季报 持仓"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 重仓股 行业配置"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ_next4",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)现任基金经理姓名、任职日期、阅历及本基金管理业绩",
+                "reason": "评估基金经理能力",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 基金经理",
+                  "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 基金经理 经历"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 基金经理 任职"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ_next5",
+                "sub_question": "永赢先锋半导体智选混合-A(025208)最大回撤、波动率、夏普比率等风险指标",
+                "reason": "获取投资风险量化数据",
+                "tool_queries": {
+                  "report_keyword": "永赢先锋半导体智选混合 最大回撤 波动率",
+                  "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选混合 风险指标"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选混合 波动 回撤"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              },
+              {
+                "sub_question_id": "SQ_next6",
+                "sub_question": "机构对半导体行业及永赢先锋半导体智选混合-A的最新展望与点评",
+                "reason": "提供投资决策参考",
+                "tool_queries": {
+                  "report_keyword": "半导体 展望 永赢先锋",
+                  "news_keyword": "永赢先锋半导体智选 展望 点评",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "永赢先锋半导体智选 后市 机构观点"
+                  ],
+                  "news_semantic": [
+                    "永赢先锋半导体智选 分析 展望"
+                  ],
+                  "meeting_semantic": null,
+                  "announcement_semantic": null
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:24:07.682908",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ_next1",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)成立日期、最新规模、管理费率、投资目标与投资范围",
+              "reason": "获取基金基础信息",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+                "news_keyword": "永赢先锋半导体智选混合 025208 成立",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金合同 招募说明书"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 成立 规模 费率"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next2",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)近期回报（近1月、3月、6月、今年以来）及同类排名",
+              "reason": "量化评估基金业绩",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 收益 排名",
+                "news_keyword": "永赢先锋半导体智选混合 回报 同类排名",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 净值 阶段回报"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 排名 回报"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next3",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)最新前十大重仓股及行业配置比例",
+              "reason": "揭示投资组合及集中度",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 重仓股",
+                "news_keyword": "永赢先锋半导体智选混合 持仓 重仓",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 季报 持仓"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 重仓股 行业配置"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next4",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)现任基金经理姓名、任职日期、阅历及本基金管理业绩",
+              "reason": "评估基金经理能力",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 基金经理",
+                "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 经历"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 任职"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next5",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)最大回撤、波动率、夏普比率等风险指标",
+              "reason": "获取投资风险量化数据",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 最大回撤 波动率",
+                "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 风险指标"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 波动 回撤"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next6",
+              "sub_question": "机构对半导体行业及永赢先锋半导体智选混合-A的最新展望与点评",
+              "reason": "提供投资决策参考",
+              "tool_queries": {
+                "report_keyword": "半导体 展望 永赢先锋",
+                "news_keyword": "永赢先锋半导体智选 展望 点评",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选 后市 机构观点"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选 分析 展望"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 3
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:24:12.227209",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ_next1",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)成立日期、最新规模、管理费率、投资目标与投资范围",
+              "reason": "获取基金基础信息",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+                "news_keyword": "永赢先锋半导体智选混合 025208 成立",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金合同 招募说明书"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 成立 规模 费率"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next2",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)近期回报（近1月、3月、6月、今年以来）及同类排名",
+              "reason": "量化评估基金业绩",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 收益 排名",
+                "news_keyword": "永赢先锋半导体智选混合 回报 同类排名",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 净值 阶段回报"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 排名 回报"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next3",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)最新前十大重仓股及行业配置比例",
+              "reason": "揭示投资组合及集中度",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 重仓股",
+                "news_keyword": "永赢先锋半导体智选混合 持仓 重仓",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 季报 持仓"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 重仓股 行业配置"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next4",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)现任基金经理姓名、任职日期、阅历及本基金管理业绩",
+              "reason": "评估基金经理能力",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 基金经理",
+                "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 经历"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 基金经理 任职"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next5",
+              "sub_question": "永赢先锋半导体智选混合-A(025208)最大回撤、波动率、夏普比率等风险指标",
+              "reason": "获取投资风险量化数据",
+              "tool_queries": {
+                "report_keyword": "永赢先锋半导体智选混合 最大回撤 波动率",
+                "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选混合 风险指标"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选混合 波动 回撤"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ_next6",
+              "sub_question": "机构对半导体行业及永赢先锋半导体智选混合-A的最新展望与点评",
+              "reason": "提供投资决策参考",
+              "tool_queries": {
+                "report_keyword": "半导体 展望 永赢先锋",
+                "news_keyword": "永赢先锋半导体智选 展望 点评",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "永赢先锋半导体智选 后市 机构观点"
+                ],
+                "news_semantic": [
+                  "永赢先锋半导体智选 分析 展望"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 120
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:24:21.319560",
+      "node_start_timestamp": "2026-06-08T17:24:12.231357",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 60,
+        "node_total_time": 9.088201761245728,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ_next1",
+            "doc_count": 20,
+            "api_time": 1.477957010269165
+          },
+          {
+            "sub_question_id": "SQ_next2",
+            "doc_count": 20,
+            "api_time": 1.5731463432312012
+          },
+          {
+            "sub_question_id": "SQ_next3",
+            "doc_count": 20,
+            "api_time": 1.307297706604004
+          },
+          {
+            "sub_question_id": "SQ_next4",
+            "doc_count": 20,
+            "api_time": 1.3764755725860596
+          },
+          {
+            "sub_question_id": "SQ_next5",
+            "doc_count": 20,
+            "api_time": 1.681396722793579
+          },
+          {
+            "sub_question_id": "SQ_next6",
+            "doc_count": 20,
+            "api_time": 1.6718559265136719
+          }
+        ],
+        "api_total_time": 9.08812928199768
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:25:16.695234",
+      "node_start_timestamp": "2026-06-08T17:24:21.323167",
+      "action": {
+        "processed_sub_questions": 6,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 18,
+        "node_total_time": 55.37206506729126,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ_next1",
+            "doc_count": 10,
+            "llm_time": 53.98543071746826
+          },
+          {
+            "sub_question_id": "SQ_next2",
+            "doc_count": 10,
+            "llm_time": 19.090447664260864
+          },
+          {
+            "sub_question_id": "SQ_next3",
+            "doc_count": 10,
+            "llm_time": 55.358781814575195
+          },
+          {
+            "sub_question_id": "SQ_next4",
+            "doc_count": 10,
+            "llm_time": 53.379976749420166
+          },
+          {
+            "sub_question_id": "SQ_next5",
+            "doc_count": 10,
+            "llm_time": 33.36191987991333
+          },
+          {
+            "sub_question_id": "SQ_next6",
+            "doc_count": 10,
+            "llm_time": 48.21157121658325
+          }
+        ],
+        "llm_total_time": 263.38812804222107,
+        "wall_clock_llm_time": 55.3717405796051
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 3,
+      "timestamp": "2026-06-08T17:26:31.721804",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "已达到最大搜索轮次3轮，部分关键信息仍缺失，但按规则必须输出answer。现有证据提供了基金规模增长、2026Q1业绩、赛道定位、可能关联的基金经理及间接风险指标等信息，可形成有限的多维度分析，但缺乏成立日期、费率、确切任期、重仓股明细、近期阶段回报及本基金风险指标等精准数据。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ_next1",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next1_723b18cd",
+                "E_SQ_next1_5e70d143",
+                "E_SQ_next1_e72cfb61",
+                "E_SQ1_2595e050"
+              ],
+              "reason": "获得2026Q1规模增长超60亿元、属于智选系列半导体赛道工具型产品的信息，但未获得成立日期、管理费率、最新精确规模及投资目标原文。"
+            },
+            {
+              "sub_question_id": "SQ_next2",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next2_ab38d36d",
+                "E_SQ_next2_e54b62c0",
+                "E_SQ2_927dfcda"
+              ],
+              "reason": "有2026Q1收益率超20%、在科技通信主动型基金中收益领先、业绩突出的定性及部分量化描述，但缺乏近1月、3月、6月及同年至今的精确回报数据和完整同类排名。"
+            },
+            {
+              "sub_question_id": "SQ_next3",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next3_1c2517f0",
+                "E_SQ_next3_02468394",
+                "E_SQ3_9a9d8022"
+              ],
+              "reason": "显示该基金在半导体产业链上游/中游细分环节持仓占比排名靠前，可推断行业集中度高，但未提供前十大重仓股名单及具体的行业配置比例。"
+            },
+            {
+              "sub_question_id": "SQ_next4",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next4_ae966274",
+                "E_SQ4_a1956675",
+                "E_SQ4_8e504d8d"
+              ],
+              "reason": "有多处提及李文宾管理的永赢系列产品业绩，并关联到该基金表现及李文宾历史业绩，但未明确该基金现任基金经理姓名、任职日期及在该基金上的具体任职回报。"
+            },
+            {
+              "sub_question_id": "SQ_next5",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next5_6d2fe39b",
+                "E_SQ5_d18976a7"
+              ],
+              "reason": "获得李文宾管理的另一产品风险指标（最大回撤-23.75%、波动率38.66%、夏普1.85）及该基金高弹性净值涨幅的间接描述，可作为参考，但缺少本基金自身的最大回撤、波动率、夏普比率等直接数据。"
+            },
+            {
+              "sub_question_id": "SQ_next6",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next6_e82ccf2e",
+                "E_SQ6_30a957b5",
+                "E_SQ6_462fc9f4"
+              ],
+              "reason": "有券商报告提及2026Q1该基金业绩突出、规模大增、赛道景气等点评，但缺少对半导体行业最新系统展望及对该基金后续操作的明确机构推荐或风险提示。"
+            }
+          ],
+          "covered_aspects": [
+            "基金在永赢智选系列的定位及2026Q1规模爆发性增长",
+            "2026Q1收益率超20%且在同类基金中表现领先",
+            "投资高度聚焦半导体上游/中游产业链",
+            "经理李文宾具备成长风格投资能力及较高业绩进攻性",
+            "间接参考风险特征（高波动、高弹性）",
+            "机构认可其为2026Q1规模增长最多的主动权益基金之一"
+          ],
+          "missing_aspects": [
+            "基金成立日期、管理费率、最新资产净值等基础合约信息",
+            "近1月、3月、6月及同年至今的精确阶段回报与同类排名",
+            "最新前十大重仓股具体名称与持仓比例",
+            "现任基金经理姓名（是否确为李文宾）、任职日期及本基金管理期业绩",
+            "本基金自身的最大回撤、年化波动率、夏普比率等风险量化指标",
+            "对半导体行业的近期展望及对该基金未来表现的具体研判"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "基金定位与规模：永赢先锋半导体智选混合-A(025208)是永赢智选系列中的半导体赛道工具型产品，2026Q1规模增长超60亿元，为当季规模增长最多的主动权益基金之一。",
+            "业绩表现：2026Q1依托半导体板块景气行情，收益率超过20%，在科技通信主动型基金中收益领先，表现出高弹性。",
+            "持仓与赛道聚焦：从产业链分类看，该基金在半导体上游/中游环节（如存储）持仓占比排名靠前，行业配置高度集中，为博取产业Beta的工具。",
+            "基金经理参考：虽然证据未明确公示该基金当前基金经理，但相关报道表明永赢智选系列部分产品由李文宾管理，李文宾过往管理的成长风格产品（如万家成长优选、永赢科技驱动）展现出较强的牛市进攻能力和优秀同类排名，其代表产品任职期间年化收益率12.81%，同类排名前1.11%，风控指标良好。",
+            "风险特征（间接参考）：参考李文宾管理的永赢科技驱动，截至材料时点最大回撤-23.75%，年化波动率38.66%，夏普比率1.85。鉴于该基金赛道更纯、弹性更大，预计波动率和回撤水平可能偏高，属高风险收益特征产品。",
+            "机构评价：华创、天风、招商等券商在2026Q1季报点评中均将该基金作为规模与业绩亮点提及，认为受益于半导体高景气行情，是永赢智选系列成功案例之一，但未给出后市具体操作建议。",
+            "综合结论：该基金为高风险、高弹性的半导体工具型产品，适合作为卫星仓位配置，需承受较大波动，投资者需关注半导体行业周期和集中度风险。"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "基金定位与规模：永赢先锋半导体智选混合-A(025208)是永赢智选系列中的半导体赛道工具型产品，2026Q1规模增长超60亿元，为当季规模增长最多的主动权益基金之一。",
+      "业绩表现：2026Q1依托半导体板块景气行情，收益率超过20%，在科技通信主动型基金中收益领先，表现出高弹性。",
+      "持仓与赛道聚焦：从产业链分类看，该基金在半导体上游/中游环节（如存储）持仓占比排名靠前，行业配置高度集中，为博取产业Beta的工具。",
+      "基金经理参考：虽然证据未明确公示该基金当前基金经理，但相关报道表明永赢智选系列部分产品由李文宾管理，李文宾过往管理的成长风格产品（如万家成长优选、永赢科技驱动）展现出较强的牛市进攻能力和优秀同类排名，其代表产品任职期间年化收益率12.81%，同类排名前1.11%，风控指标良好。",
+      "风险特征（间接参考）：参考李文宾管理的永赢科技驱动，截至材料时点最大回撤-23.75%，年化波动率38.66%，夏普比率1.85。鉴于该基金赛道更纯、弹性更大，预计波动率和回撤水平可能偏高，属高风险收益特征产品。",
+      "机构评价：华创、天风、招商等券商在2026Q1季报点评中均将该基金作为规模与业绩亮点提及，认为受益于半导体高景气行情，是永赢智选系列成功案例之一，但未给出后市具体操作建议。",
+      "综合结论：该基金为高风险、高弹性的半导体工具型产品，适合作为卫星仓位配置，需承受较大波动，投资者需关注半导体行业周期和集中度风险。"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_a0668cda",
+        "document_index": 0,
+        "source_doc_id": "6257154_0_0_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 4.402061939239502,
+        "content_preview": "2025-07-29_财信证券_刘鋆_Fund Research_Fund Updates_永赢智选系列产品跟踪_投资要点永赢智选系列产品概况根据相关基金定期报告，永赢智选系列是聚焦新质生产力的工具型产品系列，所布局行业具有高成长性特征，是有锐度的赔率型资产，配置上更适合做卫星仓位。目前永赢在管产品总规模5457.91亿元，其中主动管理型权益类产品规模412.91亿元、总规模占比约7.57%。主动",
+        "title": null,
+        "reason_to_keep": "包含智选系列投资聚焦，明确该基金对应半导体设备方向，与投资范围相关",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_2595e050",
+        "document_index": 1,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 4.002251625061035,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "提及该基金2026Q1依托半导体行情实现大幅规模增量，提供规模变化信息",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_94c8804c",
+        "document_index": 6,
+        "source_doc_id": "8651410",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.5592713356018066,
+        "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+        "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+        "reason_to_keep": "提供2026Q1单季度规模增长60亿元以上的具体数据，补充规模增长量化信息",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_927dfcda",
+        "document_index": 0,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.7644009590148926,
+        "content_preview": "“<em>智选</em>”系列标签被市场认可，在单季度<em>业绩</em>排名并非处在同类排名全列的情况下，系列产品仍然实现了186.3亿的规模增量。“<em>智选</em>”系列采取科技赛道全覆盖的“重点赛道、重点产品”布局思路，围绕<em>半导体</em>、先进制造、科技产业、高端装备等热门成长赛道形成完整矩阵。该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "文档0明确指出2026Q1永赢先锋半导体智选业绩表现突出，包含业绩定性信息",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_4eb22256",
+        "document_index": 1,
+        "source_doc_id": "8304983_7_659.83_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.6869122982025146,
+        "content_preview": "\n从2025年永赢基金不同系列产品的规模增长来看，主要来自于存量基金，智选系列贡献了大部分的规模增长。智选系列共16只产品，2025年规模增长576亿元，最新规模合计接近620亿元，占其全部主动权益基金产品线的66%。其他系列产品也取得了一定增长，全基系列中，高楠管理的永赢睿信年内规模增加超过130亿元，产品参与了AI、创新药、有色、新消费等多个方向的投资机会，截至11月末取得接近90%回报，业绩",
+        "title": null,
+        "reason_to_keep": "文档1描述永赢智选系列整体规模高增长及业绩弹性，为该基金业绩提供策略背景",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_caa70fe5",
+        "document_index": 2,
+        "source_doc_id": "8738572",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.421576976776123,
+        "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+        "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+        "reason_to_keep": "文档2将该基金列为半导体上游持仓排名靠前产品，反映其赛道聚焦与行业地位",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ3_9a9d8022",
+        "document_index": 1,
+        "source_doc_id": "8738572",
+        "source_tool": "report_keyword",
+        "rerank_score": 3.082838296890259,
+        "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+        "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+        "reason_to_keep": "文档1提及永赢先锋半导体智选A在半导体产业链细分环节持仓占比排名，可推断其行业配置方向",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_2a42c87c",
+        "document_index": 2,
+        "source_doc_id": "8635723",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.9494478702545166,
+        "content_preview": "✓资金净流出：从具体产品来看，国泰中证畜牧养殖ETF、中银创新医疗、华夏中证动漫游戏ETF、华泰柏瑞中证光伏产业ETF、易方达国防军工、永赢中证沪深港黄金产业股票ETF、易方达中证香港证券投资主题ETF、鹏华碳中和主题、工银国证港股通科技ETF、<em>永赢先</em>进制造<em>智选</em>、浦银安盛ESG责任投资等基金在各自的行业主题赛道中资金净流出规模相对较大。表16：各主要行业主题赛道",
+        "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+        "reason_to_keep": "文档2表明该基金一季度收益率超20%，在科技通信基金中收益领先，反映其重仓半导体",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_ad9910ef",
+        "document_index": 4,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 2.8220672607421875,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档4说明永赢先锋半导体智选是半导体赛道工具型产品，行业高度集中于半导体板块",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ4_8e504d8d",
+        "document_index": 0,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 3.814296007156372,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档0直接提及永赢先锋半导体智选的产品表现，并关联李文宾管理的其他产品",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ4_a1956675",
+        "document_index": 3,
+        "source_doc_id": "8338696_8_401.81_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.7289109230041504,
+        "content_preview": "\n而在2024年9月任职后至2025年底的这轮整体牛市中，基金经理在同类成长风格的产品样本中排名表现依然持续领先，继续展示了市场向上时的业绩进攻性。\n2025年全年收益率75.07%，超越中证800成长27.41%，同类排名前13.23%。\n3.2初探超额来源：行业配置贡献6成+选股交易贡献近4成.\n通过业绩归因，初步探析李文宾先生的代表产品如何跑赢成长指数。采用中证800成长指数作为基准指数，利",
+        "title": null,
+        "reason_to_keep": "文档3分析李文宾过往业绩，有助于评估投资能力",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ4_0a033beb",
+        "document_index": 7,
+        "source_doc_id": "8651410",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.474379777908325,
+        "content_preview": "3、2026Q1规模增长最多的主动权益<em>基金</em>：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只<em>基金</em>单季度规模都增长了60亿元以上。仓位与配置：1、公募主动权益<em>",
+        "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+        "reason_to_keep": "文档7说明永赢智选系列多为新生代基金经理，提供基金经理背景信息",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ5_ba63e302",
+        "document_index": 0,
+        "source_doc_id": "8338696_7_503.83_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 3.156726121902466,
+        "content_preview": "\n3.1.2相比同风格选手：进攻锐度更突出，牛市排名始终前30%.\n从代表产品来看，万家成长优选A在李文宾先生管理期间的业绩表现优秀，任职期间的年化收益率为12.81%，超越中证800成长18.73%，在同类基金中排在前1.11%。从风险指标来看，万家成长优选A的最大回撤、波动率和夏普比率表现同样优秀。李文宾先生任职期间的最大回撤为-48.45%，年化波动率为27.82%，夏普比率为0.54，回撤",
+        "title": null,
+        "reason_to_keep": "基金经理李文宾另一只产品永赢科技驱动A的具体风险指标（最大回撤-23.75%、波动率38.66%、夏普1.85）可作为同经理管理的半导体智选产品的风险参考",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ5_d18976a7",
+        "document_index": 1,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.906383752822876,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "提及永赢先锋半导体智选2026Q1在半导体高景气行情中净值涨幅可观且规模大增，可间接反映该基金的高波动与高弹性特征",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ5_79498245",
+        "document_index": 2,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.7194323539733887,
+        "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "再次确认永赢先锋半导体智选业绩表现突出并实现规模增量，支撑对其风险收益特征的推断",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ6_30a957b5",
+        "document_index": 1,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.743007183074951,
+        "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "华创证券报告明确提到2026Q1永赢先锋半导体智选业绩突出，收获可观净值涨幅与规模增量",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ6_84e94b08",
+        "document_index": 6,
+        "source_doc_id": "8651410",
+        "source_tool": "report_keyword",
+        "rerank_score": 1.55751633644104,
+        "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+        "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+        "reason_to_keep": "天风证券报告指出该基金为2026Q1规模增长最多的主动权益基金之一，单季度增超60亿",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ6_462fc9f4",
+        "document_index": 7,
+        "source_doc_id": "8635723",
+        "source_tool": "report_keyword",
+        "rerank_score": 1.122148036956787,
+        "content_preview": "图13：医药生物基金主动&被动季度业绩表现表5：2026年一季度收益率表现较优的医药生物基金概览图14：一级行业指数&宽基指数&科技通信行业基金季度收益表现2026年一季度，科技通信基金整体表现一般，不同产品业绩差异较大。其中，表现相对较优的产品如下表所示。主动型基金中，红土创新新科技和<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>收益领先，一季度收益率",
+        "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+        "reason_to_keep": "招商证券点评该基金2026Q1收益率超20%，在科技通信主动型基金中收益领先",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ_next1_723b18cd",
+        "document_index": 0,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 3.977044105529785,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档0提及该基金2026Q1在智选系列中获得规模增量，提供间接规模变化信息",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next1_5e70d143",
+        "document_index": 2,
+        "source_doc_id": "8738572",
+        "source_tool": "report_keyword",
+        "rerank_score": 3.018772840499878,
+        "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+        "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+        "reason_to_keep": "文档2直接列出该基金在存储半导体细分持仓中的排名，出现基金完整名称",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next1_e72cfb61",
+        "document_index": 3,
+        "source_doc_id": "8651410",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.1688311100006104,
+        "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度<em>规模</em>增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度<em>规模</em>都增长了60亿元以上。（2）2026Q1<em>规模</",
+        "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+        "reason_to_keep": "文档3明确指出该基金是2026Q1规模增长超60亿元的主动权益基金之一，提供相对规模增长数据",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next2_ab38d36d",
+        "document_index": 2,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.193248748779297,
+        "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "文档2指出2026Q1永赢先锋半导体智选业绩表现突出，收获可观净值涨幅",
+        "source_sub_question_id": "SQ_next2"
+      },
+      {
+        "evidence_id": "E_SQ_next2_ad4971b2",
+        "document_index": 4,
+        "source_doc_id": "8651410",
+        "source_tool": "report_keyword",
+        "rerank_score": 1.7531861066818237,
+        "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+        "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+        "reason_to_keep": "文档4显示该基金为2026Q1规模增长最多的主动权益基金之一，侧面印证业绩优异",
+        "source_sub_question_id": "SQ_next2"
+      },
+      {
+        "evidence_id": "E_SQ_next2_e54b62c0",
+        "document_index": 6,
+        "source_doc_id": "8635723",
+        "source_tool": "report_keyword",
+        "rerank_score": 1.1180399656295776,
+        "content_preview": "图13：医药生物基金主动&被动季度业绩表现表5：2026年一季度<em>收益</em>率表现较优的医药生物基金概览图14：一级行业指数&宽基指数&科技通信行业基金季度<em>收益</em>表现2026年一季度，科技通信基金整体表现一般，不同产品业绩差异较大。其中，表现相对较优的产品如下表所示。主动型基金中，红土创新新科技和<em>永赢</em><em>先锋</em><em>半导体</em><em>",
+        "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+        "reason_to_keep": "文档6明确提到2026年一季度该基金收益领先，收益率超20%，同类排名靠前",
+        "source_sub_question_id": "SQ_next2"
+      },
+      {
+        "evidence_id": "E_SQ_next3_1c2517f0",
+        "document_index": 2,
+        "source_doc_id": "8738572",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.605630397796631,
+        "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+        "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+        "reason_to_keep": "文档2提及永赢先锋半导体智选A在半导体产业链上游/中游细分环节的持仓占比排名，间接反映行业配置方向",
+        "source_sub_question_id": "SQ_next3"
+      },
+      {
+        "evidence_id": "E_SQ_next3_02468394",
+        "document_index": 4,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 2.386955738067627,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档4提到该基金在2026Q1依托半导体板块高景气实现净值涨幅和规模增量，佐证其行业配置聚焦半导体",
+        "source_sub_question_id": "SQ_next3"
+      },
+      {
+        "evidence_id": "E_SQ_next3_a772d19c",
+        "document_index": 5,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.28617525100708,
+        "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "文档5同样强调该基金在半导体行情中的突出表现，隐含其重仓股行业集中度较高",
+        "source_sub_question_id": "SQ_next3"
+      },
+      {
+        "evidence_id": "E_SQ_next4_ae966274",
+        "document_index": 0,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 4.12030553817749,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档0直接提及永赢先锋半导体智选在2026Q1的业绩表现及智选系列相关基金经理信息",
+        "source_sub_question_id": "SQ_next4"
+      },
+      {
+        "evidence_id": "E_SQ_next4_ea568746",
+        "document_index": 1,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 4.12030553817749,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档1内容与文档0一致，给出该基金规模增量及与李文宾管理产品的关联线索",
+        "source_sub_question_id": "SQ_next4"
+      },
+      {
+        "evidence_id": "E_SQ_next4_486c2447",
+        "document_index": 2,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 3.9496450424194336,
+        "content_preview": "❑主动权益<em>基金</em>份额变动迎来边际改善。权益市场波动下，主动权益<em>基金</em>实现整体份额增长492亿份，74家机构实现份额增长，在新发<em>基金</em>的助力下，一改2025年的负增长趋势。<em>永赢</em><em>基金</em>延续“重点行业、重点产品”的核心布局，Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>业绩表",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "文档2明确提及永赢先锋半导体智选业绩突出，并指出李文宾为智选系列部分产品的基金经理，间接关联",
+        "source_sub_question_id": "SQ_next4"
+      },
+      {
+        "evidence_id": "E_SQ_next5_6d2fe39b",
+        "document_index": 0,
+        "source_doc_id": "8338696_7_503.83_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 3.6414880752563477,
+        "content_preview": "\n3.1.2相比同风格选手：进攻锐度更突出，牛市排名始终前30%.\n从代表产品来看，万家成长优选A在李文宾先生管理期间的业绩表现优秀，任职期间的年化收益率为12.81%，超越中证800成长18.73%，在同类基金中排在前1.11%。从风险指标来看，万家成长优选A的最大回撤、波动率和夏普比率表现同样优秀。李文宾先生任职期间的最大回撤为-48.45%，年化波动率为27.82%，夏普比率为0.54，回撤",
+        "title": null,
+        "reason_to_keep": "文档0虽为同经理管理的另一产品风险指标，但最大回撤、波动率、夏普比率数据可作为间接参考",
+        "source_sub_question_id": "SQ_next5"
+      },
+      {
+        "evidence_id": "E_SQ_next5_4228344e",
+        "document_index": 1,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.570838212966919,
+        "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "文档1提及永赢先锋半导体智选一季度业绩突出，反映其高成长高波动特征，对风险判断有侧面支撑",
+        "source_sub_question_id": "SQ_next5"
+      },
+      {
+        "evidence_id": "E_SQ_next5_5d715733",
+        "document_index": 2,
+        "source_doc_id": "8772202_20_76.16_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.4411466121673584,
+        "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+        "title": null,
+        "reason_to_keep": "文档2进一步描述该基金规模大幅增长，从市场认可角度间接体现其弹性特征",
+        "source_sub_question_id": "SQ_next5"
+      },
+      {
+        "evidence_id": "E_SQ_next6_e82ccf2e",
+        "document_index": 4,
+        "source_doc_id": "8772202",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.676180839538574,
+        "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em>智选依托<em>半导体</em>板块高景气行情，在智选系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造智选（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢</em>基金一季度规模增量，并非仅依靠智选系列等赛道",
+        "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+        "reason_to_keep": "华创证券报告指出永赢先锋半导体智选2026Q1业绩突出，规模大增，是永赢基金重点布局产品的成功案例",
+        "source_sub_question_id": "SQ_next6"
+      },
+      {
+        "evidence_id": "E_SQ_next6_b253f74f",
+        "document_index": 8,
+        "source_doc_id": "8651410",
+        "source_tool": "report_keyword",
+        "rerank_score": 1.5096220970153809,
+        "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见智选、<em>永赢</em>高端装备智选、<em>永赢</em><em>先锋</em><em>半导体</em>智选、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分别为华夏中证电网设备主题ETF、<em>永赢</em>",
+        "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+        "reason_to_keep": "天风证券季报分析显示该基金为2026Q1规模增长最多的主动权益基金之一，单季度规模增长超60亿元",
+        "source_sub_question_id": "SQ_next6"
+      },
+      {
+        "evidence_id": "E_SQ_next6_303468e3",
+        "document_index": 9,
+        "source_doc_id": "234853186",
+        "source_tool": "news_keyword",
+        "rerank_score": -0.2136324793100357,
+        "content_preview": "2025年度复盘：破雾重光，价值重铸",
+        "title": "中金2026年展望 | 主动权益基金：数往知来，乘势启程",
+        "reason_to_keep": "中金公司2026年展望中提到该基金2025Q4单季度扩容量级近90亿元，市场认可度较高",
+        "source_sub_question_id": "SQ_next6"
+      }
+    ],
+    "limitations": [
+      "基金成立日期、管理费率、最新资产净值等基础合约信息",
+      "近1月、3月、6月及同年至今的精确阶段回报与同类排名",
+      "最新前十大重仓股具体名称与持仓比例",
+      "现任基金经理姓名（是否确为李文宾）、任职日期及本基金管理期业绩",
+      "本基金自身的最大回撤、年化波动率、夏普比率等风险量化指标",
+      "对半导体行业的近期展望及对该基金未来表现的具体研判"
+    ],
+    "normalized_question": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-",
+    "question_type": null
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_a0668cda",
+      "document_index": 0,
+      "source_doc_id": "6257154_0_0_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 4.402061939239502,
+      "content_preview": "2025-07-29_财信证券_刘鋆_Fund Research_Fund Updates_永赢智选系列产品跟踪_投资要点永赢智选系列产品概况根据相关基金定期报告，永赢智选系列是聚焦新质生产力的工具型产品系列，所布局行业具有高成长性特征，是有锐度的赔率型资产，配置上更适合做卫星仓位。目前永赢在管产品总规模5457.91亿元，其中主动管理型权益类产品规模412.91亿元、总规模占比约7.57%。主动",
+      "title": null,
+      "reason_to_keep": "包含智选系列投资聚焦，明确该基金对应半导体设备方向，与投资范围相关",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_2595e050",
+      "document_index": 1,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 4.002251625061035,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "提及该基金2026Q1依托半导体行情实现大幅规模增量，提供规模变化信息",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_94c8804c",
+      "document_index": 6,
+      "source_doc_id": "8651410",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.5592713356018066,
+      "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+      "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+      "reason_to_keep": "提供2026Q1单季度规模增长60亿元以上的具体数据，补充规模增长量化信息",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_927dfcda",
+      "document_index": 0,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.7644009590148926,
+      "content_preview": "“<em>智选</em>”系列标签被市场认可，在单季度<em>业绩</em>排名并非处在同类排名全列的情况下，系列产品仍然实现了186.3亿的规模增量。“<em>智选</em>”系列采取科技赛道全覆盖的“重点赛道、重点产品”布局思路，围绕<em>半导体</em>、先进制造、科技产业、高端装备等热门成长赛道形成完整矩阵。该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "文档0明确指出2026Q1永赢先锋半导体智选业绩表现突出，包含业绩定性信息",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_4eb22256",
+      "document_index": 1,
+      "source_doc_id": "8304983_7_659.83_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.6869122982025146,
+      "content_preview": "\n从2025年永赢基金不同系列产品的规模增长来看，主要来自于存量基金，智选系列贡献了大部分的规模增长。智选系列共16只产品，2025年规模增长576亿元，最新规模合计接近620亿元，占其全部主动权益基金产品线的66%。其他系列产品也取得了一定增长，全基系列中，高楠管理的永赢睿信年内规模增加超过130亿元，产品参与了AI、创新药、有色、新消费等多个方向的投资机会，截至11月末取得接近90%回报，业绩",
+      "title": null,
+      "reason_to_keep": "文档1描述永赢智选系列整体规模高增长及业绩弹性，为该基金业绩提供策略背景",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_caa70fe5",
+      "document_index": 2,
+      "source_doc_id": "8738572",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.421576976776123,
+      "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+      "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+      "reason_to_keep": "文档2将该基金列为半导体上游持仓排名靠前产品，反映其赛道聚焦与行业地位",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ3_9a9d8022",
+      "document_index": 1,
+      "source_doc_id": "8738572",
+      "source_tool": "report_keyword",
+      "rerank_score": 3.082838296890259,
+      "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+      "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+      "reason_to_keep": "文档1提及永赢先锋半导体智选A在半导体产业链细分环节持仓占比排名，可推断其行业配置方向",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_2a42c87c",
+      "document_index": 2,
+      "source_doc_id": "8635723",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.9494478702545166,
+      "content_preview": "✓资金净流出：从具体产品来看，国泰中证畜牧养殖ETF、中银创新医疗、华夏中证动漫游戏ETF、华泰柏瑞中证光伏产业ETF、易方达国防军工、永赢中证沪深港黄金产业股票ETF、易方达中证香港证券投资主题ETF、鹏华碳中和主题、工银国证港股通科技ETF、<em>永赢先</em>进制造<em>智选</em>、浦银安盛ESG责任投资等基金在各自的行业主题赛道中资金净流出规模相对较大。表16：各主要行业主题赛道",
+      "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+      "reason_to_keep": "文档2表明该基金一季度收益率超20%，在科技通信基金中收益领先，反映其重仓半导体",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_ad9910ef",
+      "document_index": 4,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 2.8220672607421875,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档4说明永赢先锋半导体智选是半导体赛道工具型产品，行业高度集中于半导体板块",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ4_8e504d8d",
+      "document_index": 0,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 3.814296007156372,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档0直接提及永赢先锋半导体智选的产品表现，并关联李文宾管理的其他产品",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ4_a1956675",
+      "document_index": 3,
+      "source_doc_id": "8338696_8_401.81_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.7289109230041504,
+      "content_preview": "\n而在2024年9月任职后至2025年底的这轮整体牛市中，基金经理在同类成长风格的产品样本中排名表现依然持续领先，继续展示了市场向上时的业绩进攻性。\n2025年全年收益率75.07%，超越中证800成长27.41%，同类排名前13.23%。\n3.2初探超额来源：行业配置贡献6成+选股交易贡献近4成.\n通过业绩归因，初步探析李文宾先生的代表产品如何跑赢成长指数。采用中证800成长指数作为基准指数，利",
+      "title": null,
+      "reason_to_keep": "文档3分析李文宾过往业绩，有助于评估投资能力",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ4_0a033beb",
+      "document_index": 7,
+      "source_doc_id": "8651410",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.474379777908325,
+      "content_preview": "3、2026Q1规模增长最多的主动权益<em>基金</em>：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只<em>基金</em>单季度规模都增长了60亿元以上。仓位与配置：1、公募主动权益<em>",
+      "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+      "reason_to_keep": "文档7说明永赢智选系列多为新生代基金经理，提供基金经理背景信息",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ5_ba63e302",
+      "document_index": 0,
+      "source_doc_id": "8338696_7_503.83_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 3.156726121902466,
+      "content_preview": "\n3.1.2相比同风格选手：进攻锐度更突出，牛市排名始终前30%.\n从代表产品来看，万家成长优选A在李文宾先生管理期间的业绩表现优秀，任职期间的年化收益率为12.81%，超越中证800成长18.73%，在同类基金中排在前1.11%。从风险指标来看，万家成长优选A的最大回撤、波动率和夏普比率表现同样优秀。李文宾先生任职期间的最大回撤为-48.45%，年化波动率为27.82%，夏普比率为0.54，回撤",
+      "title": null,
+      "reason_to_keep": "基金经理李文宾另一只产品永赢科技驱动A的具体风险指标（最大回撤-23.75%、波动率38.66%、夏普1.85）可作为同经理管理的半导体智选产品的风险参考",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ5_d18976a7",
+      "document_index": 1,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.906383752822876,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "提及永赢先锋半导体智选2026Q1在半导体高景气行情中净值涨幅可观且规模大增，可间接反映该基金的高波动与高弹性特征",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ5_79498245",
+      "document_index": 2,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.7194323539733887,
+      "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "再次确认永赢先锋半导体智选业绩表现突出并实现规模增量，支撑对其风险收益特征的推断",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ6_30a957b5",
+      "document_index": 1,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.743007183074951,
+      "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "华创证券报告明确提到2026Q1永赢先锋半导体智选业绩突出，收获可观净值涨幅与规模增量",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ6_84e94b08",
+      "document_index": 6,
+      "source_doc_id": "8651410",
+      "source_tool": "report_keyword",
+      "rerank_score": 1.55751633644104,
+      "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+      "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+      "reason_to_keep": "天风证券报告指出该基金为2026Q1规模增长最多的主动权益基金之一，单季度增超60亿",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ6_462fc9f4",
+      "document_index": 7,
+      "source_doc_id": "8635723",
+      "source_tool": "report_keyword",
+      "rerank_score": 1.122148036956787,
+      "content_preview": "图13：医药生物基金主动&被动季度业绩表现表5：2026年一季度收益率表现较优的医药生物基金概览图14：一级行业指数&宽基指数&科技通信行业基金季度收益表现2026年一季度，科技通信基金整体表现一般，不同产品业绩差异较大。其中，表现相对较优的产品如下表所示。主动型基金中，红土创新新科技和<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>收益领先，一季度收益率",
+      "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+      "reason_to_keep": "招商证券点评该基金2026Q1收益率超20%，在科技通信主动型基金中收益领先",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ_next1_723b18cd",
+      "document_index": 0,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 3.977044105529785,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档0提及该基金2026Q1在智选系列中获得规模增量，提供间接规模变化信息",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next1_5e70d143",
+      "document_index": 2,
+      "source_doc_id": "8738572",
+      "source_tool": "report_keyword",
+      "rerank_score": 3.018772840499878,
+      "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+      "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+      "reason_to_keep": "文档2直接列出该基金在存储半导体细分持仓中的排名，出现基金完整名称",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next1_e72cfb61",
+      "document_index": 3,
+      "source_doc_id": "8651410",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.1688311100006104,
+      "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度<em>规模</em>增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度<em>规模</em>都增长了60亿元以上。（2）2026Q1<em>规模</",
+      "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+      "reason_to_keep": "文档3明确指出该基金是2026Q1规模增长超60亿元的主动权益基金之一，提供相对规模增长数据",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next2_ab38d36d",
+      "document_index": 2,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.193248748779297,
+      "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "文档2指出2026Q1永赢先锋半导体智选业绩表现突出，收获可观净值涨幅",
+      "source_sub_question_id": "SQ_next2"
+    },
+    {
+      "evidence_id": "E_SQ_next2_ad4971b2",
+      "document_index": 4,
+      "source_doc_id": "8651410",
+      "source_tool": "report_keyword",
+      "rerank_score": 1.7531861066818237,
+      "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见<em>智选</em>、<em>永赢</em>高端装备<em>智选</em>、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分",
+      "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+      "reason_to_keep": "文档4显示该基金为2026Q1规模增长最多的主动权益基金之一，侧面印证业绩优异",
+      "source_sub_question_id": "SQ_next2"
+    },
+    {
+      "evidence_id": "E_SQ_next2_e54b62c0",
+      "document_index": 6,
+      "source_doc_id": "8635723",
+      "source_tool": "report_keyword",
+      "rerank_score": 1.1180399656295776,
+      "content_preview": "图13：医药生物基金主动&被动季度业绩表现表5：2026年一季度<em>收益</em>率表现较优的医药生物基金概览图14：一级行业指数&宽基指数&科技通信行业基金季度<em>收益</em>表现2026年一季度，科技通信基金整体表现一般，不同产品业绩差异较大。其中，表现相对较优的产品如下表所示。主动型基金中，红土创新新科技和<em>永赢</em><em>先锋</em><em>半导体</em><em>",
+      "title": "行业主题型基金2026年一季报点评：周期行业基金收益再度领跑，资金显著增配",
+      "reason_to_keep": "文档6明确提到2026年一季度该基金收益领先，收益率超20%，同类排名靠前",
+      "source_sub_question_id": "SQ_next2"
+    },
+    {
+      "evidence_id": "E_SQ_next3_1c2517f0",
+      "document_index": 2,
+      "source_doc_id": "8738572",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.605630397796631,
+      "content_preview": "为：东方阿尔法科技<em>智选</em>A、<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>A、嘉实绿色主题A、方正富邦核心优势A、广发远见<em>智选</em>A；晶圆制造占比排名前五的主动权益基金为：银华心质A、中欧瑾和A、汇安核心成长A、银华丰享一年持有、银华中证小盘精选；封测占比排名前五的主动权益基金为：金鹰产业<em>智选</em>一年持有A、<",
+      "title": "基金研究专题系列之一：产业链视角下的基金分类体系（半导体篇）",
+      "reason_to_keep": "文档2提及永赢先锋半导体智选A在半导体产业链上游/中游细分环节的持仓占比排名，间接反映行业配置方向",
+      "source_sub_question_id": "SQ_next3"
+    },
+    {
+      "evidence_id": "E_SQ_next3_02468394",
+      "document_index": 4,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 2.386955738067627,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档4提到该基金在2026Q1依托半导体板块高景气实现净值涨幅和规模增量，佐证其行业配置聚焦半导体",
+      "source_sub_question_id": "SQ_next3"
+    },
+    {
+      "evidence_id": "E_SQ_next3_a772d19c",
+      "document_index": 5,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.28617525100708,
+      "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "文档5同样强调该基金在半导体行情中的突出表现，隐含其重仓股行业集中度较高",
+      "source_sub_question_id": "SQ_next3"
+    },
+    {
+      "evidence_id": "E_SQ_next4_ae966274",
+      "document_index": 0,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 4.12030553817749,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档0直接提及永赢先锋半导体智选在2026Q1的业绩表现及智选系列相关基金经理信息",
+      "source_sub_question_id": "SQ_next4"
+    },
+    {
+      "evidence_id": "E_SQ_next4_ea568746",
+      "document_index": 1,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 4.12030553817749,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档1内容与文档0一致，给出该基金规模增量及与李文宾管理产品的关联线索",
+      "source_sub_question_id": "SQ_next4"
+    },
+    {
+      "evidence_id": "E_SQ_next4_486c2447",
+      "document_index": 2,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 3.9496450424194336,
+      "content_preview": "❑主动权益<em>基金</em>份额变动迎来边际改善。权益市场波动下，主动权益<em>基金</em>实现整体份额增长492亿份，74家机构实现份额增长，在新发<em>基金</em>的助力下，一改2025年的负增长趋势。<em>永赢</em><em>基金</em>延续“重点行业、重点产品”的核心布局，Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>业绩表",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "文档2明确提及永赢先锋半导体智选业绩突出，并指出李文宾为智选系列部分产品的基金经理，间接关联",
+      "source_sub_question_id": "SQ_next4"
+    },
+    {
+      "evidence_id": "E_SQ_next5_6d2fe39b",
+      "document_index": 0,
+      "source_doc_id": "8338696_7_503.83_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 3.6414880752563477,
+      "content_preview": "\n3.1.2相比同风格选手：进攻锐度更突出，牛市排名始终前30%.\n从代表产品来看，万家成长优选A在李文宾先生管理期间的业绩表现优秀，任职期间的年化收益率为12.81%，超越中证800成长18.73%，在同类基金中排在前1.11%。从风险指标来看，万家成长优选A的最大回撤、波动率和夏普比率表现同样优秀。李文宾先生任职期间的最大回撤为-48.45%，年化波动率为27.82%，夏普比率为0.54，回撤",
+      "title": null,
+      "reason_to_keep": "文档0虽为同经理管理的另一产品风险指标，但最大回撤、波动率、夏普比率数据可作为间接参考",
+      "source_sub_question_id": "SQ_next5"
+    },
+    {
+      "evidence_id": "E_SQ_next5_4228344e",
+      "document_index": 1,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.570838212966919,
+      "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em><em>智选</em>依托<em>半导体</em>板块高景气行情，在<em>智选</em>系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造<em>智选</em>（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "文档1提及永赢先锋半导体智选一季度业绩突出，反映其高成长高波动特征，对风险判断有侧面支撑",
+      "source_sub_question_id": "SQ_next5"
+    },
+    {
+      "evidence_id": "E_SQ_next5_5d715733",
+      "document_index": 2,
+      "source_doc_id": "8772202_20_76.16_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.4411466121673584,
+      "content_preview": "\n图表30 2026Q1主动权益产品规模增量Top10\n图表31主动权益Top30管理人2026Q1表现\n1、永赢基金：主动权益产品表现如何？.\n截至2026Q1，永赢基金主动权益基金管理规模较2025年末增长28.5%至1469亿。拆解其增长驱动产品，规模增长大于20亿的主动权益产品有6只（仅统计初始基金），合计贡献306亿的增长，其中4只属于“智选”系列产品（工具型），其余2只是永赢锐见成长A",
+      "title": null,
+      "reason_to_keep": "文档2进一步描述该基金规模大幅增长，从市场认可角度间接体现其弹性特征",
+      "source_sub_question_id": "SQ_next5"
+    },
+    {
+      "evidence_id": "E_SQ_next6_e82ccf2e",
+      "document_index": 4,
+      "source_doc_id": "8772202",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.676180839538574,
+      "content_preview": "该模式下，依靠分散布局多条科技主线，若单一赛道迎来景气上行，则可能贡献核心增长点。2026Q1<em>永赢</em><em>先锋</em><em>半导体</em>智选依托<em>半导体</em>板块高景气行情，在智选系列产品中脱颖而出，收获可观净值涨幅与大幅规模增量，对冲了先进制造智选（规模缩水38亿）等弱势赛道产品的规模收缩压力。<em>永赢</em>基金一季度规模增量，并非仅依靠智选系列等赛道",
+      "title": "公募基金蓝宝书系列2026Q1：多点开花，竞争加剧",
+      "reason_to_keep": "华创证券报告指出永赢先锋半导体智选2026Q1业绩突出，规模大增，是永赢基金重点布局产品的成功案例",
+      "source_sub_question_id": "SQ_next6"
+    },
+    {
+      "evidence_id": "E_SQ_next6_b253f74f",
+      "document_index": 8,
+      "source_doc_id": "8651410",
+      "source_tool": "report_keyword",
+      "rerank_score": 1.5096220970153809,
+      "content_preview": "（1）2026Q1规模增长最多的主动权益基金：最新季度规模增长最多的分别为广发远见智选、<em>永赢</em>高端装备智选、<em>永赢</em><em>先锋</em><em>半导体</em>智选、前海开源金银珠宝、华泰柏瑞质量成长，这5只基金单季度规模都增长了60亿元以上。（2）2026Q1规模增长最多的被动指数基金：最新季度规模增长最多的分别为华夏中证电网设备主题ETF、<em>永赢</em>",
+      "title": "基金经理关注话题和2026Q1季报分析：AI、消费、新能源、国产",
+      "reason_to_keep": "天风证券季报分析显示该基金为2026Q1规模增长最多的主动权益基金之一，单季度规模增长超60亿元",
+      "source_sub_question_id": "SQ_next6"
+    },
+    {
+      "evidence_id": "E_SQ_next6_303468e3",
+      "document_index": 9,
+      "source_doc_id": "234853186",
+      "source_tool": "news_keyword",
+      "rerank_score": -0.2136324793100357,
+      "content_preview": "2025年度复盘：破雾重光，价值重铸",
+      "title": "中金2026年展望 | 主动权益基金：数往知来，乘势启程",
+      "reason_to_keep": "中金公司2026年展望中提到该基金2025Q4单季度扩容量级近90亿元，市场认可度较高",
+      "source_sub_question_id": "SQ_next6"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "{\"action\":\"search\",\"normalized_question\":\"永赢先锋半导体智选混合-A(025208)基金分析\",\"question_type\":\"single_entity\",\"intent\":\"对基金永赢先锋半导体智选混合-A进行多维度分析，包括基金概况、业绩表现、投资策略、持仓情况、基金经理及风险等\",\"entities\":[{\"name\":\"永赢先锋半导体智选混合-",
+      "sub_questions": []
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)基金概况，包括成立日、规模、费率、投资目标与范围",
+          "reason": "基金分析基础信息",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 025208 概况",
+            "news_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 基金合同 招募说明书"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 成立 规模 费率"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)业绩表现，包括近期回报、累计回报、同类排名",
+          "reason": "评估基金收益能力",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 025208 业绩 收益",
+            "news_keyword": "永赢先锋半导体智选混合 业绩 排名",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 净值 回报 同类"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 涨幅 排名"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)持仓情况，包括前十大重仓股、行业配置",
+          "reason": "了解基金投资风格和集中度",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 025208 持仓 重仓股",
+            "news_keyword": "永赢先锋半导体智选混合 持仓 股票",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 年报 半年报 持仓"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 重仓 行业配置"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ4",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)基金经理信息，包括姓名、经历、过往业绩",
+          "reason": "评估基金经理投资能力",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 基金经理",
+            "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 基金经理 简历"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 基金经理 任职"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ5",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)风险指标，如波动率、最大回撤、夏普比率",
+          "reason": "评估基金风险水平",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 025208 风险 波动率 最大回撤",
+            "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 风险分析 指标"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 波动 回撤"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ6",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)最新动态、机构观点与市场展望",
+          "reason": "提供当前投资参考",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 025208 点评 展望",
+            "news_keyword": "永赢先锋半导体智选混合 观点 后市",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 后市 展望 评价"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 分析 推荐"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ_next1",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)成立日期、最新规模、管理费率、投资目标与投资范围",
+          "reason": "获取基金基础信息",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 025208 成立 规模",
+            "news_keyword": "永赢先锋半导体智选混合 025208 成立",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 基金合同 招募说明书"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 成立 规模 费率"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ_next2",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)近期回报（近1月、3月、6月、今年以来）及同类排名",
+          "reason": "量化评估基金业绩",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 收益 排名",
+            "news_keyword": "永赢先锋半导体智选混合 回报 同类排名",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 净值 阶段回报"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 排名 回报"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ_next3",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)最新前十大重仓股及行业配置比例",
+          "reason": "揭示投资组合及集中度",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 重仓股",
+            "news_keyword": "永赢先锋半导体智选混合 持仓 重仓",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 季报 持仓"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 重仓股 行业配置"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ_next4",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)现任基金经理姓名、任职日期、阅历及本基金管理业绩",
+          "reason": "评估基金经理能力",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 基金经理",
+            "news_keyword": "永赢先锋半导体智选混合 基金经理 介绍",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 基金经理 经历"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 基金经理 任职"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ_next5",
+          "sub_question": "永赢先锋半导体智选混合-A(025208)最大回撤、波动率、夏普比率等风险指标",
+          "reason": "获取投资风险量化数据",
+          "tool_queries": {
+            "report_keyword": "永赢先锋半导体智选混合 最大回撤 波动率",
+            "news_keyword": "永赢先锋半导体智选混合 风险 回撤",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选混合 风险指标"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选混合 波动 回撤"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ_next6",
+          "sub_question": "机构对半导体行业及永赢先锋半导体智选混合-A的最新展望与点评",
+          "reason": "提供投资决策参考",
+          "tool_queries": {
+            "report_keyword": "半导体 展望 永赢先锋",
+            "news_keyword": "永赢先锋半导体智选 展望 点评",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "永赢先锋半导体智选 后市 机构观点"
+            ],
+            "news_semantic": [
+              "永赢先锋半导体智选 分析 展望"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        }
+      ]
+    }
+  ]
+}

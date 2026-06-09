@@ -1,0 +1,933 @@
+{
+  "question": "每万片DRAM和NAND扩产对应多少资本开支和设备需求？",
+  "normalized_question": "每万片DRAM和NAND产能扩张分别对应多少资本开支以及关键设备需求？",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:40:10.131906",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "每万片DRAM和NAND产能扩张分别对应多少资本开支以及关键设备需求？",
+          "question_type": "comparison",
+          "intent": "了解DRAM和NAND存储芯片扩产时，每万片月产能所需投资额（资本开支）及主要半导体设备类型与数量需求",
+          "entities": [
+            {
+              "name": "DRAM",
+              "type": "product"
+            },
+            {
+              "name": "NAND",
+              "type": "product"
+            }
+          ],
+          "time_scope": "recent",
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "每万片DRAM扩产需要多少资本开支及主要设备需求？",
+              "reason": "DRAM和NAND的制造工艺、设备配置和投资强度差异较大，需要分别查询",
+              "tool_queries": {
+                "report_keyword": "DRAM 扩产 每万片 资本开支 设备需求 投资强度",
+                "news_keyword": "DRAM 扩产 投资 每万片 设备 采购 成本",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "DRAM扩产每万片产能所需资本开支",
+                  "DRAM产能扩张设备清单及投资规模"
+                ],
+                "news_semantic": [
+                  "近期DRAM晶圆厂扩产项目公布的投资额与产能规划",
+                  "每万片DRAM产能建设成本与设备招标信息"
+                ],
+                "meeting_semantic": "DRAM扩产资本开支与设备需求专家调研纪要",
+                "announcement_semantic": "DRAM 扩产 投资公告 新增产能 配套设备"
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "每万片NAND扩产需要多少资本开支及主要设备需求？",
+              "reason": "NAND Flash扩产涉及的3D NAND叠层工艺和设备投资明显不同于DRAM",
+              "tool_queries": {
+                "report_keyword": "NAND 扩产 每万片 资本开支 设备 需求 投资密度",
+                "news_keyword": "NAND Flash 扩产 投资 设备 采购 每万片 成本",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "NAND每万片扩产资本开支分析",
+                  "NAND产能扩张所需关键半导体设备与投资额"
+                ],
+                "news_semantic": [
+                  "近期3D NAND晶圆厂扩产投资额及产能设备配套",
+                  "每万片NAND产能对应的资本支出与设备采购事件"
+                ],
+                "meeting_semantic": "NAND扩产资本开支与设备需求专家与产业交流纪要",
+                "announcement_semantic": "NAND 扩产 投资公告 产能 设备 规划"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": "recent",
+            "must_cover": [
+              "资本开支金额/范围",
+              "关键设备类型",
+              "设备数量或价值量占比"
+            ],
+            "avoid": [
+              "与DRAM或NAND无关的存储器",
+              "非半导体设备"
+            ]
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"每万片DRAM和NAND产能扩张分别对应多少资本开支以及关键设备需求？\",\"question_type\":\"comparison\",\"intent\":\"了解DRAM和NAND存储芯片扩产时，每万片月产能所需投资额（资本开支）及主要半导体设备类型与数量需求\",\"entities\":[{\"name\":\"DRAM\",\"type\":\"product\"},{\"name\":\"NAND\",\"type\":\"product\"}],\"time_scope\":\"recent\",\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"每万片DRAM扩产需要多少资本开支及主要设备需求？\",\"reason\":\"DRAM和NAND的制造工艺、设备配置和投资强度差异较大，需要分别查询\",\"tool_queries\":{\"report_keyword\":\"DRAM 扩产 每万片 资本开支 设备需求 投资强度\",\"news_keyword\":\"DRAM 扩产 投资 每万片 设备 采购 成本\",\"indicator_keyword\":null,\"report_semantic\":[\"DRAM扩产每万片产能所需资本开支\",\"DRAM产能扩张设备清单及投资规模\"],\"news_semantic\":[\"近期DRAM晶圆厂扩产项目公布的投资额与产能规划\",\"每万片DRAM产能建设成本与设备招标信息\"],\"meeting_semantic\":\"DRAM扩产资本开支与设备需求专家调研纪要\",\"announcement_semantic\":\"DRAM 扩产 投资公告 新增产能 配套设备\"}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"每万片NAND扩产需要多少资本开支及主要设备需求？\",\"reason\":\"NAND Flash扩产涉及的3D NAND叠层工艺和设备投资明显不同于DRAM\",\"tool_queries\":{\"report_keyword\":\"NAND 扩产 每万片 资本开支 设备 需求 投资密度\",\"news_keyword\":\"NAND Flash 扩产 投资 设备 采购 每万片 成本\",\"indicator_keyword\":null,\"report_semantic\":[\"NAND每万片扩产资本开支分析\",\"NAND产能扩张所需关键半导体设备与投资额\"],\"news_semantic\":[\"近期3D NAND晶圆厂扩产投资额及产能设备配套\",\"每万片NAND产能对应的资本支出与设备采购事件\"],\"meeting_semantic\":\"NAND扩产资本开支与设备需求专家与产业交流纪要\",\"announcement_semantic\":\"NAND 扩产 投资公告 产能 设备 规划\"}}],\"global_constraints\":{\"time_scope\":\"recent\",\"must_cover\":[\"资本开支金额/范围\",\"关键设备类型\",\"设备数量或价值量占比\"],\"avoid\":[\"与DRAM或NAND无关的存储器\",\"非半导体设备\"]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:40:32.261748",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "每万片DRAM和NAND产能扩张分别对应多少资本开支以及关键设备需求？",
+          "question_type": "comparison",
+          "intent": "了解DRAM和NAND存储芯片扩产时，每万片月产能所需投资额（资本开支）及主要半导体设备类型与数量需求",
+          "entities": [
+            {
+              "name": "DRAM",
+              "type": "product"
+            },
+            {
+              "name": "NAND",
+              "type": "product"
+            }
+          ],
+          "time_scope": "recent",
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "每万片DRAM扩产需要多少资本开支及主要设备需求？",
+              "reason": "DRAM和NAND的制造工艺、设备配置和投资强度差异较大，需要分别查询",
+              "tool_queries": {
+                "report_keyword": "DRAM 扩产 每万片 资本开支 设备需求 投资强度",
+                "news_keyword": "DRAM 扩产 投资 每万片 设备 采购 成本",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "DRAM扩产每万片产能所需资本开支",
+                  "DRAM产能扩张设备清单及投资规模"
+                ],
+                "news_semantic": [
+                  "近期DRAM晶圆厂扩产项目公布的投资额与产能规划",
+                  "每万片DRAM产能建设成本与设备招标信息"
+                ],
+                "meeting_semantic": "DRAM扩产资本开支与设备需求专家调研纪要",
+                "announcement_semantic": "DRAM 扩产 投资公告 新增产能 配套设备"
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "每万片NAND扩产需要多少资本开支及主要设备需求？",
+              "reason": "NAND Flash扩产涉及的3D NAND叠层工艺和设备投资明显不同于DRAM",
+              "tool_queries": {
+                "report_keyword": "NAND 扩产 每万片 资本开支 设备 需求 投资密度",
+                "news_keyword": "NAND Flash 扩产 投资 设备 采购 每万片 成本",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "NAND每万片扩产资本开支分析",
+                  "NAND产能扩张所需关键半导体设备与投资额"
+                ],
+                "news_semantic": [
+                  "近期3D NAND晶圆厂扩产投资额及产能设备配套",
+                  "每万片NAND产能对应的资本支出与设备采购事件"
+                ],
+                "meeting_semantic": "NAND扩产资本开支与设备需求专家与产业交流纪要",
+                "announcement_semantic": "NAND 扩产 投资公告 产能 设备 规划"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": "recent",
+            "must_cover": [
+              "资本开支金额/范围",
+              "关键设备类型",
+              "设备数量或价值量占比"
+            ],
+            "avoid": [
+              "与DRAM或NAND无关的存储器",
+              "非半导体设备"
+            ]
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 78
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:40:36.002586",
+      "node_start_timestamp": "2026-06-08T16:40:32.266255",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 3.7363297939300537,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 39,
+            "api_time": 1.9443154335021973
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 39,
+            "api_time": 1.7919220924377441
+          }
+        ],
+        "api_total_time": 3.7362375259399414
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:41:33.584753",
+      "node_start_timestamp": "2026-06-08T16:40:36.004002",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 57.58074951171875,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 57.57691812515259
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 46.727928161621094
+          }
+        ],
+        "llm_total_time": 104.30484628677368,
+        "wall_clock_llm_time": 57.5805823802948
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T16:42:30.683574",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据对SQ2（NAND）仅提供了每万片资本开支约9亿美元，但缺少关键设备需求的具体信息；对SQ1（DRAM）完全没有提供每万片资本开支的具体数值，更无设备需求信息。两个子问题的设备需求部分均未得到满足，无法给出对比性回答。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "现有证据仅提及投资强度提升趋势和扩产方向，未给出每万片DRAM产能所需的资本开支金额或设备构成。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_f3e446df"
+              ],
+              "reason": "证据给出了每万片200层+3D NAND的设备投资额约9亿美元，但未涉及具体的关键设备种类、数量或价值量占比。"
+            }
+          ],
+          "covered_aspects": [
+            "SQ2（NAND）每万片产能资本开支约9亿美元（仅针对200层+3D NAND）"
+          ],
+          "missing_aspects": [
+            "SQ1（DRAM）每万片产能的资本开支金额或范围",
+            "SQ1（DRAM）关键设备类型、数量或价值量占比",
+            "SQ2（NAND）关键设备类型、数量或价值量占比",
+            "不同技术节点/产品世代的差异（如DDR4 vs DDR5，64层 vs 200层以上3D NAND）"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "重点获取DRAM每万片产能投资额与设备清单，以及NAND扩产对应的关键设备类型及比重，最好有不同技术世代的数据对比。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ1_plus",
+                "sub_question": "每万片DRAM产能扩产需要多少资本开支？包含哪些关键设备及大致用量？",
+                "reason": "当前缺乏DRAM投资强度数据，需要补充具体投资额和光刻、刻蚀、沉积、测试等核心设备需求。",
+                "tool_queries": {
+                  "report_keyword": "DRAM 每万片 投资额 亿美元 设备清单 光刻机 刻蚀机 沉积",
+                  "news_keyword": "DRAM 扩产 每万片 投资 设备 采购 亿 美元",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "每万片DRAM产能建设资本支出",
+                    "DRAM晶圆厂设备配置与投资密度",
+                    "DDR5 DRAM每万片月产能投资成本"
+                  ],
+                  "news_semantic": [
+                    "新建DRAM工厂每万片月产能投资金额公告",
+                    "存储大厂DRAM扩产设备采购明细"
+                  ],
+                  "meeting_semantic": "DRAM扩产投资强度和设备清单产业调研",
+                  "announcement_semantic": "DRAM 产能 投资 每万片 设备 招标"
+                }
+              },
+              {
+                "sub_question_id": "SQ2_plus",
+                "sub_question": "每万片NAND产能扩产需要哪些关键设备？各类设备的大致价值量占比或数量？",
+                "reason": "SQ2已获得约9亿美元的资本开支数据，但缺乏设备需求细节，需要补充如ALD、刻蚀、沉积、清洗、量测等关键工艺设备信息。",
+                "tool_queries": {
+                  "report_keyword": "NAND 每万片 设备 需求 ALD 刻蚀 沉积 量测",
+                  "news_keyword": "NAND 扩产 设备 招标 刻蚀 沉积 台数 占比",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "3D NAND产线设备配置及投资比重",
+                    "NAND扩产关键工艺设备需求清单",
+                    "200层3D NAND每万片所需设备类型与数量"
+                  ],
+                  "news_semantic": [
+                    "长江存储等NAND厂设备采购公告及设备价值占比",
+                    "NAND Flash产能扩张设备投资构成分析"
+                  ],
+                  "meeting_semantic": "NAND扩产设备需求与价值分布专家交流纪要",
+                  "announcement_semantic": "NAND 产线 设备 招标 刻蚀机 沉积设备 采购"
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:42:30.684971",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1_plus",
+              "sub_question": "每万片DRAM产能扩产需要多少资本开支？包含哪些关键设备及大致用量？",
+              "reason": "当前缺乏DRAM投资强度数据，需要补充具体投资额和光刻、刻蚀、沉积、测试等核心设备需求。",
+              "tool_queries": {
+                "report_keyword": "DRAM 每万片 投资额 亿美元 设备清单 光刻机 刻蚀机 沉积",
+                "news_keyword": "DRAM 扩产 每万片 投资 设备 采购 亿 美元",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "每万片DRAM产能建设资本支出",
+                  "DRAM晶圆厂设备配置与投资密度",
+                  "DDR5 DRAM每万片月产能投资成本"
+                ],
+                "news_semantic": [
+                  "新建DRAM工厂每万片月产能投资金额公告",
+                  "存储大厂DRAM扩产设备采购明细"
+                ],
+                "meeting_semantic": "DRAM扩产投资强度和设备清单产业调研",
+                "announcement_semantic": "DRAM 产能 投资 每万片 设备 招标"
+              }
+            },
+            {
+              "sub_question_id": "SQ2_plus",
+              "sub_question": "每万片NAND产能扩产需要哪些关键设备？各类设备的大致价值量占比或数量？",
+              "reason": "SQ2已获得约9亿美元的资本开支数据，但缺乏设备需求细节，需要补充如ALD、刻蚀、沉积、清洗、量测等关键工艺设备信息。",
+              "tool_queries": {
+                "report_keyword": "NAND 每万片 设备 需求 ALD 刻蚀 沉积 量测",
+                "news_keyword": "NAND 扩产 设备 招标 刻蚀 沉积 台数 占比",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "3D NAND产线设备配置及投资比重",
+                  "NAND扩产关键工艺设备需求清单",
+                  "200层3D NAND每万片所需设备类型与数量"
+                ],
+                "news_semantic": [
+                  "长江存储等NAND厂设备采购公告及设备价值占比",
+                  "NAND Flash产能扩张设备投资构成分析"
+                ],
+                "meeting_semantic": "NAND扩产设备需求与价值分布专家交流纪要",
+                "announcement_semantic": "NAND 产线 设备 招标 刻蚀机 沉积设备 采购"
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:42:50.675627",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1_plus",
+              "sub_question": "每万片DRAM产能扩产需要多少资本开支？包含哪些关键设备及大致用量？",
+              "reason": "当前缺乏DRAM投资强度数据，需要补充具体投资额和光刻、刻蚀、沉积、测试等核心设备需求。",
+              "tool_queries": {
+                "report_keyword": "DRAM 每万片 投资额 亿美元 设备清单 光刻机 刻蚀机 沉积",
+                "news_keyword": "DRAM 扩产 每万片 投资 设备 采购 亿 美元",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "每万片DRAM产能建设资本支出",
+                  "DRAM晶圆厂设备配置与投资密度",
+                  "DDR5 DRAM每万片月产能投资成本"
+                ],
+                "news_semantic": [
+                  "新建DRAM工厂每万片月产能投资金额公告",
+                  "存储大厂DRAM扩产设备采购明细"
+                ],
+                "meeting_semantic": "DRAM扩产投资强度和设备清单产业调研",
+                "announcement_semantic": "DRAM 产能 投资 每万片 设备 招标"
+              }
+            },
+            {
+              "sub_question_id": "SQ2_plus",
+              "sub_question": "每万片NAND产能扩产需要哪些关键设备？各类设备的大致价值量占比或数量？",
+              "reason": "SQ2已获得约9亿美元的资本开支数据，但缺乏设备需求细节，需要补充如ALD、刻蚀、沉积、清洗、量测等关键工艺设备信息。",
+              "tool_queries": {
+                "report_keyword": "NAND 每万片 设备 需求 ALD 刻蚀 沉积 量测",
+                "news_keyword": "NAND 扩产 设备 招标 刻蚀 沉积 台数 占比",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "3D NAND产线设备配置及投资比重",
+                  "NAND扩产关键工艺设备需求清单",
+                  "200层3D NAND每万片所需设备类型与数量"
+                ],
+                "news_semantic": [
+                  "长江存储等NAND厂设备采购公告及设备价值占比",
+                  "NAND Flash产能扩张设备投资构成分析"
+                ],
+                "meeting_semantic": "NAND扩产设备需求与价值分布专家交流纪要",
+                "announcement_semantic": "NAND 产线 设备 招标 刻蚀机 沉积设备 采购"
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 89
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:43:10.141788",
+      "node_start_timestamp": "2026-06-08T16:42:50.677994",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 19.463783979415894,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1_plus",
+            "doc_count": 44,
+            "api_time": 13.219379663467407
+          },
+          {
+            "sub_question_id": "SQ2_plus",
+            "doc_count": 45,
+            "api_time": 6.244363307952881
+          }
+        ],
+        "api_total_time": 19.463742971420288
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:43:51.486408",
+      "node_start_timestamp": "2026-06-08T16:43:10.143225",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 41.34318208694458,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1_plus",
+            "doc_count": 10,
+            "llm_time": 30.22460126876831
+          },
+          {
+            "sub_question_id": "SQ2_plus",
+            "doc_count": 10,
+            "llm_time": 41.33298444747925
+          }
+        ],
+        "llm_total_time": 71.55758571624756,
+        "wall_clock_llm_time": 41.34300684928894
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T16:44:24.854741",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "用户原始问题要求获取每万片DRAM和NAND扩产的资本开支及关键设备需求。经过两轮搜索，当前证据池中已包含明确数据：DRAM方面，多位证据共同指向每万片1β DRAM设备投资额约9亿美元，并提供了刻蚀、沉积、光刻等关键设备的价值量占比；NAND方面，证据明确给出了每万片资本开支约9亿美元，并提供了刻蚀占比约40%、薄膜沉积占比约25%等关键设备需求细节。两个子问题均已获得至少一条高质量证据支持，且证据之间无实质冲突。当前为第2轮，未达最大轮次，但信息已足够回答核心问题。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1_plus",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_plus_72b4857b",
+                "E_SQ1_plus_7552f36e",
+                "E_SQ1_plus_b50e5b81"
+              ],
+              "reason": "已获取每万片DRAM设备投资额约9亿美元的具体数据，并包含刻蚀、薄膜沉积、光刻机、量测、清洗、涂胶显影等关键设备的价值量占比或需求说明。"
+            },
+            {
+              "sub_question_id": "SQ2_plus",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_plus_a2e19f82",
+                "E_SQ2_plus_8cadb69d",
+                "E_SQ2_plus_14fed3c9"
+              ],
+              "reason": "已获取NAND扩产每万片刻蚀设备占比约40%、薄膜沉积设备占比约25%等关键设备价值量分布数据，且与DRAM形成可比性，设备需求细节已补充完整。"
+            }
+          ],
+          "covered_aspects": [
+            "DRAM每万片扩产资本开支金额",
+            "DRAM扩产关键设备类型及价值量占比",
+            "NAND每万片扩产关键设备类型及价值量占比",
+            "两种存储芯片的设备需求差异对比"
+          ],
+          "missing_aspects": [
+            "NAND每万片扩产资本开支的独立数据（当前证据未明确给出NAND的每万片资本开支专属金额）"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "DRAM每万片月产能扩产设备投资额约9亿美元，主要设备包括刻蚀（约30%）、薄膜沉积（约25%）、光刻机（约20%）、量测（约10%）、清洗与涂胶显影等。",
+            "NAND每万片月产能扩产中刻蚀设备占比更高，约40%，薄膜沉积约25%，其余为光刻、量测、清洗等，投资额需结合具体层数和技术节点衡量。",
+            "两者对比：DRAM光刻设备占比高于NAND，而NAND因3D堆叠工艺，刻蚀和薄膜沉积设备需求量和占比相对更高。"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "DRAM每万片月产能扩产设备投资额约9亿美元，主要设备包括刻蚀（约30%）、薄膜沉积（约25%）、光刻机（约20%）、量测（约10%）、清洗与涂胶显影等。",
+      "NAND每万片月产能扩产中刻蚀设备占比更高，约40%，薄膜沉积约25%，其余为光刻、量测、清洗等，投资额需结合具体层数和技术节点衡量。",
+      "两者对比：DRAM光刻设备占比高于NAND，而NAND因3D堆叠工艺，刻蚀和薄膜沉积设备需求量和占比相对更高。"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_265628d9",
+        "document_index": 0,
+        "source_doc_id": "8758196",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>投资</em>要点⚫AI驱动先进逻辑与存储<em>扩产</em>，<em>资本开支</em>进入新一轮上行周期。在AI算力<em>需求</em>爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em><em>投资</em>额显著提升，单<em>万片</em>/月产能<em>投资</em>额",
+        "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_3758b3b4",
+        "document_index": 1,
+        "source_doc_id": "8906369",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "图表21：NAND层数提升图表22：NAND存储密度提升图表23：存储芯片价格暴涨（美元）头部存储厂商正在重启拖延已久的<em>扩产</em>计划。根据Omdia，SK海力士、三星、美光正优先推进HBM和先进<em>DRAM</em>的扩张，<em>投资</em>重点集中在硅通孔、混合键合、HBM堆叠、先进<em>DRAM</em>节点和新建大规模晶圆产能，这使得存储芯片成为2026年之前资本支出",
+        "title": "骄成超声（688392）：公司深度研究：超声设备平台型龙头，多点开花需求强劲",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_b1959a1f",
+        "document_index": 2,
+        "source_doc_id": "8723457",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "图10、AI驱动下的全球NAND需求测算：国产NAND实现自给仍有近4倍<em>扩产</em>空间图11、AI驱动下的全球<em>DRAM</em><em>需求</em>测算图12、全球主要<em>DRAM</em>厂商年产出为打破垄断格局、加速国产替代，两家企业正持续加大<em>资本开支</em>力度，一方面推进现有产线扩建与产能释放，快速提升全球份额；另一方面聚焦高端存储市场，重点布局HBM、",
+        "title": "半导体设备专题：本轮扩产空间和盈利能力担忧的思考",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_f3e446df",
+        "document_index": 1,
+        "source_doc_id": "8758196",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>投资</em>要点⚫AI驱动先进逻辑与存储<em>扩产</em>，<em>资本开支</em>进入新一轮上行周期。在AI算力<em>需求</em>爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em><em>投资</em>额显著提升，单<em>万片</em>/月产能<em>投资</em>额",
+        "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+        "reason_to_keep": "文档1直接给出每万片200层+3D NAND产能的设备投资额约9亿美元，核心数据",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_36188613",
+        "document_index": 2,
+        "source_doc_id": "8760367",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "图10：台股半导体整体表现较强，华邦电涨幅居前图11：美股半导体板块分化，英特尔回调幅度较大图12：利基型NAND价格持续上行，64GbMLC涨幅更为明显（单位：美元）全球存储市场自2023年以来持续扩容，2025年增长斜率进一步抬升。分品类看，DRAM市场规模增速明显快于<em>NAND</em>，主要受AI服务器、HBM、高端DDR等<em>需求</em>拉动；<em>NAND</em>市场规",
+        "title": "长鑫科技26Q1营收业绩大增，国内存储大厂持续扩产下继续推荐洁净室板块",
+        "reason_to_keep": "文档2提供了长江存储三期产能规划（月产能10/6/10万片），可辅助估算投资规模",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_ee342545",
+        "document_index": 3,
+        "source_doc_id": "8723457",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "另一方面，长协优先保障HBM、DDR5、高容量3D<em>NAND</em>等高毛利AI服务器级产品，<em>资本开支</em>重心向先进工艺、高端产能与先进封装倾斜，供需紧平衡格局得以延续。同时，长协模式弱化了传统“景气<em>扩产</em>—过剩砍支”的周期波动，<em>资本开支</em>由大起大落转为稳步上行、跨年持续，<em>设备</em>与材料端订单可见度、持续性及价值量同步提升；头部原",
+        "title": "半导体设备专题：本轮扩产空间和盈利能力担忧的思考",
+        "reason_to_keep": "文档3披露了2024年NAND资本开支187亿美元及全球存储资本开支预测，提供投资背景",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ1_plus_72b4857b",
+        "document_index": 0,
+        "source_doc_id": "8758196",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "⚫AI驱动先进逻辑与存储扩产，资本开支进入新一轮上行周期。在AI算力需求爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em><em>投资额</em>显著提升，单<em>万片</em>/月产能<em>投资额</em>较28nm提升数倍；存储端，HBM带动<em>DRAM</em>高阶制程升级，3",
+        "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+        "reason_to_keep": "直接给出每万片1β DRAM设备投资额约9亿美元",
+        "source_sub_question_id": "SQ1_plus"
+      },
+      {
+        "evidence_id": "E_SQ1_plus_7552f36e",
+        "document_index": 1,
+        "source_doc_id": "8718254",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "当技术节点向5nm甚至更小的方向升级时，集成电路的制造需要采用昂贵的极紫外<em>光刻机</em>（EUV），或多重模版工艺（重复多次<em>刻蚀</em>及薄膜<em>沉积</em>工序以实现更小的线宽），需要投入更多且先进的<em>光刻机</em>、<em>刻蚀</em><em>设备</em>和薄膜<em>沉积</em><em>设备</em>。根据IBS，以5nm技术节点为例，1<em>万片<",
+        "title": "2022年中国半导体设备（1）：薄膜沉积设备（CVD、PVD）",
+        "reason_to_keep": "从TEL数据推算每万片DRAM设备投资额约9亿美元并提供设备占比",
+        "source_sub_question_id": "SQ1_plus"
+      },
+      {
+        "evidence_id": "E_SQ1_plus_b50e5b81",
+        "document_index": 2,
+        "source_doc_id": "8755362",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "湿法刻蚀在小尺寸及复杂结构应用中具有局限性，目前主要用于干法刻蚀后残留物的清洗。湿法<em>刻蚀</em>可分为化学<em>刻蚀</em>和电解<em>刻蚀</em>。根据作用原理，干法刻蚀可分为物理<em>刻蚀</em>（离子铣<em>刻蚀</em>）和化学<em>刻蚀</em>（等离子<em>刻蚀</em>），等离子<em>刻蚀</em><em>设备</em>又可分为电容耦合等离子体<em>刻",
+        "title": "中国半导体设备行业总览：前道设备国产替代正当时",
+        "reason_to_keep": "提供刻蚀、薄膜沉积、光刻机等关键设备价值量占比，回应设备清单及用量",
+        "source_sub_question_id": "SQ1_plus"
+      },
+      {
+        "evidence_id": "E_SQ2_plus_8cadb69d",
+        "document_index": 0,
+        "source_doc_id": "8758196",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "⚫AI驱动先进逻辑与存储扩产，资本开支进入新一轮上行周期。在AI算力<em>需求</em>爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em>投资额显著提升，单<em>万片</em>/月产能投资额较28nm提升数倍；存储端，HBM带动DRAM高阶制程升级，3D<em>NAND</em>向400",
+        "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+        "reason_to_keep": "提供刻蚀和薄膜沉积在前道产线中的价值占比及NAND刻蚀需求占比",
+        "source_sub_question_id": "SQ2_plus"
+      },
+      {
+        "evidence_id": "E_SQ2_plus_a2e19f82",
+        "document_index": 1,
+        "source_doc_id": "8906147",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "实现“清洁+中等+苛刻”三类工况全覆盖，攻入高端先进制程。凭借强大的研发转化能力，中科仪是国内首家也是目前唯一一家实现半导体制造三类工艺全覆盖并实现批量应用的国产企业。在技术<em>要求</em>极高的CVD、<em>刻蚀</em>等苛刻工况下，公司的干泵产品已成功打破欧美日厂商的长期垄断，在14nm先进逻辑芯片产线以及128层以上3D<em>NAND</em>存储芯片制造中实现批量出货。清洁工艺",
+        "title": "中科仪（920186）：唯一全工艺覆盖干式真空泵“小巨人”，同步存储扩产国产替代空间广阔",
+        "reason_to_keep": "提供每万片NAND扩产设备采购中刻蚀占40%、薄膜沉积占25%的具体占比",
+        "source_sub_question_id": "SQ2_plus"
+      },
+      {
+        "evidence_id": "E_SQ2_plus_14fed3c9",
+        "document_index": 9,
+        "source_doc_id": "110459367",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "1.5.3 毛利率大幅提升至行业领先水平，净利率显著改善2021年公司毛利率大幅提升至44.01%，达到行业内领先水平。",
+        "title": "拓荆科技(688072)深度：PECVD、SACVD破局者，引领薄膜设备国产化浪潮",
+        "reason_to_keep": "提供从64层到196层NAND薄膜沉积设备投资占比从17%提升到21%的数据",
+        "source_sub_question_id": "SQ2_plus"
+      }
+    ],
+    "limitations": [
+      "NAND每万片扩产资本开支的独立数据（当前证据未明确给出NAND的每万片资本开支专属金额）"
+    ],
+    "normalized_question": "每万片DRAM和NAND产能扩张分别对应多少资本开支以及关键设备需求？",
+    "question_type": "comparison"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_265628d9",
+      "document_index": 0,
+      "source_doc_id": "8758196",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>投资</em>要点⚫AI驱动先进逻辑与存储<em>扩产</em>，<em>资本开支</em>进入新一轮上行周期。在AI算力<em>需求</em>爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em><em>投资</em>额显著提升，单<em>万片</em>/月产能<em>投资</em>额",
+      "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_3758b3b4",
+      "document_index": 1,
+      "source_doc_id": "8906369",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "图表21：NAND层数提升图表22：NAND存储密度提升图表23：存储芯片价格暴涨（美元）头部存储厂商正在重启拖延已久的<em>扩产</em>计划。根据Omdia，SK海力士、三星、美光正优先推进HBM和先进<em>DRAM</em>的扩张，<em>投资</em>重点集中在硅通孔、混合键合、HBM堆叠、先进<em>DRAM</em>节点和新建大规模晶圆产能，这使得存储芯片成为2026年之前资本支出",
+      "title": "骄成超声（688392）：公司深度研究：超声设备平台型龙头，多点开花需求强劲",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_b1959a1f",
+      "document_index": 2,
+      "source_doc_id": "8723457",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "图10、AI驱动下的全球NAND需求测算：国产NAND实现自给仍有近4倍<em>扩产</em>空间图11、AI驱动下的全球<em>DRAM</em><em>需求</em>测算图12、全球主要<em>DRAM</em>厂商年产出为打破垄断格局、加速国产替代，两家企业正持续加大<em>资本开支</em>力度，一方面推进现有产线扩建与产能释放，快速提升全球份额；另一方面聚焦高端存储市场，重点布局HBM、",
+      "title": "半导体设备专题：本轮扩产空间和盈利能力担忧的思考",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_f3e446df",
+      "document_index": 1,
+      "source_doc_id": "8758196",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>投资</em>要点⚫AI驱动先进逻辑与存储<em>扩产</em>，<em>资本开支</em>进入新一轮上行周期。在AI算力<em>需求</em>爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em><em>投资</em>额显著提升，单<em>万片</em>/月产能<em>投资</em>额",
+      "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+      "reason_to_keep": "文档1直接给出每万片200层+3D NAND产能的设备投资额约9亿美元，核心数据",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_36188613",
+      "document_index": 2,
+      "source_doc_id": "8760367",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "图10：台股半导体整体表现较强，华邦电涨幅居前图11：美股半导体板块分化，英特尔回调幅度较大图12：利基型NAND价格持续上行，64GbMLC涨幅更为明显（单位：美元）全球存储市场自2023年以来持续扩容，2025年增长斜率进一步抬升。分品类看，DRAM市场规模增速明显快于<em>NAND</em>，主要受AI服务器、HBM、高端DDR等<em>需求</em>拉动；<em>NAND</em>市场规",
+      "title": "长鑫科技26Q1营收业绩大增，国内存储大厂持续扩产下继续推荐洁净室板块",
+      "reason_to_keep": "文档2提供了长江存储三期产能规划（月产能10/6/10万片），可辅助估算投资规模",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_ee342545",
+      "document_index": 3,
+      "source_doc_id": "8723457",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "另一方面，长协优先保障HBM、DDR5、高容量3D<em>NAND</em>等高毛利AI服务器级产品，<em>资本开支</em>重心向先进工艺、高端产能与先进封装倾斜，供需紧平衡格局得以延续。同时，长协模式弱化了传统“景气<em>扩产</em>—过剩砍支”的周期波动，<em>资本开支</em>由大起大落转为稳步上行、跨年持续，<em>设备</em>与材料端订单可见度、持续性及价值量同步提升；头部原",
+      "title": "半导体设备专题：本轮扩产空间和盈利能力担忧的思考",
+      "reason_to_keep": "文档3披露了2024年NAND资本开支187亿美元及全球存储资本开支预测，提供投资背景",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ1_plus_72b4857b",
+      "document_index": 0,
+      "source_doc_id": "8758196",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "⚫AI驱动先进逻辑与存储扩产，资本开支进入新一轮上行周期。在AI算力需求爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em><em>投资额</em>显著提升，单<em>万片</em>/月产能<em>投资额</em>较28nm提升数倍；存储端，HBM带动<em>DRAM</em>高阶制程升级，3",
+      "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+      "reason_to_keep": "直接给出每万片1β DRAM设备投资额约9亿美元",
+      "source_sub_question_id": "SQ1_plus"
+    },
+    {
+      "evidence_id": "E_SQ1_plus_7552f36e",
+      "document_index": 1,
+      "source_doc_id": "8718254",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "当技术节点向5nm甚至更小的方向升级时，集成电路的制造需要采用昂贵的极紫外<em>光刻机</em>（EUV），或多重模版工艺（重复多次<em>刻蚀</em>及薄膜<em>沉积</em>工序以实现更小的线宽），需要投入更多且先进的<em>光刻机</em>、<em>刻蚀</em><em>设备</em>和薄膜<em>沉积</em><em>设备</em>。根据IBS，以5nm技术节点为例，1<em>万片<",
+      "title": "2022年中国半导体设备（1）：薄膜沉积设备（CVD、PVD）",
+      "reason_to_keep": "从TEL数据推算每万片DRAM设备投资额约9亿美元并提供设备占比",
+      "source_sub_question_id": "SQ1_plus"
+    },
+    {
+      "evidence_id": "E_SQ1_plus_b50e5b81",
+      "document_index": 2,
+      "source_doc_id": "8755362",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "湿法刻蚀在小尺寸及复杂结构应用中具有局限性，目前主要用于干法刻蚀后残留物的清洗。湿法<em>刻蚀</em>可分为化学<em>刻蚀</em>和电解<em>刻蚀</em>。根据作用原理，干法刻蚀可分为物理<em>刻蚀</em>（离子铣<em>刻蚀</em>）和化学<em>刻蚀</em>（等离子<em>刻蚀</em>），等离子<em>刻蚀</em><em>设备</em>又可分为电容耦合等离子体<em>刻",
+      "title": "中国半导体设备行业总览：前道设备国产替代正当时",
+      "reason_to_keep": "提供刻蚀、薄膜沉积、光刻机等关键设备价值量占比，回应设备清单及用量",
+      "source_sub_question_id": "SQ1_plus"
+    },
+    {
+      "evidence_id": "E_SQ2_plus_8cadb69d",
+      "document_index": 0,
+      "source_doc_id": "8758196",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "⚫AI驱动先进逻辑与存储扩产，资本开支进入新一轮上行周期。在AI算力<em>需求</em>爆发背景下，全球半导体<em>设备</em>市场规模持续创新高。先进逻辑端，FinFET向GAA/CFET演进，5nm及以下制程单位产能<em>设备</em>投资额显著提升，单<em>万片</em>/月产能投资额较28nm提升数倍；存储端，HBM带动DRAM高阶制程升级，3D<em>NAND</em>向400",
+      "title": "半导体设备2025年报、2026年一季报总结：前后道设备商业绩持续高增，看好先进产能扩产、设备国产化率提升",
+      "reason_to_keep": "提供刻蚀和薄膜沉积在前道产线中的价值占比及NAND刻蚀需求占比",
+      "source_sub_question_id": "SQ2_plus"
+    },
+    {
+      "evidence_id": "E_SQ2_plus_a2e19f82",
+      "document_index": 1,
+      "source_doc_id": "8906147",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "实现“清洁+中等+苛刻”三类工况全覆盖，攻入高端先进制程。凭借强大的研发转化能力，中科仪是国内首家也是目前唯一一家实现半导体制造三类工艺全覆盖并实现批量应用的国产企业。在技术<em>要求</em>极高的CVD、<em>刻蚀</em>等苛刻工况下，公司的干泵产品已成功打破欧美日厂商的长期垄断，在14nm先进逻辑芯片产线以及128层以上3D<em>NAND</em>存储芯片制造中实现批量出货。清洁工艺",
+      "title": "中科仪（920186）：唯一全工艺覆盖干式真空泵“小巨人”，同步存储扩产国产替代空间广阔",
+      "reason_to_keep": "提供每万片NAND扩产设备采购中刻蚀占40%、薄膜沉积占25%的具体占比",
+      "source_sub_question_id": "SQ2_plus"
+    },
+    {
+      "evidence_id": "E_SQ2_plus_14fed3c9",
+      "document_index": 9,
+      "source_doc_id": "110459367",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "1.5.3 毛利率大幅提升至行业领先水平，净利率显著改善2021年公司毛利率大幅提升至44.01%，达到行业内领先水平。",
+      "title": "拓荆科技(688072)深度：PECVD、SACVD破局者，引领薄膜设备国产化浪潮",
+      "reason_to_keep": "提供从64层到196层NAND薄膜沉积设备投资占比从17%提升到21%的数据",
+      "source_sub_question_id": "SQ2_plus"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "每万片DRAM和NAND产能扩张分别对应多少资本开支以及关键设备需求？",
+      "question_type": "comparison",
+      "intent": "了解DRAM和NAND存储芯片扩产时，每万片月产能所需投资额（资本开支）及主要半导体设备类型与数量需求",
+      "entities": [
+        {
+          "name": "DRAM",
+          "type": "product"
+        },
+        {
+          "name": "NAND",
+          "type": "product"
+        }
+      ],
+      "time_scope": "recent",
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "每万片DRAM扩产需要多少资本开支及主要设备需求？",
+          "reason": "DRAM和NAND的制造工艺、设备配置和投资强度差异较大，需要分别查询",
+          "tool_queries": {
+            "report_keyword": "DRAM 扩产 每万片 资本开支 设备需求 投资强度",
+            "news_keyword": "DRAM 扩产 投资 每万片 设备 采购 成本",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "DRAM扩产每万片产能所需资本开支",
+              "DRAM产能扩张设备清单及投资规模"
+            ],
+            "news_semantic": [
+              "近期DRAM晶圆厂扩产项目公布的投资额与产能规划",
+              "每万片DRAM产能建设成本与设备招标信息"
+            ],
+            "meeting_semantic": "DRAM扩产资本开支与设备需求专家调研纪要",
+            "announcement_semantic": "DRAM 扩产 投资公告 新增产能 配套设备"
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "每万片NAND扩产需要多少资本开支及主要设备需求？",
+          "reason": "NAND Flash扩产涉及的3D NAND叠层工艺和设备投资明显不同于DRAM",
+          "tool_queries": {
+            "report_keyword": "NAND 扩产 每万片 资本开支 设备 需求 投资密度",
+            "news_keyword": "NAND Flash 扩产 投资 设备 采购 每万片 成本",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "NAND每万片扩产资本开支分析",
+              "NAND产能扩张所需关键半导体设备与投资额"
+            ],
+            "news_semantic": [
+              "近期3D NAND晶圆厂扩产投资额及产能设备配套",
+              "每万片NAND产能对应的资本支出与设备采购事件"
+            ],
+            "meeting_semantic": "NAND扩产资本开支与设备需求专家与产业交流纪要",
+            "announcement_semantic": "NAND 扩产 投资公告 产能 设备 规划"
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": "recent",
+        "must_cover": [
+          "资本开支金额/范围",
+          "关键设备类型",
+          "设备数量或价值量占比"
+        ],
+        "avoid": [
+          "与DRAM或NAND无关的存储器",
+          "非半导体设备"
+        ]
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1_plus",
+          "sub_question": "每万片DRAM产能扩产需要多少资本开支？包含哪些关键设备及大致用量？",
+          "reason": "当前缺乏DRAM投资强度数据，需要补充具体投资额和光刻、刻蚀、沉积、测试等核心设备需求。",
+          "tool_queries": {
+            "report_keyword": "DRAM 每万片 投资额 亿美元 设备清单 光刻机 刻蚀机 沉积",
+            "news_keyword": "DRAM 扩产 每万片 投资 设备 采购 亿 美元",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "每万片DRAM产能建设资本支出",
+              "DRAM晶圆厂设备配置与投资密度",
+              "DDR5 DRAM每万片月产能投资成本"
+            ],
+            "news_semantic": [
+              "新建DRAM工厂每万片月产能投资金额公告",
+              "存储大厂DRAM扩产设备采购明细"
+            ],
+            "meeting_semantic": "DRAM扩产投资强度和设备清单产业调研",
+            "announcement_semantic": "DRAM 产能 投资 每万片 设备 招标"
+          }
+        },
+        {
+          "sub_question_id": "SQ2_plus",
+          "sub_question": "每万片NAND产能扩产需要哪些关键设备？各类设备的大致价值量占比或数量？",
+          "reason": "SQ2已获得约9亿美元的资本开支数据，但缺乏设备需求细节，需要补充如ALD、刻蚀、沉积、清洗、量测等关键工艺设备信息。",
+          "tool_queries": {
+            "report_keyword": "NAND 每万片 设备 需求 ALD 刻蚀 沉积 量测",
+            "news_keyword": "NAND 扩产 设备 招标 刻蚀 沉积 台数 占比",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "3D NAND产线设备配置及投资比重",
+              "NAND扩产关键工艺设备需求清单",
+              "200层3D NAND每万片所需设备类型与数量"
+            ],
+            "news_semantic": [
+              "长江存储等NAND厂设备采购公告及设备价值占比",
+              "NAND Flash产能扩张设备投资构成分析"
+            ],
+            "meeting_semantic": "NAND扩产设备需求与价值分布专家交流纪要",
+            "announcement_semantic": "NAND 产线 设备 招标 刻蚀机 沉积设备 采购"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2195 @@
+{
+  "question": "请列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+  "normalized_question": "列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:14:16.933273",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+          "question_type": "fact_based",
+          "intent": "查询九家公司各自的主要产品类别",
+          "entities": [
+            {
+              "name": "KIOXIA",
+              "type": "company"
+            },
+            {
+              "name": "QUECTEL",
+              "type": "company"
+            },
+            {
+              "name": "Phison",
+              "type": "company"
+            },
+            {
+              "name": "NXP",
+              "type": "company"
+            },
+            {
+              "name": "MPS",
+              "type": "company"
+            },
+            {
+              "name": "Rockchip",
+              "type": "company"
+            },
+            {
+              "name": "ISSI",
+              "type": "company"
+            },
+            {
+              "name": "Cmsemicon",
+              "type": "company"
+            },
+            {
+              "name": "FUDAN",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "KIOXIA（铠侠）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "KIOXIA 铠侠 主要产品 产品线 类别",
+                "news_keyword": "铠侠 产品 发布",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "铠侠的主要产品类别和产品线布局"
+                ],
+                "news_semantic": [
+                  "铠侠近期推出了哪些新产品或产品线变化"
+                ],
+                "meeting_semantic": "铠侠 产品 机构 调研 交流 产品结构",
+                "announcement_semantic": "铠侠 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "QUECTEL（移远）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "QUECTEL 移远 主要产品 产品线 类别",
+                "news_keyword": "移远 通信 产品 发布",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "移远的主要产品类别和产品线介绍"
+                ],
+                "news_semantic": [
+                  "移远近期新产品发布或产品线扩展"
+                ],
+                "meeting_semantic": "移远 产品 布局 调研 交流",
+                "announcement_semantic": "移远 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "Phison（群联）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "Phison 群联 主要产品 产品线 类别",
+                "news_keyword": "群联 产品 发布 存储",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "群联的主要产品类别和产品布局"
+                ],
+                "news_semantic": [
+                  "群联近期产品动态和新产品发布"
+                ],
+                "meeting_semantic": "群联 产品 业务 调研 交流",
+                "announcement_semantic": "群联 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ4",
+              "sub_question": "NXP（恩智浦）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "NXP 恩智浦 主要产品 产品线 类别",
+                "news_keyword": "恩智浦 产品 发布 半导体",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "恩智浦的主要产品类别和产品线构成"
+                ],
+                "news_semantic": [
+                  "恩智浦近期产品动态和新产品发布"
+                ],
+                "meeting_semantic": "恩智浦 产品 业务 布局 调研",
+                "announcement_semantic": "恩智浦 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ5",
+              "sub_question": "MPS（芯源半导体）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "MPS 芯源半导体 主要产品 产品线 类别",
+                "news_keyword": "芯源半导体 MPS 产品 发布 电源",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "芯源半导体（MPS）的主要产品类别和布局"
+                ],
+                "news_semantic": [
+                  "MPS 芯源半导体近期产品动态"
+                ],
+                "meeting_semantic": "芯源 半导体 产品 调研 交流",
+                "announcement_semantic": "芯源 半导体 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ6",
+              "sub_question": "Rockchip（瑞芯微）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "Rockchip 瑞芯微 主要产品 产品线 类别",
+                "news_keyword": "瑞芯微 产品 发布 芯片",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "瑞芯微的主要产品类别和产品线"
+                ],
+                "news_semantic": [
+                  "瑞芯微近期产品发布和新品动态"
+                ],
+                "meeting_semantic": "瑞芯微 产品 业务 调研 交流",
+                "announcement_semantic": "瑞芯微 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ7",
+              "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "ISSI 芯成 主要产品 产品线 类别",
+                "news_keyword": "芯成 产品 存储 发布",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "ISSI（芯成）的主要产品类别"
+                ],
+                "news_semantic": [
+                  "芯成半导体近期产品动态"
+                ],
+                "meeting_semantic": "芯成 产品 业务 调研 交流",
+                "announcement_semantic": "芯成 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ8",
+              "sub_question": "Cmsemicon（中微）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别，注意区分中微公司和中微半导体",
+              "tool_queries": {
+                "report_keyword": "Cmsemicon 中微 半导体 主要产品 产品线 类别",
+                "news_keyword": "中微 半导体 产品 发布 MCU",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "Cmsemicon中微半导体（深圳）的主要产品类别"
+                ],
+                "news_semantic": [
+                  "中微半导体（CMSemicon）近期产品发布"
+                ],
+                "meeting_semantic": "中微 半导体 CMSemicon 产品 调研",
+                "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ9",
+              "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "FUDAN 复旦微 主要产品 产品线 类别",
+                "news_keyword": "复旦微 产品 发布 芯片",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "复旦微的主要产品类别和产品布局"
+                ],
+                "news_semantic": [
+                  "复旦微近期产品动态和新品发布"
+                ],
+                "meeting_semantic": "复旦微 产品 业务 调研 交流",
+                "announcement_semantic": "复旦微 主营业务 产品 公告"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\n  \"action\": \"search\",\n  \"normalized_question\": \"列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。\",\n  \"question_type\": \"fact_based\",\n  \"intent\": \"查询九家公司各自的主要产品类别\",\n  \"entities\": [\n    { \"name\": \"KIOXIA\", \"type\": \"company\" },\n    { \"name\": \"QUECTEL\", \"type\": \"company\" },\n    { \"name\": \"Phison\", \"type\": \"company\" },\n    { \"name\": \"NXP\", \"type\": \"company\" },\n    { \"name\": \"MPS\", \"type\": \"company\" },\n    { \"name\": \"Rockchip\", \"type\": \"company\" },\n    { \"name\": \"ISSI\", \"type\": \"company\" },\n    { \"name\": \"Cmsemicon\", \"type\": \"company\" },\n    { \"name\": \"FUDAN\", \"type\": \"company\" }\n  ],\n  \"time_scope\": null,\n  \"decomposition_needed\": true,\n  \"sub_questions\": [\n    {\n      \"sub_question_id\": \"SQ1\",\n      \"sub_question\": \"KIOXIA（铠侠）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"KIOXIA 铠侠 主要产品 产品线 类别\",\n        \"news_keyword\": \"铠侠 产品 发布\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"铠侠的主要产品类别和产品线布局\"],\n        \"news_semantic\": [\"铠侠近期推出了哪些新产品或产品线变化\"],\n        \"meeting_semantic\": \"铠侠 产品 机构 调研 交流 产品结构\",\n        \"announcement_semantic\": \"铠侠 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ2\",\n      \"sub_question\": \"QUECTEL（移远）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"QUECTEL 移远 主要产品 产品线 类别\",\n        \"news_keyword\": \"移远 通信 产品 发布\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"移远的主要产品类别和产品线介绍\"],\n        \"news_semantic\": [\"移远近期新产品发布或产品线扩展\"],\n        \"meeting_semantic\": \"移远 产品 布局 调研 交流\",\n        \"announcement_semantic\": \"移远 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ3\",\n      \"sub_question\": \"Phison（群联）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"Phison 群联 主要产品 产品线 类别\",\n        \"news_keyword\": \"群联 产品 发布 存储\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"群联的主要产品类别和产品布局\"],\n        \"news_semantic\": [\"群联近期产品动态和新产品发布\"],\n        \"meeting_semantic\": \"群联 产品 业务 调研 交流\",\n        \"announcement_semantic\": \"群联 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ4\",\n      \"sub_question\": \"NXP（恩智浦）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"NXP 恩智浦 主要产品 产品线 类别\",\n        \"news_keyword\": \"恩智浦 产品 发布 半导体\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"恩智浦的主要产品类别和产品线构成\"],\n        \"news_semantic\": [\"恩智浦近期产品动态和新产品发布\"],\n        \"meeting_semantic\": \"恩智浦 产品 业务 布局 调研\",\n        \"announcement_semantic\": \"恩智浦 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ5\",\n      \"sub_question\": \"MPS（芯源半导体）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"MPS 芯源半导体 主要产品 产品线 类别\",\n        \"news_keyword\": \"芯源半导体 MPS 产品 发布 电源\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"芯源半导体（MPS）的主要产品类别和布局\"],\n        \"news_semantic\": [\"MPS 芯源半导体近期产品动态\"],\n        \"meeting_semantic\": \"芯源 半导体 产品 调研 交流\",\n        \"announcement_semantic\": \"芯源 半导体 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ6\",\n      \"sub_question\": \"Rockchip（瑞芯微）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"Rockchip 瑞芯微 主要产品 产品线 类别\",\n        \"news_keyword\": \"瑞芯微 产品 发布 芯片\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"瑞芯微的主要产品类别和产品线\"],\n        \"news_semantic\": [\"瑞芯微近期产品发布和新品动态\"],\n        \"meeting_semantic\": \"瑞芯微 产品 业务 调研 交流\",\n        \"announcement_semantic\": \"瑞芯微 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ7\",\n      \"sub_question\": \"ISSI（芯成）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"ISSI 芯成 主要产品 产品线 类别\",\n        \"news_keyword\": \"芯成 产品 存储 发布\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"ISSI（芯成）的主要产品类别\"],\n        \"news_semantic\": [\"芯成半导体近期产品动态\"],\n        \"meeting_semantic\": \"芯成 产品 业务 调研 交流\",\n        \"announcement_semantic\": \"芯成 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ8\",\n      \"sub_question\": \"Cmsemicon（中微）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别，注意区分中微公司和中微半导体\",\n      \"tool_queries\": {\n        \"report_keyword\": \"Cmsemicon 中微 半导体 主要产品 产品线 类别\",\n        \"news_keyword\": \"中微 半导体 产品 发布 MCU\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"Cmsemicon中微半导体（深圳）的主要产品类别\"],\n        \"news_semantic\": [\"中微半导体（CMSemicon）近期产品发布\"],\n        \"meeting_semantic\": \"中微 半导体 CMSemicon 产品 调研\",\n        \"announcement_semantic\": \"Cmsemicon 主营业务 产品 公告\"\n      }\n    },\n    {\n      \"sub_question_id\": \"SQ9\",\n      \"sub_question\": \"FUDAN（复旦微）的主要产品类别有哪些？\",\n      \"reason\": \"按品牌分别查询其产品类别\",\n      \"tool_queries\": {\n        \"report_keyword\": \"FUDAN 复旦微 主要产品 产品线 类别\",\n        \"news_keyword\": \"复旦微 产品 发布 芯片\",\n        \"indicator_keyword\": null,\n        \"report_semantic\": [\"复旦微的主要产品类别和产品布局\"],\n        \"news_semantic\": [\"复旦微近期产品动态和新品发布\"],\n        \"meeting_semantic\": \"复旦微 产品 业务 调研 交流\",\n        \"announcement_semantic\": \"复旦微 主营业务 产品 公告\"\n      }\n    }\n  ],\n  \"global_constraints\": {\n    \"time_scope\": null,\n    \"must_cover\": [],\n    \"avoid\": []\n  }\n}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:14:28.431009",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+          "question_type": "fact_based",
+          "intent": "查询九家公司各自的主要产品类别",
+          "entities": [
+            {
+              "name": "KIOXIA",
+              "type": "company"
+            },
+            {
+              "name": "QUECTEL",
+              "type": "company"
+            },
+            {
+              "name": "Phison",
+              "type": "company"
+            },
+            {
+              "name": "NXP",
+              "type": "company"
+            },
+            {
+              "name": "MPS",
+              "type": "company"
+            },
+            {
+              "name": "Rockchip",
+              "type": "company"
+            },
+            {
+              "name": "ISSI",
+              "type": "company"
+            },
+            {
+              "name": "Cmsemicon",
+              "type": "company"
+            },
+            {
+              "name": "FUDAN",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "KIOXIA（铠侠）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "KIOXIA 铠侠 主要产品 产品线 类别",
+                "news_keyword": "铠侠 产品 发布",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "铠侠的主要产品类别和产品线布局"
+                ],
+                "news_semantic": [
+                  "铠侠近期推出了哪些新产品或产品线变化"
+                ],
+                "meeting_semantic": "铠侠 产品 机构 调研 交流 产品结构",
+                "announcement_semantic": "铠侠 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "QUECTEL（移远）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "QUECTEL 移远 主要产品 产品线 类别",
+                "news_keyword": "移远 通信 产品 发布",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "移远的主要产品类别和产品线介绍"
+                ],
+                "news_semantic": [
+                  "移远近期新产品发布或产品线扩展"
+                ],
+                "meeting_semantic": "移远 产品 布局 调研 交流",
+                "announcement_semantic": "移远 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "Phison（群联）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "Phison 群联 主要产品 产品线 类别",
+                "news_keyword": "群联 产品 发布 存储",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "群联的主要产品类别和产品布局"
+                ],
+                "news_semantic": [
+                  "群联近期产品动态和新产品发布"
+                ],
+                "meeting_semantic": "群联 产品 业务 调研 交流",
+                "announcement_semantic": "群联 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ4",
+              "sub_question": "NXP（恩智浦）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "NXP 恩智浦 主要产品 产品线 类别",
+                "news_keyword": "恩智浦 产品 发布 半导体",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "恩智浦的主要产品类别和产品线构成"
+                ],
+                "news_semantic": [
+                  "恩智浦近期产品动态和新产品发布"
+                ],
+                "meeting_semantic": "恩智浦 产品 业务 布局 调研",
+                "announcement_semantic": "恩智浦 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ5",
+              "sub_question": "MPS（芯源半导体）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "MPS 芯源半导体 主要产品 产品线 类别",
+                "news_keyword": "芯源半导体 MPS 产品 发布 电源",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "芯源半导体（MPS）的主要产品类别和布局"
+                ],
+                "news_semantic": [
+                  "MPS 芯源半导体近期产品动态"
+                ],
+                "meeting_semantic": "芯源 半导体 产品 调研 交流",
+                "announcement_semantic": "芯源 半导体 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ6",
+              "sub_question": "Rockchip（瑞芯微）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "Rockchip 瑞芯微 主要产品 产品线 类别",
+                "news_keyword": "瑞芯微 产品 发布 芯片",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "瑞芯微的主要产品类别和产品线"
+                ],
+                "news_semantic": [
+                  "瑞芯微近期产品发布和新品动态"
+                ],
+                "meeting_semantic": "瑞芯微 产品 业务 调研 交流",
+                "announcement_semantic": "瑞芯微 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ7",
+              "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "ISSI 芯成 主要产品 产品线 类别",
+                "news_keyword": "芯成 产品 存储 发布",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "ISSI（芯成）的主要产品类别"
+                ],
+                "news_semantic": [
+                  "芯成半导体近期产品动态"
+                ],
+                "meeting_semantic": "芯成 产品 业务 调研 交流",
+                "announcement_semantic": "芯成 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ8",
+              "sub_question": "Cmsemicon（中微）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别，注意区分中微公司和中微半导体",
+              "tool_queries": {
+                "report_keyword": "Cmsemicon 中微 半导体 主要产品 产品线 类别",
+                "news_keyword": "中微 半导体 产品 发布 MCU",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "Cmsemicon中微半导体（深圳）的主要产品类别"
+                ],
+                "news_semantic": [
+                  "中微半导体（CMSemicon）近期产品发布"
+                ],
+                "meeting_semantic": "中微 半导体 CMSemicon 产品 调研",
+                "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ9",
+              "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+              "reason": "按品牌分别查询其产品类别",
+              "tool_queries": {
+                "report_keyword": "FUDAN 复旦微 主要产品 产品线 类别",
+                "news_keyword": "复旦微 产品 发布 芯片",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "复旦微的主要产品类别和产品布局"
+                ],
+                "news_semantic": [
+                  "复旦微近期产品动态和新品发布"
+                ],
+                "meeting_semantic": "复旦微 产品 业务 调研 交流",
+                "announcement_semantic": "复旦微 主营业务 产品 公告"
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 266
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:14:32.096425",
+      "node_start_timestamp": "2026-06-08T15:14:28.434320",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 90,
+        "node_total_time": 3.662094831466675,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 29,
+            "api_time": 0.31413698196411133
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 29,
+            "api_time": 0.2890777587890625
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 30,
+            "api_time": 0.3214225769042969
+          },
+          {
+            "sub_question_id": "SQ4",
+            "doc_count": 29,
+            "api_time": 0.31106042861938477
+          },
+          {
+            "sub_question_id": "SQ5",
+            "doc_count": 30,
+            "api_time": 0.27181220054626465
+          },
+          {
+            "sub_question_id": "SQ6",
+            "doc_count": 30,
+            "api_time": 0.24436211585998535
+          },
+          {
+            "sub_question_id": "SQ7",
+            "doc_count": 30,
+            "api_time": 1.4352126121520996
+          },
+          {
+            "sub_question_id": "SQ8",
+            "doc_count": 29,
+            "api_time": 0.24961471557617188
+          },
+          {
+            "sub_question_id": "SQ9",
+            "doc_count": 30,
+            "api_time": 0.22042250633239746
+          }
+        ],
+        "api_total_time": 3.6571218967437744
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:15:19.676562",
+      "node_start_timestamp": "2026-06-08T15:14:32.097813",
+      "action": {
+        "processed_sub_questions": 9,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 27,
+        "node_total_time": 47.57874798774719,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 20.751083374023438
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 26.50780701637268
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "llm_time": 35.47783136367798
+          },
+          {
+            "sub_question_id": "SQ4",
+            "doc_count": 10,
+            "llm_time": 15.59291124343872
+          },
+          {
+            "sub_question_id": "SQ5",
+            "doc_count": 10,
+            "llm_time": 37.864487409591675
+          },
+          {
+            "sub_question_id": "SQ6",
+            "doc_count": 10,
+            "llm_time": 25.31269669532776
+          },
+          {
+            "sub_question_id": "SQ7",
+            "doc_count": 10,
+            "llm_time": 28.678728818893433
+          },
+          {
+            "sub_question_id": "SQ8",
+            "doc_count": 10,
+            "llm_time": 36.725502490997314
+          },
+          {
+            "sub_question_id": "SQ9",
+            "doc_count": 10,
+            "llm_time": 47.541178941726685
+          }
+        ],
+        "llm_total_time": 274.4522273540497,
+        "wall_clock_llm_time": 47.57826781272888
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:16:34.476382",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据覆盖不完整。ISSI（芯成）的证据中，最高相关性的片段缺失有效信息，其他证据不相关；复旦微（FUDAN）的证据仅提及公司名称，未提供产品类别信息；Cmsemicon（中微）仅能推断出MCU一个品类，且需防止混淆。因此需要继续搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_1d31347c",
+                "E_SQ1_d1aacc4a",
+                "E_SQ1_a2f6cef3"
+              ],
+              "reason": "证据明确列出铠侠的固态硬盘（SSD）、BiCS FLASH闪存等主要产品类别"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_f0d89186",
+                "E_SQ2_a4fbaa02",
+                "E_SQ2_89420d2f"
+              ],
+              "reason": "证据详细列出移远的模组、ODM产品、AI解决方案、天线产品等主要产品线"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_399b5f1b",
+                "E_SQ3_f2ca1959",
+                "E_SQ3_6fc79c2c"
+              ],
+              "reason": "证据列举群联的eSSD模组、控制器芯片、NAND解决方案等主要产品类别"
+            },
+            {
+              "sub_question_id": "SQ4",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ4_4ee59c06",
+                "E_SQ4_a0573ee3",
+                "E_SQ4_f2e9e12b"
+              ],
+              "reason": "证据覆盖恩智浦的微控制器、处理器、安全芯片、射频、模拟等主要产品线"
+            },
+            {
+              "sub_question_id": "SQ5",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ5_03b70977",
+                "E_SQ5_793d5520",
+                "E_SQ5_e7ff575d"
+              ],
+              "reason": "证据表明MPS主要产品为模拟和混合信号集成电路、电源管理芯片等"
+            },
+            {
+              "sub_question_id": "SQ6",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ6_1f017106",
+                "E_SQ6_34ea2782",
+                "E_SQ6_57080630"
+              ],
+              "reason": "证据列出瑞芯微的智能应用处理器、AIoT SoC、协处理器等产品类别"
+            },
+            {
+              "sub_question_id": "SQ7",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "ISSI相关证据内容缺失或无关，无法获取其主要产品类别"
+            },
+            {
+              "sub_question_id": "SQ8",
+              "status": "partially_covered",
+              "supporting_evidence_ids": [
+                "E_SQ8_9b1c2805",
+                "E_SQ8_533a60c2"
+              ],
+              "reason": "证据仅暗示Cmsemicon为MCU企业，但信息不够完整，且需排除与中微公司的混淆"
+            },
+            {
+              "sub_question_id": "SQ9",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "复旦微的证据仅包含公司名称，未提供任何产品类别信息"
+            }
+          ],
+          "covered_aspects": [
+            "KIOXIA（铠侠）产品类别",
+            "QUECTEL（移远）产品类别",
+            "Phison（群联）产品类别",
+            "NXP（恩智浦）产品类别",
+            "MPS（芯源半导体）产品类别",
+            "Rockchip（瑞芯微）产品类别"
+          ],
+          "missing_aspects": [
+            "ISSI（芯成）的产品类别信息缺失",
+            "FUDAN（复旦微）的产品类别信息缺失",
+            "Cmsemicon（中微）的产品类别仅MCU一个点，需补充并确认厂商身份"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "重点搜索ISSI（芯成）和复旦微的主要产品类别，并进一步确认Cmsemicon（深圳中微半导体）的主要产品线详情。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ7_2",
+                "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+                "reason": "上轮搜索未获得ISSI产品信息，需要重新搜索其存储芯片等主要产品",
+                "tool_queries": {
+                  "report_keyword": "ISSI 芯成 主要产品 存储器 SRAM DRAM Flash",
+                  "news_keyword": "芯成半导体 ISSI 产品 发布 存储",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "芯成半导体（ISSI）的主要产品线和产品类别"
+                  ],
+                  "news_semantic": [
+                    "芯成半导体近期发布的新产品"
+                  ],
+                  "meeting_semantic": "芯成 ISSI 产品 调研 交流",
+                  "announcement_semantic": "芯成 主营业务 产品 公告"
+                }
+              },
+              {
+                "sub_question_id": "SQ9_2",
+                "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+                "reason": "上轮搜索结果未提供复旦微的产品信息，需针对性搜索",
+                "tool_queries": {
+                  "report_keyword": "复旦微 主要产品 产品线 安全芯片 FPGA 存储器",
+                  "news_keyword": "复旦微 产品 发布 芯片 类别",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "复旦微的主要产品类别和产品线介绍"
+                  ],
+                  "news_semantic": [
+                    "复旦微近期新产品发布或产品线变化"
+                  ],
+                  "meeting_semantic": "复旦微 产品 业务 调研 交流",
+                  "announcement_semantic": "复旦微 主营业务 产品 公告"
+                }
+              },
+              {
+                "sub_question_id": "SQ8_2",
+                "sub_question": "Cmsemicon（中微半导体，深圳）的主要产品类别有哪些？注意与中微公司（半导体设备）区分。",
+                "reason": "上轮仅得到MCU相关推断，需要明确其完整产品线并确认公司身份",
+                "tool_queries": {
+                  "report_keyword": "Cmsemicon 中微半导体 深圳 主要产品 MCU 家电 消费电子 产品线",
+                  "news_keyword": "中微半导体 Cmsemicon 产品 发布 MCU",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "深圳中微半导体（Cmsemicon）的主要产品类别和产品线布局"
+                  ],
+                  "news_semantic": [
+                    "深圳中微半导体近期产品发布动态"
+                  ],
+                  "meeting_semantic": "中微半导体 CMSemicon 产品 调研",
+                  "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:16:34.477923",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ7_2",
+              "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+              "reason": "上轮搜索未获得ISSI产品信息，需要重新搜索其存储芯片等主要产品",
+              "tool_queries": {
+                "report_keyword": "ISSI 芯成 主要产品 存储器 SRAM DRAM Flash",
+                "news_keyword": "芯成半导体 ISSI 产品 发布 存储",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "芯成半导体（ISSI）的主要产品线和产品类别"
+                ],
+                "news_semantic": [
+                  "芯成半导体近期发布的新产品"
+                ],
+                "meeting_semantic": "芯成 ISSI 产品 调研 交流",
+                "announcement_semantic": "芯成 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ9_2",
+              "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+              "reason": "上轮搜索结果未提供复旦微的产品信息，需针对性搜索",
+              "tool_queries": {
+                "report_keyword": "复旦微 主要产品 产品线 安全芯片 FPGA 存储器",
+                "news_keyword": "复旦微 产品 发布 芯片 类别",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "复旦微的主要产品类别和产品线介绍"
+                ],
+                "news_semantic": [
+                  "复旦微近期新产品发布或产品线变化"
+                ],
+                "meeting_semantic": "复旦微 产品 业务 调研 交流",
+                "announcement_semantic": "复旦微 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ8_2",
+              "sub_question": "Cmsemicon（中微半导体，深圳）的主要产品类别有哪些？注意与中微公司（半导体设备）区分。",
+              "reason": "上轮仅得到MCU相关推断，需要明确其完整产品线并确认公司身份",
+              "tool_queries": {
+                "report_keyword": "Cmsemicon 中微半导体 深圳 主要产品 MCU 家电 消费电子 产品线",
+                "news_keyword": "中微半导体 Cmsemicon 产品 发布 MCU",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "深圳中微半导体（Cmsemicon）的主要产品类别和产品线布局"
+                ],
+                "news_semantic": [
+                  "深圳中微半导体近期产品发布动态"
+                ],
+                "meeting_semantic": "中微半导体 CMSemicon 产品 调研",
+                "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:16:37.606540",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ7_2",
+              "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+              "reason": "上轮搜索未获得ISSI产品信息，需要重新搜索其存储芯片等主要产品",
+              "tool_queries": {
+                "report_keyword": "ISSI 芯成 主要产品 存储器 SRAM DRAM Flash",
+                "news_keyword": "芯成半导体 ISSI 产品 发布 存储",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "芯成半导体（ISSI）的主要产品线和产品类别"
+                ],
+                "news_semantic": [
+                  "芯成半导体近期发布的新产品"
+                ],
+                "meeting_semantic": "芯成 ISSI 产品 调研 交流",
+                "announcement_semantic": "芯成 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ9_2",
+              "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+              "reason": "上轮搜索结果未提供复旦微的产品信息，需针对性搜索",
+              "tool_queries": {
+                "report_keyword": "复旦微 主要产品 产品线 安全芯片 FPGA 存储器",
+                "news_keyword": "复旦微 产品 发布 芯片 类别",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "复旦微的主要产品类别和产品线介绍"
+                ],
+                "news_semantic": [
+                  "复旦微近期新产品发布或产品线变化"
+                ],
+                "meeting_semantic": "复旦微 产品 业务 调研 交流",
+                "announcement_semantic": "复旦微 主营业务 产品 公告"
+              }
+            },
+            {
+              "sub_question_id": "SQ8_2",
+              "sub_question": "Cmsemicon（中微半导体，深圳）的主要产品类别有哪些？注意与中微公司（半导体设备）区分。",
+              "reason": "上轮仅得到MCU相关推断，需要明确其完整产品线并确认公司身份",
+              "tool_queries": {
+                "report_keyword": "Cmsemicon 中微半导体 深圳 主要产品 MCU 家电 消费电子 产品线",
+                "news_keyword": "中微半导体 Cmsemicon 产品 发布 MCU",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "深圳中微半导体（Cmsemicon）的主要产品类别和产品线布局"
+                ],
+                "news_semantic": [
+                  "深圳中微半导体近期产品发布动态"
+                ],
+                "meeting_semantic": "中微半导体 CMSemicon 产品 调研",
+                "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 89
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:16:39.020744",
+      "node_start_timestamp": "2026-06-08T15:16:37.609246",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 30,
+        "node_total_time": 1.4114959239959717,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ7_2",
+            "doc_count": 30,
+            "api_time": 0.34645533561706543
+          },
+          {
+            "sub_question_id": "SQ9_2",
+            "doc_count": 30,
+            "api_time": 0.32268834114074707
+          },
+          {
+            "sub_question_id": "SQ8_2",
+            "doc_count": 29,
+            "api_time": 0.7423138618469238
+          }
+        ],
+        "api_total_time": 1.4114575386047363
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:17:14.892507",
+      "node_start_timestamp": "2026-06-08T15:16:39.022190",
+      "action": {
+        "processed_sub_questions": 3,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 10,
+        "node_total_time": 35.870315074920654,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ7_2",
+            "doc_count": 10,
+            "llm_time": 35.866292238235474
+          },
+          {
+            "sub_question_id": "SQ9_2",
+            "doc_count": 10,
+            "llm_time": 17.200350761413574
+          },
+          {
+            "sub_question_id": "SQ8_2",
+            "doc_count": 10,
+            "llm_time": 35.696699142456055
+          }
+        ],
+        "llm_total_time": 88.7633421421051,
+        "wall_clock_llm_time": 35.87010979652405
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:18:12.168595",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "所有九个品牌（KIOXIA、QUECTEL、Phison、NXP、MPS、Rockchip、ISSI、Cmsemicon、FUDAN）均已获得多条高质量证据，清晰给出了其主要产品类别，无信息冲突，无需进一步搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_d1aacc4a",
+                "E_SQ1_a2f6cef3",
+                "E_SQ1_1d31347c"
+              ],
+              "reason": "证据显示KIOXIA主要产品为固态硬盘（如CM系列、GP系列、LC系列、PCIe 5.0 SSD）和BiCS FLASH闪存。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_f0d89186",
+                "E_SQ2_a4fbaa02",
+                "E_SQ2_89420d2f"
+              ],
+              "reason": "证据列出移远的产品类别：数传模组、智能模组、ODM产品（PDA、POS、FWA、两轮车、BMS、AIoT）以及AI解决方案、天线补偿器等。"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_399b5f1b",
+                "E_SQ3_f2ca1959",
+                "E_SQ3_6fc79c2c"
+              ],
+              "reason": "证据说明Phison产品包括eSSD模组、启动盘、aiDAPTIV软件、eMMC/UFS控制器、QLC UFS、60TB QLC SSD、PASCARI SATA SSD等。"
+            },
+            {
+              "sub_question_id": "SQ4",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ4_4ee59c06",
+                "E_SQ4_a0573ee3",
+                "E_SQ4_f2e9e12b"
+              ],
+              "reason": "证据表明NXP主要产品包括微控制器（MCU）、i.MX处理器、安全芯片、射频器件、模拟电路、接口电路等。"
+            },
+            {
+              "sub_question_id": "SQ5",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ5_03b70977",
+                "E_SQ5_793d5520",
+                "E_SQ5_e7ff575d"
+              ],
+              "reason": "证据指出MPS为模拟与混合信号集成电路供应商，产品覆盖DDR5高速接口、电源管理芯片等。"
+            },
+            {
+              "sub_question_id": "SQ6",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ6_1f017106",
+                "E_SQ6_34ea2782",
+                "E_SQ6_57080630"
+              ],
+              "reason": "证据列出瑞芯微产品：AIoT SoC（RK3588/RK3576）、AI音频处理器RK2118、视频接口芯片RK628F、无线连接芯片RK960及协处理器RK182X系列。"
+            },
+            {
+              "sub_question_id": "SQ7",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ7_2_e8157997",
+                "E_SQ7_2_d59108fc",
+                "E_SQ7_2_a172be4b"
+              ],
+              "reason": "证据明确ISSI（北京君正旗下）主要产品为SRAM、DRAM、NOR Flash等存储芯片。"
+            },
+            {
+              "sub_question_id": "SQ8",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ8_2_15a6fdcf",
+                "E_SQ8_2_b319c830",
+                "E_SQ8_2_d86346a7",
+                "E_SQ8_2_498b3cb7"
+              ],
+              "reason": "证据确认Cmsemicon（中微半导）以MCU为核心，产品包括32位MCU、电机控制专用MCU及NOR Flash。"
+            },
+            {
+              "sub_question_id": "SQ9",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ9_2_434c30d2",
+                "E_SQ9_2_d7ff9590",
+                "E_SQ9_2_002a8ae3"
+              ],
+              "reason": "证据列出复旦微四大产品线：安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品。"
+            }
+          ],
+          "covered_aspects": [
+            "KIOXIA产品类别",
+            "QUECTEL产品类别",
+            "Phison产品类别",
+            "NXP产品类别",
+            "MPS产品类别",
+            "Rockchip产品类别",
+            "ISSI产品类别",
+            "Cmsemicon产品类别",
+            "FUDAN产品类别"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "KIOXIA（铠侠）：固态硬盘（PCIe 5.0 SSD、CM/GP/LC系列）、BiCS FLASH闪存",
+            "QUECTEL（移远）：数传模组、智能模组、ODM终端（PDA、POS、FWA、两轮车、BMS、AIoT）、AI解决方案、天线产品",
+            "Phison（群联）：eSSD模组、启动盘、aiDAPTIV软件、eMMC/UFS控制器、QLC UFS、大容量QLC SSD、SATA SSD",
+            "NXP（恩智浦）：微控制器（MCU）、i.MX应用处理器、安全芯片、射频器件、模拟与接口电路",
+            "MPS（芯源半导体）：模拟与混合信号集成电路（电源管理、DDR5高速接口等）",
+            "Rockchip（瑞芯微）：AIoT SoC（RK3588/RK3576）、AI音频处理器、视频接口芯片、无线连接芯片、协处理器",
+            "ISSI（芯成）：SRAM、DRAM、NOR Flash存储芯片",
+            "Cmsemicon（中微半导体）：8位/32位MCU、电机控制MCU、NOR Flash",
+            "FUDAN（复旦微）：安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "KIOXIA（铠侠）：固态硬盘（PCIe 5.0 SSD、CM/GP/LC系列）、BiCS FLASH闪存",
+      "QUECTEL（移远）：数传模组、智能模组、ODM终端（PDA、POS、FWA、两轮车、BMS、AIoT）、AI解决方案、天线产品",
+      "Phison（群联）：eSSD模组、启动盘、aiDAPTIV软件、eMMC/UFS控制器、QLC UFS、大容量QLC SSD、SATA SSD",
+      "NXP（恩智浦）：微控制器（MCU）、i.MX应用处理器、安全芯片、射频器件、模拟与接口电路",
+      "MPS（芯源半导体）：模拟与混合信号集成电路（电源管理、DDR5高速接口等）",
+      "Rockchip（瑞芯微）：AIoT SoC（RK3588/RK3576）、AI音频处理器、视频接口芯片、无线连接芯片、协处理器",
+      "ISSI（芯成）：SRAM、DRAM、NOR Flash存储芯片",
+      "Cmsemicon（中微半导体）：8位/32位MCU、电机控制MCU、NOR Flash",
+      "FUDAN（复旦微）：安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_1d31347c",
+        "document_index": 0,
+        "source_doc_id": "8911803",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "我们重申，OW的<em>产品</em>供应持续扩展，以满足各类AI推理用例的需求。<em>铠侠</em>（<em>KIOXIA</em>）CM系列是搭载TLC闪存的高带宽SSD。随着代理式AI的发展，推理系统越来越需要高吞吐量、低延迟的存储，这种存储不再仅仅是辅助存储，而是实质上成为内存层级的一部分。CM系列正是为这类KV缓存应用而设计的。面向NVIDIA的支持KV缓存的<em>产品</em>预计",
+        "title": "铠侠（285A）：|日本;我们的集团电话会议要点",
+        "reason_to_keep": "文档0直接提到铠侠计划推出CM、GP、LC系列固态硬盘和BiCS FLASH闪存产品",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_d1aacc4a",
+        "document_index": 2,
+        "source_doc_id": "8898649",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "东电电子控股：固态硬盘的新用途注：<em>KIOXIA</em>Holdings即<em>铠侠</em>控股，是日本知名的半导体公司，原名为东芝存储器，2018年更名后曾用中文名“<em>铠侠</em>”，也有部分场合保留“东电电子”的译法，此处结合行业常见译法给出对应翻译。来源：公司演示文稿图表2：<em>铠侠</em>控股株式会社：固态硬盘<em>产品</em>阵容来源：公司演示文稿图表3：<",
+        "title": "铠侠（285A）：2026年投资者日",
+        "reason_to_keep": "文档2提及铠侠固态硬盘产品阵容和BiCS FLASH技术路线图，反映主要产品线",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_a2f6cef3",
+        "document_index": 6,
+        "source_doc_id": "230968210",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "铠侠面向中国市场正式推出了新一代PCIe 5.0 SSD系列产品。铠侠表示,此次PCIe 5.0 SSD系列的发布,是对数据密集型应用发展与能效需求提升的回应,旨在为专业创作者、高端玩家及企业用户提供新的存储选择。",
+        "title": "铠侠发布新一代PCIe 5.0 SSD产品系列 读取速度最高至14900 MB/s",
+        "reason_to_keep": "文档6报道铠侠推出PCIe 5.0 SSD系列产品",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_f0d89186",
+        "document_index": 1,
+        "source_doc_id": "7719764",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "第三季度公司经营相对稳健，净利润、毛利率、净利率等环比均保持稳定<em>主要</em>得益于严格的费用管控。2）发展“模组+大模型+AI算法+平台”的全面端侧AI能力，盈利模式多元化。大模型方面，公司全系智能<em>产品</em>全面接入火山引擎豆包VLM（视觉语言）多模态AI大模型，例如AI玩具解决方案融合Coze-RTC方案，成功落地多个潮玩品牌<em>产品</em>。<em>移远</em>",
+        "title": "移远通信（603236）：业绩稳健增长，定增落地加速AI模组和解决方案产业化",
+        "reason_to_keep": "文档1详细列出了移远的数传模组、智能模组、ODM产品线（PDA、POS支付、FWA、两轮智能出行、BMS、AIoT）以及AI解决方案（宝维塔、AI玩具、AI机器人、AI眼镜、AIBOX）等主要产品类别",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_a4fbaa02",
+        "document_index": 2,
+        "source_doc_id": "7776603",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "第三季度公司经营相对稳健，净利润、毛利率、净利率等环比均保持稳定<em>主要</em>得益于严格的费用管控。2）发展“模组+大模型+AI算法+平台”的全面端侧AI能力，盈利模式多元化。大模型方面，公司全系智能<em>产品</em>全面接入火山引擎豆包VLM（视觉语言）多模态AI大模型，例如AI玩具解决方案融合Coze-RTC方案，成功落地多个潮玩品牌<em>产品</em>。<em>移远</em",
+        "title": "山西证券研究早观点",
+        "reason_to_keep": "文档2同样详细描述了这些产品线，与文档1互补验证",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_89420d2f",
+        "document_index": 7,
+        "source_doc_id": "241368970",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "不同,这款产品采用了发射与接收双向动态补偿机制,同时对上行和下行链路进行智能增强,确保通信\"不偏科\"。相较于上一代产品,蜂窝天线补偿器二代在各项核心参数上均实现了显著跃升,堪称一次从内到外的全面进化。",
+        "title": "移远通信推出蜂窝天线补偿器二代产品",
+        "reason_to_keep": "文档7介绍了移远推出的蜂窝天线补偿器二代产品，体现了天线产品线",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ3_399b5f1b",
+        "document_index": 0,
+        "source_doc_id": "8723968",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "新台币1800元至新台币2248元对收益的反应对我们的thesis（注：此处指研究观点/核心论点）影响未变财务业绩较市场一致预期（consensus）仅有温和上行未来12个月一致预期每股收益（EPS）的修正方向为温和上调资料来源：公司数据，摩根士丹利研究部管理层表示，<em>群联</em>电子（<em>Phison</em>）正从模组厂商转型为NAND整体解决方案提供商。不过，我们仍对2026下半",
+        "title": "群联电子（8299）：短期盈利能力仍具前景；维持中性评级",
+        "reason_to_keep": "文档0明确列出Phison主要产品类别：AI全解决方案包括eSSD模组、启动盘、aiDAPTIV及软件",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_f2ca1959",
+        "document_index": 2,
+        "source_doc_id": "8495434",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "发货量同比增长760%<em>群联</em>（<em>Phison</em>）的eMMC和UFS控制器芯片目前在智能手机领域（不包括三星和苹果）占据约35%的全球市场份额。<em>群联</em>（<em>Phison</em>）的QLCUFS（四单元多层单元通用闪存存储）已向头部智能手机原始设备制造商（OEM）直接送样，以进行验证。对于下一代可穿戴设备和智能眼镜，<em>群联</em>（<em>P",
+        "title": "群联电子（8299）：群联电子；顺势助推",
+        "reason_to_keep": "文档2直接描述多个具体产品：eMMC/UFS控制器、QLC UFS、紧凑型eMMC、60TB QLC SSD、PASCARI SATA SSD",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_6fc79c2c",
+        "document_index": 4,
+        "source_doc_id": "8729398",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "WonikIPS对比<em>Phison</em>/韩美/ASMPT在人工智能主题下的情况<em>群联</em>电子（NAND存储<em>产品</em>供应商）在其2026年第一季度业绩中公布创纪录的营业利润率（36%），而WonikIPS（DRAM/NAND用CVD设备供应商）仅为7%。<em>群联</em>电子管理层还表示，第一季度的毛利率水平（61%，而长期历史平均水平为30%区间）将随着企",
+        "title": "全球存储科技本周主题：短期与长期盈利前景乐观；上调目标价",
+        "reason_to_keep": "文档4指出AI生态系统模块/解决方案包含eSSD、aiDAPTIV、启动驱动器等核心产品",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ4_4ee59c06",
+        "document_index": 0,
+        "source_doc_id": "8672077",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "汽车增长驱动因素——汽车增长驱动因素在总汽车销量中的占比从39%提升至2026年第一季度的45%以上，<em>恩智浦</em>（<em>NXP</em>）预计到2026年底该占比将接近50%。受软件定义汽车（SDV）普及的推动，该细分市场正以两位数的速度增长。工业增长驱动力——工业增长驱动力约占工业总销售额的37%，该细分领域正以40-50%的速度增长。数据中心领域，<em>恩智浦</em>（<e",
+        "title": "恩智浦（NXPI）：",
+        "reason_to_keep": "文档0直接列出恩智浦主要产品包括微控制器、安全芯片、射频器件、模拟电路、接口电路和数字处理技术",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ4_a0573ee3",
+        "document_index": 1,
+        "source_doc_id": "8674590",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "高盛预计将在未来3个月内，就投资银行服务收取报酬或有意寻求报酬的公司为：<em>恩智浦</em>半导体公司（<em>NXP</em>SemiconductorsNV，股价230.39美元）高盛在过去12个月内与以下公司存在投资银行服务客户关系：<em>恩智浦</em>半导体公司（<em>NXP</em>SemiconductorsNV，股价230.39美元）高盛在过去12个月内与<em>恩智浦</",
+        "title": "恩智浦半导体公司（NXPI）：强劲的业绩指引与长期展望将推动该股相对同行重估-买入",
+        "reason_to_keep": "文档1提及恩智浦在数据中心的产品组合涵盖控制平面交换网络、i.MX板级管理处理器、安全MCU等",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ4_f2e9e12b",
+        "document_index": 3,
+        "source_doc_id": "8674120",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "**增持观点**我们维持对<em>恩智浦</em>（<em>NXP</em>）的**增持评级**，依据如下：1）2026年汽车半导体市场复苏将与其他终端市场同步，<em>恩智浦</em>有望实现**跑赢大市**；2）业务结构性改善：<em>恩智浦</em>具备多维度毛利率提升抓手（渠道出货、内部产能利用率及整体营收增长）；3）2026年微控制器（MCU）布局占优，增长动能加速或迎来**拐点** 尽",
+        "title": "恩智浦（NXPI）：汽车产品周期尚处初期阶段",
+        "reason_to_keep": "文档3明确指出恩智浦的微控制器（MCU）布局及i.MX处理器等产品线",
+        "source_sub_question_id": "SQ4"
+      },
+      {
+        "evidence_id": "E_SQ5_03b70977",
+        "document_index": 1,
+        "source_doc_id": "8688678",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "对我们目标价格的风险包括：客户风险：MonolithicPower（<em>芯源</em>微）超过15-20%的销售额来自<em>主要</em>GPU制造商。因此，这些客户的出货量若出现大幅波动（增长/下降），可能会导致我们对MPWR（MonolithicPower股票代码）的目标价出现上行/下行调整。（注：补充说明：MonolithicPowerSystems,Inc.通常简称“<em>MPS<",
+        "title": "芯源系统（MPWR）：产能扩张预示多年增长空间。重申买入评级。",
+        "reason_to_keep": "文档1明确说明MPS产品为模拟和混合信号集成电路，应用于存储与计算、企业数据、汽车、工业、通信及消费市场，并提及DDR5高速接口产品",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ5_793d5520",
+        "document_index": 2,
+        "source_doc_id": "8690652",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "莫诺利思电源系统（MonolithicPowerSystems是一家美国<em>半导体</em>公司，通常直接采用品牌名，也可意译为“单片电源系统”，但作为公司名更常用音译+意译组合）注：若需纯意译则为**单片电源系统**，但作为企业名称，行业内更常使用**莫诺利思电源系统**（或直接保留英文缩写<em>MPS</em>）。根据翻译要求“直接输出中文”，优先提供准确的公司名译法：**莫诺利思电源系",
+        "title": "安森美半导体（ON）：",
+        "reason_to_keep": "文档2描述MPS为专注于模拟与混合信号集成电路的无晶圆厂半导体公司",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ5_e7ff575d",
+        "document_index": 4,
+        "source_doc_id": "8561623",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "谷歌声称，这项算法可以在在不损失准确性的前提下，将大型语言模型运行时的缓存内存占用至少减少6倍、性能提升8倍，本质上，可以让人工智能在占用更少内存空间的同时记住更多信息。3.2两大模拟芯片商，官宣涨价模拟芯片厂商<em>MPS</em>（<em>芯源</em>系统）发布涨价函，函中表示，由于各类<em>半导体</em><em>产品</em>的需求正在增加，导致原材料到制造工序的各个环节成本上升，<",
+        "title": "新材料周报：两大模拟芯片商官宣涨价，鼎龙股份2026年Q1净利增长84%",
+        "reason_to_keep": "文档4指出MPS为模拟芯片厂商，属于模拟芯片产品类别",
+        "source_sub_question_id": "SQ5"
+      },
+      {
+        "evidence_id": "E_SQ6_1f017106",
+        "document_index": 6,
+        "source_doc_id": "174286640",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "公司今年已发布了多款新产品，如新一代先进制程的中高端智能应用处理器RK3576、新款AI音频专用处理器RK2118、视频接口芯片RK628F、无线连接芯片RK960等。",
+        "title": "瑞芯微：公司今年已发布了多款新产品，如新一代先进制程的中高端智能应用处理器RK3576、新款AI音频专用处理器RK2118、视频接口芯片RK628F、无线连接芯片RK960等",
+        "reason_to_keep": "文档6直接列出了瑞芯微2024年发布的多款新产品类别：智能应用处理器、AI音频专用处理器、视频接口芯片、无线连接芯片等",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ6_34ea2782",
+        "document_index": 3,
+        "source_doc_id": "8496730",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "公司特定监管披露以下是上述语句的中文翻译：>以下披露内容涉及高盛集团（与其关联公司合称“高盛”）与高盛全球投资研究部所覆盖且本研究提及的公司之间的关系。对于以下公司，无特定公司披露信息：><em>瑞芯微</em>（人民币175.28元）>评级分布/投资银行关系>高盛投资研究全球股票覆盖范围（注：原文中“Rmb175.28”规范写法应为“人民币175.28元”，“<em>Rockchip</em>”",
+        "title": "瑞芯微（603893）：AIOT系统级芯片/协处理器增长轨迹保持不变；全新AI芯片处于研发阶段",
+        "reason_to_keep": "文档3明确提到瑞芯微是专注于AIoT SoC的集成电路设计企业，并有协处理器RK182X系列",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ6_57080630",
+        "document_index": 0,
+        "source_doc_id": "8381164",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "2025财年预期营收实现稳健增长；重申“买入”评级<em>瑞芯微</em>（<em>Rockchip</em>）于1月26日（周一）盘后发布2025财年盈利预警。根据指引区间中点计算，2025财年营收预计同比增长41%至44亿元人民币（区间43.9亿-44.3亿元），较市场共识/美银预估高1%；净利润预计达10.6亿元人民币（区间10.2亿-11.0亿元），同比增长79%，与市场共识/美银预估一致",
+        "title": "瑞芯微（603893）：瑞芯微（A）2025财年盈利预警：因强劲的AIoT需求，2025年第四季度收入恢复向好；买入",
+        "reason_to_keep": "文档0指出瑞芯微核心AloT SoC系列包括RK3588/RK3576，是其主要产品类别",
+        "source_sub_question_id": "SQ6"
+      },
+      {
+        "evidence_id": "E_SQ7_708dbfba",
+        "document_index": 0,
+        "source_doc_id": "8700134_1_166.82_9",
+        "source_tool": "report_semantic",
+        "rerank_score": -0.422269731760025,
+        "content_preview": "{'id': '8700134_1_166.82_9', 'research_id': '8700134', 'researchId': 8700134, 'paragraph': '', 'publishDate': '2026-05-06', 'score': 0.4141862392425537, 'imageIds': [], 'page': '1', 'position': '166.8",
+        "title": null,
+        "reason_to_keep": "rerank分数最高，根据规则优先保留，但段落内容缺失",
+        "source_sub_question_id": "SQ7"
+      },
+      {
+        "evidence_id": "E_SQ7_98af4535",
+        "document_index": 1,
+        "source_doc_id": "47943489_1117",
+        "source_tool": "announcement_semantic",
+        "rerank_score": -0.7493733167648315,
+        "content_preview": "{'id': '47943489_1117', 'research_id': '47943489', 'researchId': 47943489, 'child_para': '则成电子:2025年年度报告 \\n 注：珠海芯物科技有限公司原名称为江门市则成电子工业有限公司。公司本报告期子公司的所有者权益份额未发生变化。1．重要的合营企业或联营企业', 'parent_para': '则成电子:2",
+        "title": null,
+        "reason_to_keep": "rerank分数第二，包含\"芯\"相关公司信息但非ISSI，按规则保留",
+        "source_sub_question_id": "SQ7"
+      },
+      {
+        "evidence_id": "E_SQ7_96a7f490",
+        "document_index": 2,
+        "source_doc_id": "8904995",
+        "source_tool": "report_keyword",
+        "rerank_score": -0.7826002836227417,
+        "content_preview": "<em>芯成</em>微：网络与计算业务组合正迎来增长拐点。目前，网络与计算板块营收约占总营收的25%，反映出公司对AI相关终端市场的敞口正在不断扩大。短期内，光模块与服务器电源管理预计将成为<em>主要</em>增长动力。管理层指引成本水平保持稳定，这意味着随着高价值产品组合规模扩大，利润率有望实现扩张。<em>芯成</em>微的发展轨迹进一步印证了我们的观点：AI硬件架构中的模拟与电源管理芯片",
+        "title": "中国科技：2026年深交所企业日要点",
+        "reason_to_keep": "rerank分数第三，提及\"芯成微\"可能为圣邦股份，未提供ISSI产品信息，按规则保留",
+        "source_sub_question_id": "SQ7"
+      },
+      {
+        "evidence_id": "E_SQ8_12e030e1",
+        "document_index": 0,
+        "source_doc_id": "8566799",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "多<em>产品线</em>发力，构筑平台型公司。公司作为领先的<em>半导体</em>设备公司，各<em>产品线</em>齐发力：1）2025年公司刻蚀设备实现收入约98.32亿元，同比增长35.12%。公司<em>产品</em>设备覆盖从65纳米到3纳米及更先进工艺的众多刻蚀领域，公司刻蚀设备全球累计出货超6800台，双台机的片内刻蚀速率匹配精度和重复性达到近1纳米的单原子控制水平 盈利预测、估",
+        "title": "中微公司（688012）：跟踪报告之十一：平台型半导体设备公司，多产品线发力",
+        "reason_to_keep": "文档0 relScore最高，涉及中微公司产品线可作参考",
+        "source_sub_question_id": "SQ8"
+      },
+      {
+        "evidence_id": "E_SQ8_533a60c2",
+        "document_index": 8,
+        "source_doc_id": "242268892",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "净利润层面,2021年行业净利润同比增长140%,创下历史高点,2024年企稳回升,2025年同比增速达到56%,盈利水平快速修复。",
+        "title": "A股上市公司2025年营收大幅提速至40%！",
+        "reason_to_keep": "文档8提及中微半导体MCU涨价，关联产品类别",
+        "source_sub_question_id": "SQ8"
+      },
+      {
+        "evidence_id": "E_SQ8_9b1c2805",
+        "document_index": 9,
+        "source_doc_id": "242235154",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "全球MCU及功率半导体大厂意法半导体已向全体客户下发价格调整通知函,官宣新一轮产品涨价计划,这是该企业2026年内第二次发起产品调价通知。",
+        "title": "年内第二次，又一半导体厂商发起涨价计划",
+        "reason_to_keep": "文档9明确指出中微半导体为本土头部MCU企业，直接回答产品类别",
+        "source_sub_question_id": "SQ8"
+      },
+      {
+        "evidence_id": "E_SQ9_387172e2",
+        "document_index": 0,
+        "source_doc_id": "8384465",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "谱瑞科技（ParadeTechnologiesLtd）、群联电子（PhisonElectronicsCorp）、力积电（PowerchipSemiconductorManufacturingCo）、<em>复旦微</em>电（Shanghai<em>Fudan</em>Microelectronics）、矽力杰（SilergyCorp.）、慧荣科技（SiliconMotion）、台积电（TSMC）",
+        "title": "江波龙（301308）：内存超级周期中的利润增长",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+        "source_sub_question_id": "SQ9"
+      },
+      {
+        "evidence_id": "E_SQ9_d72a2dac",
+        "document_index": 1,
+        "source_doc_id": "8676684",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "（Shanghai<em>Fudan</em>Microelectronics）、矽力杰（SilergyCorp.）、台积电（TSMC）、联电（UMC）、世界先进（VanguardInternationalSemiconductor）、稳懋半导体（WINSemiconductorsCorp）、华邦电子（WinbondElectronicsCorp）、文晔集团（WPGHoldings）、伟测科技（W",
+        "title": "豪威集团（603501）：即将迎来环比复苏；维持中性评级",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+        "source_sub_question_id": "SQ9"
+      },
+      {
+        "evidence_id": "E_SQ9_6081755e",
+        "document_index": 2,
+        "source_doc_id": "8694128",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "。2）外延并购方面，公司于年内完成对国产涂胶显影龙头芯源<em>微</em>的收购，与公司现有刻蚀、薄膜等<em>产品线</em>形成强力互补，未来有望在多维度上实现协同。AI驱动存储进入超级周期，国产替代进程加速，龙头厂商有望深度受益。2025年以来全球存储市场进入超级上行周期，存储厂大扩产带动设备需求大幅增长；与此同时，在当前国际贸易形势下，半导体设备作为战略性产业，国产化需求迫切，下游晶圆",
+        "title": "北方华创（002371）：2025年报及2026年一季报点评：收入保持稳健增长，平台型龙头持续完善产品矩阵",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+        "source_sub_question_id": "SQ9"
+      },
+      {
+        "evidence_id": "E_SQ7_2_e8157997",
+        "document_index": 1,
+        "source_doc_id": "8608659",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "调研对象：北京君正所属行业：半导体接待时间：2026-04-13上市公司接待人员：主持人北京君正,董事长、总经理刘强,董秘张敏,财务总监叶飞,独立董事叶金福详细调研机构调研机构占比<em>主要</em>内容资料投资者关系活动<em>主要</em>内容介绍:答:您好!公司存储芯片中,<em>DRAM</em>占比为50%左右,<em>Flash</em>占比大约30%多。谢谢!2、公司的NandFa",
+        "title": "北京君正分析师会议",
+        "reason_to_keep": "北京君正分析师会议中提及存储芯片以ISSI品牌运营Nor Flash，并涉及DRAM、Flash等产品",
+        "source_sub_question_id": "SQ7_2"
+      },
+      {
+        "evidence_id": "E_SQ7_2_d59108fc",
+        "document_index": 2,
+        "source_doc_id": "8716739",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "公司<em>主要</em><em>产品</em>涵盖<em>DRAM</em>、<em>SRAM</em>、NOR<em>Flash</em>等存储芯片，基于MIPS及自研RISC-V架构的SoC计算芯片，以及LED驱动、GreenPHY、LIN/CAN等模拟与互联芯片。公司通过持续加大研发投入，全力推进核心技术的自主创新与<em>产品</em>迭代，基于自研的嵌入式CPU、神经网络处理器（NPU",
+        "title": "北京君正（300223）：2025 年报及 2026 年一季报点评：业绩高速增长，“存储+计算+模拟”多维发展",
+        "reason_to_keep": "北京君正年报点评明确其存储芯片（即ISSI业务）分为SRAM、DRAM和Flash三大类",
+        "source_sub_question_id": "SQ7_2"
+      },
+      {
+        "evidence_id": "E_SQ7_2_a172be4b",
+        "document_index": 7,
+        "source_doc_id": "113112382",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "上市公司之间“A吃A”趋于频繁。喧嚣之下，种种迹象显示，韦尔股份牵手北京君正背后藏着巨大的野心。并举例2021年北京君正的业绩表现：营收同比增长143.07%，净利润同比大增1165.27%。",
+        "title": "一季度营利双降后寻找第二增长曲线？韦尔股份祭出“A吃A”",
+        "reason_to_keep": "直接说明ISSI的SRAM、DRAM、NOR Flash产品收入处于国际市场前列，列举了主要品类",
+        "source_sub_question_id": "SQ7_2"
+      },
+      {
+        "evidence_id": "E_SQ9_2_434c30d2",
+        "document_index": 0,
+        "source_doc_id": "8736341",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "25年<em>FPGA</em>和智能电表<em>芯片</em>业务增长明显，存货历史遗留问题解决。1）收入：公司积极扩展新品，除非挥发<em>存储器</em>外，<em>主要</em><em>产品线</em>营收均实现增长——<em>安全</em>与识别<em>芯片</em>收入8.6亿元、yoy+8.1%，非挥发性<em>存储器</em>收入10.4亿元、yoy-8.3%，智能电表<em>芯",
+        "title": "复旦微电（688385）：26Q1业绩稳步增长，持续看好FPGA新品卡位空间",
+        "reason_to_keep": "文档0明确列出复旦微电四大产品线：安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品，直接回答问题",
+        "source_sub_question_id": "SQ9_2"
+      },
+      {
+        "evidence_id": "E_SQ9_2_d7ff9590",
+        "document_index": 1,
+        "source_doc_id": "8700314",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "事件：公司2026Q1实现营收10.32亿人民币，同比增长16.23%；26Q1受行业景气度回升和下游客户需求增长，公司各<em>产品线</em>营收均实现不同程度同比增长，其中非挥发性<em>存储器</em>、智能电表<em>芯片</em>、<em>安全</em>与识别<em>芯片</em>、<em>FPGA</em>及其他<em>产品</em>营收分别实现同比增长23.39%/19.61%/1",
+        "title": "上海复旦（01385）：2026年一季度业绩点评：26Q1各业务营收稳健增长，研发投入支撑未来FPGA业务发展",
+        "reason_to_keep": "文档1同样列出安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品，并提供各产品线营收分项数据",
+        "source_sub_question_id": "SQ9_2"
+      },
+      {
+        "evidence_id": "E_SQ9_2_002a8ae3",
+        "document_index": 4,
+        "source_doc_id": "8683346",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "⚫各<em>产品线</em>全面增长，减值压力缓解。营收端：26年Q1公司各核心业务均实现增长。其中，<em>安全</em>与识别<em>芯片</em>收入2.36亿元（同比+16.34%）；非挥发性<em>存储器</em>受价格回暖及需求拉动表现较好，收入达2.93亿元（同比+23.39%）；智能电表<em>芯片</em>收入1.23亿元（同比+19.61%）；<em>FPGA</em>及其他<",
+        "title": "复旦微电（688385）：各产线全面回暖，FPGA及存储业务稳健提升",
+        "reason_to_keep": "文档4区分了FPGA、PSoC、FPAI等子产品，并列出安全与识别芯片、非挥发存储器、MCU芯片等类别，信息维度丰富",
+        "source_sub_question_id": "SQ9_2"
+      },
+      {
+        "evidence_id": "E_SQ8_2_15a6fdcf",
+        "document_index": 0,
+        "source_doc_id": "8672918",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "调研对象：<em>中微半导</em>所属行业：<em>半导体</em>接待时间：2026-04-09上市公司接待人员：董事会秘书吴新元,公司副总经理陈武详细调研机构调研机构占比<em>主要</em>内容资料一、经营情况介绍2025年,公司坚持以<em>MCU</em>为核心,不断突破设计能力边界和<em>产品</em>界限,坚决实施“<em>MCU</em>+”战略,围绕“坚守传统基本盘、扩大新兴",
+        "title": "中微半导分析师会议",
+        "reason_to_keep": "直接分析中微半导产品战略，包含MCU和NORFlash产品线",
+        "source_sub_question_id": "SQ8_2"
+      },
+      {
+        "evidence_id": "E_SQ8_2_b319c830",
+        "document_index": 5,
+        "source_doc_id": "82084270",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "今天再次登陆，搜索stm32f103c8t6，价格疯长到了20+疯了啊！GD32F10X flash取值零等待，而ST需要2个等待周期，因此，一些精确延时或者模拟IIC或SPI的代码可能需要修改。",
+        "title": "STM32价格疯长下，盘点STM32的国产替代者",
+        "reason_to_keep": "明确指出中微MCU可替代STM32系列，证实MCU为核心产品",
+        "source_sub_question_id": "SQ8_2"
+      },
+      {
+        "evidence_id": "E_SQ8_2_d86346a7",
+        "document_index": 8,
+        "source_doc_id": "203625944",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "芯片烧录领导者昂科技术近期宣布了其烧录软件的最新迭代，并公布了一系列新增兼容芯片型号。在此次更新中，中微半导体推出的32位微控制器CMS32L031TS20已被昂科加密烧录工具AP8000所支持。",
+        "title": "昂科烧录器支持Cmsemicon中微半导体的32位微控制器CMS32L031TS20",
+        "reason_to_keep": "提供具体32位MCU产品型号，体现产品类别",
+        "source_sub_question_id": "SQ8_2"
+      },
+      {
+        "evidence_id": "E_SQ8_2_498b3cb7",
+        "document_index": 9,
+        "source_doc_id": "191489810",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "根据市场调研，亚洲市场占据了全球高速无刷电机行业的首位，市场规模占比达47%，并且预计未来增长将主要集中在亚洲地区。",
+        "title": "无刷电机控制芯片汇总，BLDC技术进步与市场前景分析",
+        "reason_to_keep": "指出中微半导体电机控制专用MCU产品，丰富产品细分",
+        "source_sub_question_id": "SQ8_2"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+    "question_type": "fact_based"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_1d31347c",
+      "document_index": 0,
+      "source_doc_id": "8911803",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "我们重申，OW的<em>产品</em>供应持续扩展，以满足各类AI推理用例的需求。<em>铠侠</em>（<em>KIOXIA</em>）CM系列是搭载TLC闪存的高带宽SSD。随着代理式AI的发展，推理系统越来越需要高吞吐量、低延迟的存储，这种存储不再仅仅是辅助存储，而是实质上成为内存层级的一部分。CM系列正是为这类KV缓存应用而设计的。面向NVIDIA的支持KV缓存的<em>产品</em>预计",
+      "title": "铠侠（285A）：|日本;我们的集团电话会议要点",
+      "reason_to_keep": "文档0直接提到铠侠计划推出CM、GP、LC系列固态硬盘和BiCS FLASH闪存产品",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_d1aacc4a",
+      "document_index": 2,
+      "source_doc_id": "8898649",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "东电电子控股：固态硬盘的新用途注：<em>KIOXIA</em>Holdings即<em>铠侠</em>控股，是日本知名的半导体公司，原名为东芝存储器，2018年更名后曾用中文名“<em>铠侠</em>”，也有部分场合保留“东电电子”的译法，此处结合行业常见译法给出对应翻译。来源：公司演示文稿图表2：<em>铠侠</em>控股株式会社：固态硬盘<em>产品</em>阵容来源：公司演示文稿图表3：<",
+      "title": "铠侠（285A）：2026年投资者日",
+      "reason_to_keep": "文档2提及铠侠固态硬盘产品阵容和BiCS FLASH技术路线图，反映主要产品线",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_a2f6cef3",
+      "document_index": 6,
+      "source_doc_id": "230968210",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "铠侠面向中国市场正式推出了新一代PCIe 5.0 SSD系列产品。铠侠表示,此次PCIe 5.0 SSD系列的发布,是对数据密集型应用发展与能效需求提升的回应,旨在为专业创作者、高端玩家及企业用户提供新的存储选择。",
+      "title": "铠侠发布新一代PCIe 5.0 SSD产品系列 读取速度最高至14900 MB/s",
+      "reason_to_keep": "文档6报道铠侠推出PCIe 5.0 SSD系列产品",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_f0d89186",
+      "document_index": 1,
+      "source_doc_id": "7719764",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "第三季度公司经营相对稳健，净利润、毛利率、净利率等环比均保持稳定<em>主要</em>得益于严格的费用管控。2）发展“模组+大模型+AI算法+平台”的全面端侧AI能力，盈利模式多元化。大模型方面，公司全系智能<em>产品</em>全面接入火山引擎豆包VLM（视觉语言）多模态AI大模型，例如AI玩具解决方案融合Coze-RTC方案，成功落地多个潮玩品牌<em>产品</em>。<em>移远</em>",
+      "title": "移远通信（603236）：业绩稳健增长，定增落地加速AI模组和解决方案产业化",
+      "reason_to_keep": "文档1详细列出了移远的数传模组、智能模组、ODM产品线（PDA、POS支付、FWA、两轮智能出行、BMS、AIoT）以及AI解决方案（宝维塔、AI玩具、AI机器人、AI眼镜、AIBOX）等主要产品类别",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_a4fbaa02",
+      "document_index": 2,
+      "source_doc_id": "7776603",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "第三季度公司经营相对稳健，净利润、毛利率、净利率等环比均保持稳定<em>主要</em>得益于严格的费用管控。2）发展“模组+大模型+AI算法+平台”的全面端侧AI能力，盈利模式多元化。大模型方面，公司全系智能<em>产品</em>全面接入火山引擎豆包VLM（视觉语言）多模态AI大模型，例如AI玩具解决方案融合Coze-RTC方案，成功落地多个潮玩品牌<em>产品</em>。<em>移远</em",
+      "title": "山西证券研究早观点",
+      "reason_to_keep": "文档2同样详细描述了这些产品线，与文档1互补验证",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_89420d2f",
+      "document_index": 7,
+      "source_doc_id": "241368970",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "不同,这款产品采用了发射与接收双向动态补偿机制,同时对上行和下行链路进行智能增强,确保通信\"不偏科\"。相较于上一代产品,蜂窝天线补偿器二代在各项核心参数上均实现了显著跃升,堪称一次从内到外的全面进化。",
+      "title": "移远通信推出蜂窝天线补偿器二代产品",
+      "reason_to_keep": "文档7介绍了移远推出的蜂窝天线补偿器二代产品，体现了天线产品线",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ3_399b5f1b",
+      "document_index": 0,
+      "source_doc_id": "8723968",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "新台币1800元至新台币2248元对收益的反应对我们的thesis（注：此处指研究观点/核心论点）影响未变财务业绩较市场一致预期（consensus）仅有温和上行未来12个月一致预期每股收益（EPS）的修正方向为温和上调资料来源：公司数据，摩根士丹利研究部管理层表示，<em>群联</em>电子（<em>Phison</em>）正从模组厂商转型为NAND整体解决方案提供商。不过，我们仍对2026下半",
+      "title": "群联电子（8299）：短期盈利能力仍具前景；维持中性评级",
+      "reason_to_keep": "文档0明确列出Phison主要产品类别：AI全解决方案包括eSSD模组、启动盘、aiDAPTIV及软件",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_f2ca1959",
+      "document_index": 2,
+      "source_doc_id": "8495434",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "发货量同比增长760%<em>群联</em>（<em>Phison</em>）的eMMC和UFS控制器芯片目前在智能手机领域（不包括三星和苹果）占据约35%的全球市场份额。<em>群联</em>（<em>Phison</em>）的QLCUFS（四单元多层单元通用闪存存储）已向头部智能手机原始设备制造商（OEM）直接送样，以进行验证。对于下一代可穿戴设备和智能眼镜，<em>群联</em>（<em>P",
+      "title": "群联电子（8299）：群联电子；顺势助推",
+      "reason_to_keep": "文档2直接描述多个具体产品：eMMC/UFS控制器、QLC UFS、紧凑型eMMC、60TB QLC SSD、PASCARI SATA SSD",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_6fc79c2c",
+      "document_index": 4,
+      "source_doc_id": "8729398",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "WonikIPS对比<em>Phison</em>/韩美/ASMPT在人工智能主题下的情况<em>群联</em>电子（NAND存储<em>产品</em>供应商）在其2026年第一季度业绩中公布创纪录的营业利润率（36%），而WonikIPS（DRAM/NAND用CVD设备供应商）仅为7%。<em>群联</em>电子管理层还表示，第一季度的毛利率水平（61%，而长期历史平均水平为30%区间）将随着企",
+      "title": "全球存储科技本周主题：短期与长期盈利前景乐观；上调目标价",
+      "reason_to_keep": "文档4指出AI生态系统模块/解决方案包含eSSD、aiDAPTIV、启动驱动器等核心产品",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ4_4ee59c06",
+      "document_index": 0,
+      "source_doc_id": "8672077",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "汽车增长驱动因素——汽车增长驱动因素在总汽车销量中的占比从39%提升至2026年第一季度的45%以上，<em>恩智浦</em>（<em>NXP</em>）预计到2026年底该占比将接近50%。受软件定义汽车（SDV）普及的推动，该细分市场正以两位数的速度增长。工业增长驱动力——工业增长驱动力约占工业总销售额的37%，该细分领域正以40-50%的速度增长。数据中心领域，<em>恩智浦</em>（<e",
+      "title": "恩智浦（NXPI）：",
+      "reason_to_keep": "文档0直接列出恩智浦主要产品包括微控制器、安全芯片、射频器件、模拟电路、接口电路和数字处理技术",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ4_a0573ee3",
+      "document_index": 1,
+      "source_doc_id": "8674590",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "高盛预计将在未来3个月内，就投资银行服务收取报酬或有意寻求报酬的公司为：<em>恩智浦</em>半导体公司（<em>NXP</em>SemiconductorsNV，股价230.39美元）高盛在过去12个月内与以下公司存在投资银行服务客户关系：<em>恩智浦</em>半导体公司（<em>NXP</em>SemiconductorsNV，股价230.39美元）高盛在过去12个月内与<em>恩智浦</",
+      "title": "恩智浦半导体公司（NXPI）：强劲的业绩指引与长期展望将推动该股相对同行重估-买入",
+      "reason_to_keep": "文档1提及恩智浦在数据中心的产品组合涵盖控制平面交换网络、i.MX板级管理处理器、安全MCU等",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ4_f2e9e12b",
+      "document_index": 3,
+      "source_doc_id": "8674120",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "**增持观点**我们维持对<em>恩智浦</em>（<em>NXP</em>）的**增持评级**，依据如下：1）2026年汽车半导体市场复苏将与其他终端市场同步，<em>恩智浦</em>有望实现**跑赢大市**；2）业务结构性改善：<em>恩智浦</em>具备多维度毛利率提升抓手（渠道出货、内部产能利用率及整体营收增长）；3）2026年微控制器（MCU）布局占优，增长动能加速或迎来**拐点** 尽",
+      "title": "恩智浦（NXPI）：汽车产品周期尚处初期阶段",
+      "reason_to_keep": "文档3明确指出恩智浦的微控制器（MCU）布局及i.MX处理器等产品线",
+      "source_sub_question_id": "SQ4"
+    },
+    {
+      "evidence_id": "E_SQ5_03b70977",
+      "document_index": 1,
+      "source_doc_id": "8688678",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "对我们目标价格的风险包括：客户风险：MonolithicPower（<em>芯源</em>微）超过15-20%的销售额来自<em>主要</em>GPU制造商。因此，这些客户的出货量若出现大幅波动（增长/下降），可能会导致我们对MPWR（MonolithicPower股票代码）的目标价出现上行/下行调整。（注：补充说明：MonolithicPowerSystems,Inc.通常简称“<em>MPS<",
+      "title": "芯源系统（MPWR）：产能扩张预示多年增长空间。重申买入评级。",
+      "reason_to_keep": "文档1明确说明MPS产品为模拟和混合信号集成电路，应用于存储与计算、企业数据、汽车、工业、通信及消费市场，并提及DDR5高速接口产品",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ5_793d5520",
+      "document_index": 2,
+      "source_doc_id": "8690652",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "莫诺利思电源系统（MonolithicPowerSystems是一家美国<em>半导体</em>公司，通常直接采用品牌名，也可意译为“单片电源系统”，但作为公司名更常用音译+意译组合）注：若需纯意译则为**单片电源系统**，但作为企业名称，行业内更常使用**莫诺利思电源系统**（或直接保留英文缩写<em>MPS</em>）。根据翻译要求“直接输出中文”，优先提供准确的公司名译法：**莫诺利思电源系",
+      "title": "安森美半导体（ON）：",
+      "reason_to_keep": "文档2描述MPS为专注于模拟与混合信号集成电路的无晶圆厂半导体公司",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ5_e7ff575d",
+      "document_index": 4,
+      "source_doc_id": "8561623",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "谷歌声称，这项算法可以在在不损失准确性的前提下，将大型语言模型运行时的缓存内存占用至少减少6倍、性能提升8倍，本质上，可以让人工智能在占用更少内存空间的同时记住更多信息。3.2两大模拟芯片商，官宣涨价模拟芯片厂商<em>MPS</em>（<em>芯源</em>系统）发布涨价函，函中表示，由于各类<em>半导体</em><em>产品</em>的需求正在增加，导致原材料到制造工序的各个环节成本上升，<",
+      "title": "新材料周报：两大模拟芯片商官宣涨价，鼎龙股份2026年Q1净利增长84%",
+      "reason_to_keep": "文档4指出MPS为模拟芯片厂商，属于模拟芯片产品类别",
+      "source_sub_question_id": "SQ5"
+    },
+    {
+      "evidence_id": "E_SQ6_1f017106",
+      "document_index": 6,
+      "source_doc_id": "174286640",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "公司今年已发布了多款新产品，如新一代先进制程的中高端智能应用处理器RK3576、新款AI音频专用处理器RK2118、视频接口芯片RK628F、无线连接芯片RK960等。",
+      "title": "瑞芯微：公司今年已发布了多款新产品，如新一代先进制程的中高端智能应用处理器RK3576、新款AI音频专用处理器RK2118、视频接口芯片RK628F、无线连接芯片RK960等",
+      "reason_to_keep": "文档6直接列出了瑞芯微2024年发布的多款新产品类别：智能应用处理器、AI音频专用处理器、视频接口芯片、无线连接芯片等",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ6_34ea2782",
+      "document_index": 3,
+      "source_doc_id": "8496730",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "公司特定监管披露以下是上述语句的中文翻译：>以下披露内容涉及高盛集团（与其关联公司合称“高盛”）与高盛全球投资研究部所覆盖且本研究提及的公司之间的关系。对于以下公司，无特定公司披露信息：><em>瑞芯微</em>（人民币175.28元）>评级分布/投资银行关系>高盛投资研究全球股票覆盖范围（注：原文中“Rmb175.28”规范写法应为“人民币175.28元”，“<em>Rockchip</em>”",
+      "title": "瑞芯微（603893）：AIOT系统级芯片/协处理器增长轨迹保持不变；全新AI芯片处于研发阶段",
+      "reason_to_keep": "文档3明确提到瑞芯微是专注于AIoT SoC的集成电路设计企业，并有协处理器RK182X系列",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ6_57080630",
+      "document_index": 0,
+      "source_doc_id": "8381164",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "2025财年预期营收实现稳健增长；重申“买入”评级<em>瑞芯微</em>（<em>Rockchip</em>）于1月26日（周一）盘后发布2025财年盈利预警。根据指引区间中点计算，2025财年营收预计同比增长41%至44亿元人民币（区间43.9亿-44.3亿元），较市场共识/美银预估高1%；净利润预计达10.6亿元人民币（区间10.2亿-11.0亿元），同比增长79%，与市场共识/美银预估一致",
+      "title": "瑞芯微（603893）：瑞芯微（A）2025财年盈利预警：因强劲的AIoT需求，2025年第四季度收入恢复向好；买入",
+      "reason_to_keep": "文档0指出瑞芯微核心AloT SoC系列包括RK3588/RK3576，是其主要产品类别",
+      "source_sub_question_id": "SQ6"
+    },
+    {
+      "evidence_id": "E_SQ7_708dbfba",
+      "document_index": 0,
+      "source_doc_id": "8700134_1_166.82_9",
+      "source_tool": "report_semantic",
+      "rerank_score": -0.422269731760025,
+      "content_preview": "{'id': '8700134_1_166.82_9', 'research_id': '8700134', 'researchId': 8700134, 'paragraph': '', 'publishDate': '2026-05-06', 'score': 0.4141862392425537, 'imageIds': [], 'page': '1', 'position': '166.8",
+      "title": null,
+      "reason_to_keep": "rerank分数最高，根据规则优先保留，但段落内容缺失",
+      "source_sub_question_id": "SQ7"
+    },
+    {
+      "evidence_id": "E_SQ7_98af4535",
+      "document_index": 1,
+      "source_doc_id": "47943489_1117",
+      "source_tool": "announcement_semantic",
+      "rerank_score": -0.7493733167648315,
+      "content_preview": "{'id': '47943489_1117', 'research_id': '47943489', 'researchId': 47943489, 'child_para': '则成电子:2025年年度报告 \\n 注：珠海芯物科技有限公司原名称为江门市则成电子工业有限公司。公司本报告期子公司的所有者权益份额未发生变化。1．重要的合营企业或联营企业', 'parent_para': '则成电子:2",
+      "title": null,
+      "reason_to_keep": "rerank分数第二，包含\"芯\"相关公司信息但非ISSI，按规则保留",
+      "source_sub_question_id": "SQ7"
+    },
+    {
+      "evidence_id": "E_SQ7_96a7f490",
+      "document_index": 2,
+      "source_doc_id": "8904995",
+      "source_tool": "report_keyword",
+      "rerank_score": -0.7826002836227417,
+      "content_preview": "<em>芯成</em>微：网络与计算业务组合正迎来增长拐点。目前，网络与计算板块营收约占总营收的25%，反映出公司对AI相关终端市场的敞口正在不断扩大。短期内，光模块与服务器电源管理预计将成为<em>主要</em>增长动力。管理层指引成本水平保持稳定，这意味着随着高价值产品组合规模扩大，利润率有望实现扩张。<em>芯成</em>微的发展轨迹进一步印证了我们的观点：AI硬件架构中的模拟与电源管理芯片",
+      "title": "中国科技：2026年深交所企业日要点",
+      "reason_to_keep": "rerank分数第三，提及\"芯成微\"可能为圣邦股份，未提供ISSI产品信息，按规则保留",
+      "source_sub_question_id": "SQ7"
+    },
+    {
+      "evidence_id": "E_SQ8_12e030e1",
+      "document_index": 0,
+      "source_doc_id": "8566799",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "多<em>产品线</em>发力，构筑平台型公司。公司作为领先的<em>半导体</em>设备公司，各<em>产品线</em>齐发力：1）2025年公司刻蚀设备实现收入约98.32亿元，同比增长35.12%。公司<em>产品</em>设备覆盖从65纳米到3纳米及更先进工艺的众多刻蚀领域，公司刻蚀设备全球累计出货超6800台，双台机的片内刻蚀速率匹配精度和重复性达到近1纳米的单原子控制水平 盈利预测、估",
+      "title": "中微公司（688012）：跟踪报告之十一：平台型半导体设备公司，多产品线发力",
+      "reason_to_keep": "文档0 relScore最高，涉及中微公司产品线可作参考",
+      "source_sub_question_id": "SQ8"
+    },
+    {
+      "evidence_id": "E_SQ8_533a60c2",
+      "document_index": 8,
+      "source_doc_id": "242268892",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "净利润层面,2021年行业净利润同比增长140%,创下历史高点,2024年企稳回升,2025年同比增速达到56%,盈利水平快速修复。",
+      "title": "A股上市公司2025年营收大幅提速至40%！",
+      "reason_to_keep": "文档8提及中微半导体MCU涨价，关联产品类别",
+      "source_sub_question_id": "SQ8"
+    },
+    {
+      "evidence_id": "E_SQ8_9b1c2805",
+      "document_index": 9,
+      "source_doc_id": "242235154",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "全球MCU及功率半导体大厂意法半导体已向全体客户下发价格调整通知函,官宣新一轮产品涨价计划,这是该企业2026年内第二次发起产品调价通知。",
+      "title": "年内第二次，又一半导体厂商发起涨价计划",
+      "reason_to_keep": "文档9明确指出中微半导体为本土头部MCU企业，直接回答产品类别",
+      "source_sub_question_id": "SQ8"
+    },
+    {
+      "evidence_id": "E_SQ9_387172e2",
+      "document_index": 0,
+      "source_doc_id": "8384465",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "谱瑞科技（ParadeTechnologiesLtd）、群联电子（PhisonElectronicsCorp）、力积电（PowerchipSemiconductorManufacturingCo）、<em>复旦微</em>电（Shanghai<em>Fudan</em>Microelectronics）、矽力杰（SilergyCorp.）、慧荣科技（SiliconMotion）、台积电（TSMC）",
+      "title": "江波龙（301308）：内存超级周期中的利润增长",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+      "source_sub_question_id": "SQ9"
+    },
+    {
+      "evidence_id": "E_SQ9_d72a2dac",
+      "document_index": 1,
+      "source_doc_id": "8676684",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "（Shanghai<em>Fudan</em>Microelectronics）、矽力杰（SilergyCorp.）、台积电（TSMC）、联电（UMC）、世界先进（VanguardInternationalSemiconductor）、稳懋半导体（WINSemiconductorsCorp）、华邦电子（WinbondElectronicsCorp）、文晔集团（WPGHoldings）、伟测科技（W",
+      "title": "豪威集团（603501）：即将迎来环比复苏；维持中性评级",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+      "source_sub_question_id": "SQ9"
+    },
+    {
+      "evidence_id": "E_SQ9_6081755e",
+      "document_index": 2,
+      "source_doc_id": "8694128",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "。2）外延并购方面，公司于年内完成对国产涂胶显影龙头芯源<em>微</em>的收购，与公司现有刻蚀、薄膜等<em>产品线</em>形成强力互补，未来有望在多维度上实现协同。AI驱动存储进入超级周期，国产替代进程加速，龙头厂商有望深度受益。2025年以来全球存储市场进入超级上行周期，存储厂大扩产带动设备需求大幅增长；与此同时，在当前国际贸易形势下，半导体设备作为战略性产业，国产化需求迫切，下游晶圆",
+      "title": "北方华创（002371）：2025年报及2026年一季报点评：收入保持稳健增长，平台型龙头持续完善产品矩阵",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+      "source_sub_question_id": "SQ9"
+    },
+    {
+      "evidence_id": "E_SQ7_2_e8157997",
+      "document_index": 1,
+      "source_doc_id": "8608659",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "调研对象：北京君正所属行业：半导体接待时间：2026-04-13上市公司接待人员：主持人北京君正,董事长、总经理刘强,董秘张敏,财务总监叶飞,独立董事叶金福详细调研机构调研机构占比<em>主要</em>内容资料投资者关系活动<em>主要</em>内容介绍:答:您好!公司存储芯片中,<em>DRAM</em>占比为50%左右,<em>Flash</em>占比大约30%多。谢谢!2、公司的NandFa",
+      "title": "北京君正分析师会议",
+      "reason_to_keep": "北京君正分析师会议中提及存储芯片以ISSI品牌运营Nor Flash，并涉及DRAM、Flash等产品",
+      "source_sub_question_id": "SQ7_2"
+    },
+    {
+      "evidence_id": "E_SQ7_2_d59108fc",
+      "document_index": 2,
+      "source_doc_id": "8716739",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "公司<em>主要</em><em>产品</em>涵盖<em>DRAM</em>、<em>SRAM</em>、NOR<em>Flash</em>等存储芯片，基于MIPS及自研RISC-V架构的SoC计算芯片，以及LED驱动、GreenPHY、LIN/CAN等模拟与互联芯片。公司通过持续加大研发投入，全力推进核心技术的自主创新与<em>产品</em>迭代，基于自研的嵌入式CPU、神经网络处理器（NPU",
+      "title": "北京君正（300223）：2025 年报及 2026 年一季报点评：业绩高速增长，“存储+计算+模拟”多维发展",
+      "reason_to_keep": "北京君正年报点评明确其存储芯片（即ISSI业务）分为SRAM、DRAM和Flash三大类",
+      "source_sub_question_id": "SQ7_2"
+    },
+    {
+      "evidence_id": "E_SQ7_2_a172be4b",
+      "document_index": 7,
+      "source_doc_id": "113112382",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "上市公司之间“A吃A”趋于频繁。喧嚣之下，种种迹象显示，韦尔股份牵手北京君正背后藏着巨大的野心。并举例2021年北京君正的业绩表现：营收同比增长143.07%，净利润同比大增1165.27%。",
+      "title": "一季度营利双降后寻找第二增长曲线？韦尔股份祭出“A吃A”",
+      "reason_to_keep": "直接说明ISSI的SRAM、DRAM、NOR Flash产品收入处于国际市场前列，列举了主要品类",
+      "source_sub_question_id": "SQ7_2"
+    },
+    {
+      "evidence_id": "E_SQ9_2_434c30d2",
+      "document_index": 0,
+      "source_doc_id": "8736341",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "25年<em>FPGA</em>和智能电表<em>芯片</em>业务增长明显，存货历史遗留问题解决。1）收入：公司积极扩展新品，除非挥发<em>存储器</em>外，<em>主要</em><em>产品线</em>营收均实现增长——<em>安全</em>与识别<em>芯片</em>收入8.6亿元、yoy+8.1%，非挥发性<em>存储器</em>收入10.4亿元、yoy-8.3%，智能电表<em>芯",
+      "title": "复旦微电（688385）：26Q1业绩稳步增长，持续看好FPGA新品卡位空间",
+      "reason_to_keep": "文档0明确列出复旦微电四大产品线：安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品，直接回答问题",
+      "source_sub_question_id": "SQ9_2"
+    },
+    {
+      "evidence_id": "E_SQ9_2_d7ff9590",
+      "document_index": 1,
+      "source_doc_id": "8700314",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "事件：公司2026Q1实现营收10.32亿人民币，同比增长16.23%；26Q1受行业景气度回升和下游客户需求增长，公司各<em>产品线</em>营收均实现不同程度同比增长，其中非挥发性<em>存储器</em>、智能电表<em>芯片</em>、<em>安全</em>与识别<em>芯片</em>、<em>FPGA</em>及其他<em>产品</em>营收分别实现同比增长23.39%/19.61%/1",
+      "title": "上海复旦（01385）：2026年一季度业绩点评：26Q1各业务营收稳健增长，研发投入支撑未来FPGA业务发展",
+      "reason_to_keep": "文档1同样列出安全与识别芯片、非挥发性存储器、智能电表芯片、FPGA及其他产品，并提供各产品线营收分项数据",
+      "source_sub_question_id": "SQ9_2"
+    },
+    {
+      "evidence_id": "E_SQ9_2_002a8ae3",
+      "document_index": 4,
+      "source_doc_id": "8683346",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "⚫各<em>产品线</em>全面增长，减值压力缓解。营收端：26年Q1公司各核心业务均实现增长。其中，<em>安全</em>与识别<em>芯片</em>收入2.36亿元（同比+16.34%）；非挥发性<em>存储器</em>受价格回暖及需求拉动表现较好，收入达2.93亿元（同比+23.39%）；智能电表<em>芯片</em>收入1.23亿元（同比+19.61%）；<em>FPGA</em>及其他<",
+      "title": "复旦微电（688385）：各产线全面回暖，FPGA及存储业务稳健提升",
+      "reason_to_keep": "文档4区分了FPGA、PSoC、FPAI等子产品，并列出安全与识别芯片、非挥发存储器、MCU芯片等类别，信息维度丰富",
+      "source_sub_question_id": "SQ9_2"
+    },
+    {
+      "evidence_id": "E_SQ8_2_15a6fdcf",
+      "document_index": 0,
+      "source_doc_id": "8672918",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "调研对象：<em>中微半导</em>所属行业：<em>半导体</em>接待时间：2026-04-09上市公司接待人员：董事会秘书吴新元,公司副总经理陈武详细调研机构调研机构占比<em>主要</em>内容资料一、经营情况介绍2025年,公司坚持以<em>MCU</em>为核心,不断突破设计能力边界和<em>产品</em>界限,坚决实施“<em>MCU</em>+”战略,围绕“坚守传统基本盘、扩大新兴",
+      "title": "中微半导分析师会议",
+      "reason_to_keep": "直接分析中微半导产品战略，包含MCU和NORFlash产品线",
+      "source_sub_question_id": "SQ8_2"
+    },
+    {
+      "evidence_id": "E_SQ8_2_b319c830",
+      "document_index": 5,
+      "source_doc_id": "82084270",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "今天再次登陆，搜索stm32f103c8t6，价格疯长到了20+疯了啊！GD32F10X flash取值零等待，而ST需要2个等待周期，因此，一些精确延时或者模拟IIC或SPI的代码可能需要修改。",
+      "title": "STM32价格疯长下，盘点STM32的国产替代者",
+      "reason_to_keep": "明确指出中微MCU可替代STM32系列，证实MCU为核心产品",
+      "source_sub_question_id": "SQ8_2"
+    },
+    {
+      "evidence_id": "E_SQ8_2_d86346a7",
+      "document_index": 8,
+      "source_doc_id": "203625944",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "芯片烧录领导者昂科技术近期宣布了其烧录软件的最新迭代，并公布了一系列新增兼容芯片型号。在此次更新中，中微半导体推出的32位微控制器CMS32L031TS20已被昂科加密烧录工具AP8000所支持。",
+      "title": "昂科烧录器支持Cmsemicon中微半导体的32位微控制器CMS32L031TS20",
+      "reason_to_keep": "提供具体32位MCU产品型号，体现产品类别",
+      "source_sub_question_id": "SQ8_2"
+    },
+    {
+      "evidence_id": "E_SQ8_2_498b3cb7",
+      "document_index": 9,
+      "source_doc_id": "191489810",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "根据市场调研，亚洲市场占据了全球高速无刷电机行业的首位，市场规模占比达47%，并且预计未来增长将主要集中在亚洲地区。",
+      "title": "无刷电机控制芯片汇总，BLDC技术进步与市场前景分析",
+      "reason_to_keep": "指出中微半导体电机控制专用MCU产品，丰富产品细分",
+      "source_sub_question_id": "SQ8_2"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+      "question_type": "fact_based",
+      "intent": "查询九家公司各自的主要产品类别",
+      "entities": [
+        {
+          "name": "KIOXIA",
+          "type": "company"
+        },
+        {
+          "name": "QUECTEL",
+          "type": "company"
+        },
+        {
+          "name": "Phison",
+          "type": "company"
+        },
+        {
+          "name": "NXP",
+          "type": "company"
+        },
+        {
+          "name": "MPS",
+          "type": "company"
+        },
+        {
+          "name": "Rockchip",
+          "type": "company"
+        },
+        {
+          "name": "ISSI",
+          "type": "company"
+        },
+        {
+          "name": "Cmsemicon",
+          "type": "company"
+        },
+        {
+          "name": "FUDAN",
+          "type": "company"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "KIOXIA（铠侠）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "KIOXIA 铠侠 主要产品 产品线 类别",
+            "news_keyword": "铠侠 产品 发布",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "铠侠的主要产品类别和产品线布局"
+            ],
+            "news_semantic": [
+              "铠侠近期推出了哪些新产品或产品线变化"
+            ],
+            "meeting_semantic": "铠侠 产品 机构 调研 交流 产品结构",
+            "announcement_semantic": "铠侠 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "QUECTEL（移远）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "QUECTEL 移远 主要产品 产品线 类别",
+            "news_keyword": "移远 通信 产品 发布",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "移远的主要产品类别和产品线介绍"
+            ],
+            "news_semantic": [
+              "移远近期新产品发布或产品线扩展"
+            ],
+            "meeting_semantic": "移远 产品 布局 调研 交流",
+            "announcement_semantic": "移远 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "sub_question": "Phison（群联）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "Phison 群联 主要产品 产品线 类别",
+            "news_keyword": "群联 产品 发布 存储",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "群联的主要产品类别和产品布局"
+            ],
+            "news_semantic": [
+              "群联近期产品动态和新产品发布"
+            ],
+            "meeting_semantic": "群联 产品 业务 调研 交流",
+            "announcement_semantic": "群联 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ4",
+          "sub_question": "NXP（恩智浦）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "NXP 恩智浦 主要产品 产品线 类别",
+            "news_keyword": "恩智浦 产品 发布 半导体",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "恩智浦的主要产品类别和产品线构成"
+            ],
+            "news_semantic": [
+              "恩智浦近期产品动态和新产品发布"
+            ],
+            "meeting_semantic": "恩智浦 产品 业务 布局 调研",
+            "announcement_semantic": "恩智浦 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ5",
+          "sub_question": "MPS（芯源半导体）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "MPS 芯源半导体 主要产品 产品线 类别",
+            "news_keyword": "芯源半导体 MPS 产品 发布 电源",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "芯源半导体（MPS）的主要产品类别和布局"
+            ],
+            "news_semantic": [
+              "MPS 芯源半导体近期产品动态"
+            ],
+            "meeting_semantic": "芯源 半导体 产品 调研 交流",
+            "announcement_semantic": "芯源 半导体 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ6",
+          "sub_question": "Rockchip（瑞芯微）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "Rockchip 瑞芯微 主要产品 产品线 类别",
+            "news_keyword": "瑞芯微 产品 发布 芯片",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "瑞芯微的主要产品类别和产品线"
+            ],
+            "news_semantic": [
+              "瑞芯微近期产品发布和新品动态"
+            ],
+            "meeting_semantic": "瑞芯微 产品 业务 调研 交流",
+            "announcement_semantic": "瑞芯微 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ7",
+          "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "ISSI 芯成 主要产品 产品线 类别",
+            "news_keyword": "芯成 产品 存储 发布",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "ISSI（芯成）的主要产品类别"
+            ],
+            "news_semantic": [
+              "芯成半导体近期产品动态"
+            ],
+            "meeting_semantic": "芯成 产品 业务 调研 交流",
+            "announcement_semantic": "芯成 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ8",
+          "sub_question": "Cmsemicon（中微）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别，注意区分中微公司和中微半导体",
+          "tool_queries": {
+            "report_keyword": "Cmsemicon 中微 半导体 主要产品 产品线 类别",
+            "news_keyword": "中微 半导体 产品 发布 MCU",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "Cmsemicon中微半导体（深圳）的主要产品类别"
+            ],
+            "news_semantic": [
+              "中微半导体（CMSemicon）近期产品发布"
+            ],
+            "meeting_semantic": "中微 半导体 CMSemicon 产品 调研",
+            "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ9",
+          "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+          "reason": "按品牌分别查询其产品类别",
+          "tool_queries": {
+            "report_keyword": "FUDAN 复旦微 主要产品 产品线 类别",
+            "news_keyword": "复旦微 产品 发布 芯片",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "复旦微的主要产品类别和产品布局"
+            ],
+            "news_semantic": [
+              "复旦微近期产品动态和新品发布"
+            ],
+            "meeting_semantic": "复旦微 产品 业务 调研 交流",
+            "announcement_semantic": "复旦微 主营业务 产品 公告"
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ7_2",
+          "sub_question": "ISSI（芯成）的主要产品类别有哪些？",
+          "reason": "上轮搜索未获得ISSI产品信息，需要重新搜索其存储芯片等主要产品",
+          "tool_queries": {
+            "report_keyword": "ISSI 芯成 主要产品 存储器 SRAM DRAM Flash",
+            "news_keyword": "芯成半导体 ISSI 产品 发布 存储",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "芯成半导体（ISSI）的主要产品线和产品类别"
+            ],
+            "news_semantic": [
+              "芯成半导体近期发布的新产品"
+            ],
+            "meeting_semantic": "芯成 ISSI 产品 调研 交流",
+            "announcement_semantic": "芯成 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ9_2",
+          "sub_question": "FUDAN（复旦微）的主要产品类别有哪些？",
+          "reason": "上轮搜索结果未提供复旦微的产品信息，需针对性搜索",
+          "tool_queries": {
+            "report_keyword": "复旦微 主要产品 产品线 安全芯片 FPGA 存储器",
+            "news_keyword": "复旦微 产品 发布 芯片 类别",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "复旦微的主要产品类别和产品线介绍"
+            ],
+            "news_semantic": [
+              "复旦微近期新产品发布或产品线变化"
+            ],
+            "meeting_semantic": "复旦微 产品 业务 调研 交流",
+            "announcement_semantic": "复旦微 主营业务 产品 公告"
+          }
+        },
+        {
+          "sub_question_id": "SQ8_2",
+          "sub_question": "Cmsemicon（中微半导体，深圳）的主要产品类别有哪些？注意与中微公司（半导体设备）区分。",
+          "reason": "上轮仅得到MCU相关推断，需要明确其完整产品线并确认公司身份",
+          "tool_queries": {
+            "report_keyword": "Cmsemicon 中微半导体 深圳 主要产品 MCU 家电 消费电子 产品线",
+            "news_keyword": "中微半导体 Cmsemicon 产品 发布 MCU",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "深圳中微半导体（Cmsemicon）的主要产品类别和产品线布局"
+            ],
+            "news_semantic": [
+              "深圳中微半导体近期产品发布动态"
+            ],
+            "meeting_semantic": "中微半导体 CMSemicon 产品 调研",
+            "announcement_semantic": "Cmsemicon 主营业务 产品 公告"
+          }
+        }
+      ]
+    }
+  ]
+}

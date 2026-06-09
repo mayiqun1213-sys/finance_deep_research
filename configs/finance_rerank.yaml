@@ -1,0 +1,15 @@
+rerank:
+  enabled: true
+  method: "POST"
+  url: "http://10.10.201.101:5600/getBgeRank"
+  timeout: 20
+  top_k: 10
+  headers:
+    Content-Type: "application/json"
+  request_fields:
+    query: "query"
+    documents: "paras"
+  response_fields:
+    code: "code"
+    scores: "data"
+    message: "message"

@@ -1,0 +1,965 @@
+{
+  "question": "服务器与基础设施有什么联系与区别",
+  "normalized_question": "服务器与基础设施的定义、联系及区别是什么？",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:38:55.873778",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "服务器与基础设施的定义、联系及区别是什么？",
+          "question_type": "comparison",
+          "intent": "比较服务器与基础设施的概念、产业链定位以及投资属性的异同",
+          "entities": [
+            {
+              "name": "服务器",
+              "type": "concept"
+            },
+            {
+              "name": "基础设施",
+              "type": "concept"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "服务器与基础设施的基本概念和范畴分别是什么？",
+              "reason": "明确核心概念以建立比较基础",
+              "tool_queries": {
+                "report_keyword": "服务器 基础设施 概念 定义 范畴",
+                "news_keyword": "服务器 基础设施 定义 区别 新闻",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "服务器与基础设施的基本概念",
+                  "基础设施的范畴是否包含服务器"
+                ],
+                "news_semantic": [
+                  "服务器与基础设施概念讨论"
+                ],
+                "meeting_semantic": [
+                  "服务器与基础设施范畴的专家交流"
+                ],
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "服务器在基础设施中的产业链定位及二者联系是什么？",
+              "reason": "理解服务器作为基础设施组成部分的产业逻辑",
+              "tool_queries": {
+                "report_keyword": "服务器 算力基础设施 产业链 定位 协同",
+                "news_keyword": "服务器 基础设施 产业链 关系",
+                "indicator_keyword": "服务器出货量 云基础设施支出",
+                "report_semantic": [
+                  "服务器在AI基础设施中的产业链位置",
+                  "服务器与基础设施的协同发展逻辑"
+                ],
+                "news_semantic": [
+                  "服务器与算力基础设施产业动态"
+                ],
+                "meeting_semantic": [
+                  "服务器产业链与基础设施调研反馈"
+                ],
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "从投资角度看，服务器与基础设施在商业模式、盈利能力及估值上有什么区别？",
+              "reason": "金融投研需对比两者的投资属性和市场表现",
+              "tool_queries": {
+                "report_keyword": "服务器 基础设施 投资 估值 商业模式 区别",
+                "news_keyword": "服务器 投资 估值 基础设施 差异",
+                "indicator_keyword": "服务器毛利率 云基础设施资本回报率 市盈率",
+                "report_semantic": [
+                  "服务器与基础设施的投资逻辑比较",
+                  "服务器企业与基础设施提供商的盈利能力区别"
+                ],
+                "news_semantic": [
+                  "服务器股票与基础设施基金表现比较"
+                ],
+                "meeting_semantic": [
+                  "服务器对比基础设施的投资价值讨论"
+                ],
+                "announcement_semantic": [
+                  "服务器公司业绩公告 基础设施投资公告"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"服务器与基础设施的定义、联系及区别是什么？\",\"question_type\":\"comparison\",\"intent\":\"比较服务器与基础设施的概念、产业链定位以及投资属性的异同\",\"entities\":[{\"name\":\"服务器\",\"type\":\"concept\"},{\"name\":\"基础设施\",\"type\":\"concept\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"服务器与基础设施的基本概念和范畴分别是什么？\",\"reason\":\"明确核心概念以建立比较基础\",\"tool_queries\":{\"report_keyword\":\"服务器 基础设施 概念 定义 范畴\",\"news_keyword\":\"服务器 基础设施 定义 区别 新闻\",\"indicator_keyword\":null,\"report_semantic\":[\"服务器与基础设施的基本概念\",\"基础设施的范畴是否包含服务器\"],\"news_semantic\":[\"服务器与基础设施概念讨论\"],\"meeting_semantic\":[\"服务器与基础设施范畴的专家交流\"],\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"服务器在基础设施中的产业链定位及二者联系是什么？\",\"reason\":\"理解服务器作为基础设施组成部分的产业逻辑\",\"tool_queries\":{\"report_keyword\":\"服务器 算力基础设施 产业链 定位 协同\",\"news_keyword\":\"服务器 基础设施 产业链 关系\",\"indicator_keyword\":\"服务器出货量 云基础设施支出\",\"report_semantic\":[\"服务器在AI基础设施中的产业链位置\",\"服务器与基础设施的协同发展逻辑\"],\"news_semantic\":[\"服务器与算力基础设施产业动态\"],\"meeting_semantic\":[\"服务器产业链与基础设施调研反馈\"],\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ3\",\"sub_question\":\"从投资角度看，服务器与基础设施在商业模式、盈利能力及估值上有什么区别？\",\"reason\":\"金融投研需对比两者的投资属性和市场表现\",\"tool_queries\":{\"report_keyword\":\"服务器 基础设施 投资 估值 商业模式 区别\",\"news_keyword\":\"服务器 投资 估值 基础设施 差异\",\"indicator_keyword\":\"服务器毛利率 云基础设施资本回报率 市盈率\",\"report_semantic\":[\"服务器与基础设施的投资逻辑比较\",\"服务器企业与基础设施提供商的盈利能力区别\"],\"news_semantic\":[\"服务器股票与基础设施基金表现比较\"],\"meeting_semantic\":[\"服务器对比基础设施的投资价值讨论\"],\"announcement_semantic\":[\"服务器公司业绩公告 基础设施投资公告\"]}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:39:00.339604",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "服务器与基础设施的定义、联系及区别是什么？",
+          "question_type": "comparison",
+          "intent": "比较服务器与基础设施的概念、产业链定位以及投资属性的异同",
+          "entities": [
+            {
+              "name": "服务器",
+              "type": "concept"
+            },
+            {
+              "name": "基础设施",
+              "type": "concept"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "服务器与基础设施的基本概念和范畴分别是什么？",
+              "reason": "明确核心概念以建立比较基础",
+              "tool_queries": {
+                "report_keyword": "服务器 基础设施 概念 定义 范畴",
+                "news_keyword": "服务器 基础设施 定义 区别 新闻",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "服务器与基础设施的基本概念",
+                  "基础设施的范畴是否包含服务器"
+                ],
+                "news_semantic": [
+                  "服务器与基础设施概念讨论"
+                ],
+                "meeting_semantic": [
+                  "服务器与基础设施范畴的专家交流"
+                ],
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "服务器在基础设施中的产业链定位及二者联系是什么？",
+              "reason": "理解服务器作为基础设施组成部分的产业逻辑",
+              "tool_queries": {
+                "report_keyword": "服务器 算力基础设施 产业链 定位 协同",
+                "news_keyword": "服务器 基础设施 产业链 关系",
+                "indicator_keyword": "服务器出货量 云基础设施支出",
+                "report_semantic": [
+                  "服务器在AI基础设施中的产业链位置",
+                  "服务器与基础设施的协同发展逻辑"
+                ],
+                "news_semantic": [
+                  "服务器与算力基础设施产业动态"
+                ],
+                "meeting_semantic": [
+                  "服务器产业链与基础设施调研反馈"
+                ],
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "从投资角度看，服务器与基础设施在商业模式、盈利能力及估值上有什么区别？",
+              "reason": "金融投研需对比两者的投资属性和市场表现",
+              "tool_queries": {
+                "report_keyword": "服务器 基础设施 投资 估值 商业模式 区别",
+                "news_keyword": "服务器 投资 估值 基础设施 差异",
+                "indicator_keyword": "服务器毛利率 云基础设施资本回报率 市盈率",
+                "report_semantic": [
+                  "服务器与基础设施的投资逻辑比较",
+                  "服务器企业与基础设施提供商的盈利能力区别"
+                ],
+                "news_semantic": [
+                  "服务器股票与基础设施基金表现比较"
+                ],
+                "meeting_semantic": [
+                  "服务器对比基础设施的投资价值讨论"
+                ],
+                "announcement_semantic": [
+                  "服务器公司业绩公告 基础设施投资公告"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 100
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:39:01.336444",
+      "node_start_timestamp": "2026-06-08T15:39:00.344142",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 30,
+        "node_total_time": 0.9923009872436523,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 30,
+            "api_time": 0.3025963306427002
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 30,
+            "api_time": 0.30791616439819336
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 40,
+            "api_time": 0.38173794746398926
+          }
+        ],
+        "api_total_time": 0.9922504425048828
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:39:49.456898",
+      "node_start_timestamp": "2026-06-08T15:39:01.337975",
+      "action": {
+        "processed_sub_questions": 3,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 10,
+        "node_total_time": 48.118921995162964,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 20.142797231674194
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 15.234862089157104
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "llm_time": 48.10230040550232
+          }
+        ],
+        "llm_total_time": 83.47995972633362,
+        "wall_clock_llm_time": 48.11867070198059
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:40:31.158415",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "SQ1和SQ2已有充分证据覆盖概念、范畴和产业链联系；但SQ3要求从投资角度对比服务器与基础设施的商业模式、盈利能力及估值区别，现有证据仅涉及产品价值与行业趋势，未提供毛利率、估值倍数等具体对比信息，且证据池中的三条SQ3证据多与对比无关，因此需要补充搜索。当前为第1轮，未达最大轮次3，可以继续搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_c1a79d9a",
+                "E_SQ1_9b6e9b93",
+                "E_SQ1_dccc0e2d"
+              ],
+              "reason": "提供了服务器与基础设施的明确定义和范畴，说明服务器是AI全栈基础设施的核心驱动部件，并列举了GPU、网络、存储、液冷等组成，足以建立概念基础。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_c6492ecc",
+                "E_SQ2_8af1bb2c",
+                "E_SQ2_5610376d",
+                "E_SQ2_3a23056d"
+              ],
+              "reason": "证据覆盖了服务器作为算力基础设施核心设备的产业链定位、协同发展逻辑，并给出了2026年全球服务器出货量增长12.8%等行业数据，足以解释二者联系。"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "缺失服务器企业与基础设施提供商在商业模式、毛利率、市盈率、资本回报率等投资维度上的具体对比，现有证据未能展示二者的投资属性差异。"
+            }
+          ],
+          "covered_aspects": [
+            "服务器与基础设施的基本概念与范畴",
+            "服务器在AI全栈基础设施中的核心定位",
+            "服务器与算力基础设施的产业链协同关系"
+          ],
+          "missing_aspects": [
+            "服务器与基础设施在商业模式、盈利能力、估值水平上的具体对比",
+            "服务器企业典型毛利率、净利率与基础设施运营商的差异数据",
+            "代表性服务器股票与基础设施基金或公司的估值倍数对比"
+          ],
+          "contradictions": [],
+          "next_round_search_focus": "重点获取服务器与基础设施在投资属性上的定量与定性对比，包括商业模式异同、盈利能力指标（如毛利率、ROIC）、估值区间（如PE、PS）以及相关研究报告中对二者的投资逻辑区分。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ3_refined",
+                "sub_question": "服务器与基础设施在商业模式、盈利能力及估值上的投资属性差异具体是什么？",
+                "reason": "弥补前一轮SQ3缺失的投资对比细节，获取可量化指标和分析师对比观点。",
+                "tool_queries": {
+                  "report_keyword": "服务器 毛利率 估值 基础设施 商业模式 对比",
+                  "news_keyword": "服务器 基础设施 投资价值 对比 估值",
+                  "indicator_keyword": "服务器毛利率 云基础设施ROIC 市盈率 PE 市销率 PS",
+                  "report_semantic": [
+                    "服务器企业与算力基础设施运营商的商业模式区别",
+                    "服务器行业盈利水平与数据中心基础设施投资的回报率对比",
+                    "服务器股票估值与基础设施REITs或云厂商估值对比"
+                  ],
+                  "news_semantic": [
+                    "服务器投资机会与基础设施投资机会的异同",
+                    "服务器公司业绩与基础设施公司业绩对比"
+                  ],
+                  "meeting_semantic": [
+                    "服务器与基础设施投资价值对比的专家观点"
+                  ],
+                  "announcement_semantic": [
+                    "服务器公司业绩公告 盈利能力",
+                    "基础设施运营商财务数据"
+                  ]
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:40:31.160203",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ3_refined",
+              "sub_question": "服务器与基础设施在商业模式、盈利能力及估值上的投资属性差异具体是什么？",
+              "reason": "弥补前一轮SQ3缺失的投资对比细节，获取可量化指标和分析师对比观点。",
+              "tool_queries": {
+                "report_keyword": "服务器 毛利率 估值 基础设施 商业模式 对比",
+                "news_keyword": "服务器 基础设施 投资价值 对比 估值",
+                "indicator_keyword": "服务器毛利率 云基础设施ROIC 市盈率 PE 市销率 PS",
+                "report_semantic": [
+                  "服务器企业与算力基础设施运营商的商业模式区别",
+                  "服务器行业盈利水平与数据中心基础设施投资的回报率对比",
+                  "服务器股票估值与基础设施REITs或云厂商估值对比"
+                ],
+                "news_semantic": [
+                  "服务器投资机会与基础设施投资机会的异同",
+                  "服务器公司业绩与基础设施公司业绩对比"
+                ],
+                "meeting_semantic": [
+                  "服务器与基础设施投资价值对比的专家观点"
+                ],
+                "announcement_semantic": [
+                  "服务器公司业绩公告 盈利能力",
+                  "基础设施运营商财务数据"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:40:33.860964",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ3_refined",
+              "sub_question": "服务器与基础设施在商业模式、盈利能力及估值上的投资属性差异具体是什么？",
+              "reason": "弥补前一轮SQ3缺失的投资对比细节，获取可量化指标和分析师对比观点。",
+              "tool_queries": {
+                "report_keyword": "服务器 毛利率 估值 基础设施 商业模式 对比",
+                "news_keyword": "服务器 基础设施 投资价值 对比 估值",
+                "indicator_keyword": "服务器毛利率 云基础设施ROIC 市盈率 PE 市销率 PS",
+                "report_semantic": [
+                  "服务器企业与算力基础设施运营商的商业模式区别",
+                  "服务器行业盈利水平与数据中心基础设施投资的回报率对比",
+                  "服务器股票估值与基础设施REITs或云厂商估值对比"
+                ],
+                "news_semantic": [
+                  "服务器投资机会与基础设施投资机会的异同",
+                  "服务器公司业绩与基础设施公司业绩对比"
+                ],
+                "meeting_semantic": [
+                  "服务器与基础设施投资价值对比的专家观点"
+                ],
+                "announcement_semantic": [
+                  "服务器公司业绩公告 盈利能力",
+                  "基础设施运营商财务数据"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 53
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:40:34.253410",
+      "node_start_timestamp": "2026-06-08T15:40:33.863369",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 10,
+        "node_total_time": 0.39003658294677734,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ3_refined",
+            "doc_count": 53,
+            "api_time": 0.39000368118286133
+          }
+        ],
+        "api_total_time": 0.39000368118286133
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:41:15.694911",
+      "node_start_timestamp": "2026-06-08T15:40:34.254651",
+      "action": {
+        "processed_sub_questions": 1,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 3,
+        "node_total_time": 41.440258502960205,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ3_refined",
+            "doc_count": 10,
+            "llm_time": 41.43676495552063
+          }
+        ],
+        "llm_total_time": 41.43676495552063,
+        "wall_clock_llm_time": 41.44013214111328
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T15:41:57.325573",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "所有子问题均获得了充分证据支持。SQ1 明确定义了服务器（AI 服务器、液冷、整机柜等）与基础设施（包括 GPU、网络、存储、冷却、数据中心等）的范畴。SQ2 阐释了服务器作为基础设施核心部件、驱动全栈需求共振的产业链联系。SQ3_refined 补足了投资属性对比，提供了服务器端（华勤技术 20 倍 PE、较薄利润率）与基础设施端（NeoCloud 重资产运营商、长约现金流、平台模式）的商业模式、盈利与估值差异，并通过英特尔 SOTP 估值直接对比了服务器 CPU 与制造基础设施的估值方法。证据间无冲突，已完整覆盖原始问题的概念、联系与区别，无需进一步搜索。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_c1a79d9a",
+                "E_SQ1_9b6e9b93",
+                "E_SQ1_dccc0e2d"
+              ],
+              "reason": "给出了服务器作为高规格算力基础设施的定义与范畴，明确了基础设施涵盖 GPU、网络、存储、冷却等，服务器是其中核心驱动。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_c6492ecc",
+                "E_SQ2_8af1bb2c",
+                "E_SQ2_5610376d",
+                "E_SQ2_3a23056d"
+              ],
+              "reason": "阐述了服务器在算力全产业链中的基础位置，以及向云计算、数据中心等高附加值业务拓展的联系；提供了 AI 算力需求从训练到推理延伸、服务器出货量增长等逻辑，说明服务器与基础设施的协同。"
+            },
+            {
+              "sub_question_id": "SQ3_refined",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_refined_853e1344",
+                "E_SQ3_refined_426457b2",
+                "E_SQ3_refined_0fb06884"
+              ],
+              "reason": "英特尔报告对比了服务器 CPU 业务（30x PE）与 Foundry 制造基础设施（单位产能估值）；NeoCloud 报告详述重资产基础设施运营商的商业模式与盈利特征；华勤技术报告给出服务器 ODM 20 倍 PE 及较薄利润率。三者共同覆盖了商业模式、盈利能力和估值的投资属性差异。"
+            }
+          ],
+          "covered_aspects": [
+            "服务器与基础设施的定义与范畴界定",
+            "服务器在基础设施中的产业链定位与相互联系",
+            "从投资视角对比商业模式、盈利能力和估值差异"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "定义与范畴：服务器是提供计算服务的硬件设备，正从通用化向 AI 服务器、液冷、整机柜等高规格化发展；基础设施范围更广，包含服务器、GPU、网络、存储、冷却、数据中心等全栈环节。",
+            "联系：服务器是算力基础设施的核心设备，其升级迭代驱动网络、存储、电源、散热等配套基础设施的协同发展；同时，基础设施的建设需求决定了服务器的出货量和配置方向。",
+            "区别与投资属性：服务器企业多为硬件制造/ODM 模式，盈利偏薄、PE 约 20 倍，受技术迭代和资本开支周期影响大；基础设施运营商（如 NeoCloud、云厂商）偏向重资产、长期合同模式，关注 EBITDA、现金流和平台化能力，估值体系可能采用 PE、单位产能估值或 REITs 框架。"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "定义与范畴：服务器是提供计算服务的硬件设备，正从通用化向 AI 服务器、液冷、整机柜等高规格化发展；基础设施范围更广，包含服务器、GPU、网络、存储、冷却、数据中心等全栈环节。",
+      "联系：服务器是算力基础设施的核心设备，其升级迭代驱动网络、存储、电源、散热等配套基础设施的协同发展；同时，基础设施的建设需求决定了服务器的出货量和配置方向。",
+      "区别与投资属性：服务器企业多为硬件制造/ODM 模式，盈利偏薄、PE 约 20 倍，受技术迭代和资本开支周期影响大；基础设施运营商（如 NeoCloud、云厂商）偏向重资产、长期合同模式，关注 EBITDA、现金流和平台化能力，估值体系可能采用 PE、单位产能估值或 REITs 框架。"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_c1a79d9a",
+        "document_index": 0,
+        "source_doc_id": "8891815",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "公司强调，客户采购正由单一硬件组件转向集成化解决方案，涵盖GPU、CPU、网络、存储、冷却系统等环节，本次业绩上修进一步验证AI资本开支正由芯片端向<em>服务器</em>、网络、存储、散热、电源及系统集成等全栈<em>基础设施</em>扩散。2.1.1业务板块表现：AI<em>服务器</em>为核心驱动ISG（<em>基础设施</em>解决方案组）：AI<em>服务器</em>为增长的核心驱动力",
+        "title": "戴尔 FY27Q1 财报说了啥？：“Beat+Raise”验证 AI 基建高景气，明确全栈需求共振",
+        "reason_to_keep": "文档0从AI全栈基础设施角度说明服务器是核心驱动，并列出GPU、网络、存储、冷却等基础设施范畴",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_9b6e9b93",
+        "document_index": 1,
+        "source_doc_id": "8898555",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "•<em>服务器</em>行业的利润重心集中至高规格算力<em>基础设施</em><em>服务器</em>行业当前的竞争焦点，集中于AI<em>服务器</em>、液冷<em>服务器</em>、整机柜方案、异构计算平台等高规格产品体系。该类产品对芯片适配、主板与整机设计、散热架构、网络协同、系统验证、工程交付提出更高要求，产品竞争已从标准化硬件供给延伸至系统级能力竞争。通用机架式<em>服务器</e",
+        "title": "2026年全球及中国服务器行业竞争格局研究报告（精华版）",
+        "reason_to_keep": "文档1对服务器（液冷、边缘、异构计算平台等）给出明确定义，并阐释算力基础设施的竞争格局与范畴",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_dccc0e2d",
+        "document_index": 2,
+        "source_doc_id": "8782878",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "其中，Microsoft资本开支展望上调至1900亿美元，AWS预计超过2300亿美元，显示AI数据中心和算力<em>基础设施</em>建设仍处于较高景气阶段。从产业链传导看，资本开支高位扩张首先支撑AI数据中心、AI<em>服务器</em>和算力集群建设。TrendForce预计，2026年全球<em>服务器</em>出货量同比增长12.8%，其中AI<em>服务器</em>出货量同比增长约28",
+        "title": "华富中证人工智能产业ETF投资价值分析：AI产业链景气升温，指数化把握人工智能配置机遇",
+        "reason_to_keep": "文档2通过AI产业链展示基础设施包括AI服务器、光模块、交换机、存储、液冷和电源等环节，厘清服务器在基础设施中的位置",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_c6492ecc",
+        "document_index": 0,
+        "source_doc_id": "8703003",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "公司聚焦<em>算力</em>全<em>产业链</em>，重点开展超节点、超集群相关产品的研发与落地。公司以研发、生产、销售高性能计算机、通用<em>服务器</em>、存储等IT设备为基础，拓展云计算、数据中心、液冷、<em>算力</em>服务等高附加值业务。公司以640卡超节点为基础，推出scaleX万卡超集群系统，通过高速专用网络连接多个超节点，组成“<em>算力</em>集群”。2026年2",
+        "title": "中科曙光（603019）：聚焦算力基础设施全产业链，开拓高附加值业务",
+        "reason_to_keep": "文档0直接说明服务器作为算力基础设施全产业链的基础设备，并阐述其向云计算、数据中心等高附加值业务的拓展逻辑",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_8af1bb2c",
+        "document_index": 1,
+        "source_doc_id": "8782878",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "人工智能产业正处于技术迭代、资本开支、国产<em>算力</em>和应用落地多重共振阶段。随着AI调用需求快速增长，<em>产业链</em>价值从模型训练延伸至推理服务、<em>算力</em><em>基础设施</em>、数据服务、基础软件、智能体和行业应用等多个方向。华富中证人工智能产业ETF（515980）通过一篮子成分股覆盖A股AI<em>产业链</em>核心环节，为投资者参与人工智能产业发展提",
+        "title": "华富中证人工智能产业ETF投资价值分析：AI产业链景气升温，指数化把握人工智能配置机遇",
+        "reason_to_keep": "文档1详细阐述AI算力基础设施正在从GPU集群为主，逐步向GPU、ASIC芯片和通用服务器协同扩展，并提供了2026年全球服务器出货量增长12.8%的具体数据",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_5610376d",
+        "document_index": 2,
+        "source_doc_id": "8889232",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "推理与AgenticAI正推动AI<em>基础设施</em>从GPU单点<em>算力</em>竞争转向CPU-GPU异构<em>协同</em>竞争，CPU有望由配套组件升级为执行中枢，并带动国产CPU及数据中心配套<em>产业链</em>迎来结构性机遇。投资要点：投资建议：CPU重回AI<em>基础设施</em>核心中枢，异构<em>协同</em>驱动产业价值重估。随着AI迈向推理与Agentic",
+        "title": "推理与 Agentic AI 浪潮下，CPU 重回 AI 基础设施核心中枢",
+        "reason_to_keep": "文档2从异构协同角度说明CPU-GPU协同驱动服务器在AI基础设施中的核心地位，并阐述服务器CPU的战略地位及全产业链布局",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_3a23056d",
+        "document_index": 3,
+        "source_doc_id": "8909610",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "图2：NVLink-C2C一致性显存架构从硬件架构看，RTXSpark强调高性能、统一内存和能效之间的平衡，GPU与CPU的<em>协同</em>重要性再次体现。RTXSpark超级芯片由BlackwellRTXGPU与20核GraceCPU组成，并通过NVLink-C2C实现芯片间互联。GPU侧承担AI计算、图形渲染和游戏加速任务，CPU侧负责系统调度、应用执行和智能体运行中的控制逻辑，二者通过",
+        "title": "计算机行业周报20260606：GPU与CPU深度协同是Agent时代重大趋势",
+        "reason_to_keep": "文档3明确指出AI算力景气度上行利好服务器产业链，并以浪潮信息为例说明服务器在算力产业链中的龙头定位",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ3_b3194147",
+        "document_index": 0,
+        "source_doc_id": "8906204",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "动态点评半导体2026年6月04日│美国英特尔CEO陈立武于6月2日在Computex2026发表Keynote演讲，并邀请Perplexity、SambaNova、富士康、VistaEquityPartners等合作伙伴共同演讲。公司正式发布Xeon6+<em>服务器</em>CPU，并围绕SambaNova异构推理方案、下一代AIGPUCrescentIsland以及ASIC项目披露更多进展。",
+        "title": "英特尔（INTC）：AgenticAI重塑CPU价值",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_5c35dd18",
+        "document_index": 1,
+        "source_doc_id": "8891383",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>投资</em>要点AI算力供需错配催生NeoCloud，专业化AI<em>基础设施</em>价值凸显：进入AI时代后，云计算<em>基础设施</em>的核心矛盾从通用算力供给转向高密度GPU集群、电力、数据中心、网络、液冷和工程交付能力的系统性供给。需求侧，大模型训练仍在迭代，多模态模型、Agent工作流、企业级AI应用和推理调用持续放量，推动AI算力需求从训练主导逐步演变为训练与推理共",
+        "title": "传媒行业深度报告：NeoCloud龙头崛起，AI算力基础设施价值凸显",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_05e67c6b",
+        "document_index": 2,
+        "source_doc_id": "8382054",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "全球主要央行，尤其是美联储的货币政策会影响市场流动性，进而传导至虚拟资产股市。由于<em>商业模式</em>不同，个股<em>估值</em>也存在较大差异：2026年市盈率区间为35-67x，市销率区间为4-20x（Strategy不适用），下游创新应用环节由于具备更大的增长空间和价格弹性，<em>估值</em>倍数较高。<em>投资</em>风险：数字资产高波动性；监管合规风险。图表1：加密货",
+        "title": "美股Crypto投资系列（1）：商业模式与估值逻辑拆解",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_refined_853e1344",
+        "document_index": 1,
+        "source_doc_id": "8906204",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "动态点评半导体2026年6月04日│美国英特尔CEO陈立武于6月2日在Computex2026发表Keynote演讲，并邀请Perplexity、SambaNova、富士康、VistaEquityPartners等合作伙伴共同演讲。公司正式发布Xeon6+<em>服务器</em>CPU，并围绕SambaNova异构推理方案、下一代AIGPUCrescentIsland以及ASIC项目披露更多进展。",
+        "title": "英特尔（INTC）：AgenticAI重塑CPU价值",
+        "reason_to_keep": "文档1（英特尔报告）通过SOTP分部估值对比服务器CPU业务（30x PE）与Foundry制造基础设施（单位产能估值），直接体现了商业模式和估值差异",
+        "source_sub_question_id": "SQ3_refined"
+      },
+      {
+        "evidence_id": "E_SQ3_refined_426457b2",
+        "document_index": 4,
+        "source_doc_id": "8891383",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "我们认为，NeoCloud本质上并非简单GPU转租商，而是围绕AI训练和推理负载形成的重资产AI<em>基础设施</em>运营商，短期受益于供需错配和长约订单，中长期竞争关键在于能否从“卖算力”升级为“算力+软件+平台”的复合服务模式。<em>商业模式</em>核心在于长约、融资与交付能力循环，平台化决定长期终局：NeoCloud<em>商业模式</em>以高强度资本开支换取长期算力合同现金流，",
+        "title": "传媒行业深度报告：NeoCloud龙头崛起，AI算力基础设施价值凸显",
+        "reason_to_keep": "文档4（NeoCloud深度报告）详细阐述了重资产AI基础设施运营商的商业模式、盈利特征（EBITDA、长期合同等），可作为基础设施端投资属性代表",
+        "source_sub_question_id": "SQ3_refined"
+      },
+      {
+        "evidence_id": "E_SQ3_refined_0fb06884",
+        "document_index": 2,
+        "source_doc_id": "8911627",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "华琴是全球最大的消费电子ODM厂商，正凭借AI<em>服务器</em>业务迎来<em>估值</em>重估。我们预计2025年至2028年营收和盈利的复合年增长率分别为20%和27%，增长动力来自稳健的AI<em>服务器</em>业务及不断发展的legacy业务（注：legacybiz指legacybusiness，即传统业务）。其H股目标价为105港元，对应2027年预期市盈率20倍。20倍的市盈",
+        "title": "华勤技术（03296）：首次买入评级：消费电子ODM龙头，AI服务器成为新增长动力",
+        "reason_to_keep": "文档2（华勤技术报告）提供了服务器ODM企业的估值水平（20倍PE）和较薄利润率特征，代表服务器端投资属性",
+        "source_sub_question_id": "SQ3_refined"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "服务器与基础设施的定义、联系及区别是什么？",
+    "question_type": "comparison"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_c1a79d9a",
+      "document_index": 0,
+      "source_doc_id": "8891815",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "公司强调，客户采购正由单一硬件组件转向集成化解决方案，涵盖GPU、CPU、网络、存储、冷却系统等环节，本次业绩上修进一步验证AI资本开支正由芯片端向<em>服务器</em>、网络、存储、散热、电源及系统集成等全栈<em>基础设施</em>扩散。2.1.1业务板块表现：AI<em>服务器</em>为核心驱动ISG（<em>基础设施</em>解决方案组）：AI<em>服务器</em>为增长的核心驱动力",
+      "title": "戴尔 FY27Q1 财报说了啥？：“Beat+Raise”验证 AI 基建高景气，明确全栈需求共振",
+      "reason_to_keep": "文档0从AI全栈基础设施角度说明服务器是核心驱动，并列出GPU、网络、存储、冷却等基础设施范畴",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_9b6e9b93",
+      "document_index": 1,
+      "source_doc_id": "8898555",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "•<em>服务器</em>行业的利润重心集中至高规格算力<em>基础设施</em><em>服务器</em>行业当前的竞争焦点，集中于AI<em>服务器</em>、液冷<em>服务器</em>、整机柜方案、异构计算平台等高规格产品体系。该类产品对芯片适配、主板与整机设计、散热架构、网络协同、系统验证、工程交付提出更高要求，产品竞争已从标准化硬件供给延伸至系统级能力竞争。通用机架式<em>服务器</e",
+      "title": "2026年全球及中国服务器行业竞争格局研究报告（精华版）",
+      "reason_to_keep": "文档1对服务器（液冷、边缘、异构计算平台等）给出明确定义，并阐释算力基础设施的竞争格局与范畴",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_dccc0e2d",
+      "document_index": 2,
+      "source_doc_id": "8782878",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "其中，Microsoft资本开支展望上调至1900亿美元，AWS预计超过2300亿美元，显示AI数据中心和算力<em>基础设施</em>建设仍处于较高景气阶段。从产业链传导看，资本开支高位扩张首先支撑AI数据中心、AI<em>服务器</em>和算力集群建设。TrendForce预计，2026年全球<em>服务器</em>出货量同比增长12.8%，其中AI<em>服务器</em>出货量同比增长约28",
+      "title": "华富中证人工智能产业ETF投资价值分析：AI产业链景气升温，指数化把握人工智能配置机遇",
+      "reason_to_keep": "文档2通过AI产业链展示基础设施包括AI服务器、光模块、交换机、存储、液冷和电源等环节，厘清服务器在基础设施中的位置",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_c6492ecc",
+      "document_index": 0,
+      "source_doc_id": "8703003",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "公司聚焦<em>算力</em>全<em>产业链</em>，重点开展超节点、超集群相关产品的研发与落地。公司以研发、生产、销售高性能计算机、通用<em>服务器</em>、存储等IT设备为基础，拓展云计算、数据中心、液冷、<em>算力</em>服务等高附加值业务。公司以640卡超节点为基础，推出scaleX万卡超集群系统，通过高速专用网络连接多个超节点，组成“<em>算力</em>集群”。2026年2",
+      "title": "中科曙光（603019）：聚焦算力基础设施全产业链，开拓高附加值业务",
+      "reason_to_keep": "文档0直接说明服务器作为算力基础设施全产业链的基础设备，并阐述其向云计算、数据中心等高附加值业务的拓展逻辑",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_8af1bb2c",
+      "document_index": 1,
+      "source_doc_id": "8782878",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "人工智能产业正处于技术迭代、资本开支、国产<em>算力</em>和应用落地多重共振阶段。随着AI调用需求快速增长，<em>产业链</em>价值从模型训练延伸至推理服务、<em>算力</em><em>基础设施</em>、数据服务、基础软件、智能体和行业应用等多个方向。华富中证人工智能产业ETF（515980）通过一篮子成分股覆盖A股AI<em>产业链</em>核心环节，为投资者参与人工智能产业发展提",
+      "title": "华富中证人工智能产业ETF投资价值分析：AI产业链景气升温，指数化把握人工智能配置机遇",
+      "reason_to_keep": "文档1详细阐述AI算力基础设施正在从GPU集群为主，逐步向GPU、ASIC芯片和通用服务器协同扩展，并提供了2026年全球服务器出货量增长12.8%的具体数据",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_5610376d",
+      "document_index": 2,
+      "source_doc_id": "8889232",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "推理与AgenticAI正推动AI<em>基础设施</em>从GPU单点<em>算力</em>竞争转向CPU-GPU异构<em>协同</em>竞争，CPU有望由配套组件升级为执行中枢，并带动国产CPU及数据中心配套<em>产业链</em>迎来结构性机遇。投资要点：投资建议：CPU重回AI<em>基础设施</em>核心中枢，异构<em>协同</em>驱动产业价值重估。随着AI迈向推理与Agentic",
+      "title": "推理与 Agentic AI 浪潮下，CPU 重回 AI 基础设施核心中枢",
+      "reason_to_keep": "文档2从异构协同角度说明CPU-GPU协同驱动服务器在AI基础设施中的核心地位，并阐述服务器CPU的战略地位及全产业链布局",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_3a23056d",
+      "document_index": 3,
+      "source_doc_id": "8909610",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "图2：NVLink-C2C一致性显存架构从硬件架构看，RTXSpark强调高性能、统一内存和能效之间的平衡，GPU与CPU的<em>协同</em>重要性再次体现。RTXSpark超级芯片由BlackwellRTXGPU与20核GraceCPU组成，并通过NVLink-C2C实现芯片间互联。GPU侧承担AI计算、图形渲染和游戏加速任务，CPU侧负责系统调度、应用执行和智能体运行中的控制逻辑，二者通过",
+      "title": "计算机行业周报20260606：GPU与CPU深度协同是Agent时代重大趋势",
+      "reason_to_keep": "文档3明确指出AI算力景气度上行利好服务器产业链，并以浪潮信息为例说明服务器在算力产业链中的龙头定位",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ3_b3194147",
+      "document_index": 0,
+      "source_doc_id": "8906204",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "动态点评半导体2026年6月04日│美国英特尔CEO陈立武于6月2日在Computex2026发表Keynote演讲，并邀请Perplexity、SambaNova、富士康、VistaEquityPartners等合作伙伴共同演讲。公司正式发布Xeon6+<em>服务器</em>CPU，并围绕SambaNova异构推理方案、下一代AIGPUCrescentIsland以及ASIC项目披露更多进展。",
+      "title": "英特尔（INTC）：AgenticAI重塑CPU价值",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_5c35dd18",
+      "document_index": 1,
+      "source_doc_id": "8891383",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>投资</em>要点AI算力供需错配催生NeoCloud，专业化AI<em>基础设施</em>价值凸显：进入AI时代后，云计算<em>基础设施</em>的核心矛盾从通用算力供给转向高密度GPU集群、电力、数据中心、网络、液冷和工程交付能力的系统性供给。需求侧，大模型训练仍在迭代，多模态模型、Agent工作流、企业级AI应用和推理调用持续放量，推动AI算力需求从训练主导逐步演变为训练与推理共",
+      "title": "传媒行业深度报告：NeoCloud龙头崛起，AI算力基础设施价值凸显",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_05e67c6b",
+      "document_index": 2,
+      "source_doc_id": "8382054",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "全球主要央行，尤其是美联储的货币政策会影响市场流动性，进而传导至虚拟资产股市。由于<em>商业模式</em>不同，个股<em>估值</em>也存在较大差异：2026年市盈率区间为35-67x，市销率区间为4-20x（Strategy不适用），下游创新应用环节由于具备更大的增长空间和价格弹性，<em>估值</em>倍数较高。<em>投资</em>风险：数字资产高波动性；监管合规风险。图表1：加密货",
+      "title": "美股Crypto投资系列（1）：商业模式与估值逻辑拆解",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_refined_853e1344",
+      "document_index": 1,
+      "source_doc_id": "8906204",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "动态点评半导体2026年6月04日│美国英特尔CEO陈立武于6月2日在Computex2026发表Keynote演讲，并邀请Perplexity、SambaNova、富士康、VistaEquityPartners等合作伙伴共同演讲。公司正式发布Xeon6+<em>服务器</em>CPU，并围绕SambaNova异构推理方案、下一代AIGPUCrescentIsland以及ASIC项目披露更多进展。",
+      "title": "英特尔（INTC）：AgenticAI重塑CPU价值",
+      "reason_to_keep": "文档1（英特尔报告）通过SOTP分部估值对比服务器CPU业务（30x PE）与Foundry制造基础设施（单位产能估值），直接体现了商业模式和估值差异",
+      "source_sub_question_id": "SQ3_refined"
+    },
+    {
+      "evidence_id": "E_SQ3_refined_426457b2",
+      "document_index": 4,
+      "source_doc_id": "8891383",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "我们认为，NeoCloud本质上并非简单GPU转租商，而是围绕AI训练和推理负载形成的重资产AI<em>基础设施</em>运营商，短期受益于供需错配和长约订单，中长期竞争关键在于能否从“卖算力”升级为“算力+软件+平台”的复合服务模式。<em>商业模式</em>核心在于长约、融资与交付能力循环，平台化决定长期终局：NeoCloud<em>商业模式</em>以高强度资本开支换取长期算力合同现金流，",
+      "title": "传媒行业深度报告：NeoCloud龙头崛起，AI算力基础设施价值凸显",
+      "reason_to_keep": "文档4（NeoCloud深度报告）详细阐述了重资产AI基础设施运营商的商业模式、盈利特征（EBITDA、长期合同等），可作为基础设施端投资属性代表",
+      "source_sub_question_id": "SQ3_refined"
+    },
+    {
+      "evidence_id": "E_SQ3_refined_0fb06884",
+      "document_index": 2,
+      "source_doc_id": "8911627",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "华琴是全球最大的消费电子ODM厂商，正凭借AI<em>服务器</em>业务迎来<em>估值</em>重估。我们预计2025年至2028年营收和盈利的复合年增长率分别为20%和27%，增长动力来自稳健的AI<em>服务器</em>业务及不断发展的legacy业务（注：legacybiz指legacybusiness，即传统业务）。其H股目标价为105港元，对应2027年预期市盈率20倍。20倍的市盈",
+      "title": "华勤技术（03296）：首次买入评级：消费电子ODM龙头，AI服务器成为新增长动力",
+      "reason_to_keep": "文档2（华勤技术报告）提供了服务器ODM企业的估值水平（20倍PE）和较薄利润率特征，代表服务器端投资属性",
+      "source_sub_question_id": "SQ3_refined"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "服务器与基础设施的定义、联系及区别是什么？",
+      "question_type": "comparison",
+      "intent": "比较服务器与基础设施的概念、产业链定位以及投资属性的异同",
+      "entities": [
+        {
+          "name": "服务器",
+          "type": "concept"
+        },
+        {
+          "name": "基础设施",
+          "type": "concept"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "服务器与基础设施的基本概念和范畴分别是什么？",
+          "reason": "明确核心概念以建立比较基础",
+          "tool_queries": {
+            "report_keyword": "服务器 基础设施 概念 定义 范畴",
+            "news_keyword": "服务器 基础设施 定义 区别 新闻",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "服务器与基础设施的基本概念",
+              "基础设施的范畴是否包含服务器"
+            ],
+            "news_semantic": [
+              "服务器与基础设施概念讨论"
+            ],
+            "meeting_semantic": [
+              "服务器与基础设施范畴的专家交流"
+            ],
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "服务器在基础设施中的产业链定位及二者联系是什么？",
+          "reason": "理解服务器作为基础设施组成部分的产业逻辑",
+          "tool_queries": {
+            "report_keyword": "服务器 算力基础设施 产业链 定位 协同",
+            "news_keyword": "服务器 基础设施 产业链 关系",
+            "indicator_keyword": "服务器出货量 云基础设施支出",
+            "report_semantic": [
+              "服务器在AI基础设施中的产业链位置",
+              "服务器与基础设施的协同发展逻辑"
+            ],
+            "news_semantic": [
+              "服务器与算力基础设施产业动态"
+            ],
+            "meeting_semantic": [
+              "服务器产业链与基础设施调研反馈"
+            ],
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "sub_question": "从投资角度看，服务器与基础设施在商业模式、盈利能力及估值上有什么区别？",
+          "reason": "金融投研需对比两者的投资属性和市场表现",
+          "tool_queries": {
+            "report_keyword": "服务器 基础设施 投资 估值 商业模式 区别",
+            "news_keyword": "服务器 投资 估值 基础设施 差异",
+            "indicator_keyword": "服务器毛利率 云基础设施资本回报率 市盈率",
+            "report_semantic": [
+              "服务器与基础设施的投资逻辑比较",
+              "服务器企业与基础设施提供商的盈利能力区别"
+            ],
+            "news_semantic": [
+              "服务器股票与基础设施基金表现比较"
+            ],
+            "meeting_semantic": [
+              "服务器对比基础设施的投资价值讨论"
+            ],
+            "announcement_semantic": [
+              "服务器公司业绩公告 基础设施投资公告"
+            ]
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ3_refined",
+          "sub_question": "服务器与基础设施在商业模式、盈利能力及估值上的投资属性差异具体是什么？",
+          "reason": "弥补前一轮SQ3缺失的投资对比细节，获取可量化指标和分析师对比观点。",
+          "tool_queries": {
+            "report_keyword": "服务器 毛利率 估值 基础设施 商业模式 对比",
+            "news_keyword": "服务器 基础设施 投资价值 对比 估值",
+            "indicator_keyword": "服务器毛利率 云基础设施ROIC 市盈率 PE 市销率 PS",
+            "report_semantic": [
+              "服务器企业与算力基础设施运营商的商业模式区别",
+              "服务器行业盈利水平与数据中心基础设施投资的回报率对比",
+              "服务器股票估值与基础设施REITs或云厂商估值对比"
+            ],
+            "news_semantic": [
+              "服务器投资机会与基础设施投资机会的异同",
+              "服务器公司业绩与基础设施公司业绩对比"
+            ],
+            "meeting_semantic": [
+              "服务器与基础设施投资价值对比的专家观点"
+            ],
+            "announcement_semantic": [
+              "服务器公司业绩公告 盈利能力",
+              "基础设施运营商财务数据"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

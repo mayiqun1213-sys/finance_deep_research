@@ -1,0 +1,1017 @@
+{
+  "question": "诺和诺德礼来 有采购国内这些公司的减肥药原料药吗 翰宇药业 诺泰生物",
+  "normalized_question": "诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:29:12.319715",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药",
+          "question_type": "fact",
+          "intent": "了解跨国药企诺和诺德、礼来是否从国内原料药公司翰宇药业、诺泰生物采购减肥药原料药",
+          "entities": [
+            {
+              "name": "诺和诺德",
+              "type": "company"
+            },
+            {
+              "name": "礼来",
+              "type": "company"
+            },
+            {
+              "name": "翰宇药业",
+              "type": "company"
+            },
+            {
+              "name": "诺泰生物",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "诺和诺德是否采购翰宇药业、诺泰生物的减肥药原料药",
+              "reason": "分别确认诺和诺德对两家国内原料药企业的采购情况",
+              "tool_queries": {
+                "report_keyword": "诺和诺德 减肥药 原料药 采购 翰宇药业 诺泰生物",
+                "news_keyword": "诺和诺德 采购 翰宇药业 原料药 减肥药",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "诺和诺德 减肥药 原料药 供应商 翰宇药业",
+                  "诺和诺德 供应链 诺泰生物 原料药"
+                ],
+                "news_semantic": [
+                  "诺和诺德 与 翰宇药业 签订 原料药 供应协议",
+                  "诺和诺德 诺泰生物 合作 减肥药 API"
+                ],
+                "meeting_semantic": [
+                  "诺和诺德 原料药 供应商 调研 翰宇药业",
+                  "诺和诺德 减肥药 API 专家交流 诺泰生物"
+                ],
+                "announcement_semantic": [
+                  "翰宇药业 公告 诺和诺德 原料药 合同",
+                  "诺泰生物 公告 诺和诺德 供应 减肥药 中间体"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "礼来是否采购翰宇药业、诺泰生物的减肥药原料药",
+              "reason": "分别确认礼来对两家国内原料药企业的采购情况",
+              "tool_queries": {
+                "report_keyword": "礼来 减肥药 原料药 采购 翰宇药业 诺泰生物",
+                "news_keyword": "礼来 采购 翰宇药业 原料药 减肥药",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "礼来 减肥药 原料药 供应商 翰宇药业",
+                  "礼来 供应链 诺泰生物 原料药"
+                ],
+                "news_semantic": [
+                  "礼来 与 翰宇药业 签订 原料药 供应协议",
+                  "礼来 诺泰生物 合作 减肥药 API"
+                ],
+                "meeting_semantic": [
+                  "礼来 原料药 供应商 调研 翰宇药业",
+                  "礼来 减肥药 API 专家交流 诺泰生物"
+                ],
+                "announcement_semantic": [
+                  "翰宇药业 公告 礼来 原料药 合同",
+                  "诺泰生物 公告 礼来 供应 减肥药 中间体"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药\",\"question_type\":\"fact\",\"intent\":\"了解跨国药企诺和诺德、礼来是否从国内原料药公司翰宇药业、诺泰生物采购减肥药原料药\",\"entities\":[{\"name\":\"诺和诺德\",\"type\":\"company\"},{\"name\":\"礼来\",\"type\":\"company\"},{\"name\":\"翰宇药业\",\"type\":\"company\"},{\"name\":\"诺泰生物\",\"type\":\"company\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"诺和诺德是否采购翰宇药业、诺泰生物的减肥药原料药\",\"reason\":\"分别确认诺和诺德对两家国内原料药企业的采购情况\",\"tool_queries\":{\"report_keyword\":\"诺和诺德 减肥药 原料药 采购 翰宇药业 诺泰生物\",\"news_keyword\":\"诺和诺德 采购 翰宇药业 原料药 减肥药\",\"indicator_keyword\":null,\"report_semantic\":[\"诺和诺德 减肥药 原料药 供应商 翰宇药业\",\"诺和诺德 供应链 诺泰生物 原料药\"],\"news_semantic\":[\"诺和诺德 与 翰宇药业 签订 原料药 供应协议\",\"诺和诺德 诺泰生物 合作 减肥药 API\"],\"meeting_semantic\":[\"诺和诺德 原料药 供应商 调研 翰宇药业\",\"诺和诺德 减肥药 API 专家交流 诺泰生物\"],\"announcement_semantic\":[\"翰宇药业 公告 诺和诺德 原料药 合同\",\"诺泰生物 公告 诺和诺德 供应 减肥药 中间体\"]}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"礼来是否采购翰宇药业、诺泰生物的减肥药原料药\",\"reason\":\"分别确认礼来对两家国内原料药企业的采购情况\",\"tool_queries\":{\"report_keyword\":\"礼来 减肥药 原料药 采购 翰宇药业 诺泰生物\",\"news_keyword\":\"礼来 采购 翰宇药业 原料药 减肥药\",\"indicator_keyword\":null,\"report_semantic\":[\"礼来 减肥药 原料药 供应商 翰宇药业\",\"礼来 供应链 诺泰生物 原料药\"],\"news_semantic\":[\"礼来 与 翰宇药业 签订 原料药 供应协议\",\"礼来 诺泰生物 合作 减肥药 API\"],\"meeting_semantic\":[\"礼来 原料药 供应商 调研 翰宇药业\",\"礼来 减肥药 API 专家交流 诺泰生物\"],\"announcement_semantic\":[\"翰宇药业 公告 礼来 原料药 合同\",\"诺泰生物 公告 礼来 供应 减肥药 中间体\"]}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:29:16.625579",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药",
+          "question_type": "fact",
+          "intent": "了解跨国药企诺和诺德、礼来是否从国内原料药公司翰宇药业、诺泰生物采购减肥药原料药",
+          "entities": [
+            {
+              "name": "诺和诺德",
+              "type": "company"
+            },
+            {
+              "name": "礼来",
+              "type": "company"
+            },
+            {
+              "name": "翰宇药业",
+              "type": "company"
+            },
+            {
+              "name": "诺泰生物",
+              "type": "company"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "诺和诺德是否采购翰宇药业、诺泰生物的减肥药原料药",
+              "reason": "分别确认诺和诺德对两家国内原料药企业的采购情况",
+              "tool_queries": {
+                "report_keyword": "诺和诺德 减肥药 原料药 采购 翰宇药业 诺泰生物",
+                "news_keyword": "诺和诺德 采购 翰宇药业 原料药 减肥药",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "诺和诺德 减肥药 原料药 供应商 翰宇药业",
+                  "诺和诺德 供应链 诺泰生物 原料药"
+                ],
+                "news_semantic": [
+                  "诺和诺德 与 翰宇药业 签订 原料药 供应协议",
+                  "诺和诺德 诺泰生物 合作 减肥药 API"
+                ],
+                "meeting_semantic": [
+                  "诺和诺德 原料药 供应商 调研 翰宇药业",
+                  "诺和诺德 减肥药 API 专家交流 诺泰生物"
+                ],
+                "announcement_semantic": [
+                  "翰宇药业 公告 诺和诺德 原料药 合同",
+                  "诺泰生物 公告 诺和诺德 供应 减肥药 中间体"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "礼来是否采购翰宇药业、诺泰生物的减肥药原料药",
+              "reason": "分别确认礼来对两家国内原料药企业的采购情况",
+              "tool_queries": {
+                "report_keyword": "礼来 减肥药 原料药 采购 翰宇药业 诺泰生物",
+                "news_keyword": "礼来 采购 翰宇药业 原料药 减肥药",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "礼来 减肥药 原料药 供应商 翰宇药业",
+                  "礼来 供应链 诺泰生物 原料药"
+                ],
+                "news_semantic": [
+                  "礼来 与 翰宇药业 签订 原料药 供应协议",
+                  "礼来 诺泰生物 合作 减肥药 API"
+                ],
+                "meeting_semantic": [
+                  "礼来 原料药 供应商 调研 翰宇药业",
+                  "礼来 减肥药 API 专家交流 诺泰生物"
+                ],
+                "announcement_semantic": [
+                  "翰宇药业 公告 礼来 原料药 合同",
+                  "诺泰生物 公告 礼来 供应 减肥药 中间体"
+                ]
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 96
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:29:20.714376",
+      "node_start_timestamp": "2026-06-08T17:29:16.628570",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 4.085803747177124,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 49,
+            "api_time": 2.2533140182495117
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 47,
+            "api_time": 1.8324480056762695
+          }
+        ],
+        "api_total_time": 4.085762023925781
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:30:18.985598",
+      "node_start_timestamp": "2026-06-08T17:29:20.715985",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 58.269612312316895,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 39.97047758102417
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 58.25915765762329
+          }
+        ],
+        "llm_total_time": 98.22963523864746,
+        "wall_clock_llm_time": 58.26945972442627
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T17:31:44.072911",
+      "action": {
+        "judgement": {
+          "action": "search",
+          "decision_reason": "当前证据对于诺和诺德采购关系存在冲突（一份报告称其原料药内部生产、不外包，另一份新闻推测翰宇药业有订单，而翰宇药业澄清不受诺和诺德工厂停工影响，但未明确说明有无直接采购）。关于诺泰生物的采购证据完全空白。礼来方面，现有证据仅为间接的供应链受益逻辑，未显示直接采购合同。两个子问题均缺乏高质量、无冲突的直接证据，无法给出确切回答。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "证据冲突（内部生产 vs. 推测订单），且缺少诺泰生物相关证据"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "not_covered",
+              "supporting_evidence_ids": [],
+              "reason": "仅有间接关联，无直接采购合同或公告"
+            }
+          ],
+          "covered_aspects": [],
+          "missing_aspects": [
+            "翰宇药业与诺和诺德/礼来是否存在正式的原料药采购协议或官方否认声明",
+            "诺泰生物与诺和诺德/礼来的原料药采购协议或合作公告",
+            "礼来减肥药原料药的供应商名单是否包含翰宇药业或诺泰生物",
+            "冲突证据的解释：诺和诺德是否完全内部生产，是否存在例外或新近变化"
+          ],
+          "contradictions": [
+            "E_SQ1_1c26b9ae（诺和诺德原料药内部生产）与 E_SQ1_86376e8f（推测翰宇药业拿到诺和诺德订单）的冲突"
+          ],
+          "next_round_search_focus": "寻找翰宇药业、诺泰生物是否与诺和诺德或礼来直接签署减肥药原料药供应合同的官方公告、签约新闻或权威行业报道。",
+          "next_round_query_plan": {
+            "sub_questions": [
+              {
+                "sub_question_id": "SQ_next1",
+                "sub_question": "翰宇药业是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+                "reason": "分别查证翰宇药业与两家MNC的直接合作证据",
+                "tool_queries": {
+                  "report_keyword": "翰宇药业 供应合同 诺和诺德 礼来 原料药",
+                  "news_keyword": "翰宇药业 签订 诺和诺德 礼来 原料药 协议",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "翰宇药业 公告 与诺和诺德 原料药 合同",
+                    "翰宇药业 公告 与礼来 原料药 订单"
+                  ],
+                  "news_semantic": [
+                    "翰宇药业 获得 诺和诺德 原料药 订单",
+                    "翰宇药业 成为 礼来 供应商 GLP-1"
+                  ],
+                  "meeting_semantic": [
+                    "翰宇药业 调研 诺和诺德 原料药 供应",
+                    "翰宇药业 交流 礼来 原料药 合作"
+                  ],
+                  "announcement_semantic": [
+                    "翰宇药业 公告 诺和诺德 供应 合同",
+                    "翰宇药业 公告 礼来 采购 协议"
+                  ]
+                }
+              },
+              {
+                "sub_question_id": "SQ_next2",
+                "sub_question": "诺泰生物是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+                "reason": "分别查证诺泰生物与两家MNC的直接合作证据",
+                "tool_queries": {
+                  "report_keyword": "诺泰生物 供应合同 诺和诺德 礼来 原料药",
+                  "news_keyword": "诺泰生物 签订 诺和诺德 礼来 原料药 协议",
+                  "indicator_keyword": null,
+                  "report_semantic": [
+                    "诺泰生物 公告 与诺和诺德 原料药 合同",
+                    "诺泰生物 公告 与礼来 原料药 订单"
+                  ],
+                  "news_semantic": [
+                    "诺泰生物 获得 诺和诺德 订单 GLP-1",
+                    "诺泰生物 成为 礼来 供应商 多肽"
+                  ],
+                  "meeting_semantic": [
+                    "诺泰生物 调研 诺和诺德 供应",
+                    "诺泰生物 交流 礼来 合作"
+                  ],
+                  "announcement_semantic": [
+                    "诺泰生物 公告 诺和诺德 供应 合同",
+                    "诺泰生物 公告 礼来 采购 协议"
+                  ]
+                }
+              }
+            ]
+          },
+          "answer_outline": []
+        }
+      },
+      "observation": {
+        "decision": "search"
+      }
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:31:44.074360",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ_next1",
+              "sub_question": "翰宇药业是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+              "reason": "分别查证翰宇药业与两家MNC的直接合作证据",
+              "tool_queries": {
+                "report_keyword": "翰宇药业 供应合同 诺和诺德 礼来 原料药",
+                "news_keyword": "翰宇药业 签订 诺和诺德 礼来 原料药 协议",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "翰宇药业 公告 与诺和诺德 原料药 合同",
+                  "翰宇药业 公告 与礼来 原料药 订单"
+                ],
+                "news_semantic": [
+                  "翰宇药业 获得 诺和诺德 原料药 订单",
+                  "翰宇药业 成为 礼来 供应商 GLP-1"
+                ],
+                "meeting_semantic": [
+                  "翰宇药业 调研 诺和诺德 原料药 供应",
+                  "翰宇药业 交流 礼来 原料药 合作"
+                ],
+                "announcement_semantic": [
+                  "翰宇药业 公告 诺和诺德 供应 合同",
+                  "翰宇药业 公告 礼来 采购 协议"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ_next2",
+              "sub_question": "诺泰生物是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+              "reason": "分别查证诺泰生物与两家MNC的直接合作证据",
+              "tool_queries": {
+                "report_keyword": "诺泰生物 供应合同 诺和诺德 礼来 原料药",
+                "news_keyword": "诺泰生物 签订 诺和诺德 礼来 原料药 协议",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "诺泰生物 公告 与诺和诺德 原料药 合同",
+                  "诺泰生物 公告 与礼来 原料药 订单"
+                ],
+                "news_semantic": [
+                  "诺泰生物 获得 诺和诺德 订单 GLP-1",
+                  "诺泰生物 成为 礼来 供应商 多肽"
+                ],
+                "meeting_semantic": [
+                  "诺泰生物 调研 诺和诺德 供应",
+                  "诺泰生物 交流 礼来 合作"
+                ],
+                "announcement_semantic": [
+                  "诺泰生物 公告 诺和诺德 供应 合同",
+                  "诺泰生物 公告 礼来 采购 协议"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "round_increment": 2
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:31:47.858705",
+      "action": {
+        "query_plan": {
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ_next1",
+              "sub_question": "翰宇药业是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+              "reason": "分别查证翰宇药业与两家MNC的直接合作证据",
+              "tool_queries": {
+                "report_keyword": "翰宇药业 供应合同 诺和诺德 礼来 原料药",
+                "news_keyword": "翰宇药业 签订 诺和诺德 礼来 原料药 协议",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "翰宇药业 公告 与诺和诺德 原料药 合同",
+                  "翰宇药业 公告 与礼来 原料药 订单"
+                ],
+                "news_semantic": [
+                  "翰宇药业 获得 诺和诺德 原料药 订单",
+                  "翰宇药业 成为 礼来 供应商 GLP-1"
+                ],
+                "meeting_semantic": [
+                  "翰宇药业 调研 诺和诺德 原料药 供应",
+                  "翰宇药业 交流 礼来 原料药 合作"
+                ],
+                "announcement_semantic": [
+                  "翰宇药业 公告 诺和诺德 供应 合同",
+                  "翰宇药业 公告 礼来 采购 协议"
+                ]
+              }
+            },
+            {
+              "sub_question_id": "SQ_next2",
+              "sub_question": "诺泰生物是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+              "reason": "分别查证诺泰生物与两家MNC的直接合作证据",
+              "tool_queries": {
+                "report_keyword": "诺泰生物 供应合同 诺和诺德 礼来 原料药",
+                "news_keyword": "诺泰生物 签订 诺和诺德 礼来 原料药 协议",
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "诺泰生物 公告 与诺和诺德 原料药 合同",
+                  "诺泰生物 公告 与礼来 原料药 订单"
+                ],
+                "news_semantic": [
+                  "诺泰生物 获得 诺和诺德 订单 GLP-1",
+                  "诺泰生物 成为 礼来 供应商 多肽"
+                ],
+                "meeting_semantic": [
+                  "诺泰生物 调研 诺和诺德 供应",
+                  "诺泰生物 交流 礼来 合作"
+                ],
+                "announcement_semantic": [
+                  "诺泰生物 公告 诺和诺德 供应 合同",
+                  "诺泰生物 公告 礼来 采购 协议"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "observation": {
+        "raw_results_count": 100
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:31:49.142440",
+      "node_start_timestamp": "2026-06-08T17:31:47.861915",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 20,
+        "node_total_time": 1.2805233001708984,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ_next1",
+            "doc_count": 50,
+            "api_time": 0.6521739959716797
+          },
+          {
+            "sub_question_id": "SQ_next2",
+            "doc_count": 50,
+            "api_time": 0.6283068656921387
+          }
+        ],
+        "api_total_time": 1.2804808616638184
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:32:47.025144",
+      "node_start_timestamp": "2026-06-08T17:31:49.146732",
+      "action": {
+        "processed_sub_questions": 2,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 6,
+        "node_total_time": 57.87841057777405,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ_next1",
+            "doc_count": 10,
+            "llm_time": 57.87373900413513
+          },
+          {
+            "sub_question_id": "SQ_next2",
+            "doc_count": 10,
+            "llm_time": 28.14034676551819
+          }
+        ],
+        "llm_total_time": 86.01408576965332,
+        "wall_clock_llm_time": 57.87824106216431
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 2,
+      "timestamp": "2026-06-08T17:34:26.296802",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "证据覆盖了翰宇药业和诺泰生物与诺和诺德、礼来的直接供应关系。对于翰宇药业，有官方否认与诺和诺德合作的证据（E_SQ1_b1df96d8），且行业资料表明诺和诺德原料药全部自产（E_SQ1_1c26b9ae），有推测性报道但已被否认，冲突已解决；礼来主要外包给药明康德等，未提及翰宇，逻辑上可判断无直接采购。对于诺泰生物，分析师会议明确表示未与诺和诺德或礼来发生合作（E_SQ_next2_a087b792），且产量虽大但均未直接供应这两家。各子问题均有明确否定证据，可形成确定答案。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ_next1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_b1df96d8",
+                "E_SQ1_1c26b9ae",
+                "E_SQ_next2_ab0685ae"
+              ],
+              "reason": "翰宇药业官方否认与诺和诺德合作；诺和诺德原料药全部自产；礼来主要外包给药明康德等，翰宇未被提及，可判断无直接销售。传闻性证据已被否定，冲突已解释。"
+            },
+            {
+              "sub_question_id": "SQ_next2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ_next2_a087b792",
+                "E_SQ_next2_ab0685ae"
+              ],
+              "reason": "诺泰生物分析师会议明确表示未与诺和诺德或礼来合作；礼来外包对象中不含诺泰生物，证实无供应关系。"
+            }
+          ],
+          "covered_aspects": [
+            "翰宇药业与诺和诺德的供应关系",
+            "翰宇药业与礼来的供应关系",
+            "诺泰生物与诺和诺德的供应关系",
+            "诺泰生物与礼来的供应关系"
+          ],
+          "missing_aspects": [],
+          "contradictions": [
+            {
+              "conflicting_evidence_ids": [
+                "E_SQ1_86376e8f",
+                "E_SQ1_b1df96d8"
+              ],
+              "explanation": "市场传闻推测翰宇药业可能获得诺和诺德GLP-1原料药订单，但翰宇药业官方已明确回应诺和诺德工厂停工对其多肽原料药不会产生影响，表明无直接合作关系。行业背景进一步确认诺和诺德原料药均为内部生产，未外包，故传闻不成立。"
+            }
+          ],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "诺和诺德和礼来均未采购翰宇药业、诺泰生物的减肥药原料药",
+            "诺和诺德司美格鲁肽原料药均为内部生产，不外包",
+            "礼来主要将多肽原料药外包给药明康德等头部CDMO，未涉及翰宇药业和诺泰生物",
+            "翰宇药业官方表示诺和诺德工厂停工对其无影响，佐证无直接供应关系；其多肽原料药主要供应其他仿制药企业",
+            "诺泰生物在分析师会议中明确说明目前未与诺和诺德或礼来发生合作"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "诺和诺德和礼来均未采购翰宇药业、诺泰生物的减肥药原料药",
+      "诺和诺德司美格鲁肽原料药均为内部生产，不外包",
+      "礼来主要将多肽原料药外包给药明康德等头部CDMO，未涉及翰宇药业和诺泰生物",
+      "翰宇药业官方表示诺和诺德工厂停工对其无影响，佐证无直接供应关系；其多肽原料药主要供应其他仿制药企业",
+      "诺泰生物在分析师会议中明确说明目前未与诺和诺德或礼来发生合作"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_1c26b9ae",
+        "document_index": 2,
+        "source_doc_id": "8908904",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+        "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+        "reason_to_keep": "文档2明确指出诺和诺德所有原料药均为内部生产，不外包，直接回答采购可能性",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_86376e8f",
+        "document_index": 5,
+        "source_doc_id": "230533239",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "外界推测,翰宇药业的“神秘客户”应当是有过合作基础的诺和诺德公司。翰宇药业还在一直增加原料药产能,部分新建产线已于本月正式投产。翰宇药业借助向“美国客户”销售GLP-1原料药产品的优势,开始在行业里确立供应商的地位。",
+        "title": "中国药企拿下诺和诺德订单？涉1.8亿元GLP-1原料药",
+        "reason_to_keep": "文档5报道翰宇药业可能获得诺和诺德GLP-1原料药订单，直接涉及采购关系推测",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_b1df96d8",
+        "document_index": 9,
+        "source_doc_id": "152153805",
+        "source_tool": "news_keyword",
+        "rerank_score": null,
+        "content_preview": "此事件使得市场担忧诺和诺德工厂或将停工整顿。如果诺和诺德工厂停工或将利好国内 多肽药 物的出口。诺和诺德工厂若停工对公司多肽类 原料药 不会有影响。",
+        "title": "翰宇药业：诺和诺德工厂若停工对公司多肽类原料药不会产生影响",
+        "reason_to_keep": "文档9显示翰宇药业官方否认与诺和诺德合作，提供相反立场的直接证据",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_3dcfa1d3",
+        "document_index": 0,
+        "source_doc_id": "8782444",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "由于口服司美格鲁肽产品对活性API用量较大，且司美格鲁肽为长肽产品，其在<em>原料药</em>合成、长链修饰、纯化放大、口服递送、片剂工艺、质量一致性等方面大规模生产要求均较高：1）有真实的多肽规模化能力；2）有司美/GLP-1相关DMF或国际认证；3）有长链修饰和纯化放大经验；4）有商业化供货或MNC合作基础。细分领域多肽CDMO龙头受益确定性较高包括<em>诺泰生物</em>、<em>翰宇药",
+        "title": "医药行业周报 20260517：口服减重药物进入放量期，供应链应该如何前瞻配置？",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_a995c1ef",
+        "document_index": 1,
+        "source_doc_id": "8910541",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "该领域的领跑者之一华东医药在5月末的股东大会上表示，由于中国国家药监局（NMPA）的相关规定，其司美格鲁肽仿制药要到2027年4月之后才能上市，这也印证了专利期延长的有效性。与此同时，<em>翰宇药业</em>最近也提交了一项生物类似药的上市申请（与科伦博泰合作开发），预计将作为<em>原料药</em>供应商。注：原文中“CSFTA”结合中国医药监管语境，通常指“国家药品监督管理局（NMPA）”相",
+        "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_3086e753",
+        "document_index": 2,
+        "source_doc_id": "8586475",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "从个股来看，海泰信光（75.3%）、津药批准小分子口服GLP-1受体激动剂Orforglipron用药业（38.8%）和双鹭药业（35.9%）涨幅居前，*ST长药（-19.4%）、华兰股份（-15.1%）和科源制药（-13.1%）跌幅居前。2)<em>减肥药</em>步入口服时代。4月1日，<em>礼来</em>宣布FDA正式于成人超重及肥胖症治疗。Orforglipron是目前唯一获批的小分子且",
+        "title": "医药生物行业周报（4月第1周）：减肥药步入口服时代",
+        "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ_next1_e1d5ebf7",
+        "document_index": 0,
+        "source_doc_id": "8910541",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "Ozempic（司美格鲁肽）仿制药在加拿大、印度和巴西的问世，为我们了解“糖尿病肥胖症市场”的未来<em>提供</em>了线索，这对原研企业（<em>诺和诺德</em>、<em>礼来</em>及其他品牌公司）、仿制药企业、CDMO（<em>合同</em>研发生产组织）以及API/器械供应商都将产生影响。我们借助摩根士丹利研究的全球布局，获取司美格鲁肽仿制药对各地区市场影响的相关洞察。<em>诺和诺",
+        "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+        "reason_to_keep": "确认翰宇药业为司美格鲁肽API供应商",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next1_13afdf46",
+        "document_index": 1,
+        "source_doc_id": "8782444",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "口服司美格鲁肽的障碍在于较低的生物利用度，口服司美格鲁肽的生物利用度约0.8%~1.4%，因此口服司美格鲁肽需要更大的司美格鲁肽活性成分摄入量，司美格鲁肽注射版剂量为2.4mg/周，而口服版为25mg/天，因此口服剂型产品的快速商业化放量对司美格鲁肽的<em>原料药</em>稳定<em>供应</em>要求更高。<em>诺和诺德</em>的Capex近年呈现出快速扩张的趋势，公司Capex从2021",
+        "title": "医药行业周报 20260517：口服减重药物进入放量期，供应链应该如何前瞻配置？",
+        "reason_to_keep": "建议关注翰宇药业作为多肽API龙头",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next1_1c2b301d",
+        "document_index": 2,
+        "source_doc_id": "8908904",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+        "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+        "reason_to_keep": "提供全球多肽API供需背景",
+        "source_sub_question_id": "SQ_next1"
+      },
+      {
+        "evidence_id": "E_SQ_next2_f4e1acc6",
+        "document_index": 0,
+        "source_doc_id": "8910541",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "Ozempic（司美格鲁肽）仿制药在加拿大、印度和巴西的问世，为我们了解“糖尿病肥胖症市场”的未来<em>提供</em>了线索，这对原研企业（<em>诺和诺德</em>、<em>礼来</em>及其他品牌公司）、仿制药企业、CDMO（<em>合同</em>研发生产组织）以及API/器械供应商都将产生影响。我们借助摩根士丹利研究的全球布局，获取司美格鲁肽仿制药对各地区市场影响的相关洞察。<em>诺和诺",
+        "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+        "reason_to_keep": "文档0显示诺泰生物是司美格鲁肽原料药主要出口商，但未提及直接供应诺和诺德或礼来",
+        "source_sub_question_id": "SQ_next2"
+      },
+      {
+        "evidence_id": "E_SQ_next2_ab0685ae",
+        "document_index": 1,
+        "source_doc_id": "8908904",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+        "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+        "reason_to_keep": "文档1指出诺和诺德原料药自产、礼来主要外包给药明康德等，未提及诺泰生物作为供应商",
+        "source_sub_question_id": "SQ_next2"
+      },
+      {
+        "evidence_id": "E_SQ_next2_a087b792",
+        "document_index": 3,
+        "source_doc_id": "8747916",
+        "source_tool": "report_keyword",
+        "rerank_score": null,
+        "content_preview": "<em>诺泰生物</em>分析师会议调研日期：2026年05月13日调研行业：医疗服务参与调研的机构：网上投资者等【洞见趋势研判未来】扫码关注公众号，解锁百篇免费报告洞见研报全面覆盖各行各业商业投资领域行业研究报告、行业报告，320万+报告，900万+数据图表，依托海量宏观策略、行业发展规划、上市公司、蓝白皮书等研究报告，致力于为投资者、咨询顾问、商业分析师<em>提供</em>便捷全面，实时及专",
+        "title": "诺泰生物分析师会议",
+        "reason_to_keep": "文档3诺泰生物分析师会议明确回答：目前未与诺和诺德或礼来发生合作",
+        "source_sub_question_id": "SQ_next2"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药",
+    "question_type": "fact"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_1c26b9ae",
+      "document_index": 2,
+      "source_doc_id": "8908904",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+      "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+      "reason_to_keep": "文档2明确指出诺和诺德所有原料药均为内部生产，不外包，直接回答采购可能性",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_86376e8f",
+      "document_index": 5,
+      "source_doc_id": "230533239",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "外界推测,翰宇药业的“神秘客户”应当是有过合作基础的诺和诺德公司。翰宇药业还在一直增加原料药产能,部分新建产线已于本月正式投产。翰宇药业借助向“美国客户”销售GLP-1原料药产品的优势,开始在行业里确立供应商的地位。",
+      "title": "中国药企拿下诺和诺德订单？涉1.8亿元GLP-1原料药",
+      "reason_to_keep": "文档5报道翰宇药业可能获得诺和诺德GLP-1原料药订单，直接涉及采购关系推测",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_b1df96d8",
+      "document_index": 9,
+      "source_doc_id": "152153805",
+      "source_tool": "news_keyword",
+      "rerank_score": null,
+      "content_preview": "此事件使得市场担忧诺和诺德工厂或将停工整顿。如果诺和诺德工厂停工或将利好国内 多肽药 物的出口。诺和诺德工厂若停工对公司多肽类 原料药 不会有影响。",
+      "title": "翰宇药业：诺和诺德工厂若停工对公司多肽类原料药不会产生影响",
+      "reason_to_keep": "文档9显示翰宇药业官方否认与诺和诺德合作，提供相反立场的直接证据",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_3dcfa1d3",
+      "document_index": 0,
+      "source_doc_id": "8782444",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "由于口服司美格鲁肽产品对活性API用量较大，且司美格鲁肽为长肽产品，其在<em>原料药</em>合成、长链修饰、纯化放大、口服递送、片剂工艺、质量一致性等方面大规模生产要求均较高：1）有真实的多肽规模化能力；2）有司美/GLP-1相关DMF或国际认证；3）有长链修饰和纯化放大经验；4）有商业化供货或MNC合作基础。细分领域多肽CDMO龙头受益确定性较高包括<em>诺泰生物</em>、<em>翰宇药",
+      "title": "医药行业周报 20260517：口服减重药物进入放量期，供应链应该如何前瞻配置？",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 0",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_a995c1ef",
+      "document_index": 1,
+      "source_doc_id": "8910541",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "该领域的领跑者之一华东医药在5月末的股东大会上表示，由于中国国家药监局（NMPA）的相关规定，其司美格鲁肽仿制药要到2027年4月之后才能上市，这也印证了专利期延长的有效性。与此同时，<em>翰宇药业</em>最近也提交了一项生物类似药的上市申请（与科伦博泰合作开发），预计将作为<em>原料药</em>供应商。注：原文中“CSFTA”结合中国医药监管语境，通常指“国家药品监督管理局（NMPA）”相",
+      "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 1",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_3086e753",
+      "document_index": 2,
+      "source_doc_id": "8586475",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "从个股来看，海泰信光（75.3%）、津药批准小分子口服GLP-1受体激动剂Orforglipron用药业（38.8%）和双鹭药业（35.9%）涨幅居前，*ST长药（-19.4%）、华兰股份（-15.1%）和科源制药（-13.1%）跌幅居前。2)<em>减肥药</em>步入口服时代。4月1日，<em>礼来</em>宣布FDA正式于成人超重及肥胖症治疗。Orforglipron是目前唯一获批的小分子且",
+      "title": "医药生物行业周报（4月第1周）：减肥药步入口服时代",
+      "reason_to_keep": "FALLBACK: 自动补充 rerank top 2",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ_next1_e1d5ebf7",
+      "document_index": 0,
+      "source_doc_id": "8910541",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "Ozempic（司美格鲁肽）仿制药在加拿大、印度和巴西的问世，为我们了解“糖尿病肥胖症市场”的未来<em>提供</em>了线索，这对原研企业（<em>诺和诺德</em>、<em>礼来</em>及其他品牌公司）、仿制药企业、CDMO（<em>合同</em>研发生产组织）以及API/器械供应商都将产生影响。我们借助摩根士丹利研究的全球布局，获取司美格鲁肽仿制药对各地区市场影响的相关洞察。<em>诺和诺",
+      "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+      "reason_to_keep": "确认翰宇药业为司美格鲁肽API供应商",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next1_13afdf46",
+      "document_index": 1,
+      "source_doc_id": "8782444",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "口服司美格鲁肽的障碍在于较低的生物利用度，口服司美格鲁肽的生物利用度约0.8%~1.4%，因此口服司美格鲁肽需要更大的司美格鲁肽活性成分摄入量，司美格鲁肽注射版剂量为2.4mg/周，而口服版为25mg/天，因此口服剂型产品的快速商业化放量对司美格鲁肽的<em>原料药</em>稳定<em>供应</em>要求更高。<em>诺和诺德</em>的Capex近年呈现出快速扩张的趋势，公司Capex从2021",
+      "title": "医药行业周报 20260517：口服减重药物进入放量期，供应链应该如何前瞻配置？",
+      "reason_to_keep": "建议关注翰宇药业作为多肽API龙头",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next1_1c2b301d",
+      "document_index": 2,
+      "source_doc_id": "8908904",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+      "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+      "reason_to_keep": "提供全球多肽API供需背景",
+      "source_sub_question_id": "SQ_next1"
+    },
+    {
+      "evidence_id": "E_SQ_next2_f4e1acc6",
+      "document_index": 0,
+      "source_doc_id": "8910541",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "Ozempic（司美格鲁肽）仿制药在加拿大、印度和巴西的问世，为我们了解“糖尿病肥胖症市场”的未来<em>提供</em>了线索，这对原研企业（<em>诺和诺德</em>、<em>礼来</em>及其他品牌公司）、仿制药企业、CDMO（<em>合同</em>研发生产组织）以及API/器械供应商都将产生影响。我们借助摩根士丹利研究的全球布局，获取司美格鲁肽仿制药对各地区市场影响的相关洞察。<em>诺和诺",
+      "title": "制药行业司美格鲁肽（Ozempic）悬崖：仿制药的风险、机遇与瓶颈",
+      "reason_to_keep": "文档0显示诺泰生物是司美格鲁肽原料药主要出口商，但未提及直接供应诺和诺德或礼来",
+      "source_sub_question_id": "SQ_next2"
+    },
+    {
+      "evidence_id": "E_SQ_next2_ab0685ae",
+      "document_index": 1,
+      "source_doc_id": "8908904",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "药明康德、药明巨诺等中国企业占据了肽类<em>原料药</em>生产的大部分份额。注：WuxiAppTec通常译为“药明康德”，是全球领先的制药技术服务平台；Asymchem译为“药明巨诺”，也是知名的医药研发生产企业；peptideAPI指“肽类<em>原料药</em>”，API是ActivePharmaceuticalIngredient（活性药物成分）的缩写。目前，肽类<em>原料药</em>",
+      "title": "全球医疗健康：肥胖症市场演变：梳理全球AOM多肽生产产能及其对原研药/仿制药市场的影响",
+      "reason_to_keep": "文档1指出诺和诺德原料药自产、礼来主要外包给药明康德等，未提及诺泰生物作为供应商",
+      "source_sub_question_id": "SQ_next2"
+    },
+    {
+      "evidence_id": "E_SQ_next2_a087b792",
+      "document_index": 3,
+      "source_doc_id": "8747916",
+      "source_tool": "report_keyword",
+      "rerank_score": null,
+      "content_preview": "<em>诺泰生物</em>分析师会议调研日期：2026年05月13日调研行业：医疗服务参与调研的机构：网上投资者等【洞见趋势研判未来】扫码关注公众号，解锁百篇免费报告洞见研报全面覆盖各行各业商业投资领域行业研究报告、行业报告，320万+报告，900万+数据图表，依托海量宏观策略、行业发展规划、上市公司、蓝白皮书等研究报告，致力于为投资者、咨询顾问、商业分析师<em>提供</em>便捷全面，实时及专",
+      "title": "诺泰生物分析师会议",
+      "reason_to_keep": "文档3诺泰生物分析师会议明确回答：目前未与诺和诺德或礼来发生合作",
+      "source_sub_question_id": "SQ_next2"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "诺和诺德和礼来是否采购翰宇药业和诺泰生物的减肥药原料药",
+      "question_type": "fact",
+      "intent": "了解跨国药企诺和诺德、礼来是否从国内原料药公司翰宇药业、诺泰生物采购减肥药原料药",
+      "entities": [
+        {
+          "name": "诺和诺德",
+          "type": "company"
+        },
+        {
+          "name": "礼来",
+          "type": "company"
+        },
+        {
+          "name": "翰宇药业",
+          "type": "company"
+        },
+        {
+          "name": "诺泰生物",
+          "type": "company"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "诺和诺德是否采购翰宇药业、诺泰生物的减肥药原料药",
+          "reason": "分别确认诺和诺德对两家国内原料药企业的采购情况",
+          "tool_queries": {
+            "report_keyword": "诺和诺德 减肥药 原料药 采购 翰宇药业 诺泰生物",
+            "news_keyword": "诺和诺德 采购 翰宇药业 原料药 减肥药",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "诺和诺德 减肥药 原料药 供应商 翰宇药业",
+              "诺和诺德 供应链 诺泰生物 原料药"
+            ],
+            "news_semantic": [
+              "诺和诺德 与 翰宇药业 签订 原料药 供应协议",
+              "诺和诺德 诺泰生物 合作 减肥药 API"
+            ],
+            "meeting_semantic": [
+              "诺和诺德 原料药 供应商 调研 翰宇药业",
+              "诺和诺德 减肥药 API 专家交流 诺泰生物"
+            ],
+            "announcement_semantic": [
+              "翰宇药业 公告 诺和诺德 原料药 合同",
+              "诺泰生物 公告 诺和诺德 供应 减肥药 中间体"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "礼来是否采购翰宇药业、诺泰生物的减肥药原料药",
+          "reason": "分别确认礼来对两家国内原料药企业的采购情况",
+          "tool_queries": {
+            "report_keyword": "礼来 减肥药 原料药 采购 翰宇药业 诺泰生物",
+            "news_keyword": "礼来 采购 翰宇药业 原料药 减肥药",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "礼来 减肥药 原料药 供应商 翰宇药业",
+              "礼来 供应链 诺泰生物 原料药"
+            ],
+            "news_semantic": [
+              "礼来 与 翰宇药业 签订 原料药 供应协议",
+              "礼来 诺泰生物 合作 减肥药 API"
+            ],
+            "meeting_semantic": [
+              "礼来 原料药 供应商 调研 翰宇药业",
+              "礼来 减肥药 API 专家交流 诺泰生物"
+            ],
+            "announcement_semantic": [
+              "翰宇药业 公告 礼来 原料药 合同",
+              "诺泰生物 公告 礼来 供应 减肥药 中间体"
+            ]
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    },
+    {
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ_next1",
+          "sub_question": "翰宇药业是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+          "reason": "分别查证翰宇药业与两家MNC的直接合作证据",
+          "tool_queries": {
+            "report_keyword": "翰宇药业 供应合同 诺和诺德 礼来 原料药",
+            "news_keyword": "翰宇药业 签订 诺和诺德 礼来 原料药 协议",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "翰宇药业 公告 与诺和诺德 原料药 合同",
+              "翰宇药业 公告 与礼来 原料药 订单"
+            ],
+            "news_semantic": [
+              "翰宇药业 获得 诺和诺德 原料药 订单",
+              "翰宇药业 成为 礼来 供应商 GLP-1"
+            ],
+            "meeting_semantic": [
+              "翰宇药业 调研 诺和诺德 原料药 供应",
+              "翰宇药业 交流 礼来 原料药 合作"
+            ],
+            "announcement_semantic": [
+              "翰宇药业 公告 诺和诺德 供应 合同",
+              "翰宇药业 公告 礼来 采购 协议"
+            ]
+          }
+        },
+        {
+          "sub_question_id": "SQ_next2",
+          "sub_question": "诺泰生物是否与诺和诺德或礼来签订了减肥药原料药供应合同？",
+          "reason": "分别查证诺泰生物与两家MNC的直接合作证据",
+          "tool_queries": {
+            "report_keyword": "诺泰生物 供应合同 诺和诺德 礼来 原料药",
+            "news_keyword": "诺泰生物 签订 诺和诺德 礼来 原料药 协议",
+            "indicator_keyword": null,
+            "report_semantic": [
+              "诺泰生物 公告 与诺和诺德 原料药 合同",
+              "诺泰生物 公告 与礼来 原料药 订单"
+            ],
+            "news_semantic": [
+              "诺泰生物 获得 诺和诺德 订单 GLP-1",
+              "诺泰生物 成为 礼来 供应商 多肽"
+            ],
+            "meeting_semantic": [
+              "诺泰生物 调研 诺和诺德 供应",
+              "诺泰生物 交流 礼来 合作"
+            ],
+            "announcement_semantic": [
+              "诺泰生物 公告 诺和诺德 供应 合同",
+              "诺泰生物 公告 礼来 采购 协议"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

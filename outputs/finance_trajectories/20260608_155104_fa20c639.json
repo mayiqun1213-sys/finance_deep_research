@@ -1,0 +1,582 @@
+{
+  "question": "• 总结最新关于科创芯片行业相关的观点",
+  "normalized_question": "总结科创芯片行业最新观点",
+  "rounds": [
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:49:56.470152",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "总结科创芯片行业最新观点",
+          "question_type": "summary",
+          "intent": "获取科创芯片行业最新的研究观点和市场评论",
+          "entities": [
+            {
+              "name": "科创芯片行业",
+              "type": "industry"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "研报中关于科创芯片行业的观点",
+              "reason": "提炼券商研报对科创芯片行业的投资逻辑与展望",
+              "tool_queries": {
+                "report_keyword": "科创芯片 行业 观点 研报 总结",
+                "news_keyword": null,
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "科创芯片行业投资逻辑与最新观点"
+                ],
+                "news_semantic": null,
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "近期新闻中关于科创芯片行业的动态与评价",
+              "reason": "捕捉新闻媒体、政策变化对行业的即时看法",
+              "tool_queries": {
+                "report_keyword": null,
+                "news_keyword": "科创芯片 行业 最新 动态 观点",
+                "indicator_keyword": null,
+                "report_semantic": null,
+                "news_semantic": [
+                  "近期科创芯片行业变化与市场评论"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "机构交流或调研中关于科创芯片行业的观点",
+              "reason": "汇总专家访谈、调研反馈等一手产业观点",
+              "tool_queries": {
+                "report_keyword": null,
+                "news_keyword": null,
+                "indicator_keyword": null,
+                "report_semantic": null,
+                "news_semantic": null,
+                "meeting_semantic": [
+                  "科创芯片行业专家交流观点",
+                  "机构关于科创芯片的讨论"
+                ],
+                "announcement_semantic": null
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_response": "{\"action\":\"search\",\"normalized_question\":\"总结科创芯片行业最新观点\",\"question_type\":\"summary\",\"intent\":\"获取科创芯片行业最新的研究观点和市场评论\",\"entities\":[{\"name\":\"科创芯片行业\",\"type\":\"industry\"}],\"time_scope\":null,\"decomposition_needed\":true,\"sub_questions\":[{\"sub_question_id\":\"SQ1\",\"sub_question\":\"研报中关于科创芯片行业的观点\",\"reason\":\"提炼券商研报对科创芯片行业的投资逻辑与展望\",\"tool_queries\":{\"report_keyword\":\"科创芯片 行业 观点 研报 总结\",\"news_keyword\":null,\"indicator_keyword\":null,\"report_semantic\":[\"科创芯片行业投资逻辑与最新观点\"],\"news_semantic\":null,\"meeting_semantic\":null,\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ2\",\"sub_question\":\"近期新闻中关于科创芯片行业的动态与评价\",\"reason\":\"捕捉新闻媒体、政策变化对行业的即时看法\",\"tool_queries\":{\"report_keyword\":null,\"news_keyword\":\"科创芯片 行业 最新 动态 观点\",\"indicator_keyword\":null,\"report_semantic\":null,\"news_semantic\":[\"近期科创芯片行业变化与市场评论\"],\"meeting_semantic\":null,\"announcement_semantic\":null}},{\"sub_question_id\":\"SQ3\",\"sub_question\":\"机构交流或调研中关于科创芯片行业的观点\",\"reason\":\"汇总专家访谈、调研反馈等一手产业观点\",\"tool_queries\":{\"report_keyword\":null,\"news_keyword\":null,\"indicator_keyword\":null,\"report_semantic\":null,\"news_semantic\":null,\"meeting_semantic\":[\"科创芯片行业专家交流观点\",\"机构关于科创芯片的讨论\"],\"announcement_semantic\":null}}],\"global_constraints\":{\"time_scope\":null,\"must_cover\":[],\"avoid\":[]}}"
+      }
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:49:57.780993",
+      "action": {
+        "query_plan": {
+          "action": "search",
+          "normalized_question": "总结科创芯片行业最新观点",
+          "question_type": "summary",
+          "intent": "获取科创芯片行业最新的研究观点和市场评论",
+          "entities": [
+            {
+              "name": "科创芯片行业",
+              "type": "industry"
+            }
+          ],
+          "time_scope": null,
+          "decomposition_needed": true,
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "研报中关于科创芯片行业的观点",
+              "reason": "提炼券商研报对科创芯片行业的投资逻辑与展望",
+              "tool_queries": {
+                "report_keyword": "科创芯片 行业 观点 研报 总结",
+                "news_keyword": null,
+                "indicator_keyword": null,
+                "report_semantic": [
+                  "科创芯片行业投资逻辑与最新观点"
+                ],
+                "news_semantic": null,
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "近期新闻中关于科创芯片行业的动态与评价",
+              "reason": "捕捉新闻媒体、政策变化对行业的即时看法",
+              "tool_queries": {
+                "report_keyword": null,
+                "news_keyword": "科创芯片 行业 最新 动态 观点",
+                "indicator_keyword": null,
+                "report_semantic": null,
+                "news_semantic": [
+                  "近期科创芯片行业变化与市场评论"
+                ],
+                "meeting_semantic": null,
+                "announcement_semantic": null
+              }
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "机构交流或调研中关于科创芯片行业的观点",
+              "reason": "汇总专家访谈、调研反馈等一手产业观点",
+              "tool_queries": {
+                "report_keyword": null,
+                "news_keyword": null,
+                "indicator_keyword": null,
+                "report_semantic": null,
+                "news_semantic": null,
+                "meeting_semantic": [
+                  "科创芯片行业专家交流观点",
+                  "机构关于科创芯片的讨论"
+                ],
+                "announcement_semantic": null
+              }
+            }
+          ],
+          "global_constraints": {
+            "time_scope": null,
+            "must_cover": [],
+            "avoid": []
+          }
+        }
+      },
+      "observation": {
+        "raw_results_count": 30
+      }
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:49:59.000109",
+      "node_start_timestamp": "2026-06-08T15:49:57.782467",
+      "action": {
+        "top_k": 10
+      },
+      "observation": {
+        "reranked_results_count": 30,
+        "node_total_time": 1.217639446258545,
+        "api_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "api_time": 0.6969363689422607
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "api_time": 0.3403611183166504
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "api_time": 0.18028759956359863
+          }
+        ],
+        "api_total_time": 1.2175850868225098
+      }
+    },
+    {
+      "stage": "evidence_selector",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:50:30.367771",
+      "node_start_timestamp": "2026-06-08T15:49:59.001496",
+      "action": {
+        "processed_sub_questions": 3,
+        "min_evidence_count": 3,
+        "concurrent_execution": true
+      },
+      "observation": {
+        "selected_evidence_count": 9,
+        "node_total_time": 31.366273880004883,
+        "llm_timings": [
+          {
+            "sub_question_id": "SQ1",
+            "doc_count": 10,
+            "llm_time": 31.363423109054565
+          },
+          {
+            "sub_question_id": "SQ2",
+            "doc_count": 10,
+            "llm_time": 4.866708993911743
+          },
+          {
+            "sub_question_id": "SQ3",
+            "doc_count": 10,
+            "llm_time": 22.14798927307129
+          }
+        ],
+        "llm_total_time": 58.3781213760376,
+        "wall_clock_llm_time": 31.366073846817017
+      }
+    },
+    {
+      "stage": "sufficiency_judge",
+      "round_id": 1,
+      "timestamp": "2026-06-08T15:51:04.610588",
+      "action": {
+        "judgement": {
+          "action": "answer",
+          "decision_reason": "所有三个核心子问题均已获得覆盖：SQ1通过研报提炼了三重逻辑共振、科创板制度优势等投资逻辑；SQ2通过新闻抓住了AI芯片聚焦、政策倒逼国产替代及行业增持评级等动态评价；SQ3通过机构交流汇总了指数弹性、成分布局及高研发投入等一手产业观点。证据中明确提及2026年政府工作报告、近期IPO事件，具备近期性且观点具体、不泛化，能够支撑对科创芯片行业最新观点的全面总结。",
+          "coverage_by_sub_question": [
+            {
+              "sub_question_id": "SQ1",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ1_b9f39348",
+                "E_SQ1_293ba7e6",
+                "E_SQ1_083431bf"
+              ],
+              "reason": "这三条证据分别从三重逻辑共振（政策、产业、需求）、科创板IPO活跃与制度优势、指数全链条覆盖等角度提供了研报中的具体投资逻辑与展望，充分回应SQ1。"
+            },
+            {
+              "sub_question_id": "SQ2",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ2_231b694d",
+                "E_SQ2_68ee9fc4",
+                "E_SQ2_133cbe06"
+              ],
+              "reason": "三条证据覆盖了AI硬件聚焦与高弹性特征、政策倒逼国产替代与业绩爆发、科创板分层改革利好及增持评级等近期新闻动态与评价。"
+            },
+            {
+              "sub_question_id": "SQ3",
+              "status": "covered",
+              "supporting_evidence_ids": [
+                "E_SQ3_77fac67b",
+                "E_SQ3_1be11053",
+                "E_SQ3_8f14ba2b"
+              ],
+              "reason": "三条证据分别提供了指数高弹性、科创板芯片公司占比及计算芯片齐全、研发投入占比30%等机构交流或调研中获取的产业观点。"
+            }
+          ],
+          "covered_aspects": [
+            "政策、产业、需求三重逻辑共振的投资逻辑",
+            "AI算力硬件聚焦与高弹性特征",
+            "科创板制度优势、分层改革与IPO活跃",
+            "国产替代加速与业绩爆发",
+            "研发高投入与产业追赶态势",
+            "指数全产业链覆盖与市场代表性"
+          ],
+          "missing_aspects": [],
+          "contradictions": [],
+          "next_round_search_focus": null,
+          "next_round_query_plan": null,
+          "answer_outline": [
+            "三重逻辑共振：国产替代提速、算力基建需求、科创板制度红利，芯片设计赛道进入配置窗口",
+            "AI硬件基础设施聚焦：科创芯片指数在ASIC、AI芯片、光芯片等概念上暴露度高，锐度强、弹性大",
+            "政策与资本双向驱动：2026年政府工作报告定调新兴支柱产业，科创板分层改革利好优质半导体企业，长鑫、长江存储等巨无霸IPO相继推进",
+            "业绩迎来拐点：多家芯片设计公司在2025年报或2026一季报实现盈利或大幅减亏，行业基本面改善",
+            "机构共识看好：行业增持评级，核心标的如中芯国际、华虹公司受益于AI国产替代；产业专家强调研发高投入与快速追赶"
+          ]
+        }
+      },
+      "observation": {
+        "decision": "answer"
+      }
+    }
+  ],
+  "final_answer": {
+    "answer_outline": [
+      "三重逻辑共振：国产替代提速、算力基建需求、科创板制度红利，芯片设计赛道进入配置窗口",
+      "AI硬件基础设施聚焦：科创芯片指数在ASIC、AI芯片、光芯片等概念上暴露度高，锐度强、弹性大",
+      "政策与资本双向驱动：2026年政府工作报告定调新兴支柱产业，科创板分层改革利好优质半导体企业，长鑫、长江存储等巨无霸IPO相继推进",
+      "业绩迎来拐点：多家芯片设计公司在2025年报或2026一季报实现盈利或大幅减亏，行业基本面改善",
+      "机构共识看好：行业增持评级，核心标的如中芯国际、华虹公司受益于AI国产替代；产业专家强调研发高投入与快速追赶"
+    ],
+    "evidence_pool": [
+      {
+        "evidence_id": "E_SQ1_083431bf",
+        "document_index": 0,
+        "source_doc_id": "8747500_11_513.28_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 3.491948366165161,
+        "content_preview": "\n（1）规模与流动性领先：确保所选样本是市场交易该主题的主要工具，其规模与流动性核心筛选逻辑，编制规则公开透明，便于进行行业穿透和规则解构。\n数据可靠，市场影响力显著。\n（2）指数编制方法的代表性与可分析性：样本跟踪的指数应清晰体现其所属二级分类的根据上述样本挑选原则，为可能多的覆盖不同的细分前沿赛道，芯片类主题从科创芯片指免因特殊编制规则导致其表现严重偏离主题共识。\n（3）风险收益特征的典型性：",
+        "title": null,
+        "reason_to_keep": "文档0描述科创芯片指数全链条覆盖与成分股权重，直接呈现行业结构特征",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_293ba7e6",
+        "document_index": 1,
+        "source_doc_id": "8898167_10_211.36_0",
+        "source_tool": "report_semantic",
+        "rerank_score": 2.7993428707122803,
+        "content_preview": "\n图6：科创板半导体材料设备利润情况（亿人民币）\n性高度契合，现已成为国内芯片企业上市的主阵地。如表4所示，在此制度优势接作用。2026年5月，长鑫科技首次公开发行股票并在科创板上市申请获上交表4：近一年科创板IPO募资总额前十大企业下，近一年来已有多家大型芯片类企业选择科创板上市。\n所上市委会议通过，拟募集资金295亿元；长江存储也已启动IPO辅导。\n装与测试等产业链环节的50只个股作为指数样本",
+        "title": null,
+        "reason_to_keep": "文档1展示科创板制度优势及长鑫、长江存储等IPO案例，体现行业资本活力",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ1_b9f39348",
+        "document_index": 2,
+        "source_doc_id": "8729686",
+        "source_tool": "report_keyword",
+        "rerank_score": 2.7850098609924316,
+        "content_preview": "主要<em>观点</em>：⚫三重逻辑共振，<em>科创</em><em>芯片</em>设计赛道进入历史性配置窗口当前，科创板<em>芯片</em>设计赛道正站在政策、产业与需求三重逻辑叠加共振的罕见历史窗口。1、国产替代进程骤然提速：政策+地缘催化下，中国半导体<em>行业</em>自主产业链正加速形成，2026年《政府工作<em>报告</em>》将集成电路明确列为新兴支柱产业。2、算力基建需求",
+        "title": "科创芯片设计ETF浦银（589250）投资价值分析：把握三重逻辑，精准布局芯片设计核心赛道",
+        "reason_to_keep": "文档2明确给出三重逻辑共振和PEG估值分析，是直接的投资视角与展望",
+        "source_sub_question_id": "SQ1"
+      },
+      {
+        "evidence_id": "E_SQ2_231b694d",
+        "document_index": 0,
+        "source_doc_id": "8898167_14_231.76_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.9458489418029785,
+        "content_preview": "\n芯片，是AI推理、训练及算力基础设施升级中的重要硬件方向之一。科创芯片指具体来看，科创芯片指数在AI硬件基础设施以及AI与芯片融合方向上的聚数在ASIC芯片与AI+芯片两个概念上的暴露度分别达到32.85%和22.39%，体焦度尤为突出。其中，ASIC（专用集成电路）芯片是为特定应用场景定制设计的现出其对AI算力硬件核心环节的覆盖。此外，相较于同类型指数，科创芯片指数在光芯片概念上实现了8.37",
+        "title": null,
+        "reason_to_keep": "文档0阐述科创芯片指数的AI芯片聚焦性与高弹性特征，直接评价市场表现",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_68ee9fc4",
+        "document_index": 1,
+        "source_doc_id": "8729686_4_370.33_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.851552724838257,
+        "content_preview": "\n上述打压措施客观上产生了\"围堵越紧，国产越强\"的倒逼效应。美国出口管制政策刺激了中国的自主研发——中国通过国家主导的投资基金向国内半导体产业输送资金，并要求国内企业购买国产半导体产品、生产设备、芯片设计软件以及其他重要原料，中国半导体行业自主产业链正加速形成。\n政策资金形成强力托底，战略意志坚定。在顶层设计层面，集成电路的战略地位已提升至空前高度。2026年《政府工作报告》明确提出，要实施产业创",
+        "title": null,
+        "reason_to_keep": "文档1提供政策倒逼国产替代及芯片设计赛道业绩爆发的一手数据，反映产业动态",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ2_133cbe06",
+        "document_index": 2,
+        "source_doc_id": "6540909_1_240.26_0",
+        "source_tool": "news_semantic",
+        "rerank_score": 2.7305874824523926,
+        "content_preview": "投资要点：.\n行业观点及投资建议。证监会设置科创板科创成长层，展开科创板分层策略，有利于优质半导体企业在资本市场脱颖而出，配合AI与自主可控相关的产业大趋势，AI有望实现与科创共振。当前国内先进制程工艺持续迭代，AI算力芯片有望逐步转向国内晶圆代工，而中芯国际、华虹公司等晶圆厂作为布局先进制程的核心资产将有望迎来AI时代的广阔国产替代空间。给予行业“增持”评级，相关标的：中芯国际、华虹公司。\n证监",
+        "title": null,
+        "reason_to_keep": "文档2明确给出行业增持评级及科创板分层改革对科创芯片企业的利好观点",
+        "source_sub_question_id": "SQ2"
+      },
+      {
+        "evidence_id": "E_SQ3_77fac67b",
+        "document_index": 0,
+        "source_doc_id": "215902_20",
+        "source_tool": "meeting_semantic",
+        "rerank_score": 1.650858998298645,
+        "content_preview": "我们也见证了科创板的这些芯片公司的崛起科创芯片指数它就是聚焦了科创板的芯片的龙头公司从设计到制造到下游到这个先进的封装，那半导体的材料设备等等其实它都有涵盖尤其是很多的龙头的公司跟AI产业链密切相关的做AI芯片的、存储AI存储的、先进封装的、半导体的核心的龙头的这些晶圆代工厂商都是我们科创芯片指数的成分股那么它的锐度比较高，弹性也比较大，可以说是国产芯片产业链的核心的这个资产那它跟同类指数相比的话",
+        "title": null,
+        "reason_to_keep": "阐述了科创芯片指数成分、AI关联度高及弹性锐度的观点",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_1be11053",
+        "document_index": 2,
+        "source_doc_id": "124169_32",
+        "source_tool": "meeting_semantic",
+        "rerank_score": 1.4112200736999512,
+        "content_preview": "新一轮AI浪潮下的科技指数投资20250620\t所以在在芯片这个部分，我们说上面这个芯片产业是全上芯片而是在下面这个科创芯片的话，就是芯片里面的纯科创的公司我们现在为什么说芯片它其实是最适合做科创的这个行业呢因为在18年之后，我们叫做贸易战之后，19年科创开板，很多的叫做芯片的公司都在科创板上市过去其实在19年之前上市数量没有那么多，现在科创里面的一半以上，应该说是这个芯片的上市公司芯片里面它的科",
+        "title": null,
+        "reason_to_keep": "说明了科创板中芯片公司占比高、计算芯片齐全的交易观点",
+        "source_sub_question_id": "SQ3"
+      },
+      {
+        "evidence_id": "E_SQ3_8f14ba2b",
+        "document_index": 3,
+        "source_doc_id": "189590_16",
+        "source_tool": "meeting_semantic",
+        "rerank_score": 1.3671307563781738,
+        "content_preview": "那在科创板上市对公司的研发创新有什么样的一些助力研发的这个投入是这些科技企业构筑核心竞争力的关键但同时确实它也是一个长期主义，跟短期的一些收益之间的一个平衡芯片集成我们一直研发投入是差不多保持在30%，就是按营收占比来划的30%左右是因为我们在的这个集成电路制造的企业，大家都知道这几年上是在一个对全球的在这些方面一些先进的技术的追赶的过程中我们的理解，既然是一个追赶，你就得跑的比别人快那怎么可以跑",
+        "title": null,
+        "reason_to_keep": "分享了集成电路企业研发投入占营收30%及追赶战略的产业观点",
+        "source_sub_question_id": "SQ3"
+      }
+    ],
+    "limitations": [],
+    "normalized_question": "总结科创芯片行业最新观点",
+    "question_type": "summary"
+  },
+  "evidence_pool": [
+    {
+      "evidence_id": "E_SQ1_083431bf",
+      "document_index": 0,
+      "source_doc_id": "8747500_11_513.28_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 3.491948366165161,
+      "content_preview": "\n（1）规模与流动性领先：确保所选样本是市场交易该主题的主要工具，其规模与流动性核心筛选逻辑，编制规则公开透明，便于进行行业穿透和规则解构。\n数据可靠，市场影响力显著。\n（2）指数编制方法的代表性与可分析性：样本跟踪的指数应清晰体现其所属二级分类的根据上述样本挑选原则，为可能多的覆盖不同的细分前沿赛道，芯片类主题从科创芯片指免因特殊编制规则导致其表现严重偏离主题共识。\n（3）风险收益特征的典型性：",
+      "title": null,
+      "reason_to_keep": "文档0描述科创芯片指数全链条覆盖与成分股权重，直接呈现行业结构特征",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_293ba7e6",
+      "document_index": 1,
+      "source_doc_id": "8898167_10_211.36_0",
+      "source_tool": "report_semantic",
+      "rerank_score": 2.7993428707122803,
+      "content_preview": "\n图6：科创板半导体材料设备利润情况（亿人民币）\n性高度契合，现已成为国内芯片企业上市的主阵地。如表4所示，在此制度优势接作用。2026年5月，长鑫科技首次公开发行股票并在科创板上市申请获上交表4：近一年科创板IPO募资总额前十大企业下，近一年来已有多家大型芯片类企业选择科创板上市。\n所上市委会议通过，拟募集资金295亿元；长江存储也已启动IPO辅导。\n装与测试等产业链环节的50只个股作为指数样本",
+      "title": null,
+      "reason_to_keep": "文档1展示科创板制度优势及长鑫、长江存储等IPO案例，体现行业资本活力",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ1_b9f39348",
+      "document_index": 2,
+      "source_doc_id": "8729686",
+      "source_tool": "report_keyword",
+      "rerank_score": 2.7850098609924316,
+      "content_preview": "主要<em>观点</em>：⚫三重逻辑共振，<em>科创</em><em>芯片</em>设计赛道进入历史性配置窗口当前，科创板<em>芯片</em>设计赛道正站在政策、产业与需求三重逻辑叠加共振的罕见历史窗口。1、国产替代进程骤然提速：政策+地缘催化下，中国半导体<em>行业</em>自主产业链正加速形成，2026年《政府工作<em>报告</em>》将集成电路明确列为新兴支柱产业。2、算力基建需求",
+      "title": "科创芯片设计ETF浦银（589250）投资价值分析：把握三重逻辑，精准布局芯片设计核心赛道",
+      "reason_to_keep": "文档2明确给出三重逻辑共振和PEG估值分析，是直接的投资视角与展望",
+      "source_sub_question_id": "SQ1"
+    },
+    {
+      "evidence_id": "E_SQ2_231b694d",
+      "document_index": 0,
+      "source_doc_id": "8898167_14_231.76_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.9458489418029785,
+      "content_preview": "\n芯片，是AI推理、训练及算力基础设施升级中的重要硬件方向之一。科创芯片指具体来看，科创芯片指数在AI硬件基础设施以及AI与芯片融合方向上的聚数在ASIC芯片与AI+芯片两个概念上的暴露度分别达到32.85%和22.39%，体焦度尤为突出。其中，ASIC（专用集成电路）芯片是为特定应用场景定制设计的现出其对AI算力硬件核心环节的覆盖。此外，相较于同类型指数，科创芯片指数在光芯片概念上实现了8.37",
+      "title": null,
+      "reason_to_keep": "文档0阐述科创芯片指数的AI芯片聚焦性与高弹性特征，直接评价市场表现",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_68ee9fc4",
+      "document_index": 1,
+      "source_doc_id": "8729686_4_370.33_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.851552724838257,
+      "content_preview": "\n上述打压措施客观上产生了\"围堵越紧，国产越强\"的倒逼效应。美国出口管制政策刺激了中国的自主研发——中国通过国家主导的投资基金向国内半导体产业输送资金，并要求国内企业购买国产半导体产品、生产设备、芯片设计软件以及其他重要原料，中国半导体行业自主产业链正加速形成。\n政策资金形成强力托底，战略意志坚定。在顶层设计层面，集成电路的战略地位已提升至空前高度。2026年《政府工作报告》明确提出，要实施产业创",
+      "title": null,
+      "reason_to_keep": "文档1提供政策倒逼国产替代及芯片设计赛道业绩爆发的一手数据，反映产业动态",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ2_133cbe06",
+      "document_index": 2,
+      "source_doc_id": "6540909_1_240.26_0",
+      "source_tool": "news_semantic",
+      "rerank_score": 2.7305874824523926,
+      "content_preview": "投资要点：.\n行业观点及投资建议。证监会设置科创板科创成长层，展开科创板分层策略，有利于优质半导体企业在资本市场脱颖而出，配合AI与自主可控相关的产业大趋势，AI有望实现与科创共振。当前国内先进制程工艺持续迭代，AI算力芯片有望逐步转向国内晶圆代工，而中芯国际、华虹公司等晶圆厂作为布局先进制程的核心资产将有望迎来AI时代的广阔国产替代空间。给予行业“增持”评级，相关标的：中芯国际、华虹公司。\n证监",
+      "title": null,
+      "reason_to_keep": "文档2明确给出行业增持评级及科创板分层改革对科创芯片企业的利好观点",
+      "source_sub_question_id": "SQ2"
+    },
+    {
+      "evidence_id": "E_SQ3_77fac67b",
+      "document_index": 0,
+      "source_doc_id": "215902_20",
+      "source_tool": "meeting_semantic",
+      "rerank_score": 1.650858998298645,
+      "content_preview": "我们也见证了科创板的这些芯片公司的崛起科创芯片指数它就是聚焦了科创板的芯片的龙头公司从设计到制造到下游到这个先进的封装，那半导体的材料设备等等其实它都有涵盖尤其是很多的龙头的公司跟AI产业链密切相关的做AI芯片的、存储AI存储的、先进封装的、半导体的核心的龙头的这些晶圆代工厂商都是我们科创芯片指数的成分股那么它的锐度比较高，弹性也比较大，可以说是国产芯片产业链的核心的这个资产那它跟同类指数相比的话",
+      "title": null,
+      "reason_to_keep": "阐述了科创芯片指数成分、AI关联度高及弹性锐度的观点",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_1be11053",
+      "document_index": 2,
+      "source_doc_id": "124169_32",
+      "source_tool": "meeting_semantic",
+      "rerank_score": 1.4112200736999512,
+      "content_preview": "新一轮AI浪潮下的科技指数投资20250620\t所以在在芯片这个部分，我们说上面这个芯片产业是全上芯片而是在下面这个科创芯片的话，就是芯片里面的纯科创的公司我们现在为什么说芯片它其实是最适合做科创的这个行业呢因为在18年之后，我们叫做贸易战之后，19年科创开板，很多的叫做芯片的公司都在科创板上市过去其实在19年之前上市数量没有那么多，现在科创里面的一半以上，应该说是这个芯片的上市公司芯片里面它的科",
+      "title": null,
+      "reason_to_keep": "说明了科创板中芯片公司占比高、计算芯片齐全的交易观点",
+      "source_sub_question_id": "SQ3"
+    },
+    {
+      "evidence_id": "E_SQ3_8f14ba2b",
+      "document_index": 3,
+      "source_doc_id": "189590_16",
+      "source_tool": "meeting_semantic",
+      "rerank_score": 1.3671307563781738,
+      "content_preview": "那在科创板上市对公司的研发创新有什么样的一些助力研发的这个投入是这些科技企业构筑核心竞争力的关键但同时确实它也是一个长期主义，跟短期的一些收益之间的一个平衡芯片集成我们一直研发投入是差不多保持在30%，就是按营收占比来划的30%左右是因为我们在的这个集成电路制造的企业，大家都知道这几年上是在一个对全球的在这些方面一些先进的技术的追赶的过程中我们的理解，既然是一个追赶，你就得跑的比别人快那怎么可以跑",
+      "title": null,
+      "reason_to_keep": "分享了集成电路企业研发投入占营收30%及追赶战略的产业观点",
+      "source_sub_question_id": "SQ3"
+    }
+  ],
+  "search_history": [
+    {
+      "action": "search",
+      "normalized_question": "总结科创芯片行业最新观点",
+      "question_type": "summary",
+      "intent": "获取科创芯片行业最新的研究观点和市场评论",
+      "entities": [
+        {
+          "name": "科创芯片行业",
+          "type": "industry"
+        }
+      ],
+      "time_scope": null,
+      "decomposition_needed": true,
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "研报中关于科创芯片行业的观点",
+          "reason": "提炼券商研报对科创芯片行业的投资逻辑与展望",
+          "tool_queries": {
+            "report_keyword": "科创芯片 行业 观点 研报 总结",
+            "news_keyword": null,
+            "indicator_keyword": null,
+            "report_semantic": [
+              "科创芯片行业投资逻辑与最新观点"
+            ],
+            "news_semantic": null,
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ2",
+          "sub_question": "近期新闻中关于科创芯片行业的动态与评价",
+          "reason": "捕捉新闻媒体、政策变化对行业的即时看法",
+          "tool_queries": {
+            "report_keyword": null,
+            "news_keyword": "科创芯片 行业 最新 动态 观点",
+            "indicator_keyword": null,
+            "report_semantic": null,
+            "news_semantic": [
+              "近期科创芯片行业变化与市场评论"
+            ],
+            "meeting_semantic": null,
+            "announcement_semantic": null
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "sub_question": "机构交流或调研中关于科创芯片行业的观点",
+          "reason": "汇总专家访谈、调研反馈等一手产业观点",
+          "tool_queries": {
+            "report_keyword": null,
+            "news_keyword": null,
+            "indicator_keyword": null,
+            "report_semantic": null,
+            "news_semantic": null,
+            "meeting_semantic": [
+              "科创芯片行业专家交流观点",
+              "机构关于科创芯片的讨论"
+            ],
+            "announcement_semantic": null
+          }
+        }
+      ],
+      "global_constraints": {
+        "time_scope": null,
+        "must_cover": [],
+        "avoid": []
+      }
+    }
+  ]
+}
