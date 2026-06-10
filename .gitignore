@@ -67,3 +67,10 @@ tmp/
 temp/
 
 .langgraph_api
+outputs/
+examples/test_results/
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc

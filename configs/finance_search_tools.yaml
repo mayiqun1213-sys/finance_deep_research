@@ -5,7 +5,7 @@ tools:
     enabled: true
     method: "POST"
     url: "http://vip.rpsearch.wmcloud.com/rpsearch/search/research"
-    timeout: 10
+    timeout: 5
     max_results: 5
     query_param: "input"
     fixed_params:
@@ -19,7 +19,7 @@ tools:
     enabled: true
     method: "POST"
     url: "http://vip.rpsearch.wmcloud.com/rpsearch/search/news"
-    timeout: 10
+    timeout: 5
     max_results: 5
     query_param: "input"
     fixed_params:
@@ -32,7 +32,7 @@ tools:
     enabled: true
     method: "GET"
     url: "http://gaea-advindicsearchserver.wmcloud.com/datasearch/dataSearchPlatform"
-    timeout: 10
+    timeout: 5
     max_results: 5
     query_param: "input"
     fixed_params:
@@ -47,7 +47,7 @@ tools:
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/research/search"
-    timeout: 15
+    timeout: 5
     max_results: 10
     query_param: "query"
     use_time_range: true
@@ -63,7 +63,7 @@ tools:
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/research/search"
-    timeout: 15
+    timeout: 5
     max_results: 5
     query_param: "query"
     use_time_range: true
@@ -79,7 +79,7 @@ tools:
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/meetingsummary/search"
-    timeout: 15
+    timeout: 5
     max_results: 5
     query_param: "query"
     use_time_range: true
@@ -95,7 +95,7 @@ tools:
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/announcement/search"
-    timeout: 15
+    timeout: 5
     max_results: 5
     query_param: "query"
     use_time_range: true

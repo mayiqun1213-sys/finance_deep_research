@@ -260,7 +260,7 @@ async def run_finance_demo():
 
     # Sample questions to test
     test_questions = [
-        "请列出以下品牌的主要产品类别：KIOXIA（铠侠）、QUECTEL（移远）、Phison（群联）、NXP（恩智浦）、MPS（芯源半导体）、Rockchip（瑞芯微）、ISSI（芯成）、Cmsemicon（中微）、FUDAN（复旦微）。",
+        "今年光伏组件出货量",
     ]
 
     # Run each question

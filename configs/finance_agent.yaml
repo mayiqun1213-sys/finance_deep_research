@@ -2,7 +2,7 @@ agent:
   max_search_rounds: 3
   max_sub_questions: 5
   search_top_k_per_tool: 5
-  rerank_top_k_per_sub_question: 10
+  rerank_top_k_per_sub_question: 5  # 从10减少到5，减少evidence_selector输入
   save_trajectory: true
   trajectory_dir: "outputs/finance_trajectories"
 
@@ -15,15 +15,21 @@ selector:
   min_support_level: 2
   min_evidence_per_sub_question: 3  # 每个 sub_question 至少保留的证据数量
   max_evidence_per_sub_question: 5
+  max_doc_chars: 500  # Evidence Selector 输入文档截断长度
 
 judge:
   conservative_stop: true
   force_answer_on_max_round: true
 
 search:
-  concurrent: false
+  concurrent: true  # 默认启用并发搜索
+  max_workers: 20   # 最大并发数
   timeout: 15
   fail_fast: false
+
+# 日志配置
+debug: false
+log_level: INFO
 
 model:
   planner_model: "openai:deepseek-v4-pro"

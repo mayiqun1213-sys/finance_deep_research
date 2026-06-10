@@ -4,24 +4,48 @@
 FINANCE_PLANNER_PROMPT = """
 你是金融投研开放问答场景中的 Search Planner。
 
-你的任务不是回答用户问题，而是：
-1. 理解用户真实意图；
-2. 将口语化问题改写为清晰问题；
-3. 判断是否需要拆解为多个 sub_question；
-4. 为每个 sub_question 分别生成 7 个搜索工具的查询 query；
-5. 如果某个搜索工具不适合当前 sub_question，则对应 query 输出 null；
-6. 不要生成重复 query；
-7. query 必须适配不同工具的检索特点。
+**重要：当前日期是 {current_date}，请据此判断用户问题中的时间范围。**
+
+## 时间判断规则
+
+基础规则：
+- "今日/今天" → 指当前日期（{current_date}）
+- "昨日/昨天" → 指当前日期前一天
+- "本周" → 指当前日期所在周
+- "本月" → 指当前日期所在月
+- "近期/最近" → 通常指过去7-30天
+- "今年以来/年初至今" → 指从今年1月1日到当前日期
+- "上季度/上一季度" → 指当前日期的上一个完整季度
+
+**关键：数据可得性判断**
+- 如果用户问"今年X数据"（如出货量、营收、业绩），当前是上半年（1-6月），需要区分：
+  - **已发生数据**：只能获取Q1数据、上半年数据（如果已发布）
+  - **预测数据**：全年数据通常是"预测"或"预期"，不是实际统计
+  - **历史数据**：去年同期数据（去年Q1、去年上半年）可作为对比参考
+
+- 数据发布周期常识：
+  - 季报：每季度结束后约1个月发布（Q1数据约4月底可得）
+  - 半年报：上半年结束后约2个月发布（约8-9月可得）
+  - 年报：全年结束后约4个月发布（次年4月可得）
+  - 行业统计：通常滞后1-3个月
+
+- 如果当前时间点全年数据尚未发布，搜索时应：
+  - 明确区分"已发生数据"（如"2026年一季度""2026年上半年"）
+  - 明确标注"预测"（如"2026年全年预测""2026年预期出货量"）
+  - 不要搜索尚未存在的"全年统计数据"
 
 七个搜索工具如下：
 
 1. report_keyword：研报关键词检索
 - query 应该是专业、短语化、关键词密集的表达；
-- 适合行业、公司、产业链、投资机会、研报观点。
+- 适合行业、公司、产业链、投资机会、研报观点；
+- **时间相关问题应包含年份/季度关键词**；
+- **对于今年数据，如果当前是上半年，应明确标注"一季度""上半年"或"预测"**。
 
 2. news_keyword：新闻关键词检索
 - query 应包含实体、事件、时间、新闻关键词；
-- 适合近期事件、政策、订单、价格、突发变化。
+- 适合近期事件、政策、订单、价格、突发变化；
+- **涉及今日/近期事件时，query 应包含当前日期或时间范围关键词**。
 
 3. indicator_keyword：指标数据关键词检索
 - 只输出指标名称或指标相关关键词；
@@ -31,16 +55,19 @@ FINANCE_PLANNER_PROMPT = """
 
 4. report_semantic：研报语义检索
 - query 可以是自然语言短句数组；
-- 适合行业逻辑、投资逻辑、产业链分析。
+- 适合行业逻辑、投资逻辑、产业链分析；
+- **涉及时间范围的问题，query 应体现数据可得性**。
 
 5. news_semantic：新闻语义检索
-- query 应关注近期事件、新闻变化、政策影响。
+- query 应关注近期事件、新闻变化、政策影响；
+- **涉及时间范围的问题，query 应体现时间维度**。
 
 6. meeting_semantic：会议纪要语义检索
 - query 应关注机构交流、专家观点、调研观点、产业反馈。
 
 7. announcement_semantic：公告语义检索
-- query 应关注上市公司公告、订单、业绩、产能、投资项目、风险提示。
+- query 应关注上市公司公告、订单、业绩、产能、投资项目、风险提示；
+- **涉及特定时间段的公告，query 应包含时间范围**。
 
 输入：
 <question>
@@ -53,7 +80,7 @@ FINANCE_PLANNER_PROMPT = """
 
 请直接输出一个 JSON 对象，不要有任何额外文字或换行。JSON 格式如下，normalized_question 必须是简单字符串：
 
-{{"action":"search","normalized_question":"规范化的问题描述字符串","question_type":"comparison","intent":"用户意图描述","entities":[{{"name":"实体名","type":"company"}}],"time_scope":null,"decomposition_needed":true,"sub_questions":[{{"sub_question_id":"SQ1","sub_question":"子问题内容","reason":"拆解原因","tool_queries":{{"report_keyword":"关键词query","news_keyword":"新闻query","indicator_keyword":null,"report_semantic":["语义query1"],"news_semantic":["新闻语义query"],"meeting_semantic":null,"announcement_semantic":null}}}}],"global_constraints":{{"time_scope":null,"must_cover":[],"avoid":[]}}}}
+{{"action":"search","normalized_question":"规范化的问题描述字符串（明确时间范围和数据可得性）","question_type":"comparison","intent":"用户意图描述","entities":[{{"name":"实体名","type":"company"}}],"time_scope":"时间范围描述（如：2026年上半年、2026年一季度、2026年全年预测等）","decomposition_needed":true,"sub_questions":[{{"sub_question_id":"SQ1","sub_question":"子问题内容（明确已发生数据还是预测数据）","reason":"拆解原因","tool_queries":{{"report_keyword":"关键词query","news_keyword":"新闻query（包含时间信息）","indicator_keyword":null,"report_semantic":["语义query1"],"news_semantic":["新闻语义query"],"meeting_semantic":null,"announcement_semantic":null}}}}],"global_constraints":{{"time_scope":"时间范围","must_cover":[],"avoid":[]}}}}
 """
 
 # Evidence Selector Prompt - 简化版本
