@@ -51,6 +51,28 @@ class ToolQueryPlan(BaseModel):
     global_constraints: Dict[str, Any] = Field(default_factory=dict)
 
 
+class LightEvidence(BaseModel):
+    """Lightweight evidence stored in evidence_pool after Evidence Assessor.
+
+    用于 finance_deep_research 实际 evidence_pool 存储结构。
+    与 Evidence Assessor 输出字段一致，避免 schema 校验失败。
+    """
+
+    evidence_id: str
+    source_doc_id: str
+    source_tool: str
+    source_sub_question_id: str
+
+    document_index: Optional[int] = None
+    rerank_score: Optional[float] = None
+    title: Optional[str] = None
+    content_preview: Optional[str] = None
+    reason_to_keep: Optional[str] = None
+    publish_time: Optional[str] = None
+    url: Optional[str] = None
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+
 class Evidence(BaseModel):
     """Evidence extracted from search results."""
 
@@ -79,8 +101,58 @@ class CoverageStatus(BaseModel):
     reason: str
 
 
+class QueryRequirements(BaseModel):
+    """Query generation requirements for next round search.
+
+    当 Evidence Assessor 判断 action=search 时，输出此约束条件。
+    Follow-up Query Planner 根据此约束生成具体 query。
+    """
+
+    entities: List[str] = Field(default_factory=list)  # 下一轮需要重点检索的实体
+    time_scope: Optional[str] = None  # 下一轮检索需要关注的时间范围
+    missing_info_types: List[str] = Field(default_factory=list)  # 缺失的信息类型
+    preferred_sources: List[str] = Field(default_factory=list)  # 建议优先使用的数据源
+    must_cover: List[str] = Field(default_factory=list)  # 下一轮必须覆盖的方面
+    avoid: List[str] = Field(default_factory=list)  # 下一轮应避免的内容
+    avoid_repeated_queries: bool = True  # 是否要求避免重复历史 query
+
+
+class SelectedEvidence(BaseModel):
+    """Selected evidence for a sub-question from Evidence Assessor."""
+
+    sub_question_id: str
+    useful_indices: List[int]  # 保留的文档索引列表
+    reasons: List[str] = Field(default_factory=list)  # 每个保留文档的理由
+
+
+class EvidenceAssessorJudgement(BaseModel):
+    """Judgement from Evidence Assessor node.
+
+    合并了原 Evidence Selector 和 Sufficiency Judge 的职责：
+    - 选择 useful evidence
+    - 判断覆盖情况
+    - 判断是否需要继续搜索
+    - 输出缺失信息和 query 约束（不生成具体 query）
+    """
+
+    action: str  # search/answer
+    decision_reason: str
+    selected_evidence: List[SelectedEvidence] = Field(default_factory=list)
+    coverage_by_sub_question: List[CoverageStatus]
+    covered_aspects: List[str] = Field(default_factory=list)
+    missing_aspects: List[str] = Field(default_factory=list)
+    contradictions: List[str] = Field(default_factory=list)
+    next_round_search_focus: Optional[str] = None
+    query_requirements: Optional[QueryRequirements] = None  # 新增：替代 next_round_query_plan
+    answer_outline: List[str] = Field(default_factory=list)
+
+
+# Legacy schema - kept for backward compatibility but deprecated
 class SufficiencyJudgement(BaseModel):
-    """Judgement from sufficiency judge node."""
+    """[DEPRECATED] Judgement from sufficiency judge node.
+
+    此 schema 已废弃，请使用 EvidenceAssessorJudgement 代替。
+    """
 
     action: str  # search/answer
     decision_reason: str
@@ -89,7 +161,7 @@ class SufficiencyJudgement(BaseModel):
     missing_aspects: List[str] = Field(default_factory=list)
     contradictions: List[str] = Field(default_factory=list)
     next_round_search_focus: Optional[str] = None
-    next_round_query_plan: Optional[Dict[str, Any]] = None
+    next_round_query_plan: Optional[Dict[str, Any]] = None  # DEPRECATED
     answer_outline: List[str] = Field(default_factory=list)
 
 
@@ -115,7 +187,7 @@ class FinalAnswer(BaseModel):
     """Final answer output."""
 
     answer_outline: List[str] = Field(default_factory=list)
-    evidence_pool: List[Evidence] = Field(default_factory=list)
+    evidence_pool: List[LightEvidence] = Field(default_factory=list)  # 使用 LightEvidence
     limitations: List[str] = Field(default_factory=list)
 
 

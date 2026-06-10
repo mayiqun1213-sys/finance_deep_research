@@ -22,7 +22,15 @@ def extend_list_reducer(current_value: List, new_value: List) -> List:
 
 
 class FinanceAgentState(TypedDict, total=False):
-    """Main state for Finance Deep Research Agent."""
+    """Main state for Finance Deep Research Agent.
+
+    修改说明（按技术文档）：
+    - 新增 selected_evidence: Evidence Assessor 选择的证据
+    - 新增 coverage_by_sub_question: 每个 sub_question 的覆盖状态
+    - 新增 query_requirements: 下一轮 query 生成的约束条件
+    - 新增 decision_reason: Evidence Assessor 的判断原因
+    - 新增 next_round_search_focus: 下一轮搜索重点方向
+    """
 
     # User input
     question: str
@@ -48,15 +56,24 @@ class FinanceAgentState(TypedDict, total=False):
     raw_results_by_round: Annotated[List[Dict[str, Any]], extend_list_reducer]
     reranked_results_by_round: Annotated[List[Dict[str, Any]], extend_list_reducer]
 
-    # Evidence
-    evidence_pool: Annotated[List[Dict[str, Any]], extend_list_reducer]
-    selected_evidence_by_round: Annotated[List[Dict[str, Any]], extend_list_reducer]
+    # Evidence - Evidence Assessor 输出
+    # 注意：使用 override_reducer，因为 evidence_assessor_node 已经手动去重合并
+    # 如果使用 extend_list_reducer，会导致多轮重复膨胀
+    evidence_pool: Annotated[List[Dict[str, Any]], override_reducer]
+    selected_evidence: List[Dict[str, Any]]  # 新增：Evidence Assessor 选择的证据（按 sub_question）
+    selected_evidence_by_round: Annotated[List[Dict[str, Any]], extend_list_reducer]  # 保留：兼容旧逻辑
 
-    # Coverage tracking
+    # Coverage tracking - Evidence Assessor 输出
+    coverage_by_sub_question: List[Dict[str, Any]]  # 新增：每个 sub_question 的覆盖状态
     coverage_matrix: Dict[str, Any]
     covered_aspects: List[str]
     missing_aspects: List[str]
     contradictions: List[str]
+    decision_reason: Optional[str]  # 新增：Evidence Assessor 的判断原因
+
+    # Query generation constraints - Evidence Assessor 输出（当 action=search 时）
+    next_round_search_focus: Optional[str]  # 新增：下一轮搜索重点方向
+    query_requirements: Optional[Dict[str, Any]]  # 新增：下一轮 query 生成的约束条件
 
     # Answer
     answer_outline: List[str]
