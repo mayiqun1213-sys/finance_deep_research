@@ -1,6 +1,12 @@
-"""Prompt templates for Finance Deep Research Agent."""
+"""Prompt templates for Finance Deep Research Agent.
 
-# Question Planner Prompt
+修改说明（按技术文档重构）：
+- Planner Prompt: 输出 question_context + search_plan，不再重复输出 current_query_plan
+- Evidence Assessor Prompt: 输出结构明确区分 evidence_selection 和 coverage_update，新增 stop_reason
+- Follow-up Planner Prompt: 输出只包含 search_plan，不再输出 normalized_question 等
+"""
+
+# Question Planner Prompt - 修改版（按技术文档）
 FINANCE_PLANNER_PROMPT = """
 你是金融投研开放问答场景中的 Search Planner。
 
@@ -78,12 +84,20 @@ FINANCE_PLANNER_PROMPT = """
 {history_state}
 </history_state>
 
-请直接输出一个 JSON 对象，不要有任何额外文字或换行。JSON 格式如下，normalized_question 必须是简单字符串：
+请直接输出一个 JSON 对象，不要有任何额外文字或换行。
 
-{{"action":"search","normalized_question":"规范化的问题描述字符串（明确时间范围和数据可得性）","question_type":"comparison","intent":"用户意图描述","entities":[{{"name":"实体名","type":"company"}}],"time_scope":"时间范围描述（如：2026年上半年、2026年一季度、2026年全年预测等）","decomposition_needed":true,"sub_questions":[{{"sub_question_id":"SQ1","sub_question":"子问题内容（明确已发生数据还是预测数据）","reason":"拆解原因","tool_queries":{{"report_keyword":"关键词query","news_keyword":"新闻query（包含时间信息）","indicator_keyword":null,"report_semantic":["语义query1"],"news_semantic":["新闻语义query"],"meeting_semantic":null,"announcement_semantic":null}}}}],"global_constraints":{{"time_scope":"时间范围","must_cover":[],"avoid":[]}}}}
+**重要修改（按技术文档）：**
+- 输出结构改为 question_context + search_plan，避免字段重复
+- normalized_question、question_type、intent、entities、time_scope 只在 question_context 中输出一次
+- search_plan 包含 sub_questions 和 global_constraints
+- 不再输出 current_query_plan（避免重复）
+
+JSON 格式如下：
+
+{{"action":"search","question_context":{{"normalized_question":"规范化的问题描述字符串（明确时间范围和数据可得性）","question_type":"comparison","intent":"用户意图描述","entities":[{{"name":"实体名","type":"company"}}],"time_scope":"时间范围描述（如：2026年上半年、2026年一季度、2026年全年预测等）"}},"search_plan":{{"round_id":1,"plan_type":"initial","decomposition_needed":true,"sub_questions":[{{"sub_question_id":"SQ1","sub_question":"子问题内容（明确已发生数据还是预测数据）","reason":"拆解原因","required_info_types":["company_profile","product_layout"],"tool_queries":{{"report_keyword":"关键词query","news_keyword":"新闻query（包含时间信息）","indicator_keyword":null,"report_semantic":["语义query1"],"news_semantic":["新闻语义query"],"meeting_semantic":null,"announcement_semantic":null}}}}],"global_constraints":{{"time_scope":"时间范围","must_cover":[],"avoid":[]}}}}}}
 """
 
-# Evidence Assessor Prompt - 合并 Evidence Selector 和 Sufficiency Judge
+# Evidence Assessor Prompt - 修改版（按技术文档）
 EVIDENCE_ASSESSOR_PROMPT = """
 你是金融投研开放问答场景中的 Evidence Assessor。
 
@@ -104,7 +118,7 @@ EVIDENCE_ASSESSOR_PROMPT = """
 5. 如果用户问投资机会，至少覆盖：行业背景或事件驱动、核心逻辑、受益环节或公司、风险因素；
 6. 如果证据之间存在冲突，必须能够解释冲突，否则继续搜索；
 7. 如果只能给出泛泛回答，应判断为 search；
-8. 如果已经达到 max_search_rounds，即使信息仍不完整，也应输出 answer，并在 answer_outline 或 limitations 中体现信息不足。
+8. 如果已经达到 max_search_rounds，即使信息仍不完整，也应输出 answer，并在 answer_outline 或 limitations 中体现信息不足，并说明 stop_reason=max_round_forced。
 
 证据选择标准：
 1. 能直接回答当前 sub_question；
@@ -145,119 +159,40 @@ max_search_rounds={max_search_rounds}
 
 请直接输出 JSON 对象，不要输出任何额外文字。
 
-**重要：coverage_by_sub_question 中不要生成 supporting_evidence_ids，该字段由代码根据 selected_evidence 自动填充。**
+**重要修改（按技术文档）：**
+- 输出结构明确区分 evidence_selection 和 coverage_update
+- 新增 stop_reason 字段（当 action=answer 且因 max_search_rounds 强制停止时，输出 "max_round_forced"）
+- coverage_by_sub_question 中不要生成 supporting_evidence_ids，该字段由代码自动填充
+- 如果因 max_search_rounds 强制 answer，需在 limitations 中说明信息不足
 
-如果 action=answer，输出格式如下：
-{{"action":"answer","decision_reason":"判断原因","selected_evidence":[{{"sub_question_id":"SQ1","useful_indices":[0,1,2],"reasons":["选择原因1","选择原因2","选择原因3"]}}],"coverage_by_sub_question":[{{"sub_question_id":"SQ1","status":"covered","reason":"覆盖原因"}}],"covered_aspects":["已覆盖方面"],"missing_aspects":[],"contradictions":[],"next_round_search_focus":null,"query_requirements":null,"answer_outline":["答案要点1","答案要点2"]}}
+如果 action=answer（正常），输出格式如下：
+{{"action":"answer","decision_reason":"判断原因","stop_reason":null,"evidence_selection":[{{"sub_question_id":"SQ1","useful_indices":[0,1,2],"evidence_quality":["strong","medium","strong"],"evidence_roles":["baseline","context","support"],"reasons":["选择原因1","选择原因2","选择原因3"]}}],"coverage_update":{{"by_sub_question":[{{"sub_question_id":"SQ1","status":"covered","reason":"覆盖原因"}}],"covered_aspects":["已覆盖方面"],"missing_aspects":[],"contradictions":[]}},"next_round_search_focus":null,"query_requirements":null,"answer_outline":["答案要点1","答案要点2"],"limitations":[]}}
+
+如果 action=answer（因 max_search_rounds 强制），输出格式如下：
+{{"action":"answer","decision_reason":"已达到最大搜索轮次，当前证据已覆盖部分核心问题，但仍存在信息缺口，转入回答阶段并说明限制。","stop_reason":"max_round_forced","evidence_selection":[{{"sub_question_id":"SQ1","useful_indices":[0,1],"evidence_quality":["strong","medium"],"evidence_roles":["baseline","context"],"reasons":["选择原因1","选择原因2"]}}],"coverage_update":{{"by_sub_question":[{{"sub_question_id":"SQ1","status":"covered","reason":"覆盖原因"}}],"covered_aspects":["已覆盖方面"],"missing_aspects":["仍缺失方面"],"contradictions":[]}},"next_round_search_focus":null,"query_requirements":null,"answer_outline":["答案要点1","答案要点2"],"limitations":["当前仍缺少部分信息，需在最终回答中说明限制。"]}}
 
 如果 action=search，输出格式如下：
-{{"action":"search","decision_reason":"判断原因","selected_evidence":[{{"sub_question_id":"SQ1","useful_indices":[0,1],"reasons":["选择原因1","选择原因2"]}}],"coverage_by_sub_question":[{{"sub_question_id":"SQ1","status":"partially_covered","reason":"覆盖或缺失原因"}}],"covered_aspects":["已覆盖方面"],"missing_aspects":["缺失方面"],"contradictions":[],"next_round_search_focus":"下一轮需要重点补充的信息方向","query_requirements":{{"entities":["实体"],"time_scope":"时间范围","missing_info_types":["缺失信息类型"],"preferred_sources":["news","report","announcement"],"must_cover":["必须覆盖方面"],"avoid":["避免重复内容"],"avoid_repeated_queries":true}},"answer_outline":[]}}
+{{"action":"search","decision_reason":"判断原因","stop_reason":null,"evidence_selection":[{{"sub_question_id":"SQ1","useful_indices":[0,1],"evidence_quality":["strong","medium"],"evidence_roles":["baseline","context"],"reasons":["选择原因1","选择原因2"]}}],"coverage_update":{{"by_sub_question":[{{"sub_question_id":"SQ1","status":"partially_covered","reason":"覆盖或缺失原因"}}],"covered_aspects":["已覆盖方面"],"missing_aspects":["缺失方面"],"contradictions":[]}},"next_round_search_focus":"下一轮需要重点补充的信息方向","query_requirements":{{"entities":["实体"],"time_scope":"时间范围","missing_info_types":["缺失信息类型"],"preferred_sources":["news","report","announcement"],"must_cover":["必须覆盖方面"],"avoid":["避免重复内容"],"avoid_repeated_queries":true}},"answer_outline":[],"limitations":[]}}
 """
 
-# Legacy prompts - kept for backward compatibility but deprecated
+# Legacy prompts - STRONGLY DEPRECATED, kept only as stubs
 # Evidence Selector Prompt - 简化版本 (DEPRECATED)
 EVIDENCE_SELECTOR_PROMPT = """
-[DEPRECATED] 此 prompt 已废弃，请使用 EVIDENCE_ASSESSOR_PROMPT 代替。
+[DEPRECATED] This prompt is deprecated. Use EVIDENCE_ASSESSOR_PROMPT instead.
 
-你是金融投研 Evidence Selector。
-
-你的任务是从 rerank 后的搜索结果中选择对当前 sub_question 有用的证据。
-
-**重要约束：你必须至少保留 min_evidence_count 个证据（通常为 3 个）。**
-即使某些文档相关性较低，只要 rerank 分数较高（排在前列），也应优先保留。
-当文档数量少于 min_evidence_count 时，保留所有文档。
-
-保留标准：
-1. 能直接回答当前 sub_question
-2. 包含具体事实、数据、观点或事件
-3. rerank 分数较高的文档应优先考虑
-
-剔除标准（仅在已满足最小保留数量后适用）：
-1. 泛泛背景，无信息量
-2. 与当前子问题明显无关
-3. 内容缺失或无法支撑任何论点
-
-输入：
-<original_question>
-{original_question}
-</original_question>
-
-<sub_question>
-{sub_question}
-</sub_question>
-
-<reranked_results>
-{reranked_results}
-</reranked_results>
-
-<min_evidence_count>
-{min_evidence_count}
-</min_evidence_count>
-
-**输出要求：简洁的 JSON 对象，只包含必要字段**
-
-直接输出：
-{{"useful_indices":[0,1,2],"reasons":["文档0包含关键数据","文档1直接回答问题","文档2提供背景信息"]}}
-
-说明：
-- useful_indices: 保留的文档索引列表（对应 reranked_results 的位置，从 0 开始）
-- reasons: 每个保留文档的简短理由（一句话即可）
-- useful_indices 数量必须 >= min_evidence_count（除非输入文档总数不足）
-- 不需要输出被剔除的文档，只输出保留的即可
+This prompt is no longer used in any active node.
+Do not use this prompt for any new implementation.
 """
 
 # Sufficiency Judge Prompt (DEPRECATED)
 SUFFICIENCY_JUDGE_PROMPT = """
-[DEPRECATED] 此 prompt 已废弃，请使用 EVIDENCE_ASSESSOR_PROMPT 代替。
+[DEPRECATED] This prompt is deprecated. Use EVIDENCE_ASSESSOR_PROMPT instead.
 
-你是金融投研开放问答场景中的 Sufficiency Judge。
-
-你的任务是判断当前所有 useful evidence 是否足以回答原始用户问题。
-
-判断足够回答的标准：
-1. 原始问题的核心意图已经覆盖；
-2. 每个必要 sub_question 至少有一条高质量 evidence 支持；
-3. 如果用户问当前/近期，证据中必须有近期信息；
-4. 如果用户问多实体对比，每个实体都要有可比证据；
-5. 如果用户问投资机会，至少覆盖：行业背景或事件驱动、核心逻辑、受益环节或公司、风险因素。
-6. 如果证据之间存在冲突，必须能够解释冲突，否则继续搜索。
-7. 如果只能给出泛泛回答，应判断为 search。
-8. 如果已经达到 max_search_rounds，即使信息仍不完整，也应输出 answer。
-
-输入：
-<original_question>
-{original_question}
-</original_question>
-
-<normalized_question>
-{normalized_question}
-</normalized_question>
-
-<sub_questions>
-{sub_questions}
-</sub_questions>
-
-<evidence_pool>
-{evidence_pool}
-</evidence_pool>
-
-<search_history>
-{search_history}
-</search_history>
-
-<round_info>
-current_round={current_round}
-max_search_rounds={max_search_rounds}
-</round_info>
-
-直接输出 JSON 对象：
-{{"action":"answer","decision_reason":"判断原因","coverage_by_sub_question":[{{"sub_question_id":"SQ1","status":"covered","supporting_evidence_ids":["E1"],"reason":"覆盖原因"}}],"covered_aspects":["已覆盖方面"],"missing_aspects":["缺失方面"],"contradictions":[],"next_round_search_focus":null,"next_round_query_plan":null,"answer_outline":["答案要点1","答案要点2"]}}
-
-如果 action=search，则提供 next_round_query_plan：
-{{"action":"search","decision_reason":"原因","coverage_by_sub_question":[],"covered_aspects":[],"missing_aspects":["缺失方面"],"contradictions":[],"next_round_search_focus":"下一轮重点","next_round_query_plan":{{"sub_questions":[{{"sub_question_id":"SQ_next1","sub_question":"子问题","reason":"原因","tool_queries":{{"report_keyword":"query","news_keyword":"query","indicator_keyword":null,"report_semantic":["query"],"news_semantic":["query"],"meeting_semantic":null,"announcement_semantic":null}}}}]}},"answer_outline":[]}}
+This prompt is no longer used in any active node.
+Do not use this prompt for any new implementation.
 """
 
-# Follow-up Planner Prompt - 修改版
+# Follow-up Planner Prompt - 修改版（按技术文档）
 FOLLOWUP_PLANNER_PROMPT = """
 你是金融投研 Follow-up Query Planner。
 
@@ -266,6 +201,8 @@ FOLLOWUP_PLANNER_PROMPT = """
 你只负责生成下一轮 sub_questions 和 tool_queries。
 不要判断证据是否充足。
 不要生成 answer_outline。
+不要重新分析原问题。
+不要输出 normalized_question、intent 等（这些已在 Initial Planner 中确定）。
 
 生成 query 时必须遵守：
 1. 紧扣 missing_aspects 和 next_round_search_focus；
@@ -277,6 +214,7 @@ FOLLOWUP_PLANNER_PROMPT = """
 7. semantic query 可以是自然语言短句；
 8. indicator_keyword 只输出指标名称或指标关键词，不要写长句；
 9. 如果不需要某类工具，输出 null。
+10. 每个 sub_question 的 tool_queries 中，keyword 类型字段为 str 或 null，semantic 类型字段为 list[str] 或 null。
 
 七个搜索工具如下：
 
@@ -337,8 +275,14 @@ FOLLOWUP_PLANNER_PROMPT = """
 
 请直接输出 JSON 对象，不要输出任何额外文字。
 
+**重要修改（按技术文档）：**
+- 输出只包含 search_plan，不再输出 normalized_question、intent、entities 等
+- search_plan 包含 strategy（说明本轮搜索策略）、sub_questions、global_constraints
+- 每个 sub_question 需明确 target_missing_aspects（针对哪些缺失方面）
+- tool_queries 类型必须稳定：keyword 为 str/null，semantic 为 list[str]/null
+
 输出格式：
-{{"sub_questions":[{{"sub_question_id":"SQ_next_1","sub_question":"子问题","reason":"为什么需要补充该子问题","tool_queries":{{"report_keyword":"query","news_keyword":"query","indicator_keyword":null,"report_semantic":["query"],"news_semantic":["query"],"meeting_semantic":null,"announcement_semantic":null}}}}]}}
+{{"search_plan":{{"round_id":2,"plan_type":"followup","action":"search","strategy":"搜索策略说明（如何利用 query_requirements 补充缺失信息）","sub_questions":[{{"sub_question_id":"SQ_next_1","sub_question":"子问题","reason":"为什么需要补充该子问题","target_missing_aspects":["缺失方面1","缺失方面2"],"tool_queries":{{"report_keyword":"query","news_keyword":"query","indicator_keyword":null,"report_semantic":["query1","query2"],"news_semantic":["query"],"meeting_semantic":null,"announcement_semantic":["query"]}}}}],"global_constraints":{{"must_cover":[],"avoid":[]}}}}}}
 """
 
 # Answer Generator Prompt (for outline only in first version)

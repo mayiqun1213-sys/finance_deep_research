@@ -32,11 +32,11 @@ debug: false
 log_level: INFO
 
 model:
-  planner_model: "openai:deepseek-v4-pro"
+  planner_model: "openai:deepseek-v4-flash"
   planner_model_max_tokens: 4000  # 增加 token 限制，避免 JSON 被截断
-  selector_model: "openai:deepseek-v4-pro"
+  selector_model: "openai:deepseek-v4-flash"
   selector_model_max_tokens: 2000
-  judge_model: "openai:deepseek-v4-pro"
+  judge_model: "openai:deepseek-v4-flash"
   judge_model_max_tokens: 8000  # 增加 token 限制，避免复杂场景下 JSON 被截断（多个子问题+大量证据）
   answer_model: "openai:deepseek-v4-pro"
   answer_model_max_tokens: 1000

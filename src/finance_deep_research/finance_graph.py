@@ -35,10 +35,8 @@ from langgraph.types import Command
 from finance_deep_research.finance_state import FinanceAgentState, FinanceInputState
 from finance_deep_research.finance_prompts import (
     FINANCE_PLANNER_PROMPT,
-    EVIDENCE_ASSESSOR_PROMPT,  # 新增：合并 Evidence Selector 和 Sufficiency Judge
-    FOLLOWUP_PLANNER_PROMPT,  # 修改版：接收 query_requirements
-    EVIDENCE_SELECTOR_PROMPT,  # 保留：向后兼容，已标记 DEPRECATED
-    SUFFICIENCY_JUDGE_PROMPT,  # 保留：向后兼容，已标记 DEPRECATED
+    EVIDENCE_ASSESSOR_PROMPT,
+    FOLLOWUP_PLANNER_PROMPT,
     ANSWER_OUTLINE_PROMPT,
 )
 from finance_deep_research.tools.search_registry import load_search_tools
@@ -151,28 +149,67 @@ def fallback_evidence_assessment(
 
 
 def fallback_followup_plan(state: FinanceAgentState, next_round: int) -> Dict[str, Any]:
-    """Fallback for Follow-up Query Planner when JSON parsing fails.
+    """Fallback for Follow-up Query Planner when JSON parsing fails or all queries are deduplicated.
 
-    基于缺失信息和搜索历史生成兜底补搜问题。
+    增强版：充分利用 query_requirements 中的 entities、missing_info_types、must_cover、preferred_sources。
     """
-    missing_aspects = state.get("missing_aspects", [])
-    next_round_search_focus = state.get("next_round_search_focus") or state.get("question", "")
-    keyword = " ".join(missing_aspects)[:80] if missing_aspects else state.get("question", "")[:80]
+    original_question = state.get("question", "")
+    missing_aspects = state.get("missing_aspects", []) or []
+    next_round_search_focus = state.get("next_round_search_focus") or ""
+    query_requirements = state.get("query_requirements") or {}
+
+    # 从 query_requirements 提取更多信息
+    entities = query_requirements.get("entities") or []
+    missing_info_types = query_requirements.get("missing_info_types") or []
+    must_cover = query_requirements.get("must_cover") or []
+    preferred_sources = query_requirements.get("preferred_sources") or []
+
+    # 构建补搜焦点
+    focus = (
+        next_round_search_focus
+        or "；".join(missing_aspects)
+        or "；".join(must_cover)
+        or original_question
+    )
+
+    # 构建关键词，充分利用 entities、missing_info_types、must_cover
+    keyword_parts = []
+    keyword_parts.extend(entities[:3])
+    keyword_parts.extend(missing_info_types[:4])
+    keyword_parts.extend(must_cover[:3])
+
+    if not keyword_parts:
+        keyword_parts.extend(missing_aspects[:3])
+
+    if not keyword_parts:
+        keyword_parts.append(original_question)
+
+    keyword = " ".join(str(x) for x in keyword_parts if x).strip()[:100]
+
+    if not keyword:
+        keyword = original_question[:100]
+
+    # 根据 preferred_sources 决定使用哪些工具
+    use_report = not preferred_sources or "report" in preferred_sources
+    use_news = not preferred_sources or "news" in preferred_sources
+    use_announcement = not preferred_sources or "announcement" in preferred_sources
+    use_meeting = "meeting" in preferred_sources
+    use_indicator = "indicator" in preferred_sources
 
     return {
         "sub_questions": [
             {
                 "sub_question_id": f"SQ_next_{next_round}_fallback",
-                "sub_question": next_round_search_focus,
-                "reason": "Follow-up Planner 输出 JSON 解析失败，使用缺失信息构造兜底补搜问题。",
+                "sub_question": focus,
+                "reason": "Follow-up Planner 输出为空或 query 全部重复，使用 Evidence Assessor 的缺失信息和 query_requirements 构造兜底补搜问题。",
                 "tool_queries": {
-                    "report_keyword": keyword,
-                    "news_keyword": keyword,
-                    "indicator_keyword": None,
-                    "report_semantic": [next_round_search_focus],
-                    "news_semantic": [next_round_search_focus],
-                    "meeting_semantic": None,
-                    "announcement_semantic": [next_round_search_focus]
+                    "report_keyword": keyword if use_report else None,
+                    "news_keyword": keyword if use_news else None,
+                    "indicator_keyword": " ".join(missing_info_types[:3]) if use_indicator and missing_info_types else None,
+                    "report_semantic": [focus] if use_report else None,
+                    "news_semantic": [focus] if use_news else None,
+                    "meeting_semantic": [focus] if use_meeting else None,
+                    "announcement_semantic": [focus] if use_announcement else None
                 }
             }
         ]
@@ -190,6 +227,672 @@ def evidence_dedup_key(ev: Dict[str, Any]) -> tuple:
         ev.get("source_doc_id", ""),
         ev.get("source_sub_question_id") or ev.get("sub_question_id", "")
     )
+
+
+# ============================================================================
+# 新增解析函数和辅助函数（按技术文档）
+# ============================================================================
+
+def now_iso() -> str:
+    """Get current time in ISO format."""
+    return datetime.now().isoformat()
+
+
+def dedup_list(lst: List[Any]) -> List[Any]:
+    """Deduplicate a list while preserving order."""
+    seen = set()
+    result = []
+    for item in lst:
+        key = str(item) if isinstance(item, dict) else item
+        if key not in seen:
+            seen.add(key)
+            result.append(item)
+    return result
+
+
+def make_evidence_id(round_id: int, sub_question_id: str, doc_id: str, source_tool: str) -> str:
+    """Generate unique evidence ID."""
+    return f"E_{round_id}_{sub_question_id}_{doc_id}_{source_tool}_{uuid.uuid4().hex[:6]}"
+
+
+def evidence_exists(evidence_pool: List[Dict[str, Any]], evidence_id: str) -> bool:
+    """Check if evidence already exists in pool."""
+    return any(ev.get("evidence_id") == evidence_id for ev in evidence_pool)
+
+
+def find_evidence_ids_for_sub_question(evidence_pool: List[Dict[str, Any]], sub_question_id: str) -> List[str]:
+    """Find all evidence IDs supporting a sub_question."""
+    return [
+        ev.get("evidence_id")
+        for ev in evidence_pool
+        if ev.get("source_sub_question_id") == sub_question_id or ev.get("sub_question_id") == sub_question_id
+    ]
+
+
+def normalize_tool_queries(tool_queries: Dict[str, Any]) -> Dict[str, Any]:
+    """Normalize tool_queries field types.
+
+    keyword 类型字段统一为 str 或 None。
+    semantic 类型字段统一为 list[str] 或 None。
+    """
+    if not tool_queries:
+        return {
+            "report_keyword": None,
+            "news_keyword": None,
+            "indicator_keyword": None,
+            "report_semantic": None,
+            "news_semantic": None,
+            "meeting_semantic": None,
+            "announcement_semantic": None,
+        }
+
+    keyword_fields = ["report_keyword", "news_keyword", "indicator_keyword"]
+    semantic_fields = ["report_semantic", "news_semantic", "meeting_semantic", "announcement_semantic"]
+
+    normalized = {}
+
+    for field in keyword_fields:
+        value = tool_queries.get(field)
+        if isinstance(value, list):
+            value = " ".join(str(x) for x in value)
+        normalized[field] = value or None
+
+    for field in semantic_fields:
+        value = tool_queries.get(field)
+        if value is None or value == "":
+            normalized[field] = None
+        elif isinstance(value, str):
+            normalized[field] = [value]
+        elif isinstance(value, list):
+            normalized[field] = [str(x) for x in value if x]
+        else:
+            normalized[field] = None
+
+    return normalized
+
+
+def normalize_sub_questions(sub_questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Normalize sub_question structure.
+
+    确保 tool_queries 字段类型统一。
+    """
+    normalized = []
+    for sq in sub_questions:
+        sq_copy = sq.copy()
+        sq_copy["tool_queries"] = normalize_tool_queries(sq.get("tool_queries", {}))
+        normalized.append(sq_copy)
+    return normalized
+
+
+def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) -> Dict[str, Any]:
+    """Parse Planner LLM output into question_context + active_plan.
+
+    将 Planner 输出标准化，避免重复字段。
+
+    支持多种输入格式：
+    1. 新格式：包含 question_context + search_plan
+    2. 嵌套格式：包含 current_query_plan.question_context + current_query_plan.search_plan
+    3. 旧格式：顶层直接包含 normalized_question、sub_questions 等
+    """
+    # 检查输入格式，优先使用新字段
+
+    # 格式1: 直接包含 question_context 和 search_plan
+    if raw.get("question_context") and raw.get("search_plan"):
+        qc = raw.get("question_context", {})
+        sp = raw.get("search_plan", {})
+
+        question_context = {
+            "original_question": question,
+            "question": qc.get("normalized_question", question),
+            "normalized_question": qc.get("normalized_question", question),
+            "question_type": qc.get("question_type", "unknown"),
+            "intent": qc.get("intent", ""),
+            "entities": qc.get("entities", []),
+            "time_scope": qc.get("time_scope", ""),
+            "current_date": current_date,
+        }
+
+        sub_questions = normalize_sub_questions(sp.get("sub_questions", []))
+        active_plan = {
+            "round_id": sp.get("round_id", 1),
+            "plan_type": sp.get("plan_type", "initial"),
+            "action": raw.get("action", sp.get("action", "search")),
+            "decomposition_needed": sp.get("decomposition_needed", True),
+            "sub_questions": sub_questions,
+            "global_constraints": sp.get("global_constraints", {}),
+        }
+
+        return {"question_context": question_context, "active_plan": active_plan}
+
+    # 格式2: 嵌套在 current_query_plan 中
+    if raw.get("current_query_plan"):
+        cqp = raw.get("current_query_plan", {})
+
+        # 检查 current_query_plan 内部是否有 question_context
+        if cqp.get("question_context") and cqp.get("search_plan"):
+            qc = cqp.get("question_context", {})
+            sp = cqp.get("search_plan", {})
+
+            question_context = {
+                "original_question": question,
+                "question": qc.get("normalized_question", question),
+                "normalized_question": qc.get("normalized_question", question),
+                "question_type": qc.get("question_type", "unknown"),
+                "intent": qc.get("intent", ""),
+                "entities": qc.get("entities", []),
+                "time_scope": qc.get("time_scope", ""),
+                "current_date": current_date,
+            }
+
+            sub_questions = normalize_sub_questions(sp.get("sub_questions", []))
+            active_plan = {
+                "round_id": sp.get("round_id", 1),
+                "plan_type": sp.get("plan_type", "initial"),
+                "action": cqp.get("action", sp.get("action", "search")),
+                "decomposition_needed": sp.get("decomposition_needed", True),
+                "sub_questions": sub_questions,
+                "global_constraints": sp.get("global_constraints", {}),
+            }
+
+            return {"question_context": question_context, "active_plan": active_plan}
+
+        # current_query_plan 中直接包含字段（旧嵌套格式）
+        question_context = {
+            "original_question": question,
+            "question": cqp.get("normalized_question", question),
+            "normalized_question": cqp.get("normalized_question", question),
+            "question_type": cqp.get("question_type", "unknown"),
+            "intent": cqp.get("intent", ""),
+            "entities": cqp.get("entities", []),
+            "time_scope": cqp.get("time_scope", ""),
+            "current_date": current_date,
+        }
+
+        sub_questions = normalize_sub_questions(cqp.get("sub_questions", []))
+        active_plan = {
+            "round_id": 1,
+            "plan_type": "initial",
+            "action": cqp.get("action", "search"),
+            "decomposition_needed": cqp.get("decomposition_needed", True),
+            "sub_questions": sub_questions,
+            "global_constraints": cqp.get("global_constraints", {}),
+        }
+
+        return {"question_context": question_context, "active_plan": active_plan}
+
+    # 格式3: 旧格式，顶层直接包含字段
+    question_context = {
+        "original_question": question,
+        "question": raw.get("normalized_question", question),
+        "normalized_question": raw.get("normalized_question", question),
+        "question_type": raw.get("question_type", "unknown"),
+        "intent": raw.get("intent", ""),
+        "entities": raw.get("entities", []),
+        "time_scope": raw.get("time_scope", ""),
+        "current_date": current_date,
+    }
+
+    sub_questions = normalize_sub_questions(raw.get("sub_questions", []))
+    active_plan = {
+        "round_id": 1,
+        "plan_type": "initial",
+        "action": raw.get("action", "search"),
+        "decomposition_needed": raw.get("decomposition_needed", True),
+        "sub_questions": sub_questions,
+        "global_constraints": raw.get("global_constraints", {}),
+    }
+
+    return {"question_context": question_context, "active_plan": active_plan}
+
+
+def summarize_plan(active_plan: Dict[str, Any]) -> Dict[str, Any]:
+    """Generate round_plans summary entry from active_plan."""
+    return {
+        "round_id": active_plan.get("round_id"),
+        "plan_type": active_plan.get("plan_type"),
+        "sub_question_ids": [sq.get("sub_question_id") for sq in active_plan.get("sub_questions", [])],
+        "query_fingerprints": [],
+        "created_by": "planner" if active_plan.get("plan_type") == "initial" else "followup_planner",
+    }
+
+
+def compact_active_plan_for_assessor(active_plan: Dict[str, Any]) -> Dict[str, Any]:
+    """Compact active_plan for Evidence Assessor input.
+
+    移除 tool_queries，保留必要信息。
+    """
+    compact_sub_questions = []
+    for sq in active_plan.get("sub_questions", []):
+        compact_sub_questions.append({
+            "sub_question_id": sq.get("sub_question_id"),
+            "sub_question": sq.get("sub_question"),
+            "reason": sq.get("reason"),
+            "required_info_types": sq.get("required_info_types", []),
+        })
+
+    return {
+        "round_id": active_plan.get("round_id"),
+        "plan_type": active_plan.get("plan_type"),
+        "sub_questions": compact_sub_questions,
+        "global_constraints": active_plan.get("global_constraints", {}),
+    }
+
+
+def compact_reranked_results(
+    reranked_results: Dict[str, List[Dict[str, Any]]],
+    top_k: int = 8,
+    content_max_chars: int = 1200
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Compact reranked_results for Evidence Assessor input.
+
+    只保留必要字段，限制内容长度。
+    """
+    compact = {}
+    for sub_question_id, results in reranked_results.items():
+        compact[sub_question_id] = []
+        for idx, item in enumerate(results[:top_k]):
+            content = item.get("content") or ""
+            compact[sub_question_id].append({
+                "index": idx,
+                "doc_id": item.get("doc_id"),
+                "source_tool": item.get("source_tool"),
+                "query": item.get("query"),
+                "title": item.get("title"),
+                "content": content[:content_max_chars],
+                "source": item.get("source"),
+                "publish_time": item.get("publish_time"),
+                "rerank_score": item.get("rerank_score"),
+                "rerank_error": item.get("rerank_error"),
+            })
+    return compact
+
+
+def summarize_evidence_pool(evidence_pool: List[Dict[str, Any]], max_preview_chars: int = 200) -> List[Dict[str, Any]]:
+    """Summarize evidence_pool for input.
+
+    只保留必要信息，避免完整 content。
+    """
+    return [
+        {
+            "evidence_id": ev.get("evidence_id"),
+            "sub_question_id": ev.get("source_sub_question_id") or ev.get("sub_question_id"),
+            "source_tool": ev.get("source_tool"),
+            "title": ev.get("title"),
+            "content_preview": (ev.get("content_preview") or "")[:max_preview_chars],
+            "evidence_quality": ev.get("evidence_quality", "medium"),
+        }
+        for ev in evidence_pool
+    ]
+
+
+def build_evidence_assessor_input(
+    state: Dict[str, Any],
+    reranked_results: Dict[str, List[Dict[str, Any]]],
+    max_doc_chars: int = 1200
+) -> Dict[str, Any]:
+    """Build standardized input for Evidence Assessor.
+
+    修改说明（按第三轮修复说明）：
+    - 新增明确的 sub_questions 字段，确保与 reranked_results 的 key 对齐
+    - 不再只放在 active_plan.sub_questions 中，而是顶层明确展示
+    """
+    active_plan = state.get("active_plan", {})
+    compact_active_plan = compact_active_plan_for_assessor(active_plan)
+
+    # 从 active_plan 获取真实的 sub_questions
+    sub_questions = active_plan.get("sub_questions", [])
+
+    return {
+        "question_context": state.get("question_context", {}),
+        "active_plan": compact_active_plan,
+        # 新增：明确的 sub_questions 字段（与 reranked_results 的 key 对齐）
+        "sub_questions": sub_questions,
+        "reranked_results": compact_reranked_results(reranked_results, content_max_chars=max_doc_chars),
+        "evidence_pool_summary": summarize_evidence_pool(state.get("evidence_pool", [])),
+        "coverage_state": state.get("coverage_state", {}),
+        "search_history_summary": state.get("search_history_summary", []),
+        "round_info": {
+            "current_round": state.get("round_id", 1),
+            "max_search_rounds": state.get("max_search_rounds", 3),
+        },
+    }
+
+
+def update_evidence_pool_from_assessment(
+    state: Dict[str, Any],
+    assessment: Dict[str, Any],
+    reranked_results: Dict[str, List[Dict[str, Any]]],
+    max_content_chars: int = 500
+) -> List[str]:
+    """Update evidence_pool from Evidence Assessor assessment.
+
+    根据 useful_indices 从 reranked_results 回填证据。
+    返回新增的 evidence_ids 列表。
+    """
+    added_evidence_ids = []
+    evidence_pool = state.get("evidence_pool", [])
+
+    for selection in assessment.get("evidence_selection", []) or assessment.get("selected_evidence", []):
+        sub_question_id = selection.get("sub_question_id")
+        useful_indices = selection.get("useful_indices", [])
+        qualities = selection.get("evidence_quality", [])
+        roles = selection.get("evidence_roles", [])
+        reasons = selection.get("reasons", [])
+
+        results = reranked_results.get(sub_question_id, [])
+
+        for pos, idx in enumerate(useful_indices):
+            if idx < 0 or idx >= len(results):
+                continue
+
+            source_item = results[idx]
+            evidence_id = make_evidence_id(
+                round_id=state.get("round_id", 1),
+                sub_question_id=sub_question_id,
+                doc_id=source_item.get("doc_id", f"doc_{idx}"),
+                source_tool=source_item.get("source_tool", "unknown"),
+            )
+
+            if evidence_exists(evidence_pool, evidence_id):
+                continue
+
+            content = source_item.get("content") or ""
+            evidence = {
+                "evidence_id": evidence_id,
+                "round_id": state.get("round_id", 1),
+                "sub_question_id": sub_question_id,
+                "source_tool": source_item.get("source_tool"),
+                "doc_id": source_item.get("doc_id"),
+                "title": source_item.get("title"),
+                "source": source_item.get("source"),
+                "publish_time": source_item.get("publish_time"),
+                "content": content[:max_content_chars],
+                "rerank_score": source_item.get("rerank_score"),
+                "evidence_quality": qualities[pos] if pos < len(qualities) else "medium",
+                "evidence_role": roles[pos] if pos < len(roles) else "supporting",
+                "selection_reason": reasons[pos] if pos < len(reasons) else "",
+            }
+
+            evidence_pool.append(evidence)
+            added_evidence_ids.append(evidence_id)
+
+    return added_evidence_ids
+
+
+def merge_coverage_state(
+    state: Dict[str, Any],
+    assessment: Dict[str, Any],
+    added_evidence_ids: List[str]
+) -> None:
+    """Merge coverage_state from Evidence Assessor assessment.
+
+    更新 state["coverage_state"]，合并本轮判断。
+    """
+    coverage_update = assessment.get("coverage_update", {}) or {
+        "by_sub_question": assessment.get("coverage_by_sub_question", []),
+        "covered_aspects": assessment.get("covered_aspects", []),
+        "missing_aspects": assessment.get("missing_aspects", []),
+        "contradictions": assessment.get("contradictions", []),
+    }
+
+    if "coverage_state" not in state or not state.get("coverage_state"):
+        state["coverage_state"] = {
+            "by_sub_question": {},
+            "covered_aspects": [],
+            "missing_aspects": [],
+            "contradictions": [],
+        }
+
+    # 更新 by_sub_question
+    for item in coverage_update.get("by_sub_question", []):
+        sqid = item.get("sub_question_id")
+        state["coverage_state"]["by_sub_question"][sqid] = {
+            "status": item.get("status"),
+            "reason": item.get("reason"),
+            "supporting_evidence_ids": find_evidence_ids_for_sub_question(
+                state.get("evidence_pool", []),
+                sqid
+            ),
+        }
+
+    # 合并 covered_aspects（去重）
+    state["coverage_state"]["covered_aspects"] = dedup_list(
+        state["coverage_state"].get("covered_aspects", []) +
+        coverage_update.get("covered_aspects", [])
+    )
+
+    # 更新 missing_aspects（替换）
+    state["coverage_state"]["missing_aspects"] = coverage_update.get("missing_aspects", [])
+    state["coverage_state"]["contradictions"] = coverage_update.get("contradictions", [])
+
+
+def make_query_fingerprint(source_tool: str, query: str) -> str:
+    """Generate query fingerprint for deduplication."""
+    normalized = normalize_query(query)
+    return f"{source_tool}:{normalized}"
+
+
+def compute_result_stats(raw_results: Dict[str, List], reranked_results: Dict[str, List]) -> Dict[str, Any]:
+    """Compute search result statistics."""
+    total_raw = sum(len(docs) for docs in raw_results.values())
+    total_reranked = sum(len(docs) for docs in reranked_results.values())
+    rerank_failed = total_raw - total_reranked
+
+    scores = []
+    for docs in reranked_results.values():
+        for doc in docs:
+            score = doc.get("rerank_score")
+            if score is not None:
+                scores.append(score)
+
+    return {
+        "total_results": total_raw,
+        "rerank_success_count": total_reranked,
+        "rerank_failed_count": rerank_failed,
+        "top_score": max(scores) if scores else None,
+    }
+
+
+def summarize_search_round(
+    round_id: int,
+    active_plan: Dict[str, Any],
+    raw_results: Dict[str, List],
+    reranked_results: Dict[str, List]
+) -> Dict[str, Any]:
+    """Generate search_history_summary entry."""
+    executed_queries = []
+
+    for sq in active_plan.get("sub_questions", []):
+        sqid = sq.get("sub_question_id")
+        tool_queries = sq.get("tool_queries", {})
+
+        for source_tool, query_value in tool_queries.items():
+            if not query_value:
+                continue
+
+            if isinstance(query_value, list):
+                for q in query_value:
+                    executed_queries.append({
+                        "sub_question_id": sqid,
+                        "source_tool": source_tool,
+                        "query": q,
+                    })
+            else:
+                executed_queries.append({
+                    "sub_question_id": sqid,
+                    "source_tool": source_tool,
+                    "query": query_value,
+                })
+
+    query_fingerprints = [
+        make_query_fingerprint(x["source_tool"], x["query"])
+        for x in executed_queries
+    ]
+
+    result_stats = compute_result_stats(raw_results, reranked_results)
+
+    return {
+        "round_id": round_id,
+        "executed_queries": executed_queries,
+        "query_fingerprints": query_fingerprints,
+        "result_stats": result_stats,
+        "selected_evidence_ids": [],  # 待 Evidence Assessor 补充
+        "new_covered_aspects": [],  # 待 Evidence Assessor 补充
+        "remaining_missing_aspects": [],  # 待 Evidence Assessor 补充
+    }
+
+
+def build_query_overlap_hints(state: Dict[str, Any]) -> Dict[str, Any]:
+    """Build query overlap hints for Follow-up Planner."""
+    search_history_summary = state.get("search_history_summary", [])
+    avoid_queries = []
+
+    for summary in search_history_summary:
+        avoid_queries.extend(summary.get("query_fingerprints", []))
+
+    return {
+        "avoid_queries": avoid_queries[:20],  # 限制数量，避免过长
+    }
+
+
+def compute_query_overlap_for_plan(
+    plan: Dict[str, Any],
+    search_history_summary: List[Dict[str, Any]]
+) -> Dict[str, Any]:
+    """Compute query overlap metrics for a plan."""
+    previous_fingerprints = set()
+    for summary in search_history_summary:
+        previous_fingerprints.update(summary.get("query_fingerprints", []))
+
+    new_queries = 0
+    repeated_queries = 0
+
+    for sq in plan.get("sub_questions", []):
+        tool_queries = sq.get("tool_queries", {})
+        for source_tool, query_value in tool_queries.items():
+            if not query_value:
+                continue
+            if isinstance(query_value, list):
+                queries = query_value
+            else:
+                queries = [query_value]
+
+            for q in queries:
+                fp = make_query_fingerprint(source_tool, q)
+                if fp in previous_fingerprints:
+                    repeated_queries += 1
+                else:
+                    new_queries += 1
+
+    return {
+        "new_queries": new_queries,
+        "repeated_queries": repeated_queries,
+        "overlap_ratio": repeated_queries / (new_queries + repeated_queries) if (new_queries + repeated_queries) > 0 else 0,
+    }
+
+
+def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
+    """Build standardized input for Follow-up Planner.
+
+    修改说明（按技术文档）：
+    - 优先从 last_assessment.missing_aspects 获取缺口
+    - 其次从 coverage_state.missing_aspects 获取
+    - 如果都为空，使用 fallback 规则生成 missing_aspects
+    """
+    last_assessment = state.get("last_assessment", {})
+    coverage_state = state.get("coverage_state", {})
+    query_requirements = last_assessment.get("query_requirements", {})
+    next_round_search_focus = last_assessment.get("next_round_search_focus", "")
+
+    # 优先从 last_assessment 获取 missing_aspects
+    missing_aspects = last_assessment.get("missing_aspects", [])
+
+    # 如果为空，从 coverage_state 获取
+    if not missing_aspects:
+        missing_aspects = coverage_state.get("missing_aspects", [])
+
+    # 如果仍为空，使用 fallback 规则（按技术文档）
+    if not missing_aspects:
+        # fallback 1: 从 query_requirements.missing_info_types + must_cover
+        fallback_parts = []
+        if query_requirements:
+            missing_info_types = query_requirements.get("missing_info_types", [])
+            must_cover = query_requirements.get("must_cover", [])
+            fallback_parts.extend(missing_info_types)
+            fallback_parts.extend(must_cover)
+
+        if fallback_parts:
+            missing_aspects = fallback_parts
+
+        # fallback 2: 使用 next_round_search_focus
+        if not missing_aspects and next_round_search_focus:
+            missing_aspects = [next_round_search_focus]
+
+    # 确保 missing_aspects 非空（如果 action=search）
+    # 如果最终还是空，添加警告标记
+    if not missing_aspects:
+        logger.warning(
+            "Follow-up Planner input: missing_aspects is empty despite action=search. "
+            f"query_requirements={query_requirements}, next_round_search_focus={next_round_search_focus}"
+        )
+
+    return {
+        "question_context": state.get("question_context", {}),
+        "coverage_state": coverage_state,
+        "last_assessment": {
+            "missing_aspects": missing_aspects,  # 使用处理后的 missing_aspects
+            "next_round_search_focus": next_round_search_focus,
+            "query_requirements": query_requirements,
+        },
+        "search_history_summary": state.get("search_history_summary", []),
+        "query_overlap_hints": build_query_overlap_hints(state),
+        "round_info": {
+            "next_round": state.get("round_id", 1) + 1,
+            "max_search_rounds": state.get("max_search_rounds", 3),
+        },
+    }
+
+
+def parse_followup_output(raw: Dict[str, Any], state: Dict[str, Any]) -> Dict[str, Any]:
+    """Parse Follow-up Planner output into active_plan."""
+    search_plan = raw.get("search_plan", raw)
+
+    next_round = state.get("round_id", 1) + 1
+    search_plan.setdefault("round_id", next_round)
+    search_plan.setdefault("plan_type", "followup")
+    search_plan.setdefault("action", "search")
+
+    search_plan["sub_questions"] = normalize_sub_questions(
+        search_plan.get("sub_questions", [])
+    )
+
+    return search_plan
+
+
+def append_node_trace(
+    state: Dict[str, Any],
+    node_name: str,
+    round_id: int,
+    node_input: Dict[str, Any],
+    node_output: Dict[str, Any],
+    state_delta: Dict[str, Any],
+    quality_flags: Optional[Dict[str, Any]] = None
+) -> None:
+    """Append node trace to state.
+
+    统一的节点trace记录函数。
+    """
+    trace = {
+        "node_name": node_name,
+        "round_id": round_id,
+        "node_input": node_input,
+        "node_output": node_output,
+        "state_delta": state_delta,
+        "quality_flags": quality_flags or {},
+        "created_at": now_iso(),
+    }
+
+    state.setdefault("node_traces", []).append(trace)
 
 
 def slim_docs_for_assessor(docs: List[Dict[str, Any]], max_doc_chars: int = 800) -> List[Dict[str, Any]]:
@@ -329,7 +1032,13 @@ def get_model_config(model_cfg: Dict[str, Any]) -> Dict[str, Any]:
 
 
 async def question_planner_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
-    """Plan the question and generate tool queries."""
+    """Plan the question and generate tool queries.
+
+    修改说明（按技术文档重构）：
+    - 使用 parse_planner_output() 标准化输出
+    - 新增标准字段：question_context、active_plan、round_plans、node_traces
+    - 兼容旧字段：normalized_question、sub_questions、current_query_plan 由新字段派生
+    """
     ledger = get_timing_ledger()
     ledger.start_stage("planner", state.get("round_id", 1))
 
@@ -368,7 +1077,13 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
 
     # JSON parse
     with ledger.timing_block("json_parse_time"):
-        query_plan = parse_json_with_fallback(response.content)
+        raw_output = parse_json_with_fallback(response.content)
+
+    # 使用新解析函数标准化输出（按技术文档）
+    with ledger.timing_block("parse_output_time"):
+        parsed = parse_planner_output(raw_output, state["question"], current_date)
+        question_context = parsed["question_context"]
+        active_plan = parsed["active_plan"]
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -377,14 +1092,39 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
     ledger.set_api_time(llm_elapsed)
     ledger.set_input_summary({"question_length": len(state["question"])})
     ledger.set_output_summary({
-        "normalized_question": query_plan.get("normalized_question"),
-        "sub_questions_count": len(query_plan.get("sub_questions", []))
+        "normalized_question": question_context.get("normalized_question"),
+        "sub_questions_count": len(active_plan.get("sub_questions", []))
     })
     ledger.end_stage()
 
+    # ========== 关键修改：构建规范化输出（按第三轮修复说明）==========
+    # 构建包含回填后旧字段的完整输出，确保 trajectory 展示字段不为空
+    normalized_output = {
+        # 新字段
+        "action": active_plan.get("action", "search"),
+        "question_context": question_context,
+        "search_plan": active_plan,
+        # 回填的旧展示字段（从新字段派生）
+        "normalized_question": question_context.get("normalized_question", state["question"]),
+        "question_type": question_context.get("question_type", "unknown"),
+        "intent": question_context.get("intent", ""),
+        "entities": question_context.get("entities", []),
+        "time_scope": question_context.get("time_scope", ""),
+        "sub_questions": active_plan.get("sub_questions", []),
+        "decomposition_needed": active_plan.get("decomposition_needed", True),
+        "global_constraints": active_plan.get("global_constraints", {}),
+        # 保留 current_query_plan（兼容）
+        "current_query_plan": {
+            "action": active_plan.get("action", "search"),
+            "question_context": question_context,
+            "search_plan": active_plan,
+        },
+    }
+
+    # Trajectory record（旧格式，保留兼容）- 使用规范化输出
     trajectory_record = {
         "stage": "planner",
-        "round_id": state.get("round_id", 1),
+        "round_id": 0,
         "timestamp": ledger.stages[-1]["node_start_time"],
         "start_time": ledger.stages[-1]["node_start_time"],
         "duration_seconds": ledger.stages[-1]["node_total_time"],
@@ -394,37 +1134,89 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
         "node_end_time": ledger.stages[-1]["node_end_time"],
         "node_total_time": ledger.stages[-1]["node_total_time"],
         "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-        "action": {"query_plan": query_plan},
+        "action": {"query_plan": normalized_output},  # 使用规范化输出（包含回填字段）
         "observation": {"raw_response": response.content, "llm_time": llm_elapsed}
     }
 
+    # Node trace（新格式，按技术文档）- 使用规范化输出
+    node_trace = {
+        "node_name": "planner",
+        "round_id": 0,
+        "node_input": {
+            "question": state["question"],
+            "history_state": history_state,
+            "current_date": current_date,
+        },
+        "node_output": normalized_output,  # 使用规范化输出（包含回填字段）
+        "state_delta": {
+            "question_context": question_context,
+            "active_plan": active_plan,
+            "sub_questions_count": len(active_plan.get("sub_questions", [])),  # 新增
+        },
+        "quality_flags": {
+            "parsed_active_plan": True,  # 新增
+            "sub_questions_count": len(active_plan.get("sub_questions", [])),  # 新增
+        },
+        "created_at": now_iso(),
+    }
+
+    # 设置 max_search_rounds（从配置或默认）
+    max_search_rounds = agent_cfg.get("agent", {}).get("max_search_rounds", 3)
+
+    # 返回结果：新增标准字段，兼容旧字段
     return {
+        # 新增标准字段
+        "question_context": question_context,
+        "active_plan": active_plan,
+        "round_plans": [summarize_plan(active_plan)],
+        "node_traces": [node_trace],
+        "max_search_rounds": max_search_rounds,
+        # 兼容旧字段（由新字段派生）
         "round_id": 1,
-        "normalized_question": query_plan.get("normalized_question"),
-        "question_type": query_plan.get("question_type"),
-        "intent": query_plan.get("intent"),
-        "entities": query_plan.get("entities", []),
-        "time_scope": query_plan.get("time_scope"),
-        "sub_questions": query_plan.get("sub_questions", []),
-        "current_query_plan": query_plan,
+        "normalized_question": question_context.get("normalized_question"),
+        "question_type": question_context.get("question_type"),
+        "intent": question_context.get("intent"),
+        "entities": question_context.get("entities", []),
+        "time_scope": question_context.get("time_scope"),
+        "sub_questions": active_plan.get("sub_questions", []),
+        "current_query_plan": active_plan,
+        # 其他字段
         "next_action": "search",
-        "search_history": [query_plan],
-        "trajectory": [trajectory_record]
+        "search_history": [raw_output],  # 兼容旧逻辑
+        "trajectory": [trajectory_record],  # 兼容旧逻辑
     }
 
 
 async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
-    """Execute searches across all configured tools."""
+    """Execute searches across all configured tools.
+
+    修改说明（按技术文档重构）：
+    - 统一读取 state["active_plan"]（如果存在），否则读取兼容字段
+    - 输出 search_history_summary（按技术文档）
+    - 调用 append_node_trace() 记录 trace
+    - 兼容新旧两种模式
+    """
     ledger = get_timing_ledger()
     ledger.start_stage("search", state["round_id"])
 
     search_env = get_search_env(config)
     agent_cfg = get_agent_config(config)
 
-    # Input preparation
+    # Input preparation - 支持新旧两种模式
     with ledger.timing_block("input_prepare_time"):
-        query_plan = state.get("current_query_plan", {})
-        sub_questions = query_plan.get("sub_questions", [])
+        # 检查是否使用新的标准字段
+        use_new_schema = state.get("active_plan")
+
+        if use_new_schema:
+            # 统一读取 active_plan
+            active_plan = state.get("active_plan", {})
+            sub_questions = active_plan.get("sub_questions", [])
+        else:
+            # 兼容旧逻辑
+            query_plan = state.get("current_query_plan", {})
+            sub_questions = query_plan.get("sub_questions", [])
+            active_plan = query_plan
+
         top_k_per_tool = agent_cfg.get("agent", {}).get("search_top_k_per_tool", 5)
 
     if search_env is None or not sub_questions:
@@ -437,14 +1229,14 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
             "node_end_time": ledger.stages[-1]["node_end_time"],
             "node_total_time": ledger.stages[-1]["node_total_time"],
             "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-            "action": {"query_plan": query_plan},
+            "action": {"query_plan": active_plan},
             "observation": {"raw_results_count": 0, "error": "search_env is None or no sub_questions"}
         }
         return {"raw_results_by_round": [{}], "trajectory": [error_record]}
 
     # Search execution (真实计时)
     search_start = time.perf_counter()
-    raw_results = search_env.run(query_plan=query_plan, top_k_per_tool=top_k_per_tool)
+    raw_results = search_env.run(query_plan=active_plan, top_k_per_tool=top_k_per_tool)
     search_elapsed = time.perf_counter() - search_start
     ledger.add_time("tool_api_time", search_elapsed)
 
@@ -461,10 +1253,11 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         logger.info(f"Search completed: {total_count} results, elapsed={search_elapsed:.2f}s")
 
     ledger.set_api_time(search_elapsed)
-    ledger.set_input_summary({"sub_questions_count": len(sub_questions)})
+    ledger.set_input_summary({"sub_questions_count": len(sub_questions), "use_new_schema": use_new_schema})
     ledger.set_output_summary({"raw_results_count": total_count})
     ledger.end_stage()
 
+    # Trajectory record（旧格式，保留兼容）
     trajectory_record = {
         "stage": "search",
         "round_id": state["round_id"],
@@ -477,18 +1270,63 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         "node_end_time": ledger.stages[-1]["node_end_time"],
         "node_total_time": ledger.stages[-1]["node_total_time"],
         "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-        "action": {"query_plan": query_plan, "top_k_per_tool": top_k_per_tool},
+        "action": {"query_plan": active_plan, "top_k_per_tool": top_k_per_tool},
         "observation": {"raw_results_count": total_count, "concurrent": search_env.concurrent}
     }
 
-    return {
-        "raw_results_by_round": [raw_results_dump],
-        "trajectory": [trajectory_record]
+    # Node trace（新格式，按技术文档）
+    node_trace = {
+        "node_name": "search",
+        "round_id": state.get("round_id", 1),
+        "node_input": {
+            "active_plan": compact_active_plan_for_assessor(active_plan) if use_new_schema else active_plan,
+            "top_k_per_tool": top_k_per_tool,
+        },
+        "node_output": {
+            "raw_results_count": total_count,
+            "sub_question_ids": list(raw_results.keys()),
+        },
+        "state_delta": {
+            "raw_results_by_round": raw_results_dump,
+        },
+        "quality_flags": {
+            "total_results": total_count,
+            "concurrent": search_env.concurrent,
+        },
+        "created_at": now_iso(),
     }
+
+    # 返回结果：新增 search_history_summary（待 Evidence Assessor 补充）
+    result = {
+        "raw_results_by_round": [raw_results_dump],
+        "node_traces": [node_trace],  # 新增：node_traces
+        "trajectory": [trajectory_record],  # 兼容旧逻辑
+    }
+
+    # 如果使用新 schema，生成 search_history_summary（待 rerank_node 和 Evidence Assessor 补充）
+    if use_new_schema:
+        round_summary = summarize_search_round(
+            round_id=active_plan.get("round_id", state.get("round_id", 1)),
+            active_plan=active_plan,
+            raw_results=raw_results_dump,
+            reranked_results={},  # 空，待 rerank_node 补充
+        )
+        # 使用 override 格式返回，保持一致性
+        result["search_history_summary"] = {
+            "type": "override",
+            "value": [round_summary]
+        }
+
+    return result
 
 
 async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
-    """Rerank search results using BGE rerank API (concurrent)."""
+    """Rerank search results using BGE rerank API (concurrent).
+
+    修改说明（按技术文档重构）：
+    - 补充 search_history_summary 的 reranked_results（如果使用新 schema）
+    - 调用 append_node_trace() 记录 trace
+    """
     ledger = get_timing_ledger()
     ledger.start_stage("rerank", state["round_id"])
 
@@ -551,6 +1389,7 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     ledger.set_output_summary({"reranked_results_count": total_reranked})
     ledger.end_stage()
 
+    # Trajectory record（旧格式，保留兼容）
     trajectory_record = {
         "stage": "rerank",
         "round_id": state["round_id"],
@@ -570,10 +1409,51 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         }
     }
 
-    return {
-        "reranked_results_by_round": [reranked],
-        "trajectory": [trajectory_record]
+    # Node trace（新格式，按技术文档）
+    node_trace = {
+        "node_name": "rerank",
+        "round_id": state.get("round_id", 1),
+        "node_input": {
+            "raw_results_count": sum(len(docs) for docs in raw_results_dump.values()),
+            "sub_question_ids": list(raw_results_dump.keys()),
+            "top_k": top_k,
+        },
+        "node_output": {
+            "reranked_results_count": total_reranked,
+            "sub_question_ids": list(reranked.keys()),
+        },
+        "state_delta": {
+            "reranked_results_by_round": reranked,
+        },
+        "quality_flags": {
+            "rerank_api_time": sum(t.get("api_time", 0) for t in api_timings),
+            "failed_sub_questions": sum(1 for t in api_timings if t.get("error")),
+        },
+        "created_at": now_iso(),
     }
+
+    # 返回结果
+    result = {
+        "reranked_results_by_round": [reranked],
+        "node_traces": [node_trace],  # 新增：node_traces
+        "trajectory": [trajectory_record],  # 兼容旧逻辑
+    }
+
+    # 如果使用新 schema，更新 search_history_summary（补充 result_stats）
+    if state.get("search_history_summary"):
+        search_history_summary = state.get("search_history_summary", [])
+        if search_history_summary:
+            last_summary = search_history_summary[-1]
+            # 补充 result_stats（此时 reranked_results 已有）
+            result_stats = compute_result_stats(raw_results_dump, reranked)
+            last_summary["result_stats"] = result_stats
+            # 使用 override 格式更新
+            result["search_history_summary"] = {
+                "type": "override",
+                "value": search_history_summary
+            }
+
+    return result
 
 
 async def evidence_assessor_node(
@@ -582,13 +1462,13 @@ async def evidence_assessor_node(
 ) -> Command[Literal["answer_node", "followup_query_planner_node"]]:
     """Evidence Assessor node - 合并 Evidence Selector 和 Sufficiency Judge 的职责。
 
-    二次修复说明：
-    - 对 reranked 输入做 slim 处理，降低 token 和耗时
-    - 使用 fallback_evidence_assessment 进行 JSON 解析
-    - 生成 evidence_id 时建立 evidence_id_map
-    - 对 coverage_by_sub_question 回填 supporting_evidence_ids
-    - 使用 evidence_dedup_key 进行去重（基于 source_tool + source_doc_id + sub_question_id）
-    - 返回 evidence_pool 时使用 override 格式
+    修改说明（按技术文档重构）：
+    - 使用 build_evidence_assessor_input() 构建标准化输入（如果存在 question_context 和 active_plan）
+    - 使用 update_evidence_pool_from_assessment() 更新证据池
+    - 使用 merge_coverage_state() 更新覆盖状态
+    - 新增 last_assessment 字段
+    - 调用 append_node_trace() 记录 trace
+    - 兼容新旧两种输入模式
 
     职责：
     1. 从 reranked_results 中选择 useful evidence
@@ -604,33 +1484,68 @@ async def evidence_assessor_node(
 
     agent_cfg = get_agent_config(config)
     model_cfg = agent_cfg.get("model", {})
-    max_search_rounds = agent_cfg.get("agent", {}).get("max_search_rounds", 3)
+    max_search_rounds = state.get("max_search_rounds", agent_cfg.get("agent", {}).get("max_search_rounds", 3))
     max_doc_chars = agent_cfg.get("assessor", {}).get("max_doc_chars", 800)
 
-    # Input preparation - 使用 slim 处理
+    # Input preparation - 支持新旧两种模式
     with ledger.timing_block("input_prepare_time"):
         reranked = state["reranked_results_by_round"][-1] if state.get("reranked_results_by_round") else {}
-        sub_questions = state.get("sub_questions", [])
         evidence_pool = state.get("evidence_pool", [])
-        search_history = state.get("search_history", [])
 
-        # 对 reranked 输入做 slim 处理，降低 token
-        slim_reranked = {
-            subq_id: slim_docs_for_assessor(docs, max_doc_chars=max_doc_chars)
-            for subq_id, docs in reranked.items()
-        }
+        # 检查是否使用新的标准字段
+        use_new_schema = state.get("question_context") and state.get("active_plan")
 
-        # 构建输入 JSON（使用 slim 版本）
-        reranked_json = json.dumps(slim_reranked, ensure_ascii=False, indent=2)
-        sub_questions_json = json.dumps(sub_questions, ensure_ascii=False, indent=2)
-        evidence_pool_json = json.dumps(evidence_pool, ensure_ascii=False, indent=2)
-        search_history_json = json.dumps(search_history, ensure_ascii=False, indent=2)
+        if use_new_schema:
+            # 使用新的标准化输入（按技术文档）
+            # 但 prompt 格式暂时保持不变，后续 Step 2 修改
+            # 这里只是构建标准化输入数据结构
+            question_context = state.get("question_context", {})
+            active_plan = state.get("active_plan", {})
+            sub_questions = active_plan.get("sub_questions", [])
+            coverage_state = state.get("coverage_state", {})
+            search_history_summary = state.get("search_history_summary", [])
 
-    # Prompt build
+            # 构建标准化输入（用于后续训练样本切分）
+            standardized_input = build_evidence_assessor_input(state, reranked, max_doc_chars)
+
+            # 对 reranked 输入做 slim 处理（与原逻辑一致）
+            slim_reranked = {
+                subq_id: slim_docs_for_assessor(docs, max_doc_chars=max_doc_chars)
+                for subq_id, docs in reranked.items()
+            }
+
+            # 构建 prompt 输入 JSON（暂时使用原有格式，Step 2 修改后使用新格式）
+            # Step 1 只改 State 写入，不改 Prompt
+            reranked_json = json.dumps(slim_reranked, ensure_ascii=False, indent=2)
+            sub_questions_json = json.dumps(sub_questions, ensure_ascii=False, indent=2)
+            evidence_pool_json = json.dumps(evidence_pool, ensure_ascii=False, indent=2)
+            search_history_json = json.dumps(state.get("search_history", []), ensure_ascii=False, indent=2)
+
+            normalized_question = question_context.get("normalized_question", state["question"])
+        else:
+            # 使用原有输入构建方式（兼容）
+            sub_questions = state.get("sub_questions", [])
+            search_history = state.get("search_history", [])
+
+            # 对 reranked 输入做 slim 处理
+            slim_reranked = {
+                subq_id: slim_docs_for_assessor(docs, max_doc_chars=max_doc_chars)
+                for subq_id, docs in reranked.items()
+            }
+
+            reranked_json = json.dumps(slim_reranked, ensure_ascii=False, indent=2)
+            sub_questions_json = json.dumps(sub_questions, ensure_ascii=False, indent=2)
+            evidence_pool_json = json.dumps(evidence_pool, ensure_ascii=False, indent=2)
+            search_history_json = json.dumps(search_history, ensure_ascii=False, indent=2)
+
+            normalized_question = state.get("normalized_question", state["question"])
+            standardized_input = None
+
+    # Prompt build（暂时使用原有 prompt 格式，Step 2 修改）
     with ledger.timing_block("prompt_build_time"):
         prompt = EVIDENCE_ASSESSOR_PROMPT.format(
             original_question=state["question"],
-            normalized_question=state.get("normalized_question", state["question"]),
+            normalized_question=normalized_question,
             sub_questions=sub_questions_json,
             reranked_results=reranked_json,
             evidence_pool=evidence_pool_json,
@@ -665,17 +1580,28 @@ async def evidence_assessor_node(
             )
         )
 
-    # Evidence ID generation and pool update
+    # Evidence ID generation and pool update - 支持新旧两种方式
     with ledger.timing_block("evidence_gen_time"):
-        selected_evidence = assessment.get("selected_evidence", [])
+        selected_evidence = assessment.get("selected_evidence", []) or assessment.get("evidence_selection", [])
         new_evidence = []
-        evidence_id_map = {}  # 用于回填 supporting_evidence_ids
+        selected_keys_by_subq = {}  # 记录每个 sub_question 选择了哪些 dedup_key
+        evidence_quality_by_subq = {}  # 记录每个 sub_question 的 evidence_quality
+        evidence_roles_by_subq = {}  # 记录每个 sub_question 的 evidence_roles
+        reasons_by_subq = {}  # 记录每个 sub_question 的 reasons
 
+        # 处理 selected_evidence（支持 evidence_selection 和 selected_evidence 两种字段名）
         for selection in selected_evidence:
             sub_question_id = selection.get("sub_question_id")
             useful_indices = selection.get("useful_indices", [])
+            qualities = selection.get("evidence_quality", [])
+            roles = selection.get("evidence_roles", [])
             reasons = selection.get("reasons", [])
-            docs = reranked.get(sub_question_id, [])  # 使用原始完整 docs，不是 slim 版本
+            docs = reranked.get(sub_question_id, [])
+
+            # 记录 quality、roles、reasons
+            evidence_quality_by_subq[sub_question_id] = qualities
+            evidence_roles_by_subq[sub_question_id] = roles
+            reasons_by_subq[sub_question_id] = reasons
 
             for idx, doc_idx in enumerate(useful_indices):
                 # 安全检查
@@ -685,41 +1611,44 @@ async def evidence_assessor_node(
                     continue
 
                 doc = docs[doc_idx]
-                evidence_id = f"E_{sub_question_id}_{uuid.uuid4().hex[:8]}"
+                evidence_id = make_evidence_id(
+                    round_id=state.get("round_id", 1),
+                    sub_question_id=sub_question_id,
+                    doc_id=doc.get("doc_id", f"doc_{doc_idx}"),
+                    source_tool=doc.get("source_tool", "unknown"),
+                )
                 reason = reasons[idx] if idx < len(reasons) else "Selected by Evidence Assessor"
-
-                # 建立 evidence_id_map 用于回填
-                evidence_id_map.setdefault(sub_question_id, []).append(evidence_id)
+                quality = qualities[idx] if idx < len(qualities) else "medium"
+                role = roles[idx] if idx < len(roles) else "supporting"
 
                 metadata = doc.get("metadata") or {}
                 evidence = {
                     "evidence_id": evidence_id,
+                    "round_id": state.get("round_id", 1),
+                    "sub_question_id": sub_question_id,
                     "document_index": doc_idx,
                     "source_doc_id": doc.get("doc_id", f"doc_{doc_idx}"),
                     "source_tool": doc.get("source_tool", "unknown"),
-                    "source_sub_question_id": sub_question_id,
                     "rerank_score": doc.get("rerank_score"),
                     "title": doc.get("title", ""),
+                    "content": doc.get("content", "")[:500],
                     "content_preview": doc.get("content", "")[:500],
                     "reason_to_keep": reason,
+                    "evidence_quality": quality,
+                    "evidence_role": role,
+                    "selection_reason": reason,
                     "publish_time": doc.get("publish_time") or metadata.get("publish_time") or metadata.get("pubTs"),
                     "url": doc.get("url"),
                     "metadata": metadata,
                 }
+
+                # 记录 dedup_key 用于去重后回填
+                key = evidence_dedup_key(evidence)
+                selected_keys_by_subq.setdefault(sub_question_id, []).append(key)
                 new_evidence.append(evidence)
 
-        # 回填 coverage_by_sub_question 的 supporting_evidence_ids
-        coverage_by_sub_question = assessment.get("coverage_by_sub_question", [])
-        for cov in coverage_by_sub_question:
-            subq_id = cov.get("sub_question_id")
-            status = cov.get("status")
-            if status == "missing":
-                cov["supporting_evidence_ids"] = []
-            else:
-                cov["supporting_evidence_ids"] = evidence_id_map.get(subq_id, [])
-
-        # Merge and deduplicate evidence pool - 使用 evidence_dedup_key
-        merged_evidence = evidence_pool + new_evidence
+        # Merge and deduplicate evidence pool
+        merged_evidence = list(evidence_pool) + new_evidence
         seen_keys = set()
         deduped_evidence = []
         for ev in merged_evidence:
@@ -728,11 +1657,154 @@ async def evidence_assessor_node(
                 seen_keys.add(key)
                 deduped_evidence.append(ev)
 
+        # 建立 retained_key_to_evidence_id 映射（去重后）
+        retained_key_to_evidence_id = {
+            evidence_dedup_key(ev): ev.get("evidence_id")
+            for ev in deduped_evidence
+            if ev.get("evidence_id")
+        }
+
+        # 回填 coverage_by_sub_question 的 supporting_evidence_ids（去重后）
+        coverage_by_sub_question = assessment.get("coverage_by_sub_question", []) or assessment.get("coverage_update", {}).get("by_sub_question", [])
+        for cov in coverage_by_sub_question:
+            subq_id = cov.get("sub_question_id")
+            status = cov.get("status")
+
+            if status == "missing":
+                cov["supporting_evidence_ids"] = []
+                continue
+
+            selected_keys = selected_keys_by_subq.get(subq_id, [])
+            supporting_ids = []
+            for key in selected_keys:
+                retained_id = retained_key_to_evidence_id.get(key)
+                if retained_id and retained_id not in supporting_ids:
+                    supporting_ids.append(retained_id)
+            cov["supporting_evidence_ids"] = supporting_ids
+
+        # 使用新字段构建标准化输出（按技术文档要求）
+        if use_new_schema:
+            # 使用 merge_coverage_state 更新覆盖状态
+            state_copy = {"coverage_state": state.get("coverage_state", {}), "evidence_pool": deduped_evidence}
+            merge_coverage_state(state_copy, assessment, [ev.get("evidence_id") for ev in new_evidence])
+            coverage_state = state_copy["coverage_state"]
+
+            # 回填 coverage_by_sub_question（兼容旧字段）
+            coverage_by_sub_question = []
+            for sqid, cov_data in coverage_state.get("by_sub_question", {}).items():
+                coverage_by_sub_question.append({
+                    "sub_question_id": sqid,
+                    "status": cov_data.get("status"),
+                    "reason": cov_data.get("reason"),
+                    "supporting_evidence_ids": cov_data.get("supporting_evidence_ids", []),
+                })
+        else:
+            # 旧模式下不更新 coverage_state
+            coverage_state = None
+
+        added_evidence_ids = [ev.get("evidence_id") for ev in new_evidence]
+
+        # ========== 关键修改：统一 coverage status（按第三轮修复说明）==========
+        # 将 not_covered 转为 uncovered
+        for cov in coverage_by_sub_question:
+            status = cov.get("status")
+            if status == "not_covered":
+                cov["status"] = "uncovered"
+            # 同时处理 missing 状态（统一为 uncovered）
+            if status == "missing":
+                cov["status"] = "uncovered"
+
+        # ========== 关键修改：生成 missing_aspects（按第三轮修复说明）==========
+        # 确保 action=search 时 missing_aspects 非空
+        missing_aspects = assessment.get("missing_aspects", [])
+
+        # 规则1: 如果 LLM 输出的 missing_aspects 非空，直接使用
+        if not missing_aspects and assessment.get("action") == "search":
+            # 规则2: 从 coverage_by_sub_question 中 partially_covered/uncovered/not_covered 状态生成
+            missing_from_coverage = []
+            for cov in coverage_by_sub_question:
+                status = cov.get("status")
+                reason = cov.get("reason", "")
+                subq_id = cov.get("sub_question_id", "")
+
+                if status in ["partially_covered", "uncovered", "not_covered", "missing"]:
+                    if reason:
+                        missing_from_coverage.append(f"{subq_id}未覆盖：{reason}")
+                    else:
+                        # 从 sub_questions 中查找对应的 sub_question
+                        for sq in sub_questions:
+                            if sq.get("sub_question_id") == subq_id:
+                                sq_text = sq.get("sub_question", "")
+                                if sq_text:
+                                    missing_from_coverage.append(f"{subq_id}未覆盖：{sq_text}")
+                                break
+
+            if missing_from_coverage:
+                missing_aspects = missing_from_coverage
+
+            # 规则3: 从 query_requirements.missing_info_types + must_cover 生成
+            if not missing_aspects:
+                query_requirements = assessment.get("query_requirements", {})
+                if query_requirements:
+                    missing_info_types = query_requirements.get("missing_info_types", [])
+                    must_cover = query_requirements.get("must_cover", [])
+                    if missing_info_types or must_cover:
+                        missing_aspects = missing_info_types + must_cover
+
+            # 规则4: 使用 next_round_search_focus
+            if not missing_aspects:
+                next_round_search_focus = assessment.get("next_round_search_focus")
+                if next_round_search_focus:
+                    missing_aspects = [next_round_search_focus]
+
+            # 如果最终还是空，添加警告标记
+            if not missing_aspects:
+                logger.warning(
+                    f"Evidence Assessor: action=search but missing_aspects is empty at round {state.get('round_id')}. "
+                    f"coverage_by_sub_question: {coverage_by_sub_question}"
+                )
+                # 添加警告标记（按文档要求）
+                missing_aspects = ["[WARNING] 未生成明确的 missing_aspects，请检查 coverage 判断逻辑"]
+
+        # ========== 关键修改：构建最终规范化输出（按技术文档）==========
+        # 构建最终规范化输出，确保 trace 与 evidence_pool 一致
+        final_assessment = {
+            "action": assessment.get("action"),
+            "decision_reason": assessment.get("decision_reason", ""),
+            "stop_reason": assessment.get("stop_reason"),  # 保留 stop_reason
+            # 更新 selected_evidence，包含 supporting_evidence_ids
+            "selected_evidence": [
+                {
+                    "sub_question_id": sel.get("sub_question_id"),
+                    "useful_indices": sel.get("useful_indices", []),
+                    "evidence_quality": evidence_quality_by_subq.get(sel.get("sub_question_id"), []),
+                    "evidence_roles": evidence_roles_by_subq.get(sel.get("sub_question_id"), []),
+                    "reasons": reasons_by_subq.get(sel.get("sub_question_id"), []),
+                    # 关键：添加 supporting_evidence_ids（从 evidence_pool 回填）
+                    "supporting_evidence_ids": [
+                        retained_key_to_evidence_id.get(key)
+                        for key in selected_keys_by_subq.get(sel.get("sub_question_id"), [])
+                        if retained_key_to_evidence_id.get(key)
+                    ],
+                }
+                for sel in selected_evidence
+            ],
+            # 更新 coverage_by_sub_question，包含 supporting_evidence_ids
+            "coverage_by_sub_question": coverage_by_sub_question,
+            "covered_aspects": assessment.get("covered_aspects", []),
+            "missing_aspects": missing_aspects,  # 使用生成的 missing_aspects
+            "contradictions": assessment.get("contradictions", []),
+            "next_round_search_focus": assessment.get("next_round_search_focus"),
+            "query_requirements": assessment.get("query_requirements"),
+            "answer_outline": assessment.get("answer_outline", []),
+            "limitations": assessment.get("limitations", []),
+        }
+
     # Logging
     with ledger.timing_block("logging_time"):
         logger.info(
             f"Evidence Assessor: round={state.get('round_id')}/{max_search_rounds}, "
-            f"action={assessment.get('action')}, selected={len(new_evidence)}, "
+            f"action={final_assessment.get('action')}, selected={len(added_evidence_ids)}, "
             f"deduped_pool={len(deduped_evidence)}"
         )
 
@@ -740,17 +1812,19 @@ async def evidence_assessor_node(
     ledger.set_input_summary({
         "sub_questions_count": len(sub_questions),
         "reranked_docs_count": sum(len(docs) for docs in reranked.values()),
-        "max_doc_chars": max_doc_chars
+        "max_doc_chars": max_doc_chars,
+        "use_new_schema": use_new_schema,
     })
     ledger.set_output_summary({
-        "decision": assessment.get("action"),
-        "selected_evidence_count": len(new_evidence),
+        "decision": final_assessment.get("action"),
+        "selected_evidence_count": len(added_evidence_ids),
         "deduped_pool_count": len(deduped_evidence),
-        "covered_aspects_count": len(assessment.get("covered_aspects", [])),
-        "missing_aspects_count": len(assessment.get("missing_aspects", []))
+        "covered_aspects_count": len(final_assessment.get("covered_aspects", [])),
+        "missing_aspects_count": len(final_assessment.get("missing_aspects", []))
     })
     ledger.end_stage()
 
+    # Trajectory record（旧格式，保留兼容）
     trajectory_record = {
         "stage": "evidence_assessor",
         "round_id": state["round_id"],
@@ -763,371 +1837,228 @@ async def evidence_assessor_node(
         "node_end_time": ledger.stages[-1]["node_end_time"],
         "node_total_time": ledger.stages[-1]["node_total_time"],
         "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-        "action": {"assessment": assessment},
+        "action": {"assessment": final_assessment},  # 使用最终规范化输出
         "observation": {
-            "decision": assessment.get("action"),
-            "selected_evidence_count": len(new_evidence),
+            "decision": final_assessment.get("action"),
+            "selected_evidence_count": len(added_evidence_ids),
             "deduped_pool_count": len(deduped_evidence),
             "llm_time": llm_elapsed,
-            "max_doc_chars": max_doc_chars
+            "max_doc_chars": max_doc_chars,
+            # 关键：添加 evidence_pool 统计，确保 trace 与 evidence_pool 一致
+            "selected_evidence": final_assessment.get("selected_evidence", []),
+            "coverage_by_sub_question": final_assessment.get("coverage_by_sub_question", []),
+            "covered_aspects": final_assessment.get("covered_aspects", []),
+            "missing_aspects": final_assessment.get("missing_aspects", []),
         }
     }
 
+    # Node trace（新格式，按技术文档）
+    node_trace = {
+        "node_name": "evidence_assessor",
+        "round_id": state.get("round_id", 1),
+        "node_input": standardized_input or {
+            "original_question": state["question"],
+            "normalized_question": normalized_question,
+            "sub_questions": sub_questions,
+            "reranked_results": slim_reranked,
+            "evidence_pool": evidence_pool,
+            "search_history": state.get("search_history", []),
+            "round_info": {
+                "current_round": state.get("round_id", 1),
+                "max_search_rounds": max_search_rounds,
+            },
+        },
+        "node_output": final_assessment,  # 使用最终规范化输出
+        "state_delta": {
+            "added_evidence_ids": added_evidence_ids,
+            "evidence_pool_count": len(deduped_evidence),  # 新增：evidence_pool 统计
+            "updated_coverage_sub_questions": [cov.get("sub_question_id") for cov in coverage_by_sub_question],
+            "covered_aspects": final_assessment.get("covered_aspects", []),  # 新增
+            "missing_aspects": final_assessment.get("missing_aspects", []),  # 新增
+            "next_action": final_assessment.get("action"),
+        },
+        "quality_flags": {
+            "selected_evidence_count": len(added_evidence_ids),  # 新增
+            "added_evidence_count": len(added_evidence_ids),  # 新增
+            "rerank_failed_count": sum(len(docs) for docs in reranked.values()) - len(added_evidence_ids),
+            "has_incremental_evidence": len(added_evidence_ids) > 0,
+            "max_round_forced_answer": False,  # 待后续判断更新
+            "not_for_sft_train": False,  # 待后续判断更新
+        },
+        "created_at": now_iso(),
+    }
+
     # 构建 update 字典 - evidence_pool 使用 override 格式
+    # 使用最终规范化输出（按技术文档要求）
     update = {
-        "selected_evidence": selected_evidence,
+        "selected_evidence": final_assessment.get("selected_evidence", []),
         "evidence_pool": {
             "type": "override",
             "value": deduped_evidence
         },
-        "coverage_by_sub_question": coverage_by_sub_question,
-        "covered_aspects": assessment.get("covered_aspects", []),
-        "missing_aspects": assessment.get("missing_aspects", []),
-        "contradictions": assessment.get("contradictions", []),
-        "decision_reason": assessment.get("decision_reason", ""),
-        "next_round_search_focus": assessment.get("next_round_search_focus"),
-        "query_requirements": assessment.get("query_requirements"),
-        "answer_outline": assessment.get("answer_outline", []),
+        "coverage_by_sub_question": final_assessment.get("coverage_by_sub_question", []),
+        "covered_aspects": final_assessment.get("covered_aspects", []),
+        "missing_aspects": final_assessment.get("missing_aspects", []),
+        "contradictions": final_assessment.get("contradictions", []),
+        "decision_reason": final_assessment.get("decision_reason", ""),
+        "next_round_search_focus": final_assessment.get("next_round_search_focus"),
+        "query_requirements": final_assessment.get("query_requirements"),
+        "answer_outline": final_assessment.get("answer_outline", []),
+        "limitations": final_assessment.get("limitations", []),
+        "last_assessment": final_assessment,  # 保存最终规范化输出
+        "node_traces": [node_trace],
         "trajectory": [trajectory_record]
     }
+
+    # 如果使用新 schema，更新 coverage_state 和 search_history_summary
+    if use_new_schema and coverage_state:
+        update["coverage_state"] = coverage_state
+
+        # 更新 search_history_summary（补充 Evidence Assessor 输出）
+        search_history_summary = state.get("search_history_summary", [])
+        if search_history_summary:
+            last_summary = search_history_summary[-1]
+            last_summary["selected_evidence_ids"] = added_evidence_ids
+            last_summary["new_covered_aspects"] = final_assessment.get("covered_aspects", [])
+            last_summary["remaining_missing_aspects"] = final_assessment.get("missing_aspects", [])
+            # 使用 override 格式更新
+            update["search_history_summary"] = {
+                "type": "override",
+                "value": search_history_summary
+            }
 
     current_round = state.get("round_id", 1)
     force_answer_on_max_round = agent_cfg.get("judge", {}).get("force_answer_on_max_round", True)
 
+    # ========== 关键修改：完善 max_round_forced 判断逻辑（按第三轮修复说明）==========
+    # 判断是否是强制 answer（更精确的条件）
+    decision_reason = final_assessment.get("decision_reason", "")
+    limitations = final_assessment.get("limitations", [])
+    missing_aspects_final = final_assessment.get("missing_aspects", [])
+
+    # 检查 decision_reason 中是否包含强制 answer 相关关键词
+    forced_keywords = [
+        "达到最大搜索轮次",
+        "已达到最大搜索轮次",
+        "达到最大轮次",
+        "强制回答",
+        "转入回答阶段",
+        "信息缺口",
+        "说明限制",
+        "部分覆盖",
+    ]
+    has_forced_keywords = any(kw in decision_reason for kw in forced_keywords)
+
+    # 判断条件：达到最大轮次 + action=answer + 存在缺口或限制
+    is_forced_answer = (
+        force_answer_on_max_round
+        and current_round >= max_search_rounds
+        and final_assessment.get("action") == "answer"
+        and (
+            missing_aspects_final  # 有缺口
+            or limitations  # 有限制
+            or has_forced_keywords  # decision_reason 包含强制关键词
+            or assessment.get("action") != "answer"  # LLM 本意是 search，被强制转为 answer
+        )
+    )
+
+    is_normal_answer = final_assessment.get("action") == "answer" and not is_forced_answer
+
     # 路由判断
-    if assessment.get("action") == "answer" or (force_answer_on_max_round and current_round >= max_search_rounds):
+    if is_normal_answer or is_forced_answer:
         update["next_action"] = "answer"
+
+        # 如果是强制 answer，标记 quality_flags 和 stop_reason（按技术文档）
+        if is_forced_answer:
+            node_trace["quality_flags"]["max_round_forced_answer"] = True
+            node_trace["quality_flags"]["not_for_sft_train"] = True
+            # 重新写入 node_traces（因为已修改）
+            update["node_traces"] = [node_trace]
+
+            # 添加 stop_reason 和 limitations（按技术文档）
+            final_assessment["stop_reason"] = "max_round_forced"
+            if not final_assessment.get("limitations"):
+                final_assessment["limitations"] = []
+            if "当前仍存在信息缺口" not in str(final_assessment.get("limitations", [])):
+                final_assessment["limitations"].append(
+                    "当前仍存在信息缺口，但已达到最大搜索轮次，需要在最终回答中说明限制。"
+                )
+
+            # 更新 trajectory_record 和 update 字典
+            trajectory_record["action"]["assessment"] = final_assessment
+            trajectory_record["observation"]["stop_reason"] = "max_round_forced"
+            trajectory_record["observation"]["max_round_forced_answer"] = True
+            update["trajectory"] = [trajectory_record]
+            update["last_assessment"] = final_assessment
+
+            logger.info(
+                f"Evidence Assessor: MAX_ROUND_FORCED_ANSWER marked at round {current_round}, "
+                f"missing_aspects={missing_aspects_final}, decision_reason={decision_reason[:100]}"
+            )
+
+        # 如果是正常 answer（证据充分），添加 stop_reason（按文档）
+        if is_normal_answer and not final_assessment.get("stop_reason"):
+            final_assessment["stop_reason"] = "evidence_sufficient"
+            node_trace["quality_flags"]["max_round_forced_answer"] = False
+            node_trace["quality_flags"]["not_for_sft_train"] = False
+            update["node_traces"] = [node_trace]
+            update["last_assessment"] = final_assessment
+
         return Command(goto="answer_node", update=update)
 
     # action=search: 跳转到 followup_query_planner_node
     update["next_action"] = "search"
     return Command(goto="followup_query_planner_node", update=update)
+    return Command(goto="followup_query_planner_node", update=update)
 
 
-# Legacy nodes - kept for backward compatibility but deprecated
+# Legacy nodes - STRONGLY DEPRECATED, raise RuntimeError when called
 async def evidence_selector_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
-    """[DEPRECATED] Select useful evidence from reranked results.
+    """[DEPRECATED] This node is deprecated. Use evidence_assessor_node instead.
 
-    此节点已废弃，请使用 evidence_assessor_node 代替。
-    该节点不再被图构建逻辑调用，仅为向后兼容保留。
-
-    计时口径说明：
-    - internal_breakdown 只记录互不重叠的 wall-clock 时间；
-    - selector_parallel_wall_time 是整个并发 evidence selection 子任务的实际等待时间，
-      已经包含子任务内的 doc truncate / prompt build / LLM / parse / fallback；
-    - 各子任务的累计 LLM 时间、prompt 时间、parse 时间等放入 parallel_stats，
-      不参与 internal_breakdown 求和，避免双计数。
+    此节点已强废弃，调用时会立即抛出 RuntimeError。
+    请使用 evidence_assessor_node 代替。
     """
-    ledger = get_timing_ledger()
-    ledger.start_stage("evidence_selector", state["round_id"])
-
-    agent_cfg = get_agent_config(config)
-    model_cfg = agent_cfg.get("model", {})
-    selector_cfg = agent_cfg.get("selector", {})
-    min_evidence_count = selector_cfg.get("min_evidence_per_sub_question", 3)
-    max_doc_chars = selector_cfg.get("max_doc_chars", 500)
-
-    # Input preparation
-    with ledger.timing_block("input_prepare_time"):
-        reranked = state["reranked_results_by_round"][-1] if state.get("reranked_results_by_round") else {}
-        sub_questions = state.get("sub_questions", [])
-        model_base_config = get_model_config(model_cfg)
-        selector_model = configurable_model.with_config({
-            "model": model_cfg.get("selector_model", "openai:deepseek-v4-pro"),
-            "max_tokens": model_cfg.get("selector_model_max_tokens", 500),
-            "base_url": model_base_config.get("base_url"),
-            "api_key": model_base_config.get("api_key"),
-            "tags": ["langsmith:nostream"]
-        })
-
-    async def select_evidence_for_subq(subq: dict) -> dict:
-        sub_question_id = subq.get("sub_question_id")
-        docs = reranked.get(sub_question_id, [])
-
-        if not docs:
-            return {
-                "sub_question_id": sub_question_id,
-                "useful_indices": [],
-                "reasons": [],
-                "doc_count": 0,
-                "llm_time": 0.0,
-                "trunc_time": 0.0,
-                "prompt_time": 0.0,
-                "parse_time": 0.0,
-                "fallback_time": 0.0,
-            }
-
-        # Doc truncation
-        trunc_start = time.perf_counter()
-        slim_docs = slim_docs_for_selector(docs, max_doc_chars=max_doc_chars)
-        trunc_elapsed = time.perf_counter() - trunc_start
-
-        # Prompt build
-        prompt_build_start = time.perf_counter()
-        prompt = EVIDENCE_SELECTOR_PROMPT.format(
-            original_question=state["question"],
-            sub_question=json.dumps(subq, ensure_ascii=False),
-            reranked_results=json.dumps(slim_docs, ensure_ascii=False),
-            min_evidence_count=min_evidence_count
-        )
-        prompt_elapsed = time.perf_counter() - prompt_build_start
-
-        # LLM call
-        llm_start = time.perf_counter()
-        response = await selector_model.ainvoke([HumanMessage(content=prompt)])
-        llm_elapsed = time.perf_counter() - llm_start
-
-        # Parse
-        parse_start = time.perf_counter()
-        selection = parse_json_with_fallback(response.content)
-        useful_indices = selection.get("useful_indices", [])
-        reasons = selection.get("reasons", [])
-        parse_elapsed = time.perf_counter() - parse_start
-
-        # Fallback fill
-        fallback_start = time.perf_counter()
-        if len(useful_indices) < min_evidence_count and len(docs) > len(useful_indices):
-            for i in range(len(docs)):
-                if i not in useful_indices:
-                    useful_indices.append(i)
-                    reasons.append(f"FALLBACK: 自动补充 rerank top {i}")
-                    if len(useful_indices) >= min_evidence_count:
-                        break
-        fallback_elapsed = time.perf_counter() - fallback_start
-
-        return {
-            "sub_question_id": sub_question_id,
-            "useful_indices": useful_indices,
-            "reasons": reasons,
-            "doc_count": len(docs),
-            "llm_time": llm_elapsed,
-            "trunc_time": trunc_elapsed,
-            "prompt_time": prompt_elapsed,
-            "parse_time": parse_elapsed,
-            "fallback_time": fallback_elapsed,
-        }
-
-    # Concurrent selector tasks.
-    # 注意：selector_parallel_wall_time 是整个 gather 的 wall time，包含子任务中的所有步骤，
-    # 因此不要再把 trunc_total/prompt_total/parse_total 计入 internal_breakdown。
-    selector_parallel_start = time.perf_counter()
-    results = await asyncio.gather(*[select_evidence_for_subq(subq) for subq in sub_questions])
-    selector_parallel_elapsed = time.perf_counter() - selector_parallel_start
-    ledger.add_time("selector_parallel_wall_time", selector_parallel_elapsed)
-
-    # Parallel stats: cumulative timings, for diagnostics only.
-    llm_total = sum(r.get("llm_time", 0.0) for r in results)
-    trunc_total = sum(r.get("trunc_time", 0.0) for r in results)
-    prompt_total = sum(r.get("prompt_time", 0.0) for r in results)
-    parse_total = sum(r.get("parse_time", 0.0) for r in results)
-    fallback_total = sum(r.get("fallback_time", 0.0) for r in results)
-    max_subq_llm_time = max((r.get("llm_time", 0.0) for r in results), default=0.0)
-
-    ledger.set_parallel_stats("llm_total_time", llm_total)
-    ledger.set_parallel_stats("llm_wall_time", max_subq_llm_time)
-    ledger.set_parallel_stats("selector_parallel_wall_time", selector_parallel_elapsed)
-    ledger.set_parallel_stats("doc_truncate_total_time", trunc_total)
-    ledger.set_parallel_stats("prompt_build_total_time", prompt_total)
-    ledger.set_parallel_stats("parse_total_time", parse_total)
-    ledger.set_parallel_stats("fallback_total_time", fallback_total)
-    ledger.set_parallel_stats("sub_question_count", len(sub_questions))
-    ledger.set_parallel_stats("api_total_time_semantics", "sum_of_parallel_llm_calls")
-
-    # Evidence ID generation
-    evidence_gen_start = time.perf_counter()
-    selected_by_round = {}
-    new_evidence = []
-    llm_timings = []
-
-    for result in results:
-        sub_question_id = result["sub_question_id"]
-        useful_indices = result["useful_indices"]
-        reasons = result["reasons"]
-        docs = reranked.get(sub_question_id, [])
-
-        llm_timings.append({
-            "sub_question_id": sub_question_id,
-            "doc_count": result["doc_count"],
-            "llm_time": result["llm_time"],
-            "trunc_time": result.get("trunc_time", 0.0),
-            "prompt_time": result.get("prompt_time", 0.0),
-            "parse_time": result.get("parse_time", 0.0),
-            "fallback_time": result.get("fallback_time", 0.0),
-        })
-
-        for idx, doc_idx in enumerate(useful_indices):
-            if doc_idx < len(docs):
-                doc = docs[doc_idx]
-                reason = reasons[idx] if idx < len(reasons) else "Selected by LLM"
-                evidence = {
-                    "evidence_id": f"E_{sub_question_id}_{uuid.uuid4().hex[:8]}",
-                    "document_index": doc_idx,
-                    "source_doc_id": doc.get("doc_id", f"doc_{doc_idx}"),
-                    "source_tool": doc.get("source_tool", "unknown"),
-                    "rerank_score": doc.get("rerank_score"),
-                    "content_preview": doc.get("content", "")[:200],
-                    "title": doc.get("title", ""),
-                    "reason_to_keep": reason,
-                    "source_sub_question_id": sub_question_id
-                }
-                new_evidence.append(evidence)
-
-        selected_by_round[sub_question_id] = {
-            "useful_indices": useful_indices,
-            "reasons": reasons,
-            "useful_evidence_count": len(useful_indices)
-        }
-    evidence_gen_elapsed = time.perf_counter() - evidence_gen_start
-    ledger.add_time("evidence_id_generate_time", evidence_gen_elapsed)
-
-    # Logging
-    logging_start = time.perf_counter()
-    logger.info(
-        "Evidence selector completed: %s evidence, parallel_wall=%.2fs, total_llm=%.2fs",
-        len(new_evidence), selector_parallel_elapsed, llm_total
+    raise RuntimeError(
+        "evidence_selector_node is deprecated and cannot be executed. "
+        "Use evidence_assessor_node instead."
     )
-    logging_elapsed = time.perf_counter() - logging_start
-    ledger.add_time("logging_time", logging_elapsed)
 
-    # api_total_time is the cumulative time of all parallel LLM calls.
-    ledger.set_api_time(llm_total)
-    ledger.set_input_summary({"sub_questions_count": len(sub_questions), "max_doc_chars": max_doc_chars})
-    ledger.set_output_summary({"selected_evidence_count": len(new_evidence)})
-    ledger.end_stage()
 
-    trajectory_record = {
-        "stage": "evidence_selector",
-        "round_id": state["round_id"],
-        "timestamp": ledger.stages[-1]["node_start_time"],
-        "start_time": ledger.stages[-1]["node_start_time"],
-        "duration_seconds": ledger.stages[-1]["node_total_time"],
-        "timing_source": "node_total_time",
-        "api_total_time": ledger.stages[-1].get("api_total_time"),
-        "node_start_time": ledger.stages[-1]["node_start_time"],
-        "node_end_time": ledger.stages[-1]["node_end_time"],
-        "node_total_time": ledger.stages[-1]["node_total_time"],
-        "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-        "parallel_stats": ledger.stages[-1].get("parallel_stats", {}),
-        "action": {"min_evidence_count": min_evidence_count, "max_doc_chars": max_doc_chars},
-        "observation": {"selected_evidence_count": len(new_evidence), "llm_timings": llm_timings}
-    }
+# Legacy node stub - evidence_selector_node implementation removed
+# The following code block was the original implementation and has been removed
+# to prevent any accidental execution of deprecated logic.
 
-    return {
-        "selected_evidence_by_round": [selected_by_round],
-        "evidence_pool": new_evidence,
-        "trajectory": [trajectory_record]
-    }
 
 async def sufficiency_judge_node(
     state: FinanceAgentState,
     config: RunnableConfig
 ) -> Command[Literal["answer_node", "followup_query_planner_node"]]:
-    """[DEPRECATED] Judge if evidence is sufficient to answer the question.
+    """[DEPRECATED] This node is deprecated. Use evidence_assessor_node instead.
 
-    此节点已废弃，请使用 evidence_assessor_node 代替。
-    该节点不再被图构建逻辑调用，仅为向后兼容保留。
+    此节点已强废弃，调用时会立即抛出 RuntimeError。
+    请使用 evidence_assessor_node 代替。
     """
-    ledger = get_timing_ledger()
-    ledger.start_stage("sufficiency_judge", state["round_id"])
+    raise RuntimeError(
+        "sufficiency_judge_node is deprecated and cannot be executed. "
+        "Use evidence_assessor_node instead."
+    )
 
-    agent_cfg = get_agent_config(config)
-    model_cfg = agent_cfg.get("model", {})
-    max_search_rounds = agent_cfg.get("agent", {}).get("max_search_rounds", 3)
 
-    # Input preparation (真实计时)
-    with ledger.timing_block("input_prepare_time"):
-        evidence_pool = state.get("evidence_pool", [])
-        sub_questions = state.get("sub_questions", [])
-        search_history = state.get("search_history", [])
-
-    # Evidence pool format (真实计时)
-    with ledger.timing_block("evidence_pool_format_time"):
-        evidence_json = json.dumps(evidence_pool, ensure_ascii=False, indent=2)
-        sub_questions_json = json.dumps(sub_questions, ensure_ascii=False, indent=2)
-        search_history_json = json.dumps(search_history, ensure_ascii=False, indent=2)
-
-    # Prompt build (真实计时)
-    with ledger.timing_block("prompt_build_time"):
-        prompt = SUFFICIENCY_JUDGE_PROMPT.format(
-            original_question=state["question"],
-            normalized_question=state.get("normalized_question", state["question"]),
-            sub_questions=sub_questions_json,
-            evidence_pool=evidence_json,
-            search_history=search_history_json,
-            current_round=state.get("round_id", 1),
-            max_search_rounds=max_search_rounds
-        )
-        model_base_config = get_model_config(model_cfg)
-        judge_model = configurable_model.with_config({
-            "model": model_cfg.get("judge_model", "openai:deepseek-v4-pro"),
-            "max_tokens": model_cfg.get("judge_model_max_tokens", 2000),
-            "base_url": model_base_config.get("base_url"),
-            "api_key": model_base_config.get("api_key"),
-            "tags": ["langsmith:nostream"]
-        })
-
-    # LLM call (真实计时)
-    llm_start = time.perf_counter()
-    response = await judge_model.ainvoke([HumanMessage(content=prompt)])
-    llm_elapsed = time.perf_counter() - llm_start
-    ledger.add_time("llm_call_time", llm_elapsed)
-
-    # Parse (真实计时)
-    with ledger.timing_block("parse_time"):
-        judgement = parse_json_with_fallback(response.content)
-
-    # Logging (真实计时)
-    with ledger.timing_block("logging_time"):
-        logger.info(f"Sufficiency judge: round={state.get('round_id')}/{max_search_rounds}, action={judgement.get('action')}")
-
-    ledger.set_api_time(llm_elapsed)
-    ledger.set_input_summary({"evidence_pool_count": len(evidence_pool)})
-    ledger.set_output_summary({"decision": judgement.get("action")})
-    ledger.end_stage()
-
-    trajectory_record = {
-        "stage": "sufficiency_judge",
-        "round_id": state["round_id"],
-        "timestamp": ledger.stages[-1]["node_start_time"],
-        "start_time": ledger.stages[-1]["node_start_time"],
-        "duration_seconds": ledger.stages[-1]["node_total_time"],
-        "timing_source": "node_total_time",
-        "api_total_time": ledger.stages[-1].get("api_total_time"),
-        "node_start_time": ledger.stages[-1]["node_start_time"],
-        "node_end_time": ledger.stages[-1]["node_end_time"],
-        "node_total_time": ledger.stages[-1]["node_total_time"],
-        "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-        "action": {"judgement": judgement},
-        "observation": {"decision": judgement.get("action"), "llm_time": llm_elapsed}
-    }
-
-    update = {
-        "covered_aspects": judgement.get("covered_aspects", []),
-        "missing_aspects": judgement.get("missing_aspects", []),
-        "contradictions": judgement.get("contradictions", []),
-        "answer_outline": judgement.get("answer_outline", []),
-        "trajectory": [trajectory_record]
-    }
-
-    current_round = state.get("round_id", 1)
-    force_answer_on_max_round = agent_cfg.get("judge", {}).get("force_answer_on_max_round", True)
-
-    if judgement.get("action") == "answer" or (force_answer_on_max_round and current_round >= max_search_rounds):
-        update["next_action"] = "answer"
-        return Command(goto="answer_node", update=update)
-
-    update["next_action"] = "search"
-    update["current_query_plan"] = judgement.get("next_round_query_plan", {"sub_questions": []})
-    return Command(goto="followup_query_planner_node", update=update)
+# Legacy node stub - sufficiency_judge_node implementation removed
+# The following code block was the original implementation and has been removed
+# to prevent any accidental execution of deprecated logic involving next_round_query_plan.
 
 
 async def followup_query_planner_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
     """Plan follow-up queries for the next search round.
 
-    修改说明（按技术文档）：
-    - 输入改为：missing_aspects + next_round_search_focus + query_requirements + search_history + previous_queries
-    - 不再接收 suggested_next_round_query_plan
-    - 负责生成具体 tool_queries，不判断证据是否充足
+    修改说明（按技术文档重构）：
+    - 使用 build_followup_planner_input() 构建标准化输入（如果存在新字段）
+    - 使用 parse_followup_output() 解析输出为 active_plan
+    - 输出只生成 search_plan，不再重复输出 normalized_question 等
+    - 调用 append_node_trace() 记录 trace
+    - 兼容新旧两种输入模式
 
     计时说明：
     - 使用真实计时，不人为添加耗时
@@ -1139,34 +2070,74 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
     agent_cfg = get_agent_config(config)
     model_cfg = agent_cfg.get("model", {})
 
-    # Input preparation - 使用新的输入字段
+    # Input preparation - 支持新旧两种模式
     with ledger.timing_block("input_prepare_time"):
         original_question = state["question"]
-        normalized_question = state.get("normalized_question", original_question)
-        missing_aspects = state.get("missing_aspects", [])
-        next_round_search_focus = state.get("next_round_search_focus", "")
-        query_requirements = state.get("query_requirements", {})
-        search_history = state.get("search_history", [])
 
-        # 提取 previous_queries 用于去重
-        previous_queries = []
-        for history_item in search_history:
-            sub_questions = history_item.get("sub_questions", [])
-            for sq in sub_questions:
-                tool_queries = sq.get("tool_queries", {})
-                for tool_name, query_value in tool_queries.items():
-                    if query_value:
-                        if isinstance(query_value, str):
-                            previous_queries.append(query_value)
-                        elif isinstance(query_value, list):
-                            previous_queries.extend(query_value)
+        # 检查是否使用新的标准字段
+        use_new_schema = state.get("question_context") and state.get("coverage_state")
+
+        if use_new_schema:
+            # 使用新的标准化输入（按技术文档）
+            standardized_input = build_followup_planner_input(state)
+
+            # 提取输入字段（兼容 prompt 格式，Step 2 修改后使用新格式）
+            question_context = state.get("question_context", {})
+            coverage_state = state.get("coverage_state", {})
+            last_assessment = state.get("last_assessment", {})
+
+            normalized_question = question_context.get("normalized_question", original_question)
+            missing_aspects = coverage_state.get("missing_aspects", [])
+            next_round_search_focus = last_assessment.get("next_round_search_focus", "")
+            query_requirements = last_assessment.get("query_requirements", {})
+            search_history = state.get("search_history", [])
+
+            # 提取 previous_queries 用于去重
+            previous_queries = []
+            for history_item in search_history:
+                sub_questions = history_item.get("sub_questions", [])
+                for sq in sub_questions:
+                    tool_queries = sq.get("tool_queries", {})
+                    for tool_name, query_value in tool_queries.items():
+                        if query_value:
+                            if isinstance(query_value, str):
+                                previous_queries.append(query_value)
+                            elif isinstance(query_value, list):
+                                previous_queries.extend(query_value)
+
+            # 从 search_history_summary 提取 query_fingerprints 用于去重
+            query_overlap_hints = standardized_input.get("query_overlap_hints", {})
+            avoid_fingerprints = set(query_overlap_hints.get("avoid_queries", []))
+        else:
+            # 使用原有输入构建方式（兼容）
+            normalized_question = state.get("normalized_question", original_question)
+            missing_aspects = state.get("missing_aspects", [])
+            next_round_search_focus = state.get("next_round_search_focus", "")
+            query_requirements = state.get("query_requirements", {})
+            search_history = state.get("search_history", [])
+
+            # 提取 previous_queries 用于去重
+            previous_queries = []
+            for history_item in search_history:
+                sub_questions = history_item.get("sub_questions", [])
+                for sq in sub_questions:
+                    tool_queries = sq.get("tool_queries", {})
+                    for tool_name, query_value in tool_queries.items():
+                        if query_value:
+                            if isinstance(query_value, str):
+                                previous_queries.append(query_value)
+                            elif isinstance(query_value, list):
+                                previous_queries.extend(query_value)
+
+            standardized_input = None
+            avoid_fingerprints = set()
 
         missing_aspects_json = json.dumps(missing_aspects, ensure_ascii=False, indent=2)
         query_requirements_json = json.dumps(query_requirements, ensure_ascii=False, indent=2)
         search_history_json = json.dumps(search_history, ensure_ascii=False, indent=2)
         previous_queries_json = json.dumps(previous_queries, ensure_ascii=False, indent=2)
 
-    # Prompt build
+    # Prompt build（暂时使用原有 prompt 格式，Step 2 修改）
     with ledger.timing_block("prompt_build_time"):
         prompt = FOLLOWUP_PLANNER_PROMPT.format(
             original_question=original_question,
@@ -1194,30 +2165,52 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
 
     # Parse - 使用节点级 fallback
     with ledger.timing_block("parse_time"):
-        followup_plan = parse_json_with_fallback(
+        raw_output = parse_json_with_fallback(
             response.content,
             fallback=fallback_followup_plan(state, next_round)
         )
 
-    # Query deduplication check (简单检查)
+        # 使用新解析函数标准化输出（按技术文档）
+        if use_new_schema:
+            active_plan = parse_followup_output(raw_output, state)
+        else:
+            # 兼容旧逻辑
+            active_plan = raw_output
+            active_plan.setdefault("round_id", next_round)
+            active_plan.setdefault("plan_type", "followup")
+            active_plan.setdefault("action", "search")
+
+    # Query deduplication check（增强版，使用 query_fingerprints）
     with ledger.timing_block("dedup_check_time"):
-        new_sub_questions = followup_plan.get("sub_questions", [])
+        new_sub_questions = active_plan.get("sub_questions", [])
         normalized_previous = {normalize_query(q) for q in previous_queries}
+
         deduped_sub_questions = []
         for sq in new_sub_questions:
             tool_queries = sq.get("tool_queries", {})
             deduped_queries = {}
             has_new_query = False
+
             for tool_name, query_value in tool_queries.items():
                 if query_value:
                     if isinstance(query_value, str):
-                        if normalize_query(query_value) not in normalized_previous:
+                        fp = make_query_fingerprint(tool_name, query_value)
+                        norm = normalize_query(query_value)
+
+                        # 双重检查：使用 fingerprint 和 normalized
+                        if fp not in avoid_fingerprints and norm not in normalized_previous:
                             deduped_queries[tool_name] = query_value
                             has_new_query = True
                         else:
-                            deduped_queries[tool_name] = None  # 避免重复
+                            deduped_queries[tool_name] = None
                     elif isinstance(query_value, list):
-                        filtered = [q for q in query_value if normalize_query(q) not in normalized_previous]
+                        filtered = []
+                        for q in query_value:
+                            fp = make_query_fingerprint(tool_name, q)
+                            norm = normalize_query(q)
+                            if fp not in avoid_fingerprints and norm not in normalized_previous:
+                                filtered.append(q)
+
                         if filtered:
                             deduped_queries[tool_name] = filtered
                             has_new_query = True
@@ -1225,30 +2218,23 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
                             deduped_queries[tool_name] = None
                 else:
                     deduped_queries[tool_name] = query_value
+
             if has_new_query:
                 sq["tool_queries"] = deduped_queries
                 deduped_sub_questions.append(sq)
 
         # 如果所有 query 都被过滤，生成一个 fallback
-        if not deduped_sub_questions and missing_aspects:
-            fallback_sq = {
-                "sub_question_id": f"SQ_fallback_{next_round}",
-                "sub_question": missing_aspects[0] if missing_aspects else "补充信息",
-                "reason": "Fallback: 避免所有 query 重复",
-                "tool_queries": {
-                    "report_keyword": missing_aspects[0][:50] if missing_aspects else None,
-                    "news_keyword": None,
-                    "indicator_keyword": None,
-                    "report_semantic": [missing_aspects[0]] if missing_aspects else None,
-                    "news_semantic": None,
-                    "meeting_semantic": None,
-                    "announcement_semantic": None
-                }
-            }
-            deduped_sub_questions.append(fallback_sq)
-            logger.warning(f"Followup planner: all queries deduplicated, using fallback for round {next_round}")
+        if not deduped_sub_questions:
+            fallback_plan = fallback_followup_plan(state, next_round)
+            deduped_sub_questions = fallback_plan.get("sub_questions", [])
+            active_plan = parse_followup_output(fallback_plan, state) if use_new_schema else fallback_plan
 
-        followup_plan["sub_questions"] = deduped_sub_questions
+            logger.warning(
+                "Followup planner: all queries deduplicated or empty, using enhanced fallback for round %s",
+                next_round
+            )
+        else:
+            active_plan["sub_questions"] = deduped_sub_questions
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -1260,7 +2246,8 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
     ledger.set_api_time(llm_elapsed)
     ledger.set_input_summary({
         "missing_aspects_count": len(missing_aspects),
-        "previous_queries_count": len(previous_queries)
+        "previous_queries_count": len(previous_queries),
+        "use_new_schema": use_new_schema,
     })
     ledger.set_output_summary({
         "round_increment": next_round,
@@ -1269,6 +2256,7 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
     })
     ledger.end_stage()
 
+    # Trajectory record（旧格式，保留兼容）
     trajectory_record = {
         "stage": "followup_query_planner",
         "round_id": next_round,
@@ -1281,7 +2269,7 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         "node_end_time": ledger.stages[-1]["node_end_time"],
         "node_total_time": ledger.stages[-1]["node_total_time"],
         "internal_breakdown": ledger.stages[-1]["internal_breakdown"],
-        "action": {"query_plan": followup_plan, "query_requirements": query_requirements},
+        "action": {"query_plan": active_plan, "query_requirements": query_requirements},
         "observation": {
             "round_increment": next_round,
             "sub_questions_count": len(deduped_sub_questions),
@@ -1290,13 +2278,49 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         }
     }
 
-    return {
+    # Node trace（新格式，按技术文档）
+    node_trace = {
+        "node_name": "followup_planner",
         "round_id": next_round,
-        "sub_questions": deduped_sub_questions,
-        "current_query_plan": followup_plan,
-        "search_history": [followup_plan],
-        "trajectory": [trajectory_record]
+        "node_input": standardized_input or {
+            "original_question": original_question,
+            "normalized_question": normalized_question,
+            "missing_aspects": missing_aspects,
+            "next_round_search_focus": next_round_search_focus,
+            "query_requirements": query_requirements,
+            "search_history": search_history,
+            "previous_queries": previous_queries,
+            "round_info": {
+                "next_round": next_round,
+                "max_search_rounds": state.get("max_search_rounds", 3),
+            },
+        },
+        "node_output": raw_output,
+        "state_delta": {
+            "active_plan": active_plan,
+        },
+        "quality_flags": {
+            "query_overlap_metrics": compute_query_overlap_for_plan(
+                active_plan,
+                state.get("search_history_summary", [])
+            ) if use_new_schema else None,
+        },
+        "created_at": now_iso(),
     }
+
+    # 返回结果：新增标准字段，兼容旧字段
+    result = {
+        "round_id": next_round,
+        "active_plan": active_plan,  # 新增：标准字段
+        "sub_questions": deduped_sub_questions,  # 兼容：派生自 active_plan
+        "current_query_plan": active_plan,  # 兼容：派生自 active_plan
+        "search_history": [active_plan],  # 兼容旧逻辑
+        "round_plans": [summarize_plan(active_plan)],  # 新增：只返回新元素，reducer 会累积
+        "node_traces": [node_trace],  # 新增：只返回新元素，reducer 会累积
+        "trajectory": [trajectory_record],  # 兼容旧逻辑
+    }
+
+    return result
 
 
 def normalize_query(query: str) -> str:
@@ -1314,7 +2338,12 @@ def normalize_query(query: str) -> str:
 
 
 async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
-    """Generate the final answer from evidence pool."""
+    """Generate the final answer from evidence pool.
+
+    修改说明（按技术文档重构）：
+    - 调用 append_node_trace() 记录 trace
+    - 如果使用新 schema，保存完整的 trajectory 结构（包含 question_context、round_plans 等）
+    """
     ledger = get_timing_ledger()
     ledger.start_stage("answer", state.get("round_id"))
 
@@ -1337,14 +2366,38 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
             trajectory_dir = Path(agent_cfg.get("agent", {}).get("trajectory_dir", "outputs/finance_trajectories"))
             trajectory_dir.mkdir(parents=True, exist_ok=True)
             trajectory_file = trajectory_dir / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}.json"
-            trajectory_data = {
-                "question": state.get("question"),
-                "normalized_question": state.get("normalized_question"),
-                "rounds": state.get("trajectory", []),
-                "final_answer": final_answer,
-                "evidence_pool": state.get("evidence_pool", []),
-                "search_history": state.get("search_history", [])
-            }
+
+            # 构建新的 trajectory 结构（按技术文档）
+            use_new_schema = state.get("question_context") and state.get("node_traces")
+
+            if use_new_schema:
+                # 使用新的 trajectory 结构
+                trajectory_data = {
+                    "question_id": uuid.uuid4().hex[:8],
+                    "question_context": state.get("question_context", {}),
+                    "round_plans": state.get("round_plans", []),
+                    "search_history_summary": state.get("search_history_summary", []),
+                    "evidence_pool": state.get("evidence_pool", []),
+                    "coverage_state": state.get("coverage_state", {}),
+                    "last_assessment": state.get("last_assessment", {}),
+                    "final_answer": final_answer,
+                    "node_traces": state.get("node_traces", []),
+                    # 兼容旧字段
+                    "rounds": state.get("trajectory", []),
+                    "normalized_question": state.get("normalized_question"),
+                    "search_history": state.get("search_history", []),
+                }
+            else:
+                # 使用原有 trajectory 结构（兼容）
+                trajectory_data = {
+                    "question": state.get("question"),
+                    "normalized_question": state.get("normalized_question"),
+                    "rounds": state.get("trajectory", []),
+                    "final_answer": final_answer,
+                    "evidence_pool": state.get("evidence_pool", []),
+                    "search_history": state.get("search_history", [])
+                }
+
             trajectory_file.write_text(json.dumps(trajectory_data, ensure_ascii=False, indent=2))
 
     # Logging (真实计时)
@@ -1354,6 +2407,7 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     ledger.set_output_summary({"answer_outline_length": len(state.get("answer_outline", []))})
     ledger.end_stage()
 
+    # Trajectory record（旧格式，保留兼容）
     trajectory_record = {
         "stage": "answer",
         "round_id": state.get("round_id"),
@@ -1370,9 +2424,32 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         "observation": {"answer_outline_length": len(state.get("answer_outline", []))}
     }
 
+    # Node trace（新格式，按技术文档）
+    node_trace = {
+        "node_name": "answer",
+        "round_id": state.get("round_id", 1),
+        "node_input": {
+            "answer_outline": state.get("answer_outline", []),
+            "evidence_pool_count": len(state.get("evidence_pool", [])),
+            "missing_aspects_count": len(state.get("missing_aspects", [])),
+        },
+        "node_output": {
+            "final_answer": final_answer,
+        },
+        "state_delta": {
+            "final_answer": final_answer,
+        },
+        "quality_flags": {
+            "evidence_pool_count": len(state.get("evidence_pool", [])),
+            "limitations_count": len(state.get("missing_aspects", [])),
+        },
+        "created_at": now_iso(),
+    }
+
     return {
         "final_answer": final_answer,
-        "trajectory": [trajectory_record]
+        "node_traces": [node_trace],  # 新增：node_traces
+        "trajectory": [trajectory_record]  # 兼容旧逻辑
     }
 
 
