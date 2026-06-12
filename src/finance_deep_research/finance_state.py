@@ -119,6 +119,9 @@ class FinanceAgentState(TypedDict, total=False):
     # Trajectory for RL（保留）
     trajectory: Annotated[List[Dict[str, Any]], extend_list_reducer]
 
+    # Canonical training-friendly trajectory（由 finance_graph.build_standardized_trajectory 生成）
+    standardized_trajectory: Dict[str, Any]
+
 
 class FinanceInputState(TypedDict, total=False):
     """Input state for Finance Deep Research Agent."""

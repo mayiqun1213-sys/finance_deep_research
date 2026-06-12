@@ -317,130 +317,173 @@ def normalize_sub_questions(sub_questions: List[Dict[str, Any]]) -> List[Dict[st
     确保 tool_queries 字段类型统一。
     """
     normalized = []
-    for sq in sub_questions:
+    for idx, sq in enumerate(sub_questions or []):
+        if not isinstance(sq, dict):
+            continue
         sq_copy = sq.copy()
+        sq_copy["sub_question_id"] = sq_copy.get("sub_question_id") or f"SQ{idx + 1}"
+        sq_copy["sub_question"] = sq_copy.get("sub_question") or ""
+        sq_copy["reason"] = sq_copy.get("reason") or ""
+        sq_copy["required_info_types"] = sq_copy.get("required_info_types") or []
         sq_copy["tool_queries"] = normalize_tool_queries(sq.get("tool_queries", {}))
         normalized.append(sq_copy)
     return normalized
 
 
+def strip_nested_current_query_plan(obj: Any) -> Any:
+    """Recursively remove nested current_query_plan keys from planner/search plan payloads.
+
+    The model and earlier compatibility code may accidentally create structures like
+    current_query_plan.current_query_plan.  For downstream trajectory training,
+    current_query_plan must be a legacy alias of active_plan only, never a wrapper.
+    """
+    if isinstance(obj, list):
+        return [strip_nested_current_query_plan(x) for x in obj]
+    if not isinstance(obj, dict):
+        return obj
+    cleaned = {}
+    for k, v in obj.items():
+        if k == "current_query_plan":
+            continue
+        cleaned[k] = strip_nested_current_query_plan(v)
+    return cleaned
+
+
+def unwrap_planner_payload(raw: Dict[str, Any]) -> Dict[str, Any]:
+    """Flatten repeatedly nested planner payloads.
+
+    Preferred schema is {action, question_context, search_plan}.  This helper
+    tolerates older outputs where the useful schema was placed under one or
+    more current_query_plan wrappers.
+    """
+    if not isinstance(raw, dict):
+        return {}
+
+    payload = raw
+    seen_ids = set()
+    while isinstance(payload, dict) and payload.get("current_query_plan") and not (payload.get("question_context") and payload.get("search_plan")):
+        obj_id = id(payload)
+        if obj_id in seen_ids:
+            break
+        seen_ids.add(obj_id)
+        nxt = payload.get("current_query_plan")
+        if not isinstance(nxt, dict):
+            break
+        payload = nxt
+
+    # If the current level is still a wrapper containing another proper wrapper, prefer the deepest proper schema.
+    while isinstance(payload, dict) and isinstance(payload.get("current_query_plan"), dict):
+        nested = payload.get("current_query_plan")
+        if nested.get("question_context") and nested.get("search_plan"):
+            payload = nested
+        else:
+            break
+
+    return payload if isinstance(payload, dict) else {}
+
+
+def build_planner_output_for_trace(question_context: Dict[str, Any], active_plan: Dict[str, Any]) -> Dict[str, Any]:
+    """Build a flat, training-friendly planner output for trajectory/node_trace.
+
+    IMPORTANT: current_query_plan is kept only as a legacy alias of active_plan.
+    It must not contain question_context/search_plan/current_query_plan again.
+    """
+    clean_plan = strip_nested_current_query_plan(active_plan or {})
+    clean_qc = strip_nested_current_query_plan(question_context or {})
+    sub_questions = clean_plan.get("sub_questions", []) or []
+    return {
+        "action": clean_plan.get("action", "search"),
+        "question_context": clean_qc,
+        "search_plan": clean_plan,
+        "normalized_question": clean_qc.get("normalized_question"),
+        "question_type": clean_qc.get("question_type"),
+        "intent": clean_qc.get("intent"),
+        "entities": clean_qc.get("entities", []),
+        "time_scope": clean_qc.get("time_scope"),
+        "sub_questions": sub_questions,
+        "decomposition_needed": clean_plan.get("decomposition_needed", bool(sub_questions)),
+        "global_constraints": clean_plan.get("global_constraints", {}),
+        "current_query_plan": clean_plan,
+    }
+
+
+def compact_sub_questions_for_trace(sub_questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Compact sub_questions for Evidence Assessor / trajectory input.
+
+    Keep IDs aligned with reranked_results keys, but remove heavy tool_queries
+    because assessor training should focus on question/result/coverage.
+    """
+    compact = []
+    for sq in sub_questions or []:
+        if not isinstance(sq, dict):
+            continue
+        compact.append({
+            "sub_question_id": sq.get("sub_question_id"),
+            "sub_question": sq.get("sub_question"),
+            "reason": sq.get("reason"),
+            "required_info_types": sq.get("required_info_types", []),
+            "target_missing_aspects": sq.get("target_missing_aspects", []),
+        })
+    return compact
+
+
 def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) -> Dict[str, Any]:
     """Parse Planner LLM output into question_context + active_plan.
 
-    将 Planner 输出标准化，避免重复字段。
+    This parser is deliberately defensive. It accepts:
+    1. new schema: {action, question_context, search_plan}
+    2. old wrapper: {current_query_plan: {question_context, search_plan}}
+    3. accidentally nested wrapper: {current_query_plan: {current_query_plan: ...}}
+    4. legacy flat schema: {normalized_question, sub_questions, ...}
 
-    支持多种输入格式：
-    1. 新格式：包含 question_context + search_plan
-    2. 嵌套格式：包含 current_query_plan.question_context + current_query_plan.search_plan
-    3. 旧格式：顶层直接包含 normalized_question、sub_questions 等
+    The returned active_plan is always the only executable search plan. It never
+    contains current_query_plan, so trajectory cannot contain multi-level nesting.
     """
-    # 检查输入格式，优先使用新字段
+    raw = raw if isinstance(raw, dict) else {}
+    payload = unwrap_planner_payload(raw)
 
-    # 格式1: 直接包含 question_context 和 search_plan
-    if raw.get("question_context") and raw.get("search_plan"):
-        qc = raw.get("question_context", {})
-        sp = raw.get("search_plan", {})
-
-        question_context = {
-            "original_question": question,
-            "question": qc.get("normalized_question", question),
-            "normalized_question": qc.get("normalized_question", question),
-            "question_type": qc.get("question_type", "unknown"),
-            "intent": qc.get("intent", ""),
-            "entities": qc.get("entities", []),
-            "time_scope": qc.get("time_scope", ""),
-            "current_date": current_date,
+    if payload.get("question_context") and payload.get("search_plan"):
+        qc = payload.get("question_context") or {}
+        sp = payload.get("search_plan") or {}
+        action = payload.get("action", sp.get("action", "search"))
+    else:
+        qc = {
+            "normalized_question": payload.get("normalized_question") or raw.get("normalized_question"),
+            "question_type": payload.get("question_type") or raw.get("question_type"),
+            "intent": payload.get("intent") or raw.get("intent"),
+            "entities": payload.get("entities") or raw.get("entities") or [],
+            "time_scope": payload.get("time_scope") or raw.get("time_scope"),
         }
-
-        sub_questions = normalize_sub_questions(sp.get("sub_questions", []))
-        active_plan = {
-            "round_id": sp.get("round_id", 1),
-            "plan_type": sp.get("plan_type", "initial"),
-            "action": raw.get("action", sp.get("action", "search")),
-            "decomposition_needed": sp.get("decomposition_needed", True),
-            "sub_questions": sub_questions,
-            "global_constraints": sp.get("global_constraints", {}),
+        sp = {
+            "round_id": payload.get("round_id", 1),
+            "plan_type": payload.get("plan_type", "initial"),
+            "decomposition_needed": payload.get("decomposition_needed", True),
+            "sub_questions": payload.get("sub_questions") or raw.get("sub_questions") or [],
+            "global_constraints": payload.get("global_constraints", {}),
         }
+        action = payload.get("action") or raw.get("action") or "search"
 
-        return {"question_context": question_context, "active_plan": active_plan}
+    normalized_question = qc.get("normalized_question") or question
+    question_context = strip_nested_current_query_plan({
+        "original_question": qc.get("original_question") or question,
+        "question": qc.get("question") or normalized_question,
+        "normalized_question": normalized_question,
+        "question_type": qc.get("question_type") or "unknown",
+        "intent": qc.get("intent") or "",
+        "entities": qc.get("entities") or [],
+        "time_scope": qc.get("time_scope") or "",
+        "current_date": qc.get("current_date") or current_date,
+    })
 
-    # 格式2: 嵌套在 current_query_plan 中
-    if raw.get("current_query_plan"):
-        cqp = raw.get("current_query_plan", {})
-
-        # 检查 current_query_plan 内部是否有 question_context
-        if cqp.get("question_context") and cqp.get("search_plan"):
-            qc = cqp.get("question_context", {})
-            sp = cqp.get("search_plan", {})
-
-            question_context = {
-                "original_question": question,
-                "question": qc.get("normalized_question", question),
-                "normalized_question": qc.get("normalized_question", question),
-                "question_type": qc.get("question_type", "unknown"),
-                "intent": qc.get("intent", ""),
-                "entities": qc.get("entities", []),
-                "time_scope": qc.get("time_scope", ""),
-                "current_date": current_date,
-            }
-
-            sub_questions = normalize_sub_questions(sp.get("sub_questions", []))
-            active_plan = {
-                "round_id": sp.get("round_id", 1),
-                "plan_type": sp.get("plan_type", "initial"),
-                "action": cqp.get("action", sp.get("action", "search")),
-                "decomposition_needed": sp.get("decomposition_needed", True),
-                "sub_questions": sub_questions,
-                "global_constraints": sp.get("global_constraints", {}),
-            }
-
-            return {"question_context": question_context, "active_plan": active_plan}
-
-        # current_query_plan 中直接包含字段（旧嵌套格式）
-        question_context = {
-            "original_question": question,
-            "question": cqp.get("normalized_question", question),
-            "normalized_question": cqp.get("normalized_question", question),
-            "question_type": cqp.get("question_type", "unknown"),
-            "intent": cqp.get("intent", ""),
-            "entities": cqp.get("entities", []),
-            "time_scope": cqp.get("time_scope", ""),
-            "current_date": current_date,
-        }
-
-        sub_questions = normalize_sub_questions(cqp.get("sub_questions", []))
-        active_plan = {
-            "round_id": 1,
-            "plan_type": "initial",
-            "action": cqp.get("action", "search"),
-            "decomposition_needed": cqp.get("decomposition_needed", True),
-            "sub_questions": sub_questions,
-            "global_constraints": cqp.get("global_constraints", {}),
-        }
-
-        return {"question_context": question_context, "active_plan": active_plan}
-
-    # 格式3: 旧格式，顶层直接包含字段
-    question_context = {
-        "original_question": question,
-        "question": raw.get("normalized_question", question),
-        "normalized_question": raw.get("normalized_question", question),
-        "question_type": raw.get("question_type", "unknown"),
-        "intent": raw.get("intent", ""),
-        "entities": raw.get("entities", []),
-        "time_scope": raw.get("time_scope", ""),
-        "current_date": current_date,
-    }
-
-    sub_questions = normalize_sub_questions(raw.get("sub_questions", []))
-    active_plan = {
-        "round_id": 1,
-        "plan_type": "initial",
-        "action": raw.get("action", "search"),
-        "decomposition_needed": raw.get("decomposition_needed", True),
+    sub_questions = normalize_sub_questions(sp.get("sub_questions", []))
+    active_plan = strip_nested_current_query_plan({
+        "round_id": sp.get("round_id", 1),
+        "plan_type": sp.get("plan_type", "initial"),
+        "action": sp.get("action", action),
+        "decomposition_needed": sp.get("decomposition_needed", bool(sub_questions)),
         "sub_questions": sub_questions,
-        "global_constraints": raw.get("global_constraints", {}),
-    }
+        "global_constraints": sp.get("global_constraints", {}),
+    })
 
     return {"question_context": question_context, "active_plan": active_plan}
 
@@ -539,13 +582,13 @@ def build_evidence_assessor_input(
     active_plan = state.get("active_plan", {})
     compact_active_plan = compact_active_plan_for_assessor(active_plan)
 
-    # 从 active_plan 获取真实的 sub_questions
-    sub_questions = active_plan.get("sub_questions", [])
+    # 从 active_plan 获取真实的 sub_questions，并使用轻量版落盘，保证与 reranked_results key 对齐
+    sub_questions = compact_sub_questions_for_trace(active_plan.get("sub_questions", []))
 
     return {
         "question_context": state.get("question_context", {}),
         "active_plan": compact_active_plan,
-        # 新增：明确的 sub_questions 字段（与 reranked_results 的 key 对齐）
+        # 明确的 sub_questions 字段（与 reranked_results 的 key 对齐）
         "sub_questions": sub_questions,
         "reranked_results": compact_reranked_results(reranked_results, content_max_chars=max_doc_chars),
         "evidence_pool_summary": summarize_evidence_pool(state.get("evidence_pool", [])),
@@ -854,17 +897,21 @@ def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def parse_followup_output(raw: Dict[str, Any], state: Dict[str, Any]) -> Dict[str, Any]:
-    """Parse Follow-up Planner output into active_plan."""
-    search_plan = raw.get("search_plan", raw)
+    """Parse Follow-up Planner output into active_plan.
+
+    Output is normalized to the same executable search_plan schema used by the
+    initial Planner. No nested current_query_plan is allowed.
+    """
+    raw = raw if isinstance(raw, dict) else {}
+    search_plan = raw.get("search_plan") if isinstance(raw.get("search_plan"), dict) else raw
+    search_plan = strip_nested_current_query_plan(search_plan)
 
     next_round = state.get("round_id", 1) + 1
     search_plan.setdefault("round_id", next_round)
     search_plan.setdefault("plan_type", "followup")
     search_plan.setdefault("action", "search")
-
-    search_plan["sub_questions"] = normalize_sub_questions(
-        search_plan.get("sub_questions", [])
-    )
+    search_plan.setdefault("global_constraints", {})
+    search_plan["sub_questions"] = normalize_sub_questions(search_plan.get("sub_questions", []))
 
     return search_plan
 
@@ -1097,29 +1144,9 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
     })
     ledger.end_stage()
 
-    # ========== 关键修改：构建规范化输出（按第三轮修复说明）==========
-    # 构建包含回填后旧字段的完整输出，确保 trajectory 展示字段不为空
-    normalized_output = {
-        # 新字段
-        "action": active_plan.get("action", "search"),
-        "question_context": question_context,
-        "search_plan": active_plan,
-        # 回填的旧展示字段（从新字段派生）
-        "normalized_question": question_context.get("normalized_question", state["question"]),
-        "question_type": question_context.get("question_type", "unknown"),
-        "intent": question_context.get("intent", ""),
-        "entities": question_context.get("entities", []),
-        "time_scope": question_context.get("time_scope", ""),
-        "sub_questions": active_plan.get("sub_questions", []),
-        "decomposition_needed": active_plan.get("decomposition_needed", True),
-        "global_constraints": active_plan.get("global_constraints", {}),
-        # 保留 current_query_plan（兼容）
-        "current_query_plan": {
-            "action": active_plan.get("action", "search"),
-            "question_context": question_context,
-            "search_plan": active_plan,
-        },
-    }
+    # ========== 关键修改：构建拍平后的 Planner 输出 ==========
+    # current_query_plan 仅作为 active_plan 的 legacy alias，不能再包装 question_context/search_plan。
+    normalized_output = build_planner_output_for_trace(question_context, active_plan)
 
     # Trajectory record（旧格式，保留兼容）- 使用规范化输出
     trajectory_record = {
@@ -1205,7 +1232,7 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     # Input preparation - 支持新旧两种模式
     with ledger.timing_block("input_prepare_time"):
         # 检查是否使用新的标准字段
-        use_new_schema = state.get("active_plan")
+        use_new_schema = bool(state.get("active_plan"))
 
         if use_new_schema:
             # 统一读取 active_plan
@@ -1290,6 +1317,8 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
             "raw_results_by_round": raw_results_dump,
         },
         "quality_flags": {
+            "used_active_plan": use_new_schema,
+            "sub_questions_count": len(sub_questions),
             "total_results": total_count,
             "concurrent": search_env.concurrent,
         },
@@ -1337,7 +1366,7 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     # Input preparation
     with ledger.timing_block("input_prepare_time"):
         raw_results_dump = state["raw_results_by_round"][-1] if state.get("raw_results_by_round") else {}
-        sub_questions = state.get("sub_questions", [])
+        sub_questions = (state.get("active_plan", {}) or {}).get("sub_questions") or state.get("sub_questions", [])
 
     async def rerank_one_subq(subq: dict) -> tuple:
         sub_question_id = subq.get("sub_question_id")
@@ -1972,9 +2001,6 @@ async def evidence_assessor_node(
         if is_forced_answer:
             node_trace["quality_flags"]["max_round_forced_answer"] = True
             node_trace["quality_flags"]["not_for_sft_train"] = True
-            # 重新写入 node_traces（因为已修改）
-            update["node_traces"] = [node_trace]
-
             # 添加 stop_reason 和 limitations（按技术文档）
             final_assessment["stop_reason"] = "max_round_forced"
             if not final_assessment.get("limitations"):
@@ -1984,10 +2010,14 @@ async def evidence_assessor_node(
                     "当前仍存在信息缺口，但已达到最大搜索轮次，需要在最终回答中说明限制。"
                 )
 
-            # 更新 trajectory_record 和 update 字典
+            # 更新 node_trace、trajectory_record 和 update 字典
+            node_trace["node_output"] = final_assessment
+            node_trace["quality_flags"]["max_round_forced_answer"] = True
+            node_trace["quality_flags"]["not_for_sft_train"] = True
             trajectory_record["action"]["assessment"] = final_assessment
             trajectory_record["observation"]["stop_reason"] = "max_round_forced"
             trajectory_record["observation"]["max_round_forced_answer"] = True
+            update["node_traces"] = [node_trace]
             update["trajectory"] = [trajectory_record]
             update["last_assessment"] = final_assessment
 
@@ -1999,6 +2029,7 @@ async def evidence_assessor_node(
         # 如果是正常 answer（证据充分），添加 stop_reason（按文档）
         if is_normal_answer and not final_assessment.get("stop_reason"):
             final_assessment["stop_reason"] = "evidence_sufficient"
+            node_trace["node_output"] = final_assessment
             node_trace["quality_flags"]["max_round_forced_answer"] = False
             node_trace["quality_flags"]["not_for_sft_train"] = False
             update["node_traces"] = [node_trace]
@@ -2008,7 +2039,6 @@ async def evidence_assessor_node(
 
     # action=search: 跳转到 followup_query_planner_node
     update["next_action"] = "search"
-    return Command(goto="followup_query_planner_node", update=update)
     return Command(goto="followup_query_planner_node", update=update)
 
 
@@ -2087,9 +2117,10 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
             last_assessment = state.get("last_assessment", {})
 
             normalized_question = question_context.get("normalized_question", original_question)
-            missing_aspects = coverage_state.get("missing_aspects", [])
             next_round_search_focus = last_assessment.get("next_round_search_focus", "")
-            query_requirements = last_assessment.get("query_requirements", {})
+            query_requirements = last_assessment.get("query_requirements", {}) or {}
+            # 使用 build_followup_planner_input 的最终 fallback 后 missing_aspects，避免内部有缺口但落盘为空
+            missing_aspects = (standardized_input.get("last_assessment", {}) or {}).get("missing_aspects", [])
             search_history = state.get("search_history", [])
 
             # 提取 previous_queries 用于去重
@@ -2295,9 +2326,15 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
                 "max_search_rounds": state.get("max_search_rounds", 3),
             },
         },
-        "node_output": raw_output,
+        "node_output": {
+            "search_plan": active_plan,
+            "round_id": active_plan.get("round_id"),
+            "plan_type": active_plan.get("plan_type"),
+            "sub_questions": active_plan.get("sub_questions", []),
+        },
         "state_delta": {
             "active_plan": active_plan,
+            "sub_questions_count": len(active_plan.get("sub_questions", [])),
         },
         "quality_flags": {
             "query_overlap_metrics": compute_query_overlap_for_plan(
@@ -2337,6 +2374,81 @@ def normalize_query(query: str) -> str:
     return normalized[:100]  # 截断，避免过长
 
 
+
+def build_standardized_trajectory(state: Dict[str, Any], final_answer: Optional[Dict[str, Any]] = None, question_id: Optional[str] = None) -> Dict[str, Any]:
+    """Build the canonical training-friendly trajectory from graph state.
+
+    This is the single source for persisted/output trajectory. It avoids legacy
+    multi-nesting and exposes node_traces for direct SFT sample extraction.
+    """
+    question_context = strip_nested_current_query_plan(state.get("question_context", {}) or {})
+    active_plan = strip_nested_current_query_plan(state.get("active_plan", {}) or {})
+    node_traces = state.get("node_traces", []) or []
+
+    # Keep legacy grouped views for human debugging, derived only from node_traces.
+    planner_traces = [t for t in node_traces if t.get("node_name") == "planner"]
+    assessor_traces = [t for t in node_traces if t.get("node_name") == "evidence_assessor"]
+    followup_traces = [t for t in node_traces if t.get("node_name") == "followup_planner"]
+
+    planner_output = planner_traces[0].get("node_output", {}) if planner_traces else build_planner_output_for_trace(question_context, active_plan)
+    planner_output = strip_nested_current_query_plan(planner_output)
+    # Reattach current_query_plan as flat active_plan alias only.
+    if planner_output:
+        planner_output["current_query_plan"] = strip_nested_current_query_plan(planner_output.get("search_plan") or planner_output.get("current_query_plan") or active_plan)
+
+    final_answer = final_answer or state.get("final_answer") or {
+        "answer_outline": state.get("answer_outline", []),
+        "evidence_pool": state.get("evidence_pool", []),
+        "limitations": state.get("limitations") or state.get("missing_aspects", []),
+        "normalized_question": state.get("normalized_question"),
+        "question_type": state.get("question_type"),
+    }
+
+    return {
+        "question_id": question_id or state.get("question_id") or uuid.uuid4().hex[:8],
+        "question": state.get("question"),
+        "original_question": question_context.get("original_question") or state.get("question"),
+        "rewritten_question": state.get("question"),
+        "question_type": state.get("question_type") or question_context.get("question_type"),
+        "question_context": question_context,
+        "active_plan": active_plan,
+        "round_plans": state.get("round_plans", []) or [],
+        "search_history_summary": state.get("search_history_summary", []) or [],
+        "evidence_pool": state.get("evidence_pool", []) or [],
+        "coverage_state": state.get("coverage_state", {}) or {},
+        "last_assessment": state.get("last_assessment", {}) or {},
+        "node_traces": node_traces,
+        "planner": {
+            "input": planner_traces[0].get("node_input", {}) if planner_traces else {},
+            "output": planner_output,
+        },
+        "evidence_assessor": [
+            {
+                "round_id": t.get("round_id"),
+                "input": t.get("node_input", {}),
+                "output": t.get("node_output", {}),
+                "state_delta": t.get("state_delta", {}),
+                "quality_flags": t.get("quality_flags", {}),
+            }
+            for t in assessor_traces
+        ],
+        "followup_planner": [
+            {
+                "round_id": t.get("round_id"),
+                "input": t.get("node_input", {}),
+                "output": t.get("node_output", {}),
+                "state_delta": t.get("state_delta", {}),
+                "quality_flags": t.get("quality_flags", {}),
+            }
+            for t in followup_traces
+        ],
+        "final_answer": final_answer,
+        "total_rounds": state.get("round_id"),
+        "status": state.get("status", "success"),
+        "legacy_rounds": state.get("trajectory", []) or [],
+    }
+
+
 async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
     """Generate the final answer from evidence pool.
 
@@ -2367,36 +2479,11 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
             trajectory_dir.mkdir(parents=True, exist_ok=True)
             trajectory_file = trajectory_dir / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}.json"
 
-            # 构建新的 trajectory 结构（按技术文档）
-            use_new_schema = state.get("question_context") and state.get("node_traces")
-
-            if use_new_schema:
-                # 使用新的 trajectory 结构
-                trajectory_data = {
-                    "question_id": uuid.uuid4().hex[:8],
-                    "question_context": state.get("question_context", {}),
-                    "round_plans": state.get("round_plans", []),
-                    "search_history_summary": state.get("search_history_summary", []),
-                    "evidence_pool": state.get("evidence_pool", []),
-                    "coverage_state": state.get("coverage_state", {}),
-                    "last_assessment": state.get("last_assessment", {}),
-                    "final_answer": final_answer,
-                    "node_traces": state.get("node_traces", []),
-                    # 兼容旧字段
-                    "rounds": state.get("trajectory", []),
-                    "normalized_question": state.get("normalized_question"),
-                    "search_history": state.get("search_history", []),
-                }
-            else:
-                # 使用原有 trajectory 结构（兼容）
-                trajectory_data = {
-                    "question": state.get("question"),
-                    "normalized_question": state.get("normalized_question"),
-                    "rounds": state.get("trajectory", []),
-                    "final_answer": final_answer,
-                    "evidence_pool": state.get("evidence_pool", []),
-                    "search_history": state.get("search_history", [])
-                }
+            # 构建标准化 trajectory。旧 rounds 只作为 legacy_rounds 保留，主结构从 node_traces/state 派生。
+            trajectory_data = build_standardized_trajectory(
+                state={**state, "status": "success"},
+                final_answer=final_answer,
+            )
 
             trajectory_file.write_text(json.dumps(trajectory_data, ensure_ascii=False, indent=2))
 
@@ -2446,8 +2533,27 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         "created_at": now_iso(),
     }
 
+    # 重新保存一次包含 answer node_trace 的标准 trajectory（如果启用保存）。
+    standardized_trajectory = build_standardized_trajectory(
+        state={
+            **state,
+            "status": "success",
+            "final_answer": final_answer,
+            "node_traces": (state.get("node_traces", []) or []) + [node_trace],
+            "trajectory": (state.get("trajectory", []) or []) + [trajectory_record],
+        },
+        final_answer=final_answer,
+    )
+
+    if save_trajectory and "trajectory_file" in locals():
+        try:
+            trajectory_file.write_text(json.dumps(standardized_trajectory, ensure_ascii=False, indent=2))
+        except Exception:
+            logger.exception("Failed to rewrite standardized trajectory with answer trace")
+
     return {
         "final_answer": final_answer,
+        "standardized_trajectory": standardized_trajectory,
         "node_traces": [node_trace],  # 新增：node_traces
         "trajectory": [trajectory_record]  # 兼容旧逻辑
     }
@@ -2578,6 +2684,15 @@ async def run_with_timing(question: str, config: Optional[Dict] = None) -> Dict[
             logger.exception("Failed to end question timing")
 
         timing_report = ledger.build_full_report()
+        # 生成标准化 trajectory，供测试脚本和后续数据构建直接使用。
+        try:
+            if status == "success":
+                result["standardized_trajectory"] = build_standardized_trajectory(
+                    state={**result, "status": status},
+                    final_answer=result.get("final_answer"),
+                )
+        except Exception:
+            logger.exception("Failed to build standardized_trajectory")
         # 兼容旧测试脚本：直接提供 timing_data，避免外层再用相邻 timestamp 差分重新计算。
         result["timing_report"] = timing_report
         result["timing_data"] = timing_report
