@@ -1,0 +1,43 @@
+agent:
+  max_search_rounds: 3
+  max_sub_questions: 5
+  search_top_k_per_tool: 5
+  rerank_top_k_per_sub_question: 5  # 从10减少到5，减少evidence_selector输入
+  save_trajectory: true
+  trajectory_dir: "outputs/finance_trajectories"
+
+planner:
+  allow_null_tool_query: true
+  generate_global_query: true
+  max_structured_output_retries: 2
+
+selector:
+  min_support_level: 2
+  min_evidence_per_sub_question: 3  # 每个 sub_question 至少保留的证据数量
+  max_evidence_per_sub_question: 5
+  max_doc_chars: 500  # Evidence Selector 输入文档截断长度
+
+judge:
+  conservative_stop: true
+  force_answer_on_max_round: true
+
+search:
+  concurrent: true  # 默认启用并发搜索
+  max_workers: 20   # 最大并发数
+  timeout: 15
+  fail_fast: false
+
+# 日志配置
+debug: false
+log_level: INFO
+
+model:
+  planner_model: "openai:deepseek-v4-flash"
+  planner_model_max_tokens: 4000  # 增加 token 限制，避免 JSON 被截断
+  selector_model: "openai:deepseek-v4-flash"
+  selector_model_max_tokens: 2000
+  judge_model: "openai:deepseek-v4-flash"
+  judge_model_max_tokens: 8000  # 增加 token 限制，避免复杂场景下 JSON 被截断（多个子问题+大量证据）
+  answer_model: "openai:deepseek-v4-pro"
+  answer_model_max_tokens: 1000
+  base_url: "http://llm-gateway.respool2.wmcloud-stg.com/api/v3"

@@ -1,0 +1,106 @@
+tools:
+  report_keyword:
+    name: "report_keyword"
+    description: "研报关键词搜索"
+    enabled: true
+    method: "POST"
+    url: "http://vip.rpsearch.wmcloud.com/rpsearch/search/research"
+    timeout: 5
+    max_results: 5
+    query_param: "input"
+    fixed_params:
+      highlight: "true"
+      size: 5
+      privilege: 1
+
+  news_keyword:
+    name: "news_keyword"
+    description: "新闻关键词搜索"
+    enabled: true
+    method: "POST"
+    url: "http://vip.rpsearch.wmcloud.com/rpsearch/search/news"
+    timeout: 5
+    max_results: 5
+    query_param: "input"
+    fixed_params:
+      highlight: "true"
+      size: 5
+
+  indicator_keyword:
+    name: "indicator_keyword"
+    description: "指标数据关键词搜索"
+    enabled: true
+    method: "GET"
+    url: "http://gaea-advindicsearchserver.wmcloud.com/datasearch/dataSearchPlatform"
+    timeout: 5
+    max_results: 5
+    query_param: "input"
+    fixed_params:
+      algorithmId: 2
+      size: 5
+      source: "complex"
+      highlight: "true"
+
+  report_semantic:
+    name: "report_semantic"
+    description: "研报语义搜索"
+    enabled: true
+    method: "GET"
+    url: "https://gaea-meeeting-summary-search.wmcloud.com/research/search"
+    timeout: 5
+    max_results: 10
+    query_param: "query"
+    use_time_range: true
+    time_range_days: 365
+    start_param: "pubTsStart"
+    end_param: "pubTsEnd"
+    fixed_params:
+      topK: 10
+
+  news_semantic:
+    name: "news_semantic"
+    description: "新闻语义搜索"
+    enabled: true
+    method: "GET"
+    url: "https://gaea-meeeting-summary-search.wmcloud.com/research/search"
+    timeout: 5
+    max_results: 5
+    query_param: "query"
+    use_time_range: true
+    time_range_days: 365
+    start_param: "pubTsStart"
+    end_param: "pubTsEnd"
+    fixed_params:
+      topK: 5
+
+  meeting_semantic:
+    name: "meeting_semantic"
+    description: "会议纪要语义搜索"
+    enabled: true
+    method: "GET"
+    url: "https://gaea-meeeting-summary-search.wmcloud.com/meetingsummary/search"
+    timeout: 5
+    max_results: 5
+    query_param: "query"
+    use_time_range: true
+    time_range_days: 365
+    start_param: "pubTsStart"
+    end_param: "pubTsEnd"
+    fixed_params:
+      topK: 5
+
+  announcement_semantic:
+    name: "announcement_semantic"
+    description: "公告语义搜索"
+    enabled: true
+    method: "GET"
+    url: "https://gaea-meeeting-summary-search.wmcloud.com/announcement/search"
+    timeout: 5
+    max_results: 5
+    query_param: "query"
+    use_time_range: true
+    time_range_days: 365
+    start_param: "pubTsStart"
+    end_param: "pubTsEnd"
+    fixed_params:
+      topK: 5
