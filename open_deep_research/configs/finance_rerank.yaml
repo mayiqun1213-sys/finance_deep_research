@@ -4,7 +4,8 @@ rerank:
   url: "http://10.10.201.101:5600/getBgeRank"
   timeout: 20
   top_k: 10
-  max_concurrency: 5          # 最大同时进行的 Rerank API 调用数
+  batch_size: 20               # 单次 API 调用的最大文档数，超过则分批
+  max_concurrency: 5           # 最大同时进行的 Rerank API 调用数
   headers:
     Content-Type: "application/json"
   request_fields:

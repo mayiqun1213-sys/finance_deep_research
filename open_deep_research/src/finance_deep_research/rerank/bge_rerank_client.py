@@ -82,6 +82,12 @@ class BgeRerankClient:
         )
         self.top_k = config.get("top_k", 10)
 
+        # Batch rerank settings — split large document sets into batches
+        # to avoid overwhelming the rerank API
+        self.batch_size = config.get("batch_size", 20)
+        if self.batch_size < 1:
+            self.batch_size = 20
+
         # Retry settings
         self.max_retries = config.get("max_retries", 3)
         self.retry_backoff = config.get("retry_backoff", [1.0, 2.0, 4.0])
@@ -104,9 +110,9 @@ class BgeRerankClient:
         self._stats_lock = threading.Lock()
 
         logger.info(
-            "BgeRerankClient initialized: max_concurrency=%d, max_retries=%d, "
+            "BgeRerankClient initialized: max_concurrency=%d, batch_size=%d, max_retries=%d, "
             "circuit_breaker_threshold=%d, circuit_breaker_cooldown=%ds",
-            self.max_concurrency, self.max_retries,
+            self.max_concurrency, self.batch_size, self.max_retries,
             self._circuit_breaker.failure_threshold,
             int(self._circuit_breaker.cooldown_seconds),
         )
@@ -208,13 +214,102 @@ class BgeRerankClient:
     # Public API
     # ------------------------------------------------------------------
 
+    def _rerank_batched(
+        self,
+        query: str,
+        paras: List[str],
+        top_k: int,
+    ) -> Optional[List[float]]:
+        """Call rerank API in batches, then merge scores.
+
+        Splits documents into batches of self.batch_size, calls the API
+        for each batch independently, and returns a merged list of scores
+        aligned with the original document order.
+
+        Returns:
+            List of scores (one per document) on success, or None on
+            failure (all batches failed or circuit breaker is open).
+        """
+        if not paras:
+            return []
+
+        if len(paras) <= self.batch_size:
+            # Single batch — use original call path
+            raw = self._call_api(query, paras)
+            if raw is None:
+                return None
+            scores = raw.get(self.res_fields["scores"], [])
+            if len(scores) != len(paras):
+                logger.warning(
+                    "Rerank score count mismatch: got %d scores for %d documents",
+                    len(scores), len(paras),
+                )
+                return None
+            return [float(s) for s in scores]
+
+        # Multi-batch path
+        batches: List[tuple] = []  # (start_idx, batch_paras)
+        for i in range(0, len(paras), self.batch_size):
+            batch_paras = paras[i:i + self.batch_size]
+            batches.append((i, batch_paras))
+
+        logger.info(
+            "Rerank batching: %d documents split into %d batches (batch_size=%d)",
+            len(paras), len(batches), self.batch_size,
+        )
+
+        # Collect scores per batch
+        all_scores: List[Optional[float]] = [None] * len(paras)
+        failed_batches = 0
+
+        for start_idx, batch_paras in batches:
+            raw = self._call_api(query, batch_paras)
+            if raw is None:
+                failed_batches += 1
+                logger.warning(
+                    "Rerank batch [%d:%d] failed, skipping %d docs",
+                    start_idx, start_idx + len(batch_paras), len(batch_paras),
+                )
+                continue
+
+            scores = raw.get(self.res_fields["scores"], [])
+            if len(scores) != len(batch_paras):
+                failed_batches += 1
+                logger.warning(
+                    "Rerank batch [%d:%d] score count mismatch: got %d, expected %d",
+                    start_idx, start_idx + len(batch_paras),
+                    len(scores), len(batch_paras),
+                )
+                continue
+
+            for j, score in enumerate(scores):
+                all_scores[start_idx + j] = float(score)
+
+        # If all batches failed, treat as total failure
+        if failed_batches == len(batches):
+            logger.error("All %d rerank batches failed", len(batches))
+            return None
+
+        if failed_batches > 0:
+            logger.warning(
+                "Rerank: %d/%d batches failed, %d docs have no score",
+                failed_batches, len(batches),
+                sum(1 for s in all_scores if s is None),
+            )
+
+        return all_scores
+
     def rerank(
         self,
         query: str,
         documents: List[SearchResult],
         top_k: Optional[int] = None
     ) -> List[SearchResult]:
-        """Rerank documents using BGE rerank API.
+        """Rerank documents using BGE rerank API (batched).
+
+        Documents are split into batches of self.batch_size to avoid
+        overwhelming the API. Scores from each batch are merged and
+        then sorted globally.
 
         Args:
             query: Query string for reranking
@@ -239,34 +334,25 @@ class BgeRerankClient:
                 self._active_count += 1
                 self._peak_count = max(self._peak_count, self._active_count)
             try:
-                raw = self._call_api(query, paras)
+                scores = self._rerank_batched(query, paras, top_k)
             finally:
                 with self._stats_lock:
                     self._active_count -= 1
 
-        if raw is None:
+        if scores is None:
             # API call failed (retries exhausted or circuit breaker open)
             for doc in documents:
                 doc.metadata["rerank_error"] = "rerank_api_unavailable"
             return documents[:top_k]
 
-        scores = raw.get(self.res_fields["scores"], [])
-
-        # Check score count matches document count
-        if len(scores) != len(documents):
-            logger.warning(
-                "Rerank score count mismatch: got %d scores for %d documents",
-                len(scores), len(documents),
-            )
-            for doc in documents:
-                doc.metadata["rerank_error"] = "score length mismatch"
-            return documents[:top_k]
-
         # Assign rerank scores
         for doc, score in zip(documents, scores):
-            doc.rerank_score = float(score)
+            if score is not None:
+                doc.rerank_score = score
+            else:
+                doc.metadata["rerank_error"] = "batch_failed"
 
-        # Sort by rerank_score (higher is better)
+        # Sort by rerank_score (higher is better), None scores go to bottom
         ranked_docs = sorted(
             documents,
             key=lambda x: x.rerank_score if x.rerank_score is not None else float("-inf"),
@@ -281,7 +367,11 @@ class BgeRerankClient:
         documents: List[Dict[str, Any]],
         top_k: Optional[int] = None
     ) -> List[Dict[str, Any]]:
-        """Rerank document dictionaries using BGE rerank API.
+        """Rerank document dictionaries using BGE rerank API (batched).
+
+        Documents are split into batches of self.batch_size to avoid
+        overwhelming the API. Scores from each batch are merged and
+        then sorted globally.
 
         Args:
             query: Query string for reranking
@@ -306,33 +396,25 @@ class BgeRerankClient:
                 self._active_count += 1
                 self._peak_count = max(self._peak_count, self._active_count)
             try:
-                raw = self._call_api(query, paras)
+                scores = self._rerank_batched(query, paras, top_k)
             finally:
                 with self._stats_lock:
                     self._active_count -= 1
 
-        if raw is None:
+        if scores is None:
             # API call failed (retries exhausted or circuit breaker open)
             for doc in documents:
                 doc["rerank_error"] = "rerank_api_unavailable"
             return documents[:top_k]
 
-        scores = raw.get(self.res_fields["scores"], [])
-
-        if len(scores) != len(documents):
-            logger.warning(
-                "Rerank score count mismatch: got %d scores for %d documents",
-                len(scores), len(documents),
-            )
-            for doc in documents:
-                doc["rerank_error"] = "score length mismatch"
-            return documents[:top_k]
-
         # Assign rerank scores
         for doc, score in zip(documents, scores):
-            doc["rerank_score"] = float(score)
+            if score is not None:
+                doc["rerank_score"] = float(score)
+            else:
+                doc["rerank_error"] = "batch_failed"
 
-        # Sort by rerank_score (higher is better)
+        # Sort by rerank_score (higher is better), None scores go to bottom
         ranked_docs = sorted(
             documents,
             key=lambda x: x.get("rerank_score", float("-inf")),
