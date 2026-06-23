@@ -48,20 +48,23 @@ class FinanceAgentState(TypedDict, total=False):
     round_id: int
     max_search_rounds: int
     next_action: str  # search / answer
+    stop_reason: Optional[str]  # core_covered / non_core_missing / data_unavailable / no_increment / query_exhausted / max_round_forced
 
     # ========== 标准字段 ==========
 
     # Question context - 保存问题级信息，避免重复
-    question_context: Dict[str, Any]  # 包含：original_question, normalized_question, question_type, intent, entities, time_scope, current_date
+    question_context: Dict[str, Any]  # 包含：original_question, question_type, entities, time_scope, current_date
+
+    # Initial sub_questions - 由 Initial Planner 生成，整个任务中 ID 不变
+    initial_sub_questions: List[Dict[str, Any]]  # 每个包含：sub_question_id, question, priority, keyword_query, semantic_query
 
     # Active plan - 当前轮实际要执行的搜索计划
-    active_plan: Dict[str, Any]  # 包含：round_id, plan_type, action, sub_questions, constraints
+    active_plan: Dict[str, Any]  # 包含：round_id, plan_type, action, sub_questions/search_tasks, constraints
 
     # Round plans - 每一轮历史计划摘要（累积）
     round_plans: Annotated[List[Dict[str, Any]], extend_list_reducer]
 
     # Search history - 搜索历史摘要（不含完整 raw results）
-    # 注意：使用 override_reducer，因为需要整体替换（修改列表中的元素）
     search_history_summary: Annotated[List[Dict[str, Any]], override_reducer]
 
     # Search results - 当前轮搜索结果
@@ -69,16 +72,22 @@ class FinanceAgentState(TypedDict, total=False):
     reranked_results_by_round: Annotated[List[Dict[str, Any]], extend_list_reducer]
 
     # Evidence - Evidence Assessor 输出
-    # 注意：使用 override_reducer，因为 evidence_assessor_node 已经手动去重合并
     evidence_pool: Annotated[List[Dict[str, Any]], override_reducer]
-    selected_evidence: List[Dict[str, Any]]  # Evidence Assessor 选择的证据（按 sub_question）
+    selected_evidence: List[Dict[str, Any]]
 
     # Coverage state - 统一覆盖情况（整体替换）
-    # 注意：使用 override_reducer，因为需要整体替换（更新覆盖状态）
     coverage_state: Annotated[Dict[str, Any], override_reducer]
 
     # Last assessment - 保存最近一次 Evidence Assessor 输出（整体替换）
     last_assessment: Annotated[Dict[str, Any], override_reducer]
+
+    # Last round tracking - 用于判断 no_increment
+    last_round_new_evidence_count: int
+    last_round_coverage_changed: bool
+
+    # Query history - 分离逻辑 query 和工具执行
+    logical_queries: Annotated[List[str], extend_list_reducer]  # 模型生成的原始 query（去重用）
+    tool_executions: Annotated[List[str], extend_list_reducer]  # 展开到工具后的实际调用（fingerprint）
 
     # Answer
     final_answer: Optional[Dict[str, Any]]

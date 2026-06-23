@@ -3,19 +3,44 @@
 修改说明（按技术文档重构）：
 - 删除 SufficiencyJudgement（deprecated）
 - 删除 EvidenceSelectionResult 和 Evidence（被 SelectedEvidence + LightEvidence 替代）
-- 精简 ToolQueryPlan：删除 question 重复字段
-- 精简 CoverageStatus：删除 reason、round_id、is_active、supporting_evidence_ids
-- 精简 SelectedEvidence：删除 evidence_quality、evidence_roles、reasons、supporting_evidence_ids
-- 精简 EvidenceAssessorJudgement：只保留 action、selected、coverage、missing
-- 精简 FinalAnswer：删除 answer_outline
+- 新增 MissingAspect：结构化缺失信息
+- 新增 SearchTask：Follow-up Planner 输出
+- 新增 PlannedSubQuestion.priority：core / optional
+- EvidenceAssessorJudgement.missing 改为结构化 MissingAspect 列表
+- FinalAnswer 新增 answer 字段
 """
 
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union, Literal
 from pydantic import BaseModel, Field
 
 
 # Tool query value type - can be string, list of strings, or null
 ToolQueryValue = Optional[Union[str, List[str]]]
+
+
+class MissingAspect(BaseModel):
+    """结构化缺失信息，由 Evidence Assessor 输出。
+
+    Follow-up Planner 直接消费此结构，不再需要 query_requirements 中间字段。
+    """
+
+    sub_question_id: str
+    description: str
+    priority: Literal["core", "optional"]
+    coverage_status: Literal["partial", "not_covered"]
+
+
+class SearchTask(BaseModel):
+    """Follow-up Planner 输出的搜索任务。
+
+    替代之前的 sub_questions 输出，每个任务绑定到一个已有的逻辑子问题。
+    """
+
+    sub_question_id: str
+    target_missing: str
+    strategy: str  # official_report / financial_metric / business_update / management_statement 等
+    keyword_query: str
+    semantic_query: str
 
 
 class SearchResult(BaseModel):
@@ -43,6 +68,7 @@ class SubQuestionPlan(BaseModel):
 
     sub_question_id: str
     sub_question: str
+    priority: Literal["core", "optional"] = "core"
     tool_queries: Dict[str, ToolQueryValue]
 
 
@@ -75,6 +101,7 @@ class CoverageStatus(BaseModel):
 
     sub_question_id: str
     status: str  # covered / partial / not_covered
+    priority: Literal["core", "optional"] = "core"
     missing_entities: List[str] = Field(default_factory=list)
 
 
@@ -91,15 +118,15 @@ class SelectedEvidence(BaseModel):
 class EvidenceAssessorJudgement(BaseModel):
     """Normalized judgement from Evidence Assessor.
 
-    按技术文档：只保留 action、selected、retained_evidence_ids、coverage、missing。
+    按技术文档：action + selected + coverage + structured missing_aspects + stop_reason。
     """
 
     action: str  # search / answer
     selected: List[SelectedEvidence] = Field(default_factory=list)
     retained_evidence_ids: List[str] = Field(default_factory=list)
     coverage: List[CoverageStatus] = Field(default_factory=list)
-    missing: List[str] = Field(default_factory=list)  # 仅核心缺口
-    stop_reason: Optional[str] = None  # evidence_sufficient / max_round_forced / null
+    missing_aspects: List[MissingAspect] = Field(default_factory=list)
+    stop_reason: Optional[str] = None  # core_covered / non_core_missing / data_unavailable / no_increment / query_exhausted / max_round_forced
 
 
 class DiscardedDoc(BaseModel):
@@ -111,9 +138,11 @@ class DiscardedDoc(BaseModel):
 
 
 class FinalAnswer(BaseModel):
-    """Final answer output."""
+    """Final answer output with natural language answer."""
 
+    answer: str = ""
     evidence_pool: List[LightEvidence] = Field(default_factory=list)
+    used_evidence_ids: List[str] = Field(default_factory=list)
     limitations: List[str] = Field(default_factory=list)
 
 

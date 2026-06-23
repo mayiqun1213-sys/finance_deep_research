@@ -38,7 +38,7 @@ from finance_deep_research.finance_prompts import (
     FINANCE_PLANNER_PROMPT,
     EVIDENCE_ASSESSOR_PROMPT,
     FOLLOWUP_PLANNER_PROMPT,
-    ANSWER_OUTLINE_PROMPT,
+    ANSWER_GENERATOR_PROMPT,
 )
 from finance_deep_research.tools.search_registry import load_search_tools
 from finance_deep_research.tools.search_env import SearchEnv
@@ -98,6 +98,72 @@ def parse_json_with_fallback(text: str, fallback: Optional[Dict[str, Any]] = Non
         }
 
 
+def parse_answer_response(raw_response: str, evidence_pool: List[Dict[str, Any]]) -> tuple:
+    """Multi-level answer parser: direct JSON → code block → embedded JSON → plain text.
+
+    Returns (answer_dict, parse_mode).
+
+    硬性规则：只要模型返回非空内容，就不能使用固定 fallback 覆盖原始回答。
+    """
+    text = raw_response.strip() if raw_response else ""
+
+    # Level 1: direct JSON
+    try:
+        result = json.loads(text)
+        if isinstance(result, dict) and result.get("answer"):
+            return result, "direct_json"
+    except json.JSONDecodeError:
+        pass
+
+    # Level 2: JSON code block
+    if "```json" in text:
+        start = text.find("```json") + 7
+        end = text.find("```", start)
+        if end > start:
+            try:
+                result = json.loads(text[start:end].strip())
+                if isinstance(result, dict) and result.get("answer"):
+                    return result, "json_code_block"
+            except json.JSONDecodeError:
+                pass
+    if "```" in text:
+        start = text.find("```") + 3
+        end = text.find("```", start)
+        if end > start:
+            try:
+                result = json.loads(text[start:end].strip())
+                if isinstance(result, dict) and result.get("answer"):
+                    return result, "json_code_block"
+            except json.JSONDecodeError:
+                pass
+
+    # Level 3: embedded JSON object
+    brace_start = text.find("{")
+    brace_end = text.rfind("}")
+    if brace_start >= 0 and brace_end > brace_start:
+        try:
+            result = json.loads(text[brace_start:brace_end + 1])
+            if isinstance(result, dict) and result.get("answer"):
+                return result, "embedded_json"
+        except json.JSONDecodeError:
+            pass
+
+    # Level 4: plain text fallback — non-empty response becomes the answer
+    if text:
+        return {
+            "answer": text,
+            "used_evidence_ids": [],
+            "limitations": ["结构化解析失败，当前展示模型原始回答"],
+        }, "plain_text"
+
+    # Level 5: truly empty
+    return {
+        "answer": "当前未能生成有效答案。",
+        "used_evidence_ids": [],
+        "limitations": ["答案模型返回为空"],
+    }, "failed"
+
+
 def fallback_evidence_assessment(
     original_question: str,
     current_round: int,
@@ -127,68 +193,41 @@ def fallback_evidence_assessment(
 def fallback_followup_plan(state: FinanceAgentState, next_round: int) -> Dict[str, Any]:
     """Fallback for Follow-up Query Planner when JSON parsing fails or all queries are deduplicated.
 
-    增强版：充分利用 query_requirements 中的 entities、missing_info_types、must_cover、preferred_sources。
+    重构：直接使用 missing_aspects（结构化 dict）构造 keyword_query + semantic_query。
     """
     original_question = state.get("question", "")
-    # 从标准聚合容器读取（不再从顶层 state 读取 legacy 字段）
     last_assessment = state.get("last_assessment", {})
     missing_aspects = last_assessment.get("missing_aspects", []) or state.get("coverage_state", {}).get("missing_aspects", []) or []
-    next_round_search_focus = last_assessment.get("next_round_search_focus") or ""
-    query_requirements = last_assessment.get("query_requirements") or {}
 
-    # 从 query_requirements 提取更多信息
-    entities = query_requirements.get("entities") or []
-    missing_info_types = query_requirements.get("missing_info_types") or []
-    must_cover = query_requirements.get("must_cover") or []
-    preferred_sources = query_requirements.get("preferred_sources") or []
+    # Extract descriptions from structured missing_aspects
+    descriptions = []
+    for m in missing_aspects:
+        if isinstance(m, dict):
+            desc = m.get("description", "")
+            if desc:
+                descriptions.append(desc)
+        elif isinstance(m, str):
+            descriptions.append(m)
 
     # 构建补搜焦点
-    focus = (
-        next_round_search_focus
-        or "；".join(missing_aspects)
-        or "；".join(must_cover)
-        or original_question
-    )
+    focus = "；".join(descriptions) if descriptions else original_question
 
-    # 构建关键词，充分利用 entities、missing_info_types、must_cover
-    keyword_parts = []
-    keyword_parts.extend(entities[:3])
-    keyword_parts.extend(missing_info_types[:4])
-    keyword_parts.extend(must_cover[:3])
-
-    if not keyword_parts:
-        keyword_parts.extend(missing_aspects[:3])
-
-    if not keyword_parts:
-        keyword_parts.append(original_question)
-
-    keyword = " ".join(str(x) for x in keyword_parts if x).strip()[:100]
-
+    # 关键词：从 descriptions 提取
+    keyword = " ".join(descriptions[:3]).strip()[:100] if descriptions else original_question[:100]
     if not keyword:
         keyword = original_question[:100]
 
-    # 根据 preferred_sources 决定使用哪些工具
-    use_report = not preferred_sources or "report" in preferred_sources
-    use_news = not preferred_sources or "news" in preferred_sources
-    use_announcement = not preferred_sources or "announcement" in preferred_sources
-    use_meeting = "meeting" in preferred_sources
-    use_indicator = "indicator" in preferred_sources
+    # 语义 query
+    semantic = focus[:200] if focus else original_question[:200]
 
     return {
         "sub_questions": [
             {
                 "sub_question_id": f"SQ_next_{next_round}_fallback",
                 "sub_question": focus,
-                "reason": "Follow-up Planner 输出为空或 query 全部重复，使用 Evidence Assessor 的缺失信息和 query_requirements 构造兜底补搜问题。",
-                "tool_queries": {
-                    "report_keyword": keyword if use_report else None,
-                    "news_keyword": keyword if use_news else None,
-                    "indicator_keyword": " ".join(missing_info_types[:3]) if use_indicator and missing_info_types else None,
-                    "report_semantic": [focus] if use_report else None,
-                    "news_semantic": [focus] if use_news else None,
-                    "meeting_semantic": [focus] if use_meeting else None,
-                    "announcement_semantic": [focus] if use_announcement else None
-                }
+                "reason": "Follow-up Planner 输出为空或 query 全部重复，使用 missing_aspects 构造兜底补搜问题。",
+                "keyword_query": keyword,
+                "semantic_query": semantic,
             }
         ]
     }
@@ -283,40 +322,6 @@ def normalize_coverage_entries(
     return normalized_entries
 
 
-def derive_core_missing_aspects(
-    coverage_entries: List[Dict[str, Any]],
-    sub_questions: List[Dict[str, Any]],
-    query_requirements: Optional[Dict[str, Any]],
-    next_round_search_focus: Optional[str],
-) -> List[str]:
-    """Derive core missing aspects when the model outputs search without them."""
-    sq_text_by_id = {
-        sq.get("sub_question_id"): sq.get("sub_question", "")
-        for sq in sub_questions or []
-        if isinstance(sq, dict)
-    }
-    missing: List[str] = []
-    for cov in coverage_entries or []:
-        status = normalize_coverage_status(cov.get("status"))
-        if status not in {"partially_covered", "uncovered"}:
-            continue
-        reason = (cov.get("reason") or "").strip()
-        sqid = cov.get("sub_question_id") or ""
-        if reason:
-            missing.append(f"{sqid}：{reason}")
-        elif sq_text_by_id.get(sqid):
-            missing.append(f"{sqid}：{sq_text_by_id[sqid]}")
-
-    if not missing and isinstance(query_requirements, dict):
-        missing.extend(query_requirements.get("missing_info_types") or [])
-        missing.extend(query_requirements.get("must_cover") or [])
-
-    if not missing and next_round_search_focus:
-        missing.append(next_round_search_focus)
-
-    return dedup_list([str(x) for x in missing if x])
-
-
 def compact_coverage_state_for_assessor(coverage_state: Dict[str, Any]) -> Dict[str, Any]:
     """Keep only the latest active coverage snapshot in assessor input."""
     coverage_state = coverage_state or {}
@@ -330,9 +335,7 @@ def compact_coverage_state_for_assessor(coverage_state: Dict[str, Any]) -> Dict[
     }
     return {
         "by_sub_question": active_by_subq,
-        "covered_aspects": coverage_state.get("covered_aspects", []) or [],
         "missing_aspects": coverage_state.get("missing_aspects", []) or [],
-        "contradictions": coverage_state.get("contradictions", []) or [],
         "active_sub_question_ids": coverage_state.get("active_sub_question_ids", []) or [],
     }
 
@@ -340,10 +343,7 @@ def compact_coverage_state_for_assessor(coverage_state: Dict[str, Any]) -> Dict[
 def normalize_assessor_output(assessment: Dict[str, Any]) -> Dict[str, Any]:
     """Normalize Evidence Assessor LLM output to internal processing format.
 
-    Maps the new slim prompt output schema to the internal processing fields:
-    - selected (with indices) → selected_evidence (with useful_indices)
-    - coverage (list) → coverage_update (dict with by_sub_question)
-    - missing → missing_aspects
+    Handles both old format (missing: [str]) and new format (missing_aspects: [{...}]).
     """
     if not isinstance(assessment, dict):
         return assessment
@@ -379,7 +379,6 @@ def normalize_assessor_output(assessment: Dict[str, Any]) -> Dict[str, Any]:
             for c in coverage:
                 if isinstance(c, dict):
                     status = c.get("status", "not_covered")
-                    # Normalize status names
                     if status == "partial":
                         status = "partially_covered"
                     elif status == "not_covered":
@@ -387,18 +386,37 @@ def normalize_assessor_output(assessment: Dict[str, Any]) -> Dict[str, Any]:
                     by_sub_question.append({
                         "sub_question_id": c.get("sub_question_id"),
                         "status": status,
+                        "priority": c.get("priority", "core"),
                         "reason": c.get("status", ""),
                         "missing_entities": c.get("missing_entities", []),
                     })
             result["coverage_update"] = {"by_sub_question": by_sub_question}
 
-    # Map missing → missing_aspects
-    if "missing" in assessment and "missing_aspects" not in assessment:
-        result["missing_aspects"] = assessment["missing"] if isinstance(assessment["missing"], list) else [str(assessment["missing"])]
+    # Map missing_aspects (structured) or missing (legacy string list) → missing_aspects
+    if "missing_aspects" not in result:
+        raw_missing = assessment.get("missing_aspects") or assessment.get("missing") or []
+        if isinstance(raw_missing, list):
+            structured = []
+            for m in raw_missing:
+                if isinstance(m, dict):
+                    structured.append({
+                        "sub_question_id": m.get("sub_question_id", ""),
+                        "description": m.get("description", ""),
+                        "priority": m.get("priority", "core"),
+                        "coverage_status": m.get("coverage_status", "partial"),
+                    })
+                elif isinstance(m, str):
+                    structured.append({
+                        "sub_question_id": "",
+                        "description": m,
+                        "priority": "core",
+                        "coverage_status": "partial",
+                    })
+            result["missing_aspects"] = structured
+        else:
+            result["missing_aspects"] = []
 
-    # Map retained_evidence_ids (passed through, used later)
-    # stop_reason is already in the same format
-
+    # Map retained_evidence_ids (passed through)
     return result
 
 
@@ -409,15 +427,13 @@ def finalize_evidence_assessment(
     current_round: int,
     max_search_rounds: int,
     force_answer_on_max_round: bool,
+    last_round_new_evidence_count: int = 0,
+    last_round_coverage_changed: bool = False,
 ) -> Dict[str, Any]:
     """Normalize the assessor decision and enforce consistent routing semantics.
 
-    Key invariants:
-    - missing_aspects contains only core gaps;
-    - limitations contains non-core limitations;
-    - normal answer uses stop_reason=evidence_sufficient;
-    - max round always routes to answer;
-    - search requires a concrete core gap.
+    Returns action, stop_reason, missing_aspects (structured), coverage, etc.
+    Stop reasons: core_covered / non_core_missing / data_unavailable / no_increment / max_round_forced.
     """
     assessment = assessment if isinstance(assessment, dict) else {}
     coverage_update = assessment.get("coverage_update") or {}
@@ -431,106 +447,137 @@ def finalize_evidence_assessment(
         or coverage_update.get("covered_aspects")
         or []
     )
-    missing_aspects = (
-        assessment.get("missing_aspects")
-        or coverage_update.get("missing_aspects")
-        or []
-    )
+    missing_aspects = assessment.get("missing_aspects") or []
+    # Normalize to structured list
+    if isinstance(missing_aspects, list) and missing_aspects and isinstance(missing_aspects[0], str):
+        missing_aspects = [
+            {"sub_question_id": "", "description": str(m), "priority": "core", "coverage_status": "partial"}
+            for m in missing_aspects
+        ]
     contradictions = (
         assessment.get("contradictions")
         or coverage_update.get("contradictions")
         or []
     )
     limitations = assessment.get("limitations") or []
-    query_requirements = assessment.get("query_requirements")
-    next_round_search_focus = assessment.get("next_round_search_focus")
 
-    missing_aspects = dedup_list([str(x) for x in ensure_list(missing_aspects) if x])
-    limitations = dedup_list([str(x) for x in ensure_list(limitations) if x])
-    contradictions = dedup_list([str(x) for x in ensure_list(contradictions) if x])
     covered_aspects = dedup_list([str(x) for x in ensure_list(covered_aspects) if x])
+    contradictions = dedup_list([str(x) for x in ensure_list(contradictions) if x])
+    limitations = dedup_list([str(x) for x in ensure_list(limitations) if x])
 
-    if action == "search" and not missing_aspects:
-        missing_aspects = derive_core_missing_aspects(
-            current_coverage,
-            sub_questions,
-            query_requirements,
-            next_round_search_focus,
-        )
+    # Check priority of missing aspects
+    core_missing = [m for m in missing_aspects if isinstance(m, dict) and m.get("priority") == "core"]
+    optional_missing = [m for m in missing_aspects if isinstance(m, dict) and m.get("priority") == "optional"]
 
-    all_covered = bool(current_coverage) and all(
-        normalize_coverage_status(cov.get("status")) in {"covered", "resolved"}
-        for cov in current_coverage
-    )
-
-    # Guardrail: a search decision without any core gap/conflict is internally inconsistent.
-    if action == "search" and not missing_aspects and not contradictions and all_covered:
-        action = "answer"
-        assessment_reason = assessment.get("decision_reason") or ""
-        assessment["decision_reason"] = (
-            assessment_reason
-            + " 当前轮必要子问题均已覆盖，且没有明确核心缺口，代码层将决策规范化为 answer。"
-        ).strip()
-
-    # Maximum round is a hard routing constraint.
+    # Maximum round is a hard routing constraint
     if force_answer_on_max_round and current_round >= max_search_rounds:
-        original_action = action
         action = "answer"
-        if missing_aspects or contradictions or original_action == "search":
+        if core_missing or contradictions:
             stop_reason = "max_round_forced"
-            if "当前仍存在核心信息缺口，但已达到最大搜索轮次。" not in limitations:
-                limitations.append("当前仍存在核心信息缺口，但已达到最大搜索轮次。")
         else:
-            stop_reason = "evidence_sufficient"
+            stop_reason = "core_covered"
     elif action == "answer":
-        # Before max round, answer cannot coexist with unresolved core gaps.
-        if missing_aspects or contradictions:
+        if core_missing:
+            # Answer with core missing → should search (unless data unavailable)
             action = "search"
             stop_reason = None
-            if not next_round_search_focus:
-                next_round_search_focus = "补齐仍未解决的核心信息缺口"
+        elif optional_missing:
+            stop_reason = "non_core_missing"
         else:
-            stop_reason = "evidence_sufficient"
-            next_round_search_focus = None
-            query_requirements = None
-    else:
-        stop_reason = None
+            stop_reason = "core_covered"
+    elif action == "search":
+        if not core_missing:
+            # No core missing but want to search → check for no_increment
+            if last_round_new_evidence_count == 0 and not last_round_coverage_changed:
+                action = "answer"
+                stop_reason = "no_increment"
+            elif optional_missing:
+                action = "answer"
+                stop_reason = "non_core_missing"
+            else:
+                action = "answer"
+                stop_reason = "core_covered"
+        else:
+            stop_reason = None
 
-    if action == "search" and not missing_aspects:
-        missing_aspects = ["未形成足以回答核心问题的证据闭环"]
+    # Only core missing_aspects are passed to Follow-up Planner
+    if action == "search" and not core_missing:
+        action = "answer"
+        stop_reason = stop_reason or "core_covered"
 
-    if action == "search" and not next_round_search_focus:
-        next_round_search_focus = "围绕核心缺口补充直接证据"
-
-    if action == "search" and not isinstance(query_requirements, dict):
-        query_requirements = {
-            "entities": [],
-            "time_scope": "",
-            "missing_info_types": missing_aspects[:4],
-            "preferred_sources": ["report", "news", "announcement"],
-            "must_cover": missing_aspects[:4],
-            "avoid": covered_aspects[:6],
-            "avoid_repeated_queries": True,
-        }
-
-    if action == "answer" and stop_reason == "evidence_sufficient":
-        # By contract, non-core gaps belong in limitations, not missing_aspects.
-        missing_aspects = []
-        next_round_search_focus = None
-        query_requirements = None
+    if action == "answer":
+        missing_aspects = optional_missing  # Keep only optional for limitations
 
     return {
         "action": action,
-        "decision_reason": assessment.get("decision_reason") or "",
         "stop_reason": stop_reason,
-        "covered_aspects": covered_aspects,
-        "missing_aspects": missing_aspects,
-        "contradictions": contradictions,
-        "next_round_search_focus": next_round_search_focus,
-        "query_requirements": query_requirements,
-        "answer_outline": assessment.get("answer_outline") or [],
+        "missing_aspects": core_missing if action == "search" else missing_aspects,
         "limitations": limitations,
     }
+
+
+def determine_period_status(current_date_str: str, period_start: str, period_end: str) -> str:
+    """Determine if a time period is completed, ongoing, or future.
+
+    Returns: completed / ongoing / future / not_applicable
+    """
+    if not period_start or not period_end:
+        return "not_applicable"
+    try:
+        from datetime import datetime as dt
+        current = dt.strptime(current_date_str.replace("年", "-").replace("月", "-").replace("日", ""), "%Y-%m-%d")
+        start = dt.strptime(period_start, "%Y-%m-%d")
+        end = dt.strptime(period_end, "%Y-%m-%d")
+        if current < start:
+            return "future"
+        if current < end:
+            return "ongoing"
+        return "completed"
+    except Exception:
+        return "not_applicable"
+
+
+def decide_next_action(
+    state: Dict[str, Any],
+    assessment: Dict[str, Any],
+) -> tuple:
+    """Deterministic stop gate between Evidence Assessor and Follow-up Planner.
+
+    Returns (action, stop_reason).
+    """
+    round_id = state.get("round_id", 1)
+    max_rounds = state.get("max_search_rounds", 3)
+
+    if round_id >= max_rounds:
+        return "answer", "max_round_forced"
+
+    # Check if all core sub_questions are covered
+    coverage_state = state.get("coverage_state", {})
+    initial_sub_questions = state.get("initial_sub_questions", [])
+    core_sq_ids = {sq["sub_question_id"] for sq in initial_sub_questions if sq.get("priority") == "core"}
+    by_subq = coverage_state.get("by_sub_question", {}) or {}
+
+    all_core_covered = all(
+        by_subq.get(sqid, {}).get("status") in ("covered", "resolved")
+        for sqid in core_sq_ids
+    ) if core_sq_ids else False
+
+    if all_core_covered:
+        return "answer", "core_covered"
+
+    # Check missing_aspects priority
+    missing = assessment.get("missing_aspects", [])
+    core_missing = [m for m in missing if isinstance(m, dict) and m.get("priority") == "core"]
+    if not core_missing:
+        return "answer", "non_core_missing"
+
+    # Check no_increment
+    last_new_evidence = state.get("last_round_new_evidence_count", 0)
+    last_coverage_changed = state.get("last_round_coverage_changed", False)
+    if last_new_evidence == 0 and not last_coverage_changed:
+        return "answer", "no_increment"
+
+    return "search", None
 
 
 def make_evidence_id(round_id: int, sub_question_id: str, doc_id: str, source_tool: str) -> str:
@@ -594,11 +641,48 @@ def normalize_tool_queries(tool_queries: Dict[str, Any]) -> Dict[str, Any]:
     return normalized
 
 
-def convert_queries_to_tool_queries(sub_questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Convert new queries list format to legacy tool_queries dict format.
+def expand_queries_to_tool_queries(keyword_query: Optional[str], semantic_query: Optional[str]) -> Dict[str, Any]:
+    """Expand keyword_query and semantic_query to all 7 tool_queries.
 
-    New format (from Prompt): queries: [{tool, entity, query}, ...]
-    Old format (expected by SearchEnv): tool_queries: {tool_name: query_value, ...}
+    关键词 query 分发到 3 个关键词工具：report_keyword, news_keyword, indicator_keyword
+    语义 query 分发到 4 个语义工具：report_semantic, news_semantic, meeting_semantic, announcement_semantic
+
+    Args:
+        keyword_query: 关键词检索 query（简短、专业、关键词密集）
+        semantic_query: 语义检索 query（自然语言短句）
+
+    Returns:
+        tool_queries dict with all 7 tools populated
+    """
+    keyword_query = (keyword_query or "").strip()
+    semantic_query = (semantic_query or "").strip()
+
+    # 关键词工具：使用 keyword_query，如果为空则 fallback 到 semantic_query
+    kw = keyword_query if keyword_query else semantic_query
+
+    # 语义工具：使用 semantic_query，如果为空则 fallback 到 keyword_query
+    sem = semantic_query if semantic_query else keyword_query
+
+    tool_queries = {
+        "report_keyword": kw if kw else None,
+        "news_keyword": kw if kw else None,
+        "indicator_keyword": kw if kw else None,
+        "report_semantic": [sem] if sem else None,
+        "news_semantic": [sem] if sem else None,
+        "meeting_semantic": [sem] if sem else None,
+        "announcement_semantic": [sem] if sem else None,
+    }
+
+    return normalize_tool_queries(tool_queries)
+
+
+def convert_queries_to_tool_queries(sub_questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Convert sub_question queries to legacy tool_queries dict format.
+
+    Supports three formats (in priority order):
+    1. Already has tool_queries with actual values → keep as-is
+    2. New format: keyword_query + semantic_query → expand to all 7 tools
+    3. Old format: queries: [{tool, entity, query}, ...] → convert to tool_queries dict
     """
     converted = []
     for sq in sub_questions or []:
@@ -609,7 +693,16 @@ def convert_queries_to_tool_queries(sub_questions: List[Dict[str, Any]]) -> List
         if "tool_queries" in sq_copy and any(v for v in sq_copy["tool_queries"].values() if v):
             converted.append(sq_copy)
             continue
-        # Convert queries list → tool_queries dict
+
+        # New format: keyword_query + semantic_query → expand to all 7 tools
+        keyword_query = sq_copy.pop("keyword_query", None)
+        semantic_query = sq_copy.pop("semantic_query", None)
+        if keyword_query or semantic_query:
+            sq_copy["tool_queries"] = expand_queries_to_tool_queries(keyword_query, semantic_query)
+            converted.append(sq_copy)
+            continue
+
+        # Old format: queries list → tool_queries dict
         queries = sq_copy.pop("queries", []) or []
         if not queries:
             converted.append(sq_copy)
@@ -641,17 +734,21 @@ def convert_queries_to_tool_queries(sub_questions: List[Dict[str, Any]]) -> List
 def normalize_sub_questions(sub_questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Normalize sub_question structure.
 
-    确保 tool_queries 字段类型统一。
+    确保 sub_question_id 和 question 字段统一。
+    LLM 输出可能是 id/question 或 sub_question_id/sub_question。
     """
     normalized = []
     for idx, sq in enumerate(sub_questions or []):
         if not isinstance(sq, dict):
             continue
         sq_copy = sq.copy()
+        # Canonical ID: sub_question_id > id > default
         sq_copy["sub_question_id"] = sq_copy.get("sub_question_id") or sq_copy.get("id") or f"SQ{idx + 1}"
-        sq_copy["sub_question"] = sq_copy.get("sub_question") or ""
-        sq_copy["reason"] = sq_copy.get("reason") or ""
-        sq_copy["required_info_types"] = sq_copy.get("required_info_types") or []
+        # Canonical question: question > sub_question > ""
+        sq_copy["sub_question"] = sq_copy.get("question") or sq_copy.get("sub_question") or ""
+        sq_copy["priority"] = sq_copy.get("priority", "core")
+        if sq_copy["priority"] not in {"core", "optional"}:
+            sq_copy["priority"] = "core"
         sq_copy["tool_queries"] = normalize_tool_queries(sq.get("tool_queries", {}))
         normalized.append(sq_copy)
     return normalized
@@ -775,9 +872,7 @@ def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) 
         action = payload.get("action", sp.get("action", "search"))
     else:
         qc = {
-            "normalized_question": payload.get("normalized_question") or raw.get("normalized_question"),
             "question_type": payload.get("question_type") or raw.get("question_type"),
-            "intent": payload.get("intent") or raw.get("intent"),
             "entities": payload.get("entities") or raw.get("entities") or [],
             "time_scope": payload.get("time_scope") or raw.get("time_scope"),
         }
@@ -790,21 +885,49 @@ def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) 
         }
         action = payload.get("action") or raw.get("action") or "search"
 
-    normalized_question = qc.get("normalized_question") or question
+    question_type = qc.get("question_type") or "unknown"
     question_context = strip_nested_current_query_plan({
-        "original_question": qc.get("original_question") or question,
-        "question": qc.get("question") or normalized_question,
-        "normalized_question": normalized_question,
-        "question_type": qc.get("question_type") or "unknown",
-        "intent": qc.get("intent") or "",
+        "original_question": question,
+        "question_type": question_type,
         "entities": qc.get("entities") or [],
         "time_scope": qc.get("time_scope") or "",
-        "current_date": qc.get("current_date") or current_date,
+        "current_date": current_date,
     })
 
     sub_questions = normalize_sub_questions(sp.get("sub_questions", []))
+    # 保存初始子问题（含 priority），整个任务中 ID 不变
+    initial_sub_questions = [
+        {
+            "sub_question_id": sq.get("sub_question_id"),
+            "question": sq.get("sub_question") or sq.get("question", ""),
+            "priority": sq.get("priority", "core"),
+            "keyword_query": sq.get("keyword_query", ""),
+            "semantic_query": sq.get("semantic_query", ""),
+            "target_entities": sq.get("target_entities") or [],
+        }
+        for sq in sub_questions
+    ]
+    # Engineering fallback: extract entities from question if missing
+    for sq in initial_sub_questions:
+        if not sq["target_entities"]:
+            entities = extract_entities_from_question(question)
+            if entities:
+                sq["target_entities"] = entities
+    # Sync target_entities to question_context.entities (deduplicated)
+    all_target_entities = []
+    for sq in initial_sub_questions:
+        for e in (sq.get("target_entities") or []):
+            if e not in all_target_entities:
+                all_target_entities.append(e)
+    if all_target_entities:
+        question_context["entities"] = all_target_entities
     # 将新 queries 格式转换为 tool_queries 格式（SearchEnv 需要）
     sub_questions = convert_queries_to_tool_queries(sub_questions)
+    # 简化 active_plan.sub_questions：删除 priority（已在 initial_sub_questions 中）
+    for sq in sub_questions:
+        sq.pop("priority", None)
+        sq.pop("keyword_query", None)
+        sq.pop("semantic_query", None)
     active_plan = strip_nested_current_query_plan({
         "round_id": sp.get("round_id", 1),
         "plan_type": sp.get("plan_type", "initial"),
@@ -814,16 +937,27 @@ def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) 
         "global_constraints": sp.get("global_constraints", {}),
     })
 
-    return {"question_context": question_context, "active_plan": active_plan}
+    return {
+        "question_context": question_context,
+        "active_plan": active_plan,
+        "initial_sub_questions": initial_sub_questions,
+    }
 
 
-def summarize_plan(active_plan: Dict[str, Any]) -> Dict[str, Any]:
+def summarize_plan(active_plan: Dict[str, Any], logical_queries: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Generate round_plans summary entry from active_plan."""
+    fingerprints = []
+    if logical_queries:
+        fingerprints = [
+            q.get("semantic_fingerprint", "")
+            for q in logical_queries
+            if q.get("semantic_fingerprint")
+        ]
     return {
         "round_id": active_plan.get("round_id"),
         "plan_type": active_plan.get("plan_type"),
         "sub_question_ids": [sq.get("sub_question_id") for sq in active_plan.get("sub_questions", [])],
-        "query_fingerprints": [],
+        "query_fingerprints": fingerprints,
         "created_by": "planner" if active_plan.get("plan_type") == "initial" else "followup_planner",
     }
 
@@ -998,20 +1132,24 @@ def update_evidence_pool_from_assessment(
                 continue
 
             content = source_item.get("content") or ""
+            source_tool = source_item.get("source_tool", "unknown")
+            _title = extract_title(source_item)
+            source_type = get_source_type(source_tool, metadata, title=_title)
             evidence = {
                 "evidence_id": evidence_id,
                 "round_id": state.get("round_id", 1),
                 "sub_question_id": sub_question_id,
-                "source_tool": source_item.get("source_tool"),
+                "source_tool": source_tool,
+                "source_type": source_type,
+                "authority_level": get_authority_level(source_type),
+                "chunk_quality": judge_chunk_quality(source_item),
                 "doc_id": source_item.get("doc_id"),
-                "title": source_item.get("title"),
+                "title": _title,
                 "source": source_item.get("source"),
                 "publish_time": source_item.get("publish_time"),
-                "content": content[:max_content_chars],
+                "content": extract_clean_content(content)[:max_content_chars],
                 "rerank_score": source_item.get("rerank_score"),
-                "evidence_quality": qualities[pos] if pos < len(qualities) else "medium",
-                "evidence_role": roles[pos] if pos < len(roles) else "supporting",
-                "selection_reason": reasons[pos] if pos < len(reasons) else "",
+                "parent_document_id": build_parent_dedup_key(source_item),
             }
 
             evidence_pool.append(evidence)
@@ -1044,9 +1182,7 @@ def merge_coverage_state(
     if "coverage_state" not in state or not state.get("coverage_state"):
         state["coverage_state"] = {
             "by_sub_question": {},
-            "covered_aspects": [],
             "missing_aspects": [],
-            "contradictions": [],
             "active_sub_question_ids": [],
         }
 
@@ -1090,13 +1226,8 @@ def merge_coverage_state(
         active_ids.append(sqid)
 
     coverage_state["active_sub_question_ids"] = active_ids
-    coverage_state["covered_aspects"] = dedup_list(
-        (coverage_state.get("covered_aspects") or [])
-        + (coverage_update.get("covered_aspects") or [])
-    )
     # missing_aspects 是当前仍未解决的核心缺口，因此按本轮结果替换。
     coverage_state["missing_aspects"] = coverage_update.get("missing_aspects", []) or []
-    coverage_state["contradictions"] = coverage_update.get("contradictions", []) or []
 
 
 def make_query_fingerprint(source_tool: str, query: str) -> str:
@@ -1106,23 +1237,42 @@ def make_query_fingerprint(source_tool: str, query: str) -> str:
 
 
 def compute_result_stats(raw_results: Dict[str, List], reranked_results: Dict[str, List]) -> Dict[str, Any]:
-    """Compute search result statistics."""
-    total_raw = sum(len(docs) for docs in raw_results.values())
-    total_reranked = sum(len(docs) for docs in reranked_results.values())
-    rerank_failed = total_raw - total_reranked
+    """Compute search result statistics with correct rerank counting.
 
-    scores = []
+    Raw results contain ALL documents submitted to rerank (input).
+    Reranked results contain only top-k output.
+
+    rerank_input_count: total documents submitted to rerank
+    rerank_scored_count: documents that received a score (= input - errors, since all get scored)
+    rerank_error_count: documents with rerank errors
+    rerank_output_count: documents in top-k after rerank
+    dropped_after_topk_count: scored documents that didn't make top-k
+    """
+    total_input = sum(len(docs) for docs in raw_results.values())
+    total_output = sum(len(docs) for docs in reranked_results.values())
+
+    # Count errors from reranked output (errors propagate to output)
+    errors = 0
+    top_score = None
     for docs in reranked_results.values():
         for doc in docs:
-            score = doc.get("rerank_score")
-            if score is not None:
-                scores.append(score)
+            if doc.get("rerank_error"):
+                errors += 1
+            elif doc.get("rerank_score") is not None:
+                if top_score is None or doc["rerank_score"] > top_score:
+                    top_score = doc["rerank_score"]
+
+    # All non-error docs are scored (rerank scores all input, we only keep top_k)
+    scored = total_input - errors
 
     return {
-        "total_results": total_raw,
-        "rerank_success_count": total_reranked,
-        "rerank_failed_count": rerank_failed,
-        "top_score": max(scores) if scores else None,
+        "rerank_input_count": total_input,
+        "rerank_scored_count": scored,
+        "rerank_error_count": errors,
+        "rerank_output_count": total_output,
+        "dropped_after_topk_count": max(0, scored - total_output),
+        "failed_batch_count": 0,
+        "top_score": top_score,
     }
 
 
@@ -1227,15 +1377,11 @@ def compute_query_overlap_for_plan(
 def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
     """Build standardized input for Follow-up Planner.
 
-    修改说明（按技术文档）：
-    - 优先从 last_assessment.missing_aspects 获取缺口
-    - 其次从 coverage_state.missing_aspects 获取
-    - 如果都为空，使用 fallback 规则生成 missing_aspects
+    重构说明：Follow-up Planner 直接使用 missing_aspects 生成补搜 query，
+    不再需要 query_requirements 和 next_round_search_focus 中间字段。
     """
     last_assessment = state.get("last_assessment", {})
     coverage_state = state.get("coverage_state", {})
-    query_requirements = last_assessment.get("query_requirements", {})
-    next_round_search_focus = last_assessment.get("next_round_search_focus", "")
 
     # 优先从 last_assessment 获取 missing_aspects
     missing_aspects = last_assessment.get("missing_aspects", [])
@@ -1244,38 +1390,15 @@ def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
     if not missing_aspects:
         missing_aspects = coverage_state.get("missing_aspects", [])
 
-    # 如果仍为空，使用 fallback 规则（按技术文档）
-    if not missing_aspects:
-        # fallback 1: 从 query_requirements.missing_info_types + must_cover
-        fallback_parts = []
-        if query_requirements:
-            missing_info_types = query_requirements.get("missing_info_types", [])
-            must_cover = query_requirements.get("must_cover", [])
-            fallback_parts.extend(missing_info_types)
-            fallback_parts.extend(must_cover)
-
-        if fallback_parts:
-            missing_aspects = fallback_parts
-
-        # fallback 2: 使用 next_round_search_focus
-        if not missing_aspects and next_round_search_focus:
-            missing_aspects = [next_round_search_focus]
-
-    # 确保 missing_aspects 非空（如果 action=search）
-    # 如果最终还是空，添加警告标记
     if not missing_aspects:
         logger.warning(
-            "Follow-up Planner input: missing_aspects is empty despite action=search. "
-            f"query_requirements={query_requirements}, next_round_search_focus={next_round_search_focus}"
+            "Follow-up Planner input: missing_aspects is empty despite action=search."
         )
 
     return {
         "question_context": state.get("question_context", {}),
-        "coverage_state": coverage_state,
         "last_assessment": {
-            "missing_aspects": missing_aspects,  # 使用处理后的 missing_aspects
-            "next_round_search_focus": next_round_search_focus,
-            "query_requirements": query_requirements,
+            "missing_aspects": missing_aspects,
         },
         "search_history_summary": state.get("search_history_summary", []),
         "query_overlap_hints": build_query_overlap_hints(state),
@@ -1286,13 +1409,55 @@ def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def parse_search_tasks(search_tasks: List[Dict[str, Any]], state: Dict[str, Any]) -> Dict[str, Any]:
+    """Convert search_tasks to active_plan format for SearchEnv.
+
+    search_tasks: [{sub_question_id, target_missing, strategy, keyword_query, semantic_query}]
+    → active_plan with sub_questions containing keyword/semantic queries
+    """
+    next_round = state.get("round_id", 1) + 1
+    initial_sub_questions = state.get("initial_sub_questions", [])
+    valid_sq_ids = {sq.get("sub_question_id") for sq in initial_sub_questions}
+
+    sub_questions = []
+    for task in search_tasks or []:
+        if not isinstance(task, dict):
+            continue
+        sqid = task.get("sub_question_id", "")
+        if sqid not in valid_sq_ids:
+            logger.warning(f"Follow-up search_task has invalid sub_question_id={sqid}, skipping")
+            continue
+
+        sub_questions.append({
+            "sub_question_id": sqid,
+            "sub_question": task.get("target_missing", ""),
+            "keyword_query": task.get("keyword_query", ""),
+            "semantic_query": task.get("semantic_query", ""),
+            "target_missing": task.get("target_missing", ""),
+            "strategy": task.get("strategy", ""),
+        })
+
+    return {
+        "round_id": next_round,
+        "plan_type": "followup",
+        "action": "search",
+        "sub_questions": sub_questions,
+        "global_constraints": {},
+    }
+
+
 def parse_followup_output(raw: Dict[str, Any], state: Dict[str, Any]) -> Dict[str, Any]:
     """Parse Follow-up Planner output into active_plan.
 
-    Output is normalized to the same executable search_plan schema used by the
-    initial Planner. No nested current_query_plan is allowed.
+    Supports both new format (search_tasks) and legacy format (sub_questions).
     """
     raw = raw if isinstance(raw, dict) else {}
+
+    # New format: search_tasks
+    if "search_tasks" in raw:
+        return parse_search_tasks(raw.get("search_tasks", []), state)
+
+    # Legacy format: sub_questions or search_plan wrapper
     search_plan = raw.get("search_plan") if isinstance(raw.get("search_plan"), dict) else raw
     search_plan = strip_nested_current_query_plan(search_plan)
 
@@ -1357,6 +1522,7 @@ def slim_docs_for_assessor(docs: List[Dict[str, Any]], max_doc_chars: int = 800)
             "source_tool": d.get("source_tool", ""),
             "publish_time": str(publish_time)[:30] if publish_time else "",
             "rerank_score": d.get("rerank_score"),
+            "chunk_quality": judge_chunk_quality(d),
             "content": content[:max_doc_chars],
         })
 
@@ -1518,6 +1684,7 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
         parsed = parse_planner_output(raw_output, state["question"], current_date)
         question_context = parsed["question_context"]
         active_plan = parsed["active_plan"]
+        initial_sub_questions = parsed.get("initial_sub_questions", [])
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -1526,7 +1693,7 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
     ledger.set_api_time(llm_elapsed)
     ledger.set_input_summary({"question_length": len(state["question"])})
     ledger.set_output_summary({
-        "normalized_question": question_context.get("normalized_question"),
+        "question_type": question_context.get("question_type"),
         "sub_questions_count": len(active_plan.get("sub_questions", []))
     })
     ledger.end_stage()
@@ -1555,12 +1722,37 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
     # 设置 max_search_rounds（从配置或默认）
     max_search_rounds = agent_cfg.get("agent", {}).get("max_search_rounds", 3)
 
-    # 返回结果：只保留标准字段，删除 legacy 兼容字段
+    # 返回结果：只保留标准字段
+    # Backfill logical_queries from initial sub_questions
+    logical_queries = []
+    for sq in initial_sub_questions:
+        if sq.get("keyword_query"):
+            logical_queries.append({
+                "round_id": 1,  # 业务 query 属于第一轮搜索
+                "sub_question_id": sq["sub_question_id"],
+                "query_type": "keyword",
+                "query": sq["keyword_query"],
+                "semantic_fingerprint": build_semantic_fingerprint(sq["keyword_query"]),
+                "created_by": "planner",
+            })
+        if sq.get("semantic_query"):
+            logical_queries.append({
+                "round_id": 1,
+                "sub_question_id": sq["sub_question_id"],
+                "query_type": "semantic",
+                "query": sq["semantic_query"],
+                "semantic_fingerprint": build_semantic_fingerprint(sq["semantic_query"]),
+                "created_by": "planner",
+            })
+
     return {
         # 标准字段
         "question_context": question_context,
         "active_plan": active_plan,
-        "round_plans": [summarize_plan(active_plan)],
+        "initial_sub_questions": initial_sub_questions,
+        "logical_queries": logical_queries,
+        "logical_queries": logical_queries,
+        "round_plans": [summarize_plan(active_plan, logical_queries)],
         "node_traces": [node_trace],
         "max_search_rounds": max_search_rounds,
         "current_date": current_date,
@@ -1614,13 +1806,45 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     search_elapsed = time.perf_counter() - search_start
     ledger.add_time("tool_api_time", search_elapsed)
 
-    # Result normalization
+    # Result normalization and tool_executions backfill
     with ledger.timing_block("result_normalize_time"):
         raw_results_dump = {
             k: [doc.model_dump() if hasattr(doc, "model_dump") else doc for doc in v]
             for k, v in raw_results.items()
         }
         total_count = sum(len(v) for v in raw_results.values())
+
+        # Backfill tool_executions
+        tool_executions = []
+        round_id = state.get("round_id", 1)
+        for sq in sub_questions:
+            sqid = sq.get("sub_question_id")
+            tq = sq.get("tool_queries", {})
+            query_type_map = {
+                "report_keyword": "keyword", "news_keyword": "keyword", "indicator_keyword": "keyword",
+                "report_semantic": "semantic", "news_semantic": "semantic",
+                "meeting_semantic": "semantic", "announcement_semantic": "semantic",
+            }
+            for tool_name, query_value in tq.items():
+                if not query_value:
+                    continue
+                queries = query_value if isinstance(query_value, list) else [query_value]
+                for q in queries:
+                    if not q:
+                        continue
+                    results_for_tool = raw_results_dump.get(sqid, [])
+                    tool_results = [r for r in results_for_tool if r.get("source_tool") == tool_name]
+                    tool_executions.append({
+                        "round_id": round_id,
+                        "sub_question_id": sqid,
+                        "query_type": query_type_map.get(tool_name, "unknown"),
+                        "source_tool": tool_name,
+                        "query": q,
+                        "semantic_fingerprint": build_semantic_fingerprint(q),
+                        "execution_fingerprint": build_execution_fingerprint(tool_name, q),
+                        "status": "success" if tool_results else "no_results",
+                        "result_count": len(tool_results),
+                    })
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -1657,6 +1881,7 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     # 返回结果
     result = {
         "raw_results_by_round": [raw_results_dump],
+        "tool_executions": tool_executions,
         "node_traces": [node_trace],
     }
 
@@ -1688,6 +1913,8 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     reranker = get_reranker(config)
     agent_cfg = get_agent_config(config)
     top_k = agent_cfg.get("agent", {}).get("rerank_top_k_per_sub_question", 10)
+    # Request more docs for dedup fill (dedup may remove duplicates)
+    rerank_input_top_k = top_k * 3
 
     # Input preparation
     with ledger.timing_block("input_prepare_time"):
@@ -1710,7 +1937,7 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
                 reranker.rerank_dicts,
                 query=rerank_query,
                 documents=docs,
-                top_k=top_k
+                top_k=rerank_input_top_k
             )
             api_elapsed = time.perf_counter() - api_start
             return (sub_question_id, ranked_docs, {"doc_count": len(docs), "api_time": api_elapsed})
@@ -1725,15 +1952,67 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     rerank_elapsed = time.perf_counter() - rerank_start
     ledger.add_time("rerank_api_time", rerank_elapsed)
 
-    # Result collection
+    # Result collection + dedup (before top-k, fill from candidates)
     with ledger.timing_block("result_collect_time"):
+        question_type = (state.get("question_context", {}) or {}).get("question_type", "unknown")
         reranked = {}
         api_timings = []
         total_reranked = 0
+        dedup_stats = {"duplicate_doc_id_removed": 0, "duplicate_content_removed": 0, "parent_limit_removed": 0, "input_count": 0, "output_count": 0}
+
         for sub_question_id, ranked_docs, timing_info in results:
-            reranked[sub_question_id] = ranked_docs
-            api_timings.append(timing_info)
-            total_reranked += len(ranked_docs)
+            input_count = len(ranked_docs)
+            dedup_stats["input_count"] += input_count
+
+            # Step 1: doc_id dedup
+            seen_doc_ids = {}
+            deduped = []
+            for doc in ranked_docs:
+                doc_id = str(doc.get("doc_id", ""))
+                if not doc_id:
+                    deduped.append(doc)
+                    continue
+                if doc_id in seen_doc_ids:
+                    existing = seen_doc_ids[doc_id]
+                    if (doc.get("rerank_score") or 0) > (existing.get("rerank_score") or 0):
+                        deduped[deduped.index(existing)] = doc
+                        seen_doc_ids[doc_id] = doc
+                    dedup_stats["duplicate_doc_id_removed"] += 1
+                else:
+                    seen_doc_ids[doc_id] = doc
+                    deduped.append(doc)
+
+            # Step 2: content hash dedup
+            seen_hashes = {}
+            content_deduped = []
+            for doc in deduped:
+                content = str(doc.get("content", ""))[:500]
+                ch = hash(content) if content else id(doc)
+                if ch in seen_hashes:
+                    dedup_stats["duplicate_content_removed"] += 1
+                    continue
+                seen_hashes[ch] = True
+                content_deduped.append(doc)
+
+            # Step 3: parent document quota
+            parent_counts = {}
+            quotaed = []
+            for doc in content_deduped:
+                parent_key = build_parent_dedup_key(doc) or str(doc.get("doc_id", ""))
+                limit = 3 if question_type == "report_analysis" else (1 if question_type == "concept_analysis" else 2)
+                count = parent_counts.get(parent_key, 0)
+                if count >= limit:
+                    dedup_stats["parent_limit_removed"] += 1
+                    continue
+                parent_counts[parent_key] = count + 1
+                quotaed.append(doc)
+
+            # Step 3: sort by rerank_score after dedup, then take top_k
+            quotaed.sort(key=lambda x: x.get("rerank_score", float("-inf")), reverse=True)
+            reranked[sub_question_id] = quotaed[:top_k]
+            total_reranked += len(reranked[sub_question_id])
+
+        dedup_stats["output_count"] = total_reranked
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -1763,6 +2042,7 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         "quality_flags": {
             "rerank_api_time": sum(t.get("api_time", 0) for t in api_timings),
             "failed_sub_questions": sum(1 for t in api_timings if t.get("error")),
+            "dedup_stats": dedup_stats,
         },
         "created_at": now_iso(),
     }
@@ -1773,13 +2053,14 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         "node_traces": [node_trace],
     }
 
-    # 更新 search_history_summary（补充 result_stats）
+    # 更新 search_history_summary（补充 result_stats + dedup_stats）
     if state.get("search_history_summary"):
         search_history_summary = state.get("search_history_summary", [])
         if search_history_summary:
             last_summary = search_history_summary[-1]
             result_stats = compute_result_stats(raw_results_dump, reranked)
             last_summary["result_stats"] = result_stats
+            last_summary["dedup_stats"] = dedup_stats
             result["search_history_summary"] = {
                 "type": "override",
                 "value": search_history_summary
@@ -1807,7 +2088,7 @@ async def evidence_assessor_node(
     2. 更新 evidence_pool
     3. 判断每个 sub_question 是否被覆盖
     4. 判断整体信息是否足够回答原始问题
-    5. 如果不足，输出 missing_aspects、next_round_search_focus、query_requirements
+    5. 如果不足，输出 missing_aspects（由 Follow-up Planner 直接使用）
     6. 如果足够，输出 answer_outline
     7. 不生成具体 next_round_query_plan（由 Follow-up Planner 负责）
     """
@@ -1853,7 +2134,7 @@ async def evidence_assessor_node(
 
         normalized_question = question_context.get("normalized_question", state["question"])
 
-    # Prompt build（暂时使用原有 prompt 格式，Step 2 修改）
+    # Prompt build
     with ledger.timing_block("prompt_build_time"):
         prompt = EVIDENCE_ASSESSOR_PROMPT.format(
             original_question=state["question"],
@@ -1862,7 +2143,6 @@ async def evidence_assessor_node(
             reranked_results=reranked_json,
             evidence_pool=evidence_pool_json,
             coverage_state=coverage_state_json,
-            search_history=search_history_json,
             current_round=state.get("round_id", 1),
             max_search_rounds=max_search_rounds
         )
@@ -1937,23 +2217,27 @@ async def evidence_assessor_node(
                 role = roles[idx] if idx < len(roles) else "supporting"
 
                 metadata = doc.get("metadata") or {}
+                source_tool = doc.get("source_tool", "unknown")
+                _title = extract_title(doc)
+                source_type = get_source_type(source_tool, metadata, title=_title)
                 evidence = {
                     "evidence_id": evidence_id,
                     "round_id": state.get("round_id", 1),
                     "sub_question_id": sub_question_id,
                     "document_index": doc_idx,
                     "source_doc_id": doc.get("doc_id", f"doc_{doc_idx}"),
-                    "source_tool": doc.get("source_tool", "unknown"),
+                    "source_tool": source_tool,
+                    "source_type": source_type,
+                    "authority_level": get_authority_level(source_type),
+                    "chunk_quality": judge_chunk_quality(doc),
                     "rerank_score": doc.get("rerank_score"),
-                    "title": doc.get("title", ""),
-                    "content": doc.get("content", "")[:500],
-                    "content_preview": doc.get("content", "")[:500],
+                    "title": _title,
+                    "content": extract_clean_content(doc.get("content", ""))[:500],
+                    "content_preview": extract_clean_content(doc.get("content", ""))[:500],
                     "reason_to_keep": reason,
-                    "evidence_quality": quality,
-                    "evidence_role": role,
-                    "selection_reason": reason,
                     "publish_time": doc.get("publish_time") or metadata.get("publish_time") or metadata.get("pubTs"),
                     "url": doc.get("url"),
+                    "parent_document_id": build_parent_dedup_key(doc),
                     "metadata": metadata,
                 }
 
@@ -2047,21 +2331,30 @@ async def evidence_assessor_node(
         coverage_state = state_copy["coverage_state"]
 
         # 统一选中证据结构，并把 evidence_id 与索引选择对齐。
+        # 只保留非空字段，删除长期为空的 evidence_quality / evidence_roles / reasons
         normalized_selected_evidence = []
         for sel in selected_evidence:
             sqid = sel.get("sub_question_id")
-            normalized_selected_evidence.append({
+            entry = {
                 "sub_question_id": sqid,
                 "useful_indices": sel.get("useful_indices", []),
-                "evidence_quality": evidence_quality_by_subq.get(sqid, []),
-                "evidence_roles": evidence_roles_by_subq.get(sqid, []),
-                "reasons": reasons_by_subq.get(sqid, []),
                 "supporting_evidence_ids": dedup_list([
                     retained_key_to_evidence_id.get(key)
                     for key in selected_keys_by_subq.get(sqid, [])
                     if retained_key_to_evidence_id.get(key)
                 ]),
-            })
+            }
+            # Only include quality/roles/reasons if non-empty
+            qs = evidence_quality_by_subq.get(sqid, [])
+            if qs:
+                entry["evidence_quality"] = qs
+            rs = evidence_roles_by_subq.get(sqid, [])
+            if rs:
+                entry["evidence_roles"] = rs
+            reasons = reasons_by_subq.get(sqid, [])
+            if reasons:
+                entry["reasons"] = reasons
+            normalized_selected_evidence.append(entry)
 
         # 先统一 decision 语义，再构造 trajectory，避免 trace 中 action/stop_reason 不一致。
         decision_part = finalize_evidence_assessment(
@@ -2071,6 +2364,8 @@ async def evidence_assessor_node(
             current_round=current_round,
             max_search_rounds=max_search_rounds,
             force_answer_on_max_round=force_answer_on_max_round,
+            last_round_new_evidence_count=state.get("last_round_new_evidence_count", 0),
+            last_round_coverage_changed=state.get("last_round_coverage_changed", False),
         )
 
         final_assessment = {
@@ -2124,6 +2419,17 @@ async def evidence_assessor_node(
     }
 
     # 构建 update 字典 - evidence_pool 使用 override 格式
+    # Track increment state for no_increment detection
+    previous_coverage_statuses = {
+        sqid: data.get("status")
+        for sqid, data in (state.get("coverage_state", {}).get("by_sub_question", {}) or {}).items()
+    }
+    new_coverage_statuses = {
+        cov.get("sub_question_id"): cov.get("status")
+        for cov in coverage_by_sub_question
+    }
+    coverage_changed = previous_coverage_statuses != new_coverage_statuses
+
     update = {
         "selected_evidence": final_assessment.get("selected_evidence", []),
         "evidence_pool": {
@@ -2133,6 +2439,9 @@ async def evidence_assessor_node(
         "last_assessment": final_assessment,
         "coverage_state": coverage_state,
         "node_traces": [node_trace],
+        "last_round_new_evidence_count": len(added_evidence_ids),
+        "last_round_coverage_changed": coverage_changed,
+        "stop_reason": final_assessment.get("stop_reason"),
     }
 
     # 更新 search_history_summary（补充 Evidence Assessor 输出）
@@ -2225,12 +2534,6 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
 
         standardized_input = build_followup_planner_input(state)
 
-        question_context = state.get("question_context", {})
-        last_assessment = state.get("last_assessment", {})
-
-        normalized_question = question_context.get("normalized_question", original_question)
-        next_round_search_focus = last_assessment.get("next_round_search_focus", "")
-        query_requirements = last_assessment.get("query_requirements", {}) or {}
         missing_aspects = (standardized_input.get("last_assessment", {}) or {}).get("missing_aspects", [])
 
         # 提取 previous_queries 用于去重
@@ -2251,18 +2554,14 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         avoid_fingerprints = set(query_overlap_hints.get("avoid_queries", []))
 
         missing_aspects_json = json.dumps(missing_aspects, ensure_ascii=False, indent=2)
-        query_requirements_json = json.dumps(query_requirements, ensure_ascii=False, indent=2)
         search_history_json = json.dumps(search_history_summary, ensure_ascii=False, indent=2)
         previous_queries_json = json.dumps(previous_queries, ensure_ascii=False, indent=2)
 
-    # Prompt build（暂时使用原有 prompt 格式，Step 2 修改）
+    # Prompt build
     with ledger.timing_block("prompt_build_time"):
         prompt = FOLLOWUP_PLANNER_PROMPT.format(
             original_question=original_question,
-            normalized_question=normalized_question,
             missing_aspects=missing_aspects_json,
-            next_round_search_focus=next_round_search_focus,
-            query_requirements=query_requirements_json,
             search_history=search_history_json,
             previous_queries=previous_queries_json
         )
@@ -2347,6 +2646,14 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         else:
             active_plan["sub_questions"] = deduped_sub_questions
 
+        # 简化 active_plan.sub_questions：删除不需要的字段（keyword_query 等已展开为 tool_queries）
+        for sq in active_plan.get("sub_questions", []):
+            sq.pop("priority", None)
+            sq.pop("keyword_query", None)
+            sq.pop("semantic_query", None)
+            sq.pop("target_missing", None)
+            sq.pop("strategy", None)
+
     # Logging
     with ledger.timing_block("logging_time"):
         logger.info(
@@ -2403,15 +2710,346 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
 def normalize_query(query: str) -> str:
     """Normalize query for deduplication check.
 
-    简单的 query 标准化，用于去重判断。
+    NFKC 标准化 + 去标点 + 小写 + 去空格。
     """
     if not query:
         return ""
-    # 移除多余空格，转小写，移除常见标点
-    normalized = query.lower().strip()
-    normalized = re.sub(r'[^\w\s]', '', normalized)
-    normalized = re.sub(r'\s+', ' ', normalized)
-    return normalized[:100]  # 截断，避免过长
+    import unicodedata
+    text = unicodedata.normalize("NFKC", query or "")
+    text = text.lower().strip()
+    text = re.sub(r"[，。！？、；：,.!?;:\s]+", "", text)
+    return text[:100]
+
+
+def build_semantic_fingerprint(query: str) -> str:
+    """Build semantic fingerprint for dedup (without tool name)."""
+    return normalize_query(query)
+
+
+def build_execution_fingerprint(source_tool: str, query: str) -> str:
+    """Build execution fingerprint (with tool name)."""
+    return f"{source_tool}:{normalize_query(query)}"
+
+
+# ============================================================================
+# Evidence standardization helpers
+# ============================================================================
+
+SOURCE_TYPE_MAP = {
+    "report_keyword": "research_report",
+    "report_semantic": "research_report",
+    "news_keyword": "news",
+    "news_semantic": "news",
+    "meeting_semantic": "meeting_minutes",
+    "announcement_semantic": "company_announcement",
+    "indicator_keyword": "indicator_data",
+}
+
+AUTHORITY_LEVEL_MAP = {
+    "research_report": "secondary",
+    "news": "tertiary",
+    "meeting_minutes": "secondary",
+    "company_announcement": "primary",
+    "indicator_data": "primary",
+}
+
+
+def first_non_empty(*values) -> str:
+    """Return the first non-empty string value."""
+    for value in values:
+        if value is not None:
+            text = str(value).strip()
+            if text:
+                return text
+    return ""
+
+
+def extract_title(result: dict) -> str:
+    """Extract title from a search result dict.
+
+    Checks actual API response fields (camelCase) in metadata, plus direct
+    SearchResult fields.  The fallback chain matches the real call path:
+    SearchResult.title → raw API item fields → content first-line → source.
+    """
+    metadata = result.get("metadata") or {}
+    title = first_non_empty(
+        # Direct SearchResult fields (already extracted by HttpSearchTool)
+        result.get("title"),
+        # Raw API item fields (camelCase — the real call path)
+        metadata.get("title"),
+        metadata.get("reportTitle"),
+        metadata.get("newsTitle"),
+        metadata.get("documentTitle"),
+        metadata.get("researchTitle"),
+        metadata.get("name"),
+        metadata.get("secName"),
+        metadata.get("highlightTitle"),
+        # Also try snake_case variants (some APIs may use them)
+        metadata.get("report_title"),
+        metadata.get("document_title"),
+        metadata.get("research_title"),
+    )
+    if title:
+        return title
+
+    # Infer from content first line if it looks like a title
+    content = result.get("content", "")
+    if isinstance(content, str) and content.strip():
+        first_line = content.strip().split("\n")[0].strip()
+        # Check if first line looks like a report title (contains finance keywords)
+        if any(kw in first_line for kw in [
+            "公司", "报告", "季报", "年报", "公告", "证券", "银行", "基金", "保险",
+            "半年报", "三季报", "中报", "财报", "研报", "点评", "周报", "月报",
+            "集团", "控股", "股份", "科技",
+        ]):
+            if 8 <= len(first_line) <= 120:
+                return first_line
+
+    return first_non_empty(
+        result.get("source"),
+        metadata.get("sourceName"),
+        metadata.get("orgName"),
+        metadata.get("source_name"),
+        "未命名来源",
+    )
+
+
+def extract_clean_content(raw_content: Any) -> str:
+    """Extract clean text content from raw search result."""
+    if isinstance(raw_content, dict):
+        return first_non_empty(
+            raw_content.get("child_para"),
+            raw_content.get("parent_para"),
+            raw_content.get("paragraph"),
+            raw_content.get("content"),
+            raw_content.get("summary"),
+        ) or str(raw_content)
+    if isinstance(raw_content, str):
+        text = raw_content.strip()
+        if text.startswith("{") and text.endswith("}"):
+            try:
+                import ast
+                parsed = ast.literal_eval(text)
+                if isinstance(parsed, dict):
+                    return first_non_empty(
+                        parsed.get("child_para"),
+                        parsed.get("parent_para"),
+                        parsed.get("paragraph"),
+                        parsed.get("content"),
+                        parsed.get("summary"),
+                    ) or text
+            except (ValueError, SyntaxError):
+                pass
+        return text
+    return str(raw_content or "").strip()
+
+
+def get_source_type(source_tool: str, metadata: Optional[Dict[str, Any]] = None, title: str = "") -> str:
+    """Map tool name + metadata + title to source_type.
+
+    Priority: metadata.reportType > title keywords > metadata.type > source_tool fallback.
+    Explicit title keywords take precedence over research_id inference.
+    """
+    if metadata:
+        # 1) Check metadata for explicit type hints (highest priority)
+        report_type = str(metadata.get("reportType") or metadata.get("type") or metadata.get("doc_type") or "").lower()
+        if "announcement" in report_type or "公告" in report_type:
+            return "company_announcement"
+        if "report" in report_type or "研报" in report_type or "research" in report_type:
+            return "research_report"
+        if "news" in report_type or "新闻" in report_type:
+            return "news"
+        if "meeting" in report_type or "纪要" in report_type:
+            return "meeting_minutes"
+        if "indicator" in report_type or "指标" in report_type:
+            return "indicator_data"
+        if "policy" in report_type or "regulatory" in report_type or "政策" in report_type:
+            return "regulatory_policy"
+        if "financial" in report_type or "财报" in report_type:
+            return "financial_report"
+
+    # 2) Check title keywords (takes precedence over research_id fallback)
+    if title:
+        title_lower = title.lower()
+        if any(kw in title_lower for kw in ["年报", "年度报告", "季报", "半年报", "三季报", "中报", "财报", "财务报告",
+                                               "资产负债表", "利润表", "现金流量表", "所有者权益"]):
+            return "financial_report"
+        if any(kw in title_lower for kw in ["公告", "临时公告", "董事会", "股东大会", "监事会"]):
+            return "company_announcement"
+        if any(kw in title_lower for kw in ["纪要", "调研", "会议", "座谈", "交流"]):
+            return "meeting_minutes"
+        if any(kw in title_lower for kw in ["政策", "通知", "办法", "规定", "条例", "意见", "方案",
+                                               "监管", "部门规章", "法律法规"]):
+            return "regulatory_policy"
+        if any(kw in title_lower for kw in ["研报", "研究", "深度", "策略", "行业", "专题", "点评",
+                                               "周报", "月报", "晨报"]):
+            return "research_report"
+
+    # 3) Check research_id: non-empty means it's a research report (only if no title hint)
+    if metadata and metadata.get("research_id"):
+        return "research_report"
+
+    return SOURCE_TYPE_MAP.get(source_tool, "other")
+
+
+def get_authority_level(source_type: str) -> str:
+    """Map source_type to authority_level."""
+    return AUTHORITY_LEVEL_MAP.get(source_type, "unknown")
+
+
+def judge_chunk_quality(doc: dict) -> str:
+    """Judge whether a search result chunk is a complete document or a fragment.
+
+    Financial report chunks are often incomplete — they may contain partial tables,
+    cut-off sentences, or isolated numeric snippets without context.  This function
+    returns a quality label that the Evidence Assessor can use to prefer complete
+    core indicator tables over narrow fragments.
+
+    Returns one of: complete / partial / fragment
+    """
+    content = str(doc.get("content", "") or "")
+    source_tool = doc.get("source_tool", "")
+
+    # Indicator data is always complete (structured)
+    if "indicator" in source_tool:
+        return "complete"
+
+    # Very short content — check sentence completeness first
+    if len(content) < 80:
+        if content.rstrip()[-1] in "。！？）】》.\n":
+            return "complete"  # Short but complete sentence
+        if len(content) < 30:
+            return "fragment"  # Too short and incomplete
+        if len(content) < 50:
+            return "fragment"
+
+    # Check for cut-off signals: starts or ends mid-sentence
+    sentence_starters = (
+        "一二三四五六七八九十"
+        "公司集团本报告根根据截至在当由随关对于"
+        "１２３４５６７８９０"
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "（【《" + "“" + "‘"  # left quotes
+    )
+    sentence_enders = (
+        "。！？）】》\"”’" + ".\n"
+    )
+
+    starts_mid = (
+        len(content) > 0
+        and content[0] not in sentence_starters
+        and not content[0].isupper()
+        and not content[0].isdigit()
+    )
+
+    ends_mid = (
+        len(content) > 50
+        and content.rstrip()[-1] not in sentence_enders
+    )
+
+    # Count table-like patterns (rows with | and multiple columns)
+    table_lines = sum(
+        1 for line in content.split("\n")
+        if "|" in line and len(line.strip()) > 20
+    )
+
+    # Count numeric-heavy rows (potential table rows without |)
+    numeric_rows = sum(
+        1 for line in content.split("\n")
+        if sum(1 for c in line if c.isdigit()) > 10 and len(line.strip()) > 20
+    )
+
+    # Isolated table fragment: has table rows but content is short
+    if table_lines >= 2 and len(content) < 300:
+        return "fragment"
+
+    # Numeric snippet without context
+    if numeric_rows >= 2 and len(content) < 200:
+        return "fragment"
+
+    # Cut-off at both ends = fragment
+    if starts_mid and ends_mid:
+        return "fragment"
+
+    # Cut-off at one end + short = partial
+    if (starts_mid or ends_mid) and len(content) < 400:
+        return "partial"
+
+    # Looks like a complete paragraph or section
+    if len(content) >= 80 and not starts_mid and not ends_mid:
+        return "complete"
+
+    return "partial"
+
+
+def extract_entities_from_question(question: str) -> List[str]:
+    """Extract company/entity names from question using simple heuristics.
+
+    Looks for patterns like: XX公司, XX科技, XX银行, XX集团, XX证券, etc.
+    Cleans question words like 分析一下, 的, etc.
+    """
+    if not question:
+        return []
+    # Common company suffixes in Chinese finance context
+    suffixes = ["公司", "科技", "银行", "集团", "证券", "保险", "基金", "信托", "租赁", "控股", "股份", "实业"]
+    entities = []
+    for suffix in suffixes:
+        for m in re.finditer(rf"([一-鿿]{{2,6}}{suffix})", question):
+            entity = m.group(1)
+            # Clean question words from entity
+            entity = re.sub(r"^(分析一下|分析|介绍一下|介绍|查看|了解|研究|解读|评估|总结|概括)", "", entity)
+            entity = entity.strip()
+            if entity and entity not in entities:
+                entities.append(entity)
+    return entities
+
+
+def build_parent_dedup_key(result: dict) -> str:
+    """Build parent document dedup key."""
+    metadata = result.get("metadata") or {}
+    return first_non_empty(
+        result.get("parent_document_id"),
+        result.get("research_id"),
+        metadata.get("parent_document_id"),
+        metadata.get("research_id"),
+        result.get("doc_id", ""),
+    )
+
+
+def extract_used_evidence_ids(answer: str, cite_to_evidence_id: Dict[int, str]) -> tuple:
+    """Extract used evidence IDs from [1][2] citation markers in answer text.
+
+    Returns (used_evidence_ids, unknown_citations).
+    """
+    numbers = {int(v) for v in re.findall(r"\[(\d+)\]", answer or "")}
+    used = []
+    unknown = []
+    for num in sorted(numbers):
+        if num in cite_to_evidence_id:
+            used.append(cite_to_evidence_id[num])
+        else:
+            unknown.append(num)
+    return used, unknown
+
+
+def build_limitations_from_state(missing_aspects: List[Dict[str, Any]], stop_reason: str) -> List[str]:
+    """Build limitations from structured missing_aspects and stop_reason."""
+    limitations = []
+    for item in missing_aspects or []:
+        if isinstance(item, dict):
+            desc = str(item.get("description", "")).strip()
+            if desc:
+                limitations.append(desc)
+        elif isinstance(item, str):
+            limitations.append(item)
+
+    if stop_reason == "data_unavailable" and not limitations:
+        limitations.append("相关数据尚未披露或不存在统一统计口径")
+
+    if stop_reason == "max_round_forced" and not limitations:
+        limitations.append("已达到最大搜索轮次，部分信息可能未完整覆盖")
+
+    return limitations
 
 
 
@@ -2483,35 +3121,131 @@ def build_standardized_trajectory(state: Dict[str, Any], final_answer: Optional[
 
 
 async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
-    """Generate the final answer from evidence pool.
+    """Generate the final answer from evidence pool using LLM.
 
-    修改说明（按技术文档重构）：
-    - 调用 append_node_trace() 记录 trace
-    - 如果使用新 schema，保存完整的 trajectory 结构（包含 question_context、round_plans 等）
+    Uses ANSWER_GENERATOR_PROMPT to generate a natural language answer with evidence citations.
     """
     ledger = get_timing_ledger()
     ledger.start_stage("answer", state.get("round_id"))
 
     agent_cfg = get_agent_config(config)
+    model_cfg = agent_cfg.get("model", {})
     save_trajectory = agent_cfg.get("agent", {}).get("save_trajectory", True)
 
-    # Input preparation（使用 build_answer_input 适配函数）
+    # Input preparation
     with ledger.timing_block("input_prepare_time"):
-        answer_input = build_answer_input(state)
-        final_answer = {
-            "evidence_pool": answer_input.get("evidence", []),
-        }
-        if answer_input.get("missing"):
-            final_answer["limitations"] = answer_input["missing"]
+        question_context = state.get("question_context", {})
+        question_type = question_context.get("question_type", "unknown")
+        evidence_pool = state.get("evidence_pool", [])
+        last_assessment = state.get("last_assessment", {})
+        missing_aspects = last_assessment.get("missing_aspects", [])
+        coverage_state = state.get("coverage_state", {})
 
-    # Trajectory save (真实计时)
+        # Build coverage summary
+        by_subq = coverage_state.get("by_sub_question", {}) or {}
+        coverage_summary = [
+            {"sub_question_id": sqid, "status": data.get("status", "unknown")}
+            for sqid, data in by_subq.items()
+        ]
+
+        # Build citation map for evidence
+        citation_map = {}
+        cite_to_evidence_id = {}
+        evidence_for_prompt = []
+        for idx, ev in enumerate(evidence_pool):
+            cite_num = idx + 1
+            ev["citation_index"] = cite_num  # Add citation_index to evidence
+            cite_to_evidence_id[cite_num] = ev.get("evidence_id", "")
+            citation_map[ev.get("evidence_id", "")] = {
+                "citation_index": cite_num,
+                "title": ev.get("title", ""),
+                "source": ev.get("source", ""),
+                "source_type": ev.get("source_type", "other"),
+                "authority_level": ev.get("authority_level", "unknown"),
+                "publish_time": ev.get("publish_time", ""),
+                "url": ev.get("url", ""),
+            }
+            evidence_for_prompt.append(
+                f"[{cite_num}] {ev.get('source_type', 'other')} | {ev.get('authority_level', 'unknown')}\n"
+                f"标题：{ev.get('title', '')}\n"
+                f"正文：{ev.get('content_preview', ev.get('content', ''))[:500]}\n"
+                f"来源：{ev.get('source', '')}\n"
+                f"时间：{ev.get('publish_time', '')}\n"
+            )
+
+        evidence_pool_json = json.dumps(evidence_for_prompt, ensure_ascii=False, indent=2)
+        coverage_json = json.dumps(coverage_summary, ensure_ascii=False, indent=2)
+
+        missing_section = ""
+        if missing_aspects:
+            missing_descriptions = [
+                m.get("description", str(m)) if isinstance(m, dict) else str(m)
+                for m in missing_aspects
+            ]
+            missing_section = f"<missing>\n{json.dumps(missing_descriptions, ensure_ascii=False, indent=2)}\n</missing>"
+
+    # LLM call
+    with ledger.timing_block("prompt_build_time"):
+        prompt = ANSWER_GENERATOR_PROMPT.format(
+            question=state["question"],
+            question_type=question_type,
+            evidence_pool=evidence_pool_json,
+            coverage_summary=coverage_json,
+            missing_section=missing_section,
+        )
+        model_base_config = get_model_config(model_cfg)
+        answer_model = configurable_model.with_config({
+            "model": model_cfg.get("answer_model", model_cfg.get("planner_model", "openai:deepseek-v4-pro")),
+            "max_tokens": model_cfg.get("answer_model_max_tokens", 3000),
+            "base_url": model_base_config.get("base_url"),
+            "api_key": model_base_config.get("api_key"),
+            "tags": ["langsmith:nostream"]
+        })
+
+    llm_start = time.perf_counter()
+    response = await answer_model.ainvoke([HumanMessage(content=prompt)])
+    llm_elapsed = time.perf_counter() - llm_start
+    ledger.add_time("llm_call_time", llm_elapsed)
+
+    # Parse answer — plain text mode (Answer Prompt 输出纯 Markdown)
+    with ledger.timing_block("parse_time"):
+        raw_response = response.content or ""
+        answer_text = raw_response.strip()
+
+        # Build citation map: citation_index → evidence_id
+        cite_to_evidence_id = {}
+        for idx, ev in enumerate(evidence_pool):
+            cite_to_evidence_id[idx + 1] = ev.get("evidence_id", "")
+
+        # Extract [1][2] references from answer
+        used_evidence_ids, unknown_citations = extract_used_evidence_ids(answer_text, cite_to_evidence_id)
+
+        # Build limitations from state
+        stop_reason = last_assessment.get("stop_reason") or state.get("stop_reason", "")
+        limitations = build_limitations_from_state(missing_aspects, stop_reason)
+
+        final_answer = {
+            "answer": answer_text if answer_text else "当前未能生成有效答案。",
+            "used_evidence_ids": used_evidence_ids,
+            "limitations": limitations[:5],  # Limit to top 5
+            "answer_debug": {
+                "raw_response_preview": raw_response[:200],
+                "raw_response_length": len(raw_response),
+                "parse_status": "failed" if not answer_text else "success",
+                "parse_mode": "plain_text",
+                "parse_error": None,
+                "fallback_used": not bool(answer_text),
+                "unknown_citations": unknown_citations,
+            },
+        }
+
+    # Trajectory save
     with ledger.timing_block("trajectory_save_time"):
         if save_trajectory:
             trajectory_dir = Path(agent_cfg.get("agent", {}).get("trajectory_dir", "outputs/finance_trajectories"))
             trajectory_dir.mkdir(parents=True, exist_ok=True)
             trajectory_file = trajectory_dir / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}.json"
 
-            # 构建标准化 trajectory。旧 rounds 只作为 legacy_rounds 保留，主结构从 node_traces/state 派生。
             trajectory_data = build_standardized_trajectory(
                 state={**state, "status": "success"},
                 final_answer=final_answer,
@@ -2519,38 +3253,32 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
 
             trajectory_file.write_text(json.dumps(trajectory_data, ensure_ascii=False, indent=2))
 
-    # Logging (真实计时)
-    with ledger.timing_block("logging_time"):
-        logger.info(f"Answer generated: evidence_pool_size={len(final_answer.get('evidence_pool', []))}")
-
-    ledger.set_output_summary({"evidence_pool_size": len(final_answer.get("evidence_pool", []))})
+    ledger.set_api_time(llm_elapsed)
+    ledger.set_output_summary({"answer_length": len(final_answer.get("answer", ""))})
     ledger.end_stage()
 
-    # Node trace（新格式，按技术文档）
+    # Node trace
     node_trace = {
         "node_name": "answer",
         "round_id": state.get("round_id", 1),
-        "node_input": answer_input,
+        "node_input": {
+            "question": state["question"],
+            "question_type": question_type,
+            "evidence_pool_count": len(evidence_pool),
+        },
         "node_output": {
-            "final_answer": final_answer,
+            "answer_length": len(final_answer.get("answer", "")),
+            "used_evidence_ids": final_answer.get("used_evidence_ids", []),
         },
-        "state_delta": {
-            "final_answer": final_answer,
-        },
-        "quality_flags": {
-            "evidence_pool_count": len(final_answer.get("evidence_pool", [])),
-        },
+        "state_delta": {"final_answer": final_answer},
+        "quality_flags": {"evidence_pool_count": len(evidence_pool)},
         "created_at": now_iso(),
     }
 
-    # 重新保存包含 answer node_trace 的标准化 trajectory
+    # Save final trajectory
     standardized_trajectory = build_standardized_trajectory(
-        state={
-            **state,
-            "status": "success",
-            "final_answer": final_answer,
-            "node_traces": (state.get("node_traces", []) or []) + [node_trace],
-        },
+        state={**state, "status": "success", "final_answer": final_answer,
+               "node_traces": (state.get("node_traces", []) or []) + [node_trace]},
         final_answer=final_answer,
     )
 
