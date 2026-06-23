@@ -40,6 +40,8 @@ EVIDENCE_ASSESSOR_PROMPT = """
 <original_question>{original_question}</original_question>
 <normalized_question>{normalized_question}</normalized_question>
 <sub_questions>{sub_questions}</sub_questions>
+<original_sub_question_ids>{original_sub_question_ids}</original_sub_question_ids>
+<original_sub_questions>{original_sub_questions}</original_sub_questions>
 <candidate_results>{reranked_results}</candidate_results>
 <evidence_pool>{evidence_pool}</evidence_pool>
 <coverage_state>{coverage_state}</coverage_state>
@@ -72,6 +74,73 @@ FOLLOWUP_PLANNER_PROMPT = """
 
 只输出合法 JSON：
 {{"sub_questions":[{{"sub_question":"准确补搜目标","target_missing":["原子事实"],"why_previous_search_failed":"上一轮未命中的原因","strategy_change":"本轮策略变化","query_pair":{{"keyword_query":"新关键词 query","semantic_query":"新语义 query"}}}}]}}
+"""
+
+
+# Autonomous-stop contracts override the legacy completeness-oriented prompts above.
+EVIDENCE_ASSESSOR_PROMPT = """
+你是金融开放问答的 Evidence Assessor。判断标准是“现有证据是否足以给出有用、可靠且带必要限定的回答”，而不是“是否已收集到所有可能信息”。默认决策是 answer。
+
+只有同时满足以下条件才允许 search：
+1. original_sub_question_ids 中的某个原始核心子问题状态为 missing；
+2. 缺失事实不可或缺：没有它就无法回答，或会实质性改变主要结论；
+3. coverage 为该原始子问题提供具体 missing_reason，missing 中给出同一缺口；
+4. 下一轮存在明确、可执行且不同于历史查询的检索方向。
+
+coverage 状态只能是：
+- covered：已有证据可直接回答；
+- partial：可以回答，但精度、时效、口径、案例或细节有限。partial 只生成 limitation，绝不触发补搜；
+- missing：原始核心问题基本无法回答，或缺失会实质性改变结论。只有它可触发补搜。
+
+规则：
+1. 不因缺少更多案例、指标、细节、来源或“更完整”而搜索；公开信息本身不可得时，用限定说明回答。
+2. 不使用 constraints.must_cover 的自由文本匹配制造 missing；逐个判断原始子问题是否已经可回答。
+3. 精确数字若无直接证据但已有可用近似、区间或权威描述，通常标为 partial 并明确 limitation。
+4. 资料冲突可在回答中呈现，不自动触发搜索。
+5. indices 只引用当前 candidate_results。存在可用 external 信息时至少选择一条，并尽量选择不同文件。
+6. rerank_error 不等于内容无效，应独立判断候选内容。
+7. action=answer 时 missing 必须为空，非致命缺口写入 limitation。
+8. 每轮都必须根据累计证据重新输出 original_sub_questions 中每个原始问题的 coverage。action=search 时至少一个原始子问题必须为 missing。后续轮次的新子问题不能成为新的完成标准。
+9. 达到最大轮次时必须 answer；最大轮次只是安全上限，不是目标轮数。
+
+<original_question>{original_question}</original_question>
+<normalized_question>{normalized_question}</normalized_question>
+<sub_questions>{sub_questions}</sub_questions>
+<original_sub_question_ids>{original_sub_question_ids}</original_sub_question_ids>
+<candidate_results>{reranked_results}</candidate_results>
+<evidence_pool>{evidence_pool}</evidence_pool>
+<coverage_state>{coverage_state}</coverage_state>
+<search_history>{search_history}</search_history>
+<round_info>current_round={current_round}; max_search_rounds={max_search_rounds}</round_info>
+
+只输出合法 JSON。selected 中各数组必须与 indices 等长：
+{{"action":"answer","selected":[{{"sub_question_id":"SQ1","indices":[0],"evidence_quality":["high"],"evidence_roles":["primary"],"directness":["direct"],"reasons":["支持核心结论"]}}],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"partial","reason":"已有证据足以回答","limitation":"缺少更细粒度拆分数据"}}],"covered_aspects":["核心问题已有可用证据"],"missing":[],"contradictions":[],"freshness_status":"current","freshness_reason":"材料覆盖目标时间范围","stop_reason":"evidence_sufficient"}}
+
+确需补搜时：
+{{"action":"search","selected":[],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"missing","missing_reason":"缺少回答原始核心问题不可或缺的目标事实"}}],"covered_aspects":[],"missing":["与 SQ1 对应的原子化关键缺口"],"contradictions":[],"followup":{{"strategy_change":"上一轮失败原因和新的实体、字段或代理指标"}}}}
+"""
+
+
+FOLLOWUP_PLANNER_PROMPT = """
+你是金融开放问答的 Follow-up Planner。只针对 Assessor 已确认的原始核心缺口生成补搜 query_pair。工程侧会分配新的子问题 ID。
+
+要求：
+1. 只针对 missing_aspects 生成 1-2 个补搜子问题。每个子问题必须用 parent_sub_question_id 绑定到 original_sub_question_ids 中的一个原始子问题。
+2. 阅读 previous_queries，说明 why_previous_search_failed 和 strategy_change；禁止只改年份、词序或普通同义词。
+3. 直接论断很可能不存在时，切换为可检索代理指标。
+4. target_missing 必须是可检索的原子事实，不能重复宽泛主题。
+5. why_critical 必须说明该缺口为何使父级原始问题无法回答或会实质改变结论；不能为 partial 细节生成补搜。
+6. 继承 global_constraints，但不得把 must_cover 自由文本扩展为新的搜索目标。
+
+<original_question>{original_question}</original_question>
+<original_sub_question_ids>{original_sub_question_ids}</original_sub_question_ids>
+<missing_aspects>{missing_aspects}</missing_aspects>
+<global_constraints>{global_constraints}</global_constraints>
+<search_history>{search_history}</search_history>
+<previous_queries>{previous_queries}</previous_queries>
+
+只输出合法 JSON：
+{{"sub_questions":[{{"parent_sub_question_id":"SQ1","sub_question":"准确补搜目标","target_missing":["原子事实"],"why_critical":"缺少该事实将无法回答 SQ1 或实质改变结论","why_previous_search_failed":"上一轮未命中的原因","strategy_change":"本轮策略变化","query_pair":{{"keyword_query":"新关键词 query","semantic_query":"新语义 query"}}}}]}}
 """
 
 

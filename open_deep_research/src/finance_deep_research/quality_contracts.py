@@ -41,7 +41,13 @@ def assign_sub_question_ids(
                 "semantic_query": str(query_pair.get("semantic_query") or query_pair.get("semantic") or sub_question).strip(),
             },
         }
-        for key in ("target_missing", "why_previous_search_failed", "strategy_change"):
+        for key in (
+            "parent_sub_question_id",
+            "target_missing",
+            "why_critical",
+            "why_previous_search_failed",
+            "strategy_change",
+        ):
             if item.get(key):
                 normalized[key] = item[key]
         if parent_ids and offset < len(parent_ids) and parent_ids[offset]:
@@ -85,6 +91,81 @@ def uncovered_requirements(must_cover: Sequence[Any], covered_aspects: Sequence[
         if normalized and not any(normalized in item or item in normalized for item in covered):
             missing.append(raw)
     return missing
+
+
+def normalize_coverage_label(status: Any) -> str:
+    value = str(status or "").strip().lower()
+    if value in {"covered", "resolved"}:
+        return "covered"
+    if value in {"partial", "partially_covered"}:
+        return "partial"
+    if value in {"missing", "uncovered", "not_covered", "not covered"}:
+        return "missing"
+    # Unknown or omitted labels must not silently manufacture a search trigger.
+    return "partial"
+
+
+def build_answer_limitations(
+    coverage: Sequence[Mapping[str, Any]], stop_reason: str | None = None
+) -> List[str]:
+    limitations: List[str] = []
+    for item in coverage or []:
+        if normalize_coverage_label(item.get("status")) != "partial":
+            continue
+        reason = item.get("limitation") or item.get("reason")
+        if reason and str(reason) not in limitations:
+            limitations.append(str(reason))
+    if stop_reason == "max_round_forced":
+        limitations.append("已达到最大搜索轮次，部分核心信息仍未获取。")
+    return limitations
+
+
+def normalize_autonomous_assessment(
+    assessment: Mapping[str, Any],
+    coverage: Sequence[Mapping[str, Any]],
+    original_sub_question_ids: Iterable[str],
+    current_round: int,
+    max_rounds: int,
+) -> Dict[str, Any]:
+    """Keep Assessor autonomy while making search require an original core missing item."""
+    result = dict(assessment or {})
+    original_ids = {str(x) for x in original_sub_question_ids or []}
+    core_missing: List[Mapping[str, Any]] = [
+        item for item in coverage or []
+        if str(item.get("sub_question_id")) in original_ids
+        and normalize_coverage_label(item.get("status")) == "missing"
+    ]
+
+    critical_missing: List[str] = []
+    model_missing = [str(x) for x in (result.get("missing_aspects") or result.get("missing") or []) if x]
+    for index, item in enumerate(core_missing):
+        reason = item.get("missing_reason") or item.get("reason")
+        if not reason and index < len(model_missing):
+            reason = model_missing[index]
+        if reason and str(reason) not in critical_missing:
+            critical_missing.append(str(reason))
+
+    action = result.get("action") if result.get("action") in {"answer", "search"} else "answer"
+    if action == "search" and not critical_missing:
+        action = "answer"
+        result["decision_reason"] = (
+            "No original core sub-question is missing; partial gaps are answer limitations."
+        )
+
+    if current_round >= max_rounds:
+        action = "answer"
+        stop_reason = "max_round_forced" if critical_missing else "evidence_sufficient"
+    elif action == "answer":
+        stop_reason = "evidence_sufficient"
+    else:
+        stop_reason = None
+
+    result["action"] = action
+    result["stop_reason"] = stop_reason
+    result["critical_missing_aspects"] = critical_missing if action == "search" or stop_reason == "max_round_forced" else []
+    result["missing_aspects"] = result["critical_missing_aspects"]
+    result["answer_limitations"] = build_answer_limitations(coverage, stop_reason)
+    return result
 
 
 def source_metadata(source_tool: str) -> Dict[str, str]:

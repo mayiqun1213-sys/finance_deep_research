@@ -45,10 +45,10 @@ from finance_deep_research.quality_contracts import (
     extract_previous_queries,
     extract_used_evidence,
     parse_answer_text,
+    normalize_autonomous_assessment,
     query_fingerprint,
     query_overlap_ratio,
     source_metadata,
-    uncovered_requirements,
 )
 from finance_deep_research.finance_prompts import (
     FINANCE_PLANNER_PROMPT,
@@ -158,11 +158,21 @@ def fallback_followup_plan(state: FinanceAgentState, next_round: int) -> Dict[st
     keyword_parts = missing_aspects[:2] or [original_question]
     keyword = " ".join(str(x) for x in keyword_parts if x).strip()[:100]
     strategy_change = (last_assessment.get("followup") or {}).get("strategy_change") or "改用原始公告或结构化字段"
+    original_ids = {str(x) for x in state.get("original_sub_question_ids", []) if x}
+    missing_parent_ids = [
+        str(item.get("sub_question_id"))
+        for item in last_assessment.get("coverage_by_sub_question", []) or []
+        if str(item.get("sub_question_id")) in original_ids
+        and normalize_coverage_status(item.get("status")) == "uncovered"
+    ]
+    parent_id = missing_parent_ids[0] if missing_parent_ids else ""
 
     return {
         "sub_questions": [
             {
+                "parent_sub_question_id": parent_id,
                 "sub_question": focus,
+                "why_critical": "该缺口已被 Evidence Assessor 判定为原始核心问题的必要事实",
                 "why_previous_search_failed": "上一轮未获得直接证据",
                 "strategy_change": strategy_change,
                 "target_missing": missing_aspects[:3],
@@ -228,7 +238,7 @@ def normalize_coverage_status(status: Optional[str]) -> str:
     status_text = str(status or "").strip().lower()
     normalized = mapping.get(status_text, status_text)
     if normalized not in {"covered", "partially_covered", "uncovered", "resolved"}:
-        return "uncovered"
+        return "partially_covered"
     return normalized
 
 
@@ -256,6 +266,8 @@ def normalize_coverage_entries(
             "sub_question_id": sqid,
             "status": status,
             "reason": item.get("reason") or "",
+            "missing_reason": item.get("missing_reason") or "",
+            "limitation": item.get("limitation") or "",
             "supporting_evidence_ids": supporting_ids,
             "round_id": round_id,
             "is_active": True,
@@ -354,12 +366,19 @@ def normalize_assessor_output(assessment: Dict[str, Any]) -> Dict[str, Any]:
                     # Normalize status names
                     if status == "partial":
                         status = "partially_covered"
-                    elif status == "not_covered":
+                    elif status in {"missing", "not_covered"}:
                         status = "uncovered"
                     by_sub_question.append({
                         "sub_question_id": c.get("sub_question_id"),
                         "status": status,
-                        "reason": c.get("status", ""),
+                        "reason": (
+                            c.get("reason")
+                            or c.get("missing_reason")
+                            or c.get("limitation")
+                            or ""
+                        ),
+                        "missing_reason": c.get("missing_reason", ""),
+                        "limitation": c.get("limitation", ""),
                         "missing_entities": c.get("missing_entities", []),
                     })
             result["coverage_update"] = {"by_sub_question": by_sub_question}
@@ -382,31 +401,14 @@ def finalize_evidence_assessment(
     max_search_rounds: int,
     force_answer_on_max_round: bool,
     must_cover: Optional[List[str]] = None,
+    original_sub_question_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
-    """Normalize the assessor decision and enforce consistent routing semantics.
-
-    Key invariants:
-    - missing_aspects contains only core gaps;
-    - limitations contains non-core limitations;
-    - normal answer uses stop_reason=evidence_sufficient;
-    - max round always routes to answer;
-    - search requires a concrete core gap.
-    """
+    """Preserve Assessor autonomy; only validate that search has an original core missing."""
     assessment = assessment if isinstance(assessment, dict) else {}
     coverage_update = assessment.get("coverage_update") or {}
-
-    action = assessment.get("action")
-    if action not in {"search", "answer"}:
-        action = "search"
-
     covered_aspects = (
         assessment.get("covered_aspects")
         or coverage_update.get("covered_aspects")
-        or []
-    )
-    missing_aspects = (
-        assessment.get("missing_aspects")
-        or coverage_update.get("missing_aspects")
         or []
     )
     contradictions = (
@@ -414,71 +416,30 @@ def finalize_evidence_assessment(
         or coverage_update.get("contradictions")
         or []
     )
-    limitations = assessment.get("limitations") or []
-
-    missing_aspects = dedup_list([str(x) for x in ensure_list(missing_aspects) if x])
-    limitations = dedup_list([str(x) for x in ensure_list(limitations) if x])
-    contradictions = dedup_list([str(x) for x in ensure_list(contradictions) if x])
-    covered_aspects = dedup_list([str(x) for x in ensure_list(covered_aspects) if x])
-    uncovered_core = uncovered_requirements(must_cover or [], covered_aspects)
-    missing_aspects = dedup_list(missing_aspects + uncovered_core)
-
-    if action == "search" and not missing_aspects:
-        missing_aspects = derive_core_missing_aspects(
-            current_coverage,
-            sub_questions,
-        )
-
-    all_covered = bool(current_coverage) and all(
-        normalize_coverage_status(cov.get("status")) in {"covered", "resolved"}
-        for cov in current_coverage
+    original_ids = original_sub_question_ids or [
+        item.get("sub_question_id") for item in current_coverage if item.get("sub_question_id")
+    ]
+    normalized = normalize_autonomous_assessment(
+        assessment={
+            **assessment,
+            "covered_aspects": dedup_list([str(x) for x in ensure_list(covered_aspects) if x]),
+            "contradictions": dedup_list([str(x) for x in ensure_list(contradictions) if x]),
+        },
+        coverage=current_coverage,
+        original_sub_question_ids=original_ids,
+        current_round=current_round,
+        max_rounds=max_search_rounds,
     )
-
-    # Guardrail: a search decision without any core gap/conflict is internally inconsistent.
-    if action == "search" and not missing_aspects and not contradictions and all_covered:
-        action = "answer"
-        assessment_reason = assessment.get("decision_reason") or ""
-        assessment["decision_reason"] = (
-            assessment_reason
-            + " 当前轮必要子问题均已覆盖，且没有明确核心缺口，代码层将决策规范化为 answer。"
-        ).strip()
-
-    # Maximum round is a hard routing constraint.
-    if force_answer_on_max_round and current_round >= max_search_rounds:
-        original_action = action
-        action = "answer"
-        if missing_aspects or contradictions or original_action == "search":
-            stop_reason = "max_round_forced"
-            if "当前仍存在核心信息缺口，但已达到最大搜索轮次。" not in limitations:
-                limitations.append("当前仍存在核心信息缺口，但已达到最大搜索轮次。")
-        else:
-            stop_reason = "evidence_sufficient"
-    elif action == "answer":
-        # Before max round, answer cannot coexist with unresolved core gaps.
-        if missing_aspects or contradictions:
-            action = "search"
-            stop_reason = None
-        else:
-            stop_reason = "evidence_sufficient"
-    else:
-        stop_reason = None
-
-    if action == "search" and not missing_aspects:
-        missing_aspects = ["未形成足以回答核心问题的证据闭环"]
-
-    if action == "answer" and stop_reason == "evidence_sufficient":
-        # By contract, non-core gaps belong in limitations, not missing_aspects.
-        missing_aspects = []
-
     return {
-        "action": action,
-        "decision_reason": assessment.get("decision_reason") or "",
-        "stop_reason": stop_reason,
-        "covered_aspects": covered_aspects,
-        "missing_aspects": missing_aspects,
-        "contradictions": contradictions,
-        "limitations": limitations,
-        "uncovered_must_cover": uncovered_core,
+        "action": normalized["action"],
+        "decision_reason": normalized.get("decision_reason") or "",
+        "stop_reason": normalized.get("stop_reason"),
+        "covered_aspects": normalized.get("covered_aspects", []),
+        "missing_aspects": normalized.get("critical_missing_aspects", []),
+        "critical_missing_aspects": normalized.get("critical_missing_aspects", []),
+        "contradictions": normalized.get("contradictions", []),
+        "answer_limitations": normalized.get("answer_limitations", []),
+        "limitations": normalized.get("answer_limitations", []),
         "freshness_status": assessment.get("freshness_status") or "unknown",
         "freshness_reason": assessment.get("freshness_reason") or "",
     }
@@ -538,7 +499,13 @@ def normalize_sub_questions(sub_questions: List[Dict[str, Any]]) -> List[Dict[st
             "sub_question": sub_question,
             "query_pair": normalize_query_pair(sq.get("query_pair"), fallback=sub_question),
         }
-        for key in ("target_missing", "why_previous_search_failed", "strategy_change", "parent_sub_question_id"):
+        for key in (
+            "target_missing",
+            "why_critical",
+            "why_previous_search_failed",
+            "strategy_change",
+            "parent_sub_question_id",
+        ):
             if sq.get(key):
                 sq_copy[key] = sq[key]
         normalized.append(sq_copy)
@@ -735,7 +702,7 @@ def summarize_plan(active_plan: Dict[str, Any]) -> Dict[str, Any]:
                 key: sq.get(key)
                 for key in (
                     "sub_question_id", "parent_sub_question_id", "sub_question",
-                    "target_missing", "why_previous_search_failed", "strategy_change", "query_pair"
+                    "target_missing", "why_critical", "why_previous_search_failed", "strategy_change", "query_pair"
                 )
                 if sq.get(key) not in (None, "", [])
             }
@@ -842,9 +809,15 @@ def build_answer_input(state: Dict[str, Any]) -> Dict[str, Any]:
         "evidence": state.get("evidence_pool", []),
     }
 
-    missing = state.get("last_assessment", {}).get("missing_aspects")
-    if missing:
-        result["missing"] = missing
+    assessment = state.get("last_assessment", {}) or {}
+    limitations = assessment.get("answer_limitations") or assessment.get("limitations") or []
+    if assessment.get("stop_reason") == "max_round_forced":
+        limitations = dedup_list([
+            *limitations,
+            *(assessment.get("critical_missing_aspects") or assessment.get("missing_aspects") or []),
+        ])
+    if limitations:
+        result["missing"] = limitations
 
     return result
 
@@ -866,11 +839,25 @@ def build_evidence_assessor_input(
     # 从 active_plan 获取真实的 sub_questions，并使用轻量版落盘，保证与 reranked_results key 对齐
     sub_questions = compact_sub_questions_for_trace(active_plan.get("sub_questions", []))
 
+    original_ids = {str(x) for x in state.get("original_sub_question_ids", []) if x}
+    original_sub_questions = []
+    for plan in state.get("round_plans", []) or []:
+        for sq in plan.get("sub_questions", []) or []:
+            if str(sq.get("sub_question_id")) in original_ids:
+                original_sub_questions.append({
+                    "sub_question_id": sq.get("sub_question_id"),
+                    "sub_question": sq.get("sub_question"),
+                })
+        if original_sub_questions:
+            break
+
     return {
         "question_context": state.get("question_context", {}),
         "active_plan": compact_active_plan,
         # 明确的 sub_questions 字段（与 reranked_results 的 key 对齐）
         "sub_questions": sub_questions,
+        "original_sub_question_ids": state.get("original_sub_question_ids", []),
+        "original_sub_questions": original_sub_questions,
         "reranked_results": compact_reranked_results(reranked_results, content_max_chars=max_doc_chars),
         "candidate_quality": {
             sqid: evidence_diversity_stats(docs)
@@ -1183,6 +1170,7 @@ def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
         "question_context": state.get("question_context", {}),
         "global_constraints": (state.get("active_plan") or {}).get("global_constraints", {}),
         "missing_aspects": missing_aspects,
+        "original_sub_question_ids": state.get("original_sub_question_ids", []),
         "previous_queries": extract_previous_queries(history),
         "search_history_summary": history,
         "query_overlap_hints": build_query_overlap_hints(state),
@@ -1213,6 +1201,23 @@ def parse_followup_output(raw: Dict[str, Any], state: Dict[str, Any]) -> Dict[st
         or {}
     )
     normalized = normalize_sub_questions(search_plan.get("sub_questions", []))[:2]
+    original_ids = {str(x) for x in state.get("original_sub_question_ids", []) if x}
+    last_coverage = (state.get("last_assessment") or {}).get("coverage_by_sub_question", []) or []
+    missing_original_ids = [
+        str(item.get("sub_question_id"))
+        for item in last_coverage
+        if str(item.get("sub_question_id")) in original_ids
+        and normalize_coverage_status(item.get("status")) == "uncovered"
+    ]
+    valid_followups = []
+    for item in normalized:
+        parent_id = str(item.get("parent_sub_question_id") or "")
+        if parent_id not in missing_original_ids and len(missing_original_ids) == 1:
+            item["parent_sub_question_id"] = missing_original_ids[0]
+            parent_id = missing_original_ids[0]
+        if parent_id in missing_original_ids:
+            valid_followups.append(item)
+    normalized = valid_followups
     assigned, next_index = assign_sub_question_ids(
         normalized,
         start_index=state.get("next_sub_question_index", 1),
@@ -1490,6 +1495,9 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
         "question_context": question_context,
         "active_plan": active_plan,
         "next_sub_question_index": parsed["next_sub_question_index"],
+        "original_sub_question_ids": [
+            sq.get("sub_question_id") for sq in active_plan.get("sub_questions", [])
+        ],
         "round_plans": [summarize_plan(active_plan)],
         "node_traces": [node_trace],
         "max_search_rounds": max_search_rounds,
@@ -1855,6 +1863,12 @@ async def evidence_assessor_node(
             original_question=state["question"],
             normalized_question=normalized_question,
             sub_questions=sub_questions_json,
+            original_sub_question_ids=json.dumps(
+                state.get("original_sub_question_ids", []), ensure_ascii=False
+            ),
+            original_sub_questions=json.dumps(
+                standardized_input.get("original_sub_questions", []), ensure_ascii=False
+            ),
             reranked_results=reranked_json,
             evidence_pool=evidence_pool_json,
             coverage_state=coverage_state_json,
@@ -2111,7 +2125,7 @@ async def evidence_assessor_node(
             current_round=current_round,
             max_search_rounds=max_search_rounds,
             force_answer_on_max_round=force_answer_on_max_round,
-            must_cover=(active_plan.get("global_constraints") or {}).get("must_cover", []),
+            original_sub_question_ids=state.get("original_sub_question_ids", []),
         )
 
         final_assessment = {
@@ -2164,17 +2178,6 @@ async def evidence_assessor_node(
             "missing_aspects_reduced": missing_reduced,
             "query_similarity_to_history": overlap_ratio,
         }
-        if (
-            final_assessment.get("action") == "search"
-            and current_round > 1
-            and not added_evidence_ids
-            and overlap_ratio >= agent_cfg.get("judge", {}).get("no_increment_query_similarity", 0.8)
-        ):
-            final_assessment["action"] = "answer"
-            final_assessment["stop_reason"] = "no_incremental_evidence"
-            final_assessment.setdefault("limitations", []).extend(
-                final_assessment.get("missing_aspects", [])
-            )
         final_assessment["search_yield"] = search_yield
 
 
@@ -2350,6 +2353,9 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         prompt = FOLLOWUP_PLANNER_PROMPT.format(
             original_question=original_question,
             missing_aspects=missing_aspects_json,
+            original_sub_question_ids=json.dumps(
+                standardized_input.get("original_sub_question_ids", []), ensure_ascii=False
+            ),
             global_constraints=global_constraints_json,
             search_history=search_history_json,
             previous_queries=previous_queries_json

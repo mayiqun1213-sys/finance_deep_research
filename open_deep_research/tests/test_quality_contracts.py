@@ -7,6 +7,7 @@ from finance_deep_research.quality_contracts import (
     derive_answer_status,
     extract_previous_queries,
     extract_used_evidence,
+    normalize_autonomous_assessment,
     parse_answer_text,
     query_fingerprint,
     source_metadata,
@@ -88,3 +89,63 @@ def test_schema_v3_accepts_canonical_planner_contract():
     })
     assert SCHEMA_VERSION == "3.0"
     assert parsed.sub_questions[0].sub_question_id == "SQ1"
+
+
+def test_partial_original_question_answers_with_limitation():
+    result = normalize_autonomous_assessment(
+        assessment={"action": "search", "missing": ["希望获得更多细节"]},
+        coverage=[{
+            "sub_question_id": "SQ1",
+            "status": "partial",
+            "limitation": "仅有年度口径，缺少季度拆分",
+        }],
+        original_sub_question_ids=["SQ1"],
+        current_round=1,
+        max_rounds=3,
+    )
+    assert result["action"] == "answer"
+    assert result["critical_missing_aspects"] == []
+    assert result["answer_limitations"] == ["仅有年度口径，缺少季度拆分"]
+
+
+def test_only_missing_original_question_can_trigger_search():
+    result = normalize_autonomous_assessment(
+        assessment={"action": "search", "missing": ["缺少目标公司的核心营收数据"]},
+        coverage=[{
+            "sub_question_id": "SQ1",
+            "status": "missing",
+            "missing_reason": "缺少目标公司的核心营收数据",
+        }],
+        original_sub_question_ids=["SQ1"],
+        current_round=1,
+        max_rounds=3,
+    )
+    assert result["action"] == "search"
+    assert result["critical_missing_aspects"] == ["缺少目标公司的核心营收数据"]
+
+
+def test_followup_missing_cannot_create_new_completion_criterion():
+    result = normalize_autonomous_assessment(
+        assessment={"action": "search", "missing": ["补搜问题仍缺少更多案例"]},
+        coverage=[
+            {"sub_question_id": "SQ1", "status": "covered"},
+            {"sub_question_id": "SQ2", "status": "missing", "reason": "更多案例"},
+        ],
+        original_sub_question_ids=["SQ1"],
+        current_round=2,
+        max_rounds=3,
+    )
+    assert result["action"] == "answer"
+    assert result["missing_aspects"] == []
+
+
+def test_max_round_is_safety_bound_not_search_target():
+    result = normalize_autonomous_assessment(
+        assessment={"action": "search", "missing": ["核心事实不可得"]},
+        coverage=[{"sub_question_id": "SQ1", "status": "missing", "reason": "核心事实不可得"}],
+        original_sub_question_ids=["SQ1"],
+        current_round=3,
+        max_rounds=3,
+    )
+    assert result["action"] == "answer"
+    assert result["stop_reason"] == "max_round_forced"

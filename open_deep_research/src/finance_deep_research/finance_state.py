@@ -49,6 +49,7 @@ class FinanceAgentState(TypedDict, total=False):
     max_search_rounds: int
     next_action: str  # search / answer
     next_sub_question_index: int
+    original_sub_question_ids: List[str]
 
     # ========== 标准字段 ==========
 
