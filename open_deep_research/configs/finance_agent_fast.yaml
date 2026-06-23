@@ -11,6 +11,7 @@ agent:
   max_sub_questions: 2           # 每轮最多2个子问题，原来是5
   search_top_k_per_tool: 3       # 每个工具只取3条，原来是5
   rerank_top_k_per_sub_question: 5  # rerank只取5条，原来是10
+  rerank_candidate_pool: 10
   save_trajectory: true
   trajectory_dir: "outputs/finance_trajectories"
 
@@ -23,6 +24,15 @@ selector:
   min_support_level: 2
   min_evidence_per_sub_question: 2  # 最少保留2条证据
   max_evidence_per_sub_question: 3  # 最多保留3条证据
+
+assessor:
+  max_doc_chars: 600
+
+evidence:
+  max_per_document: 1
+  max_per_sub_question: 3
+  min_external_candidates: 1
+  require_external: true
 
 judge:
   conservative_stop: true

@@ -2,6 +2,9 @@ tools:
   report_keyword:
     name: "report_keyword"
     description: "研报关键词搜索"
+    query_mode: "keyword"
+    source_family: "research"
+    access: "internal"
     enabled: true
     method: "POST"
     url: "http://vip.rpsearch.wmcloud.com/rpsearch/search/research"
@@ -16,6 +19,9 @@ tools:
   news_keyword:
     name: "news_keyword"
     description: "新闻关键词搜索"
+    query_mode: "keyword"
+    source_family: "news"
+    access: "external"
     enabled: true
     method: "POST"
     url: "http://vip.rpsearch.wmcloud.com/rpsearch/search/news"
@@ -29,6 +35,9 @@ tools:
   indicator_keyword:
     name: "indicator_keyword"
     description: "指标数据关键词搜索"
+    query_mode: "keyword"
+    source_family: "structured_data"
+    access: "external"
     enabled: true
     method: "GET"
     url: "http://gaea-advindicsearchserver.wmcloud.com/datasearch/dataSearchPlatform"
@@ -44,6 +53,9 @@ tools:
   report_semantic:
     name: "report_semantic"
     description: "研报语义搜索"
+    query_mode: "semantic"
+    source_family: "research"
+    access: "internal"
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/research/search"
@@ -60,6 +72,9 @@ tools:
   news_semantic:
     name: "news_semantic"
     description: "新闻语义搜索"
+    query_mode: "semantic"
+    source_family: "news"
+    access: "external"
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/research/search"
@@ -76,6 +91,9 @@ tools:
   meeting_semantic:
     name: "meeting_semantic"
     description: "会议纪要语义搜索"
+    query_mode: "semantic"
+    source_family: "meeting"
+    access: "internal"
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/meetingsummary/search"
@@ -92,6 +110,9 @@ tools:
   announcement_semantic:
     name: "announcement_semantic"
     description: "公告语义搜索"
+    query_mode: "semantic"
+    source_family: "filing"
+    access: "external"
     enabled: true
     method: "GET"
     url: "https://gaea-meeeting-summary-search.wmcloud.com/announcement/search"

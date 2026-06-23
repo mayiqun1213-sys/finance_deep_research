@@ -10,12 +10,68 @@
 - 精简 FinalAnswer：删除 answer_outline
 """
 
-from typing import Any, Dict, List, Optional, Union
-from pydantic import BaseModel, Field
+from typing import Any, Dict, List, Literal, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # Tool query value type - can be string, list of strings, or null
 ToolQueryValue = Optional[Union[str, List[str]]]
+
+
+SCHEMA_VERSION = "2.0"
+
+
+class StrictContract(BaseModel):
+    """Base class for persisted node contracts."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class QueryPair(StrictContract):
+    """The only two queries an LLM planner is allowed to generate."""
+
+    semantic_query: str
+    keyword_query: str
+
+
+class PlannedSearchTarget(StrictContract):
+    """One retrieval objective independent of concrete search endpoints."""
+
+    id: str
+    question: str
+    query_pair: QueryPair
+    target_missing: List[str] = Field(default_factory=list)
+
+
+class InitialPlannerOutput(StrictContract):
+    """Persisted output contract of the initial planner."""
+
+    schema_version: str = SCHEMA_VERSION
+    normalized_question: str
+    question_type: Literal["fact", "comparison", "analysis", "event", "data"] = "fact"
+    entities: List[str] = Field(default_factory=list)
+    time_scope: str = ""
+    sub_questions: List[PlannedSearchTarget] = Field(min_length=1, max_length=2)
+    constraints: Dict[str, Any] = Field(default_factory=dict)
+
+
+class SearchNodeInput(StrictContract):
+    schema_version: str = SCHEMA_VERSION
+    round_id: int
+    active_plan: Dict[str, Any]
+    top_k_per_tool: int
+
+
+class SearchNodeOutput(StrictContract):
+    schema_version: str = SCHEMA_VERSION
+    round_id: int
+    results_by_sub_question: Dict[str, List[Dict[str, Any]]]
+
+
+class RerankNodeOutput(StrictContract):
+    schema_version: str = SCHEMA_VERSION
+    round_id: int
+    diverse_candidates_by_sub_question: Dict[str, List[Dict[str, Any]]]
 
 
 class SearchResult(BaseModel):
@@ -56,6 +112,7 @@ class LightEvidence(BaseModel):
     source_doc_id: str
     source_tool: str
     source_sub_question_id: str
+    supporting_sub_question_ids: List[str] = Field(default_factory=list)
 
     document_index: Optional[int] = None
     rerank_score: Optional[float] = None
@@ -64,6 +121,8 @@ class LightEvidence(BaseModel):
     reason_to_keep: Optional[str] = None
     publish_time: Optional[str] = None
     url: Optional[str] = None
+    canonical_doc_key: Optional[str] = None
+    source_access: Optional[Literal["internal", "external", "unknown"]] = None
     metadata: Dict[str, Any] = Field(default_factory=dict)
 
 
@@ -100,6 +159,7 @@ class EvidenceAssessorJudgement(BaseModel):
     coverage: List[CoverageStatus] = Field(default_factory=list)
     missing: List[str] = Field(default_factory=list)  # 仅核心缺口
     stop_reason: Optional[str] = None  # evidence_sufficient / max_round_forced / null
+    followup: Optional[Dict[str, Any]] = None
 
 
 class DiscardedDoc(BaseModel):
@@ -113,6 +173,9 @@ class DiscardedDoc(BaseModel):
 class FinalAnswer(BaseModel):
     """Final answer output."""
 
+    schema_version: str = SCHEMA_VERSION
+    answer: str = ""
+    citations: List[Dict[str, Any]] = Field(default_factory=list)
     evidence_pool: List[LightEvidence] = Field(default_factory=list)
     limitations: List[str] = Field(default_factory=list)
 

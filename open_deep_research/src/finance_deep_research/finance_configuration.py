@@ -17,7 +17,7 @@ class FinanceAgentConfiguration(BaseModel):
         description="Maximum number of search rounds before forcing answer"
     )
     max_sub_questions: int = Field(
-        default=5,
+        default=2,
         description="Maximum number of sub-questions per round"
     )
     search_top_k_per_tool: int = Field(
@@ -25,8 +25,12 @@ class FinanceAgentConfiguration(BaseModel):
         description="Maximum results per tool per query"
     )
     rerank_top_k_per_sub_question: int = Field(
-        default=10,
-        description="Maximum reranked results per sub-question"
+        default=6,
+        description="Maximum diversified reranked results per sub-question"
+    )
+    rerank_candidate_pool: int = Field(
+        default=15,
+        description="Candidate count scored before document/source diversification"
     )
     save_trajectory: bool = Field(
         default=True,
@@ -56,6 +60,13 @@ class FinanceAgentConfiguration(BaseModel):
         default=5,
         description="Maximum evidence items per sub-question"
     )
+    assessor_max_doc_chars: int = Field(
+        default=800,
+        description="Maximum characters per candidate passed to the assessor"
+    )
+    max_per_document: int = Field(default=1, description="Evidence slots allowed per physical document")
+    min_external_candidates: int = Field(default=1, description="External candidates reserved when available")
+    require_external: bool = Field(default=True, description="Route and retain external/public information")
 
     # Judge settings
     conservative_stop: bool = Field(
@@ -139,6 +150,12 @@ class FinanceAgentConfiguration(BaseModel):
             flat_config.update(config_data["planner"])
         if "selector" in config_data:
             flat_config.update(config_data["selector"])
+        if "assessor" in config_data:
+            assessor = config_data["assessor"] or {}
+            if "max_doc_chars" in assessor:
+                flat_config["assessor_max_doc_chars"] = assessor["max_doc_chars"]
+        if "evidence" in config_data:
+            flat_config.update(config_data["evidence"])
         if "judge" in config_data:
             flat_config.update(config_data["judge"])
         if "search" in config_data:
