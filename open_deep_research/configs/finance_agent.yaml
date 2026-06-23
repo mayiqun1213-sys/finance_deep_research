@@ -1,10 +1,11 @@
 agent:
   # 最大轮次只作为安全上限；实际是否补搜由 Evidence Assessor 自主判断。
   max_search_rounds: 3
-  max_sub_questions: 2
+  max_sub_questions: 6
   search_top_k_per_tool: 5
   rerank_candidate_pool: 15         # 先扩大排序池，再执行跨文件多样化
-  rerank_top_k_per_sub_question: 6
+  rerank_top_k_per_sub_question: null  # 按问题复杂度动态选择 5/10/20
+  rerank_minimum_score: null           # 已支持绝对阈值，需按线上 BGE 分数标定后启用
   save_trajectory: true
   trajectory_dir: "outputs/finance_trajectories"
 
@@ -26,6 +27,7 @@ judge:
   # 默认回答；仅允许 retrievable=true 且 expected_gain=high 的核心缺口补搜。
   conservative_stop: false
   force_answer_on_max_round: true
+  no_increment_query_similarity: 0.8
 
 search:
   concurrent: true  # 默认启用并发搜索

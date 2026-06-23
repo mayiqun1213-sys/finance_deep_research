@@ -1,0 +1,198 @@
+"""Pure helpers for schema-v3 trajectory and answer quality guarantees."""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
+
+
+SCHEMA_VERSION = "3.0"
+
+
+def normalize_query_text(query: Any) -> str:
+    text = str(query or "").lower().strip()
+    text = re.sub(r"[^\w\s]", "", text)
+    return re.sub(r"\s+", " ", text)[:200]
+
+
+def query_fingerprint(query: Any) -> str:
+    """Fingerprint query text only; retrieval endpoint is deliberately excluded."""
+    return normalize_query_text(query)
+
+
+def assign_sub_question_ids(
+    sub_questions: Sequence[Mapping[str, Any]],
+    start_index: int = 1,
+    parent_ids: Sequence[str] | None = None,
+) -> Tuple[List[Dict[str, Any]], int]:
+    """Assign globally unique IDs and remove model-generated aliases."""
+    result: List[Dict[str, Any]] = []
+    next_index = max(int(start_index or 1), 1)
+    for offset, raw in enumerate(sub_questions):
+        item = dict(raw)
+        sub_question = str(item.get("sub_question") or item.get("question") or "").strip()
+        query_pair = item.get("query_pair") or {}
+        normalized = {
+            "sub_question_id": f"SQ{next_index}",
+            "sub_question": sub_question,
+            "query_pair": {
+                "keyword_query": str(query_pair.get("keyword_query") or query_pair.get("keyword") or sub_question).strip(),
+                "semantic_query": str(query_pair.get("semantic_query") or query_pair.get("semantic") or sub_question).strip(),
+            },
+        }
+        for key in ("target_missing", "why_previous_search_failed", "strategy_change"):
+            if item.get(key):
+                normalized[key] = item[key]
+        if parent_ids and offset < len(parent_ids) and parent_ids[offset]:
+            normalized["parent_sub_question_id"] = parent_ids[offset]
+        result.append(normalized)
+        next_index += 1
+    return result, next_index
+
+
+def extract_previous_queries(search_history: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    """Return one keyword/semantic pair per historical sub-question."""
+    output: List[Dict[str, Any]] = []
+    for summary in search_history:
+        round_id = summary.get("round_id")
+        for item in summary.get("planned_queries", []) or []:
+            pair = item.get("query_pair") or {}
+            output.append({
+                "round_id": round_id,
+                "sub_question_id": item.get("sub_question_id"),
+                "keyword_query": pair.get("keyword_query", ""),
+                "semantic_query": pair.get("semantic_query", ""),
+            })
+    return output
+
+
+def query_overlap_ratio(new_queries: Iterable[str], previous_queries: Iterable[str]) -> float:
+    previous = {query_fingerprint(q) for q in previous_queries if query_fingerprint(q)}
+    new = [query_fingerprint(q) for q in new_queries if query_fingerprint(q)]
+    if not new:
+        return 1.0
+    return sum(1 for q in new if q in previous) / len(new)
+
+
+def uncovered_requirements(must_cover: Sequence[Any], covered_aspects: Sequence[Any]) -> List[str]:
+    """Conservatively match planner requirements against assessor coverage text."""
+    covered = [normalize_query_text(x) for x in covered_aspects if normalize_query_text(x)]
+    missing: List[str] = []
+    for requirement in must_cover or []:
+        raw = str(requirement)
+        normalized = normalize_query_text(raw)
+        if normalized and not any(normalized in item or item in normalized for item in covered):
+            missing.append(raw)
+    return missing
+
+
+def source_metadata(source_tool: str) -> Dict[str, str]:
+    source_tool = str(source_tool or "unknown")
+    if source_tool.endswith("_semantic"):
+        mode = "semantic"
+        source_type = source_tool[:-9]
+    elif source_tool.endswith("_keyword"):
+        mode = "keyword"
+        source_type = source_tool[:-8]
+    else:
+        mode = "unknown"
+        source_type = source_tool
+    return {"source_type": source_type, "retrieval_mode": mode}
+
+
+def evidence_title(doc: Mapping[str, Any]) -> str:
+    metadata = doc.get("metadata") if isinstance(doc.get("metadata"), Mapping) else {}
+    for key in ("title", "reportTitle", "announcementTitle", "newsTitle", "name", "highlightTitle"):
+        value = doc.get(key) or metadata.get(key)
+        if value:
+            return str(value).strip()
+    source = source_metadata(str(doc.get("source_tool") or "unknown"))["source_type"]
+    date = str(doc.get("publish_time") or metadata.get("publishTime") or "unknown-date")[:10]
+    doc_id = str(doc.get("doc_id") or doc.get("source_doc_id") or "unknown")
+    return f"{source} · {date} · {doc_id}"
+
+
+def clean_evidence_content(value: Any, max_chars: int = 1200) -> str:
+    if isinstance(value, Mapping):
+        for key in ("content", "text", "paragraph", "summary", "abstract"):
+            if value.get(key):
+                value = value[key]
+                break
+    text = str(value or "")
+    text = re.sub(r"(?i)(copyright|免责声明|版权声明).{0,300}$", "", text)
+    return re.sub(r"\s+", " ", text).strip()[:max_chars]
+
+
+def build_numbered_evidence(evidence_pool: Sequence[Mapping[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[int, str]]:
+    visible: List[Dict[str, Any]] = []
+    number_map: Dict[int, str] = {}
+    for number, raw in enumerate(evidence_pool, start=1):
+        ev = dict(raw)
+        evidence_id = str(ev.get("evidence_id") or "")
+        number_map[number] = evidence_id
+        visible.append({
+            "number": number,
+            "title": evidence_title(ev),
+            "source_type": ev.get("source_type") or source_metadata(str(ev.get("source_tool")))["source_type"],
+            "source": ev.get("source") or (ev.get("metadata") or {}).get("institution") or (ev.get("metadata") or {}).get("orgName"),
+            "author": (ev.get("metadata") or {}).get("author"),
+            "publish_date": ev.get("publish_date") or ev.get("publish_time"),
+            "url": ev.get("url"),
+            "url_status": "available" if ev.get("url") else "not_available",
+            "quality": ev.get("quality") or ev.get("evidence_quality") or "medium",
+            "directness": ev.get("directness") or "indirect",
+            "content": clean_evidence_content(ev.get("content") or ev.get("content_preview"), max_chars=700),
+        })
+    return visible, number_map
+
+
+def parse_answer_text(raw_text: Any) -> Tuple[str, str, str]:
+    """Accept plain Markdown and old JSON, returning answer/mode/status."""
+    text = str(raw_text or "").strip()
+    if not text:
+        return "", "plain_text", "empty"
+    candidate = text
+    if candidate.startswith("```json") and candidate.endswith("```"):
+        candidate = candidate[7:-3].strip()
+    if candidate.startswith("{"):
+        try:
+            parsed = json.loads(candidate)
+            answer = parsed.get("answer") or "\n".join(parsed.get("answer_outline") or [])
+            return str(answer).strip(), "json_fallback", "success" if answer else "empty"
+        except (json.JSONDecodeError, TypeError, AttributeError):
+            return text, "plain_text", "fallback"
+    return text, "plain_text", "success"
+
+
+def extract_used_evidence(answer: str, number_map: Mapping[int, str]) -> Tuple[List[int], List[str]]:
+    numbers: List[int] = []
+    for raw in re.findall(r"\[(\d+)\]", answer or ""):
+        number = int(raw)
+        if number in number_map and number not in numbers:
+            numbers.append(number)
+    return numbers, [number_map[n] for n in numbers if number_map.get(n)]
+
+
+def derive_answer_status(stop_reason: str, missing_aspects: Sequence[Any], answer: str) -> str:
+    if not answer:
+        return "failed"
+    if stop_reason == "max_round_forced":
+        return "forced"
+    if missing_aspects or stop_reason in {"no_incremental_evidence", "partial_answer"}:
+        return "partial"
+    return "complete"
+
+
+def choose_rerank_top_k(question_context: Mapping[str, Any], active_plan: Mapping[str, Any]) -> int:
+    question_type = str(question_context.get("question_type") or "")
+    entities = question_context.get("entities") or []
+    must_cover = (active_plan.get("global_constraints") or {}).get("must_cover", []) or []
+    sub_question_count = len(active_plan.get("sub_questions") or [])
+    if question_type == "document_retrieval":
+        return 20
+    if sub_question_count >= 4 or len(entities) >= 4 or len(must_cover) >= 6:
+        return 20
+    if question_type in {"comparison", "investment_analysis", "company_analysis", "trend_analysis"}:
+        return 10
+    return 5

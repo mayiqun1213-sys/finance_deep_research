@@ -48,6 +48,7 @@ class FinanceAgentState(TypedDict, total=False):
     round_id: int
     max_search_rounds: int
     next_action: str  # search / answer
+    next_sub_question_index: int
 
     # ========== 标准字段 ==========
 
@@ -58,7 +59,7 @@ class FinanceAgentState(TypedDict, total=False):
     active_plan: Dict[str, Any]  # 包含：round_id, plan_type, action, sub_questions, constraints
 
     # Round plans - 每一轮历史计划摘要（累积）
-    round_plans: Annotated[List[Dict[str, Any]], extend_list_reducer]
+    round_plans: Annotated[List[Dict[str, Any]], override_reducer]
 
     # Search history - 搜索历史摘要（不含完整 raw results）
     # 注意：使用 override_reducer，因为需要整体替换（修改列表中的元素）
@@ -82,6 +83,10 @@ class FinanceAgentState(TypedDict, total=False):
 
     # Answer
     final_answer: Optional[Dict[str, Any]]
+    execution_status: str
+    answer_status: str
+    schema_status: str
+    citation_status: str
 
     # Node traces - 每个节点运行时生成可训练的 trace（累积）
     node_traces: Annotated[List[Dict[str, Any]], extend_list_reducer]
@@ -100,3 +105,7 @@ class FinanceOutputState(TypedDict, total=False):
 
     final_answer: Dict[str, Any]
     node_traces: List[Dict[str, Any]]
+    execution_status: str
+    answer_status: str
+    schema_status: str
+    citation_status: str

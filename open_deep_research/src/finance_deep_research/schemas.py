@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field
 ToolQueryValue = Optional[Union[str, List[str]]]
 
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "3.0"
 
 
 class StrictContract(BaseModel):
@@ -37,8 +37,8 @@ class QueryPair(StrictContract):
 class PlannedSearchTarget(StrictContract):
     """One retrieval objective independent of concrete search endpoints."""
 
-    id: str
-    question: str
+    sub_question_id: str
+    sub_question: str
     query_pair: QueryPair
     target_missing: List[str] = Field(default_factory=list)
 
@@ -47,12 +47,16 @@ class InitialPlannerOutput(StrictContract):
     """Persisted output contract of the initial planner."""
 
     schema_version: str = SCHEMA_VERSION
-    normalized_question: str
-    question_type: Literal["fact", "comparison", "analysis", "event", "data"] = "fact"
+    question_type: Literal[
+        "document_retrieval", "fact_lookup", "trend_analysis", "company_analysis",
+        "comparison", "investment_analysis", "policy_analysis"
+    ] = "fact_lookup"
     entities: List[str] = Field(default_factory=list)
     time_scope: str = ""
-    sub_questions: List[PlannedSearchTarget] = Field(min_length=1, max_length=2)
+    sub_questions: List[PlannedSearchTarget] = Field(min_length=1, max_length=6)
     constraints: Dict[str, Any] = Field(default_factory=dict)
+    hypotheses_to_verify: List[str] = Field(default_factory=list)
+    output_requirements: Dict[str, bool] = Field(default_factory=dict)
 
 
 class SearchNodeInput(StrictContract):
@@ -95,11 +99,15 @@ class SearchResult(BaseModel):
 
 
 class SubQuestionPlan(BaseModel):
-    """Sub-question plan with tool queries."""
+    """Canonical planner contract shared by initial and follow-up planners."""
 
     sub_question_id: str
     sub_question: str
-    tool_queries: Dict[str, ToolQueryValue]
+    query_pair: QueryPair
+    parent_sub_question_id: Optional[str] = None
+    target_missing: List[str] = Field(default_factory=list)
+    why_previous_search_failed: Optional[str] = None
+    strategy_change: Optional[str] = None
 
 
 class LightEvidence(BaseModel):
@@ -111,18 +119,26 @@ class LightEvidence(BaseModel):
     evidence_id: str
     source_doc_id: str
     source_tool: str
+    source: Optional[str] = None
+    source_type: Optional[str] = None
+    retrieval_mode: Optional[str] = None
     source_sub_question_id: str
     supporting_sub_question_ids: List[str] = Field(default_factory=list)
 
     document_index: Optional[int] = None
     rerank_score: Optional[float] = None
     title: Optional[str] = None
-    content_preview: Optional[str] = None
+    content: str = ""
     reason_to_keep: Optional[str] = None
     publish_time: Optional[str] = None
+    publish_date: Optional[str] = None
     url: Optional[str] = None
+    url_status: str = "not_available"
     canonical_doc_key: Optional[str] = None
     source_access: Optional[Literal["internal", "external", "unknown"]] = None
+    quality: Literal["high", "medium", "low"] = "medium"
+    role: Literal["primary", "supporting", "background", "contradictory"] = "supporting"
+    directness: Literal["direct", "indirect", "inferred"] = "indirect"
     metadata: Dict[str, Any] = Field(default_factory=dict)
 
 
@@ -176,8 +192,10 @@ class FinalAnswer(BaseModel):
     schema_version: str = SCHEMA_VERSION
     answer: str = ""
     citations: List[Dict[str, Any]] = Field(default_factory=list)
-    evidence_pool: List[LightEvidence] = Field(default_factory=list)
+    used_evidence_ids: List[str] = Field(default_factory=list)
     limitations: List[str] = Field(default_factory=list)
+    parse_mode: Literal["plain_text", "json_fallback"] = "plain_text"
+    parse_status: str = "success"
 
 
 class TrajectoryRecord(BaseModel):

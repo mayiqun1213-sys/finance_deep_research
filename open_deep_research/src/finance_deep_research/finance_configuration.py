@@ -17,7 +17,7 @@ class FinanceAgentConfiguration(BaseModel):
         description="Maximum number of search rounds before forcing answer"
     )
     max_sub_questions: int = Field(
-        default=2,
+        default=6,
         description="Maximum number of sub-questions per round"
     )
     search_top_k_per_tool: int = Field(

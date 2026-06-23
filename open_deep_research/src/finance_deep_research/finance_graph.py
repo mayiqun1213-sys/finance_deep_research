@@ -10,8 +10,8 @@
 
 修改说明（按技术文档）：
 7. 合并 Evidence Selector 和 Sufficiency Judge 为 Evidence Assessor
-8. Evidence Assessor 输出 query_requirements，不生成具体 next_round_query_plan
-9. Follow-up Query Planner 根据 query_requirements 生成下一轮 query
+8. Evidence Assessor 只输出单一 missing_aspects 缺口来源
+9. Follow-up Query Planner 根据 missing_aspects 和完整历史 Query 生成下一轮 query_pair
 """
 
 import asyncio
@@ -35,6 +35,21 @@ from langgraph.types import Command
 
 from finance_deep_research.finance_state import FinanceAgentState, FinanceInputState
 from finance_deep_research.schemas import SCHEMA_VERSION
+from finance_deep_research.quality_contracts import (
+    assign_sub_question_ids,
+    build_numbered_evidence,
+    choose_rerank_top_k,
+    clean_evidence_content,
+    derive_answer_status,
+    evidence_title,
+    extract_previous_queries,
+    extract_used_evidence,
+    parse_answer_text,
+    query_fingerprint,
+    query_overlap_ratio,
+    source_metadata,
+    uncovered_requirements,
+)
 from finance_deep_research.finance_prompts import (
     FINANCE_PLANNER_PROMPT,
     EVIDENCE_ASSESSOR_PROMPT,
@@ -137,33 +152,19 @@ def fallback_evidence_assessment(
 def fallback_followup_plan(state: FinanceAgentState, next_round: int) -> Dict[str, Any]:
     """Build one contract-compliant query pair when follow-up JSON is invalid."""
     original_question = state.get("question", "")
-    # 从标准聚合容器读取（不再从顶层 state 读取 legacy 字段）
     last_assessment = state.get("last_assessment", {})
     missing_aspects = last_assessment.get("missing_aspects", []) or state.get("coverage_state", {}).get("missing_aspects", []) or []
-    next_round_search_focus = last_assessment.get("next_round_search_focus") or ""
-    query_requirements = last_assessment.get("query_requirements") or {}
-
-    entities = query_requirements.get("entities") or []
-    missing_info_types = query_requirements.get("missing_info_types") or []
-    must_cover = query_requirements.get("must_cover") or []
-    focus = (
-        next_round_search_focus
-        or "；".join(missing_aspects)
-        or "；".join(must_cover)
-        or original_question
-    )
-
-    keyword_parts = entities[:3] + missing_info_types[:3] + must_cover[:2]
-    keyword_parts = keyword_parts or missing_aspects[:2] or [original_question]
+    focus = "；".join(str(x) for x in missing_aspects) or original_question
+    keyword_parts = missing_aspects[:2] or [original_question]
     keyword = " ".join(str(x) for x in keyword_parts if x).strip()[:100]
     strategy_change = (last_assessment.get("followup") or {}).get("strategy_change") or "改用原始公告或结构化字段"
 
     return {
         "sub_questions": [
             {
-                "id": f"SQ_next_{next_round}_fallback",
-                "question": focus,
-                "reason": "Follow-up Planner 输出为空或 query 全部重复，使用 Evidence Assessor 的缺失信息和 query_requirements 构造兜底补搜问题。",
+                "sub_question": focus,
+                "why_previous_search_failed": "上一轮未获得直接证据",
+                "strategy_change": strategy_change,
                 "target_missing": missing_aspects[:3],
                 "query_pair": {
                     "semantic_query": f"{focus}；检索策略：{strategy_change}",
@@ -265,8 +266,6 @@ def normalize_coverage_entries(
 def derive_core_missing_aspects(
     coverage_entries: List[Dict[str, Any]],
     sub_questions: List[Dict[str, Any]],
-    query_requirements: Optional[Dict[str, Any]],
-    next_round_search_focus: Optional[str],
 ) -> List[str]:
     """Derive core missing aspects when the model outputs search without them."""
     sq_text_by_id = {
@@ -285,13 +284,6 @@ def derive_core_missing_aspects(
             missing.append(f"{sqid}：{reason}")
         elif sq_text_by_id.get(sqid):
             missing.append(f"{sqid}：{sq_text_by_id[sqid]}")
-
-    if not missing and isinstance(query_requirements, dict):
-        missing.extend(query_requirements.get("missing_info_types") or [])
-        missing.extend(query_requirements.get("must_cover") or [])
-
-    if not missing and next_round_search_focus:
-        missing.append(next_round_search_focus)
 
     return dedup_list([str(x) for x in missing if x])
 
@@ -343,9 +335,10 @@ def normalize_assessor_output(assessment: Dict[str, Any]) -> Dict[str, Any]:
                     mapped.append({
                         "sub_question_id": s.get("sub_question_id"),
                         "useful_indices": s.get("indices", []),
-                        "evidence_quality": [],
-                        "evidence_roles": [],
-                        "reasons": [],
+                        "evidence_quality": s.get("evidence_quality", []),
+                        "evidence_roles": s.get("evidence_roles", []),
+                        "reasons": s.get("reasons", []),
+                        "directness": s.get("directness", []),
                     })
             result["selected_evidence"] = mapped
             result["evidence_selection"] = mapped
@@ -388,6 +381,7 @@ def finalize_evidence_assessment(
     current_round: int,
     max_search_rounds: int,
     force_answer_on_max_round: bool,
+    must_cover: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Normalize the assessor decision and enforce consistent routing semantics.
 
@@ -421,20 +415,18 @@ def finalize_evidence_assessment(
         or []
     )
     limitations = assessment.get("limitations") or []
-    query_requirements = assessment.get("query_requirements")
-    next_round_search_focus = assessment.get("next_round_search_focus")
 
     missing_aspects = dedup_list([str(x) for x in ensure_list(missing_aspects) if x])
     limitations = dedup_list([str(x) for x in ensure_list(limitations) if x])
     contradictions = dedup_list([str(x) for x in ensure_list(contradictions) if x])
     covered_aspects = dedup_list([str(x) for x in ensure_list(covered_aspects) if x])
+    uncovered_core = uncovered_requirements(must_cover or [], covered_aspects)
+    missing_aspects = dedup_list(missing_aspects + uncovered_core)
 
     if action == "search" and not missing_aspects:
         missing_aspects = derive_core_missing_aspects(
             current_coverage,
             sub_questions,
-            query_requirements,
-            next_round_search_focus,
         )
 
     all_covered = bool(current_coverage) and all(
@@ -466,37 +458,17 @@ def finalize_evidence_assessment(
         if missing_aspects or contradictions:
             action = "search"
             stop_reason = None
-            if not next_round_search_focus:
-                next_round_search_focus = "补齐仍未解决的核心信息缺口"
         else:
             stop_reason = "evidence_sufficient"
-            next_round_search_focus = None
-            query_requirements = None
     else:
         stop_reason = None
 
     if action == "search" and not missing_aspects:
         missing_aspects = ["未形成足以回答核心问题的证据闭环"]
 
-    if action == "search" and not next_round_search_focus:
-        next_round_search_focus = "围绕核心缺口补充直接证据"
-
-    if action == "search" and not isinstance(query_requirements, dict):
-        query_requirements = {
-            "entities": [],
-            "time_scope": "",
-            "missing_info_types": missing_aspects[:4],
-            "preferred_sources": ["report", "news", "announcement"],
-            "must_cover": missing_aspects[:4],
-            "avoid": covered_aspects[:6],
-            "avoid_repeated_queries": True,
-        }
-
     if action == "answer" and stop_reason == "evidence_sufficient":
         # By contract, non-core gaps belong in limitations, not missing_aspects.
         missing_aspects = []
-        next_round_search_focus = None
-        query_requirements = None
 
     return {
         "action": action,
@@ -505,10 +477,10 @@ def finalize_evidence_assessment(
         "covered_aspects": covered_aspects,
         "missing_aspects": missing_aspects,
         "contradictions": contradictions,
-        "next_round_search_focus": next_round_search_focus,
-        "query_requirements": query_requirements,
-        "answer_outline": assessment.get("answer_outline") or [],
         "limitations": limitations,
+        "uncovered_must_cover": uncovered_core,
+        "freshness_status": assessment.get("freshness_status") or "unknown",
+        "freshness_reason": assessment.get("freshness_reason") or "",
     }
 
 
@@ -535,128 +507,40 @@ def find_evidence_ids_for_sub_question(evidence_pool: List[Dict[str, Any]], sub_
     ]
 
 
-def normalize_tool_queries(tool_queries: Dict[str, Any]) -> Dict[str, Any]:
-    """Normalize tool_queries field types.
-
-    keyword 类型字段统一为 str 或 None。
-    semantic 类型字段统一为 list[str] 或 None。
-    """
-    if not tool_queries:
-        return {
-            "report_keyword": None,
-            "news_keyword": None,
-            "indicator_keyword": None,
-            "report_semantic": None,
-            "news_semantic": None,
-            "meeting_semantic": None,
-            "announcement_semantic": None,
-        }
-
-    keyword_fields = ["report_keyword", "news_keyword", "indicator_keyword"]
-    semantic_fields = ["report_semantic", "news_semantic", "meeting_semantic", "announcement_semantic"]
-
-    normalized = {}
-
-    for field in keyword_fields:
-        value = tool_queries.get(field)
-        if isinstance(value, list):
-            value = " ".join(str(x) for x in value)
-        normalized[field] = value or None
-
-    for field in semantic_fields:
-        value = tool_queries.get(field)
-        if value is None or value == "":
-            normalized[field] = None
-        elif isinstance(value, str):
-            normalized[field] = [value]
-        elif isinstance(value, list):
-            normalized[field] = [str(x) for x in value if x]
-        else:
-            normalized[field] = None
-
-    return normalized
-
-
 def convert_queries_to_tool_queries(
     sub_questions: List[Dict[str, Any]],
     available_tools: Optional[List[str]] = None,
 ) -> List[Dict[str, Any]]:
-    """Convert new queries list format to legacy tool_queries dict format.
-
-    New format (from Prompt): queries: [{tool, entity, query}, ...]
-    Old format (expected by SearchEnv): tool_queries: {tool_name: query_value, ...}
-    """
+    """Expand the canonical query_pair to the fixed seven-tool execution plan."""
     converted = []
     for sq in sub_questions or []:
         if not isinstance(sq, dict):
             continue
         sq_copy = dict(sq)
-        # V2 contract: the planner provides only a semantic/keyword pair.  Tool
-        # selection is deterministic and happens here.
-        if sq_copy.get("query_pair"):
-            sq_copy["query_pair"] = normalize_query_pair(
-                sq_copy.get("query_pair"),
-                fallback=sq_copy.get("sub_question") or sq_copy.get("question") or "",
-            )
-            sq_copy["tool_queries"] = route_query_pair(
-                sq_copy["query_pair"],
-                available_tools=available_tools,
-            )
-            converted.append(sq_copy)
-            continue
-        # Legacy plans remain readable for old trajectories.
-        if "tool_queries" in sq_copy and any(v for v in sq_copy["tool_queries"].values() if v):
-            converted.append(sq_copy)
-            continue
-        # Convert queries list → tool_queries dict
-        queries = sq_copy.pop("queries", []) or []
-        if not queries:
-            converted.append(sq_copy)
-            continue
-        tool_queries = {
-            "report_keyword": None, "news_keyword": None, "indicator_keyword": None,
-            "report_semantic": None, "news_semantic": None, "meeting_semantic": None,
-            "announcement_semantic": None,
-        }
-        for q in queries:
-            if not isinstance(q, dict):
-                continue
-            tool = q.get("tool", "")
-            query = q.get("query", "")
-            if not tool or not query:
-                continue
-            if tool in tool_queries:
-                if tool_queries[tool] is None:
-                    tool_queries[tool] = query
-                elif isinstance(tool_queries[tool], list):
-                    tool_queries[tool].append(query)
-                else:
-                    tool_queries[tool] = [tool_queries[tool], query]
-        sq_copy["tool_queries"] = normalize_tool_queries(tool_queries)
+        sq_copy["query_pair"] = normalize_query_pair(
+            sq_copy.get("query_pair"), fallback=sq_copy.get("sub_question") or ""
+        )
+        sq_copy["tool_queries"] = route_query_pair(
+            sq_copy["query_pair"], available_tools=available_tools
+        )
         converted.append(sq_copy)
     return converted
 
 
 def normalize_sub_questions(sub_questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Normalize sub_question structure.
-
-    确保 tool_queries 字段类型统一。
-    """
+    """Normalize to the schema-v3 abstract query-pair contract."""
     normalized = []
-    for idx, sq in enumerate(sub_questions or []):
+    for sq in sub_questions or []:
         if not isinstance(sq, dict):
             continue
-        sq_copy = sq.copy()
-        sq_copy["sub_question_id"] = sq_copy.get("sub_question_id") or sq_copy.get("id") or f"SQ{idx + 1}"
-        sq_copy["sub_question"] = sq_copy.get("sub_question") or sq_copy.get("question") or ""
-        sq_copy["reason"] = sq_copy.get("reason") or ""
-        sq_copy["required_info_types"] = sq_copy.get("required_info_types") or []
-        if sq_copy.get("query_pair"):
-            sq_copy["query_pair"] = normalize_query_pair(
-                sq_copy.get("query_pair"), fallback=sq_copy["sub_question"]
-            )
-        else:
-            sq_copy["tool_queries"] = normalize_tool_queries(sq.get("tool_queries", {}))
+        sub_question = sq.get("sub_question") or sq.get("question") or ""
+        sq_copy = {
+            "sub_question": sub_question,
+            "query_pair": normalize_query_pair(sq.get("query_pair"), fallback=sub_question),
+        }
+        for key in ("target_missing", "why_previous_search_failed", "strategy_change", "parent_sub_question_id"):
+            if sq.get(key):
+                sq_copy[key] = sq[key]
         normalized.append(sq_copy)
     return normalized
 
@@ -751,14 +635,15 @@ def compact_sub_questions_for_trace(sub_questions: List[Dict[str, Any]]) -> List
         compact.append({
             "sub_question_id": sq.get("sub_question_id"),
             "sub_question": sq.get("sub_question"),
-            "reason": sq.get("reason"),
-            "required_info_types": sq.get("required_info_types", []),
-            "target_missing_aspects": sq.get("target_missing_aspects", []),
+            "target_missing": sq.get("target_missing", []),
+            "parent_sub_question_id": sq.get("parent_sub_question_id"),
         })
     return compact
 
 
-def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) -> Dict[str, Any]:
+def parse_planner_output(
+    raw: Dict[str, Any], question: str, current_date: str, max_sub_questions: int = 6
+) -> Dict[str, Any]:
     """Parse Planner LLM output into question_context + active_plan.
 
     This parser is deliberately defensive. It accepts:
@@ -799,14 +684,17 @@ def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) 
         "original_question": qc.get("original_question") or question,
         "question": qc.get("question") or normalized_question,
         "normalized_question": normalized_question,
-        "question_type": qc.get("question_type") or "unknown",
+        "question_type": qc.get("question_type") or "fact_lookup",
         "intent": qc.get("intent") or "",
         "entities": qc.get("entities") or [],
         "time_scope": qc.get("time_scope") or "",
         "current_date": qc.get("current_date") or current_date,
+        "global_constraints": sp.get("global_constraints", {}),
+        "output_requirements": payload.get("output_requirements") or raw.get("output_requirements") or {},
+        "hypotheses_to_verify": payload.get("hypotheses_to_verify") or raw.get("hypotheses_to_verify") or [],
     })
 
-    sub_questions = normalize_sub_questions(sp.get("sub_questions", []))[:2]
+    sub_questions = normalize_sub_questions(sp.get("sub_questions", []))[:max_sub_questions]
     if not sub_questions:
         sub_questions = normalize_sub_questions([{
             "id": "SQ1",
@@ -816,16 +704,25 @@ def parse_planner_output(raw: Dict[str, Any], question: str, current_date: str) 
                 "keyword_query": normalized_question,
             },
         }])
+    sub_questions, next_sub_question_index = assign_sub_question_ids(sub_questions, start_index=1)
+    global_constraints = copy.deepcopy(sp.get("global_constraints", {}) or {})
+    output_requirements = payload.get("output_requirements") or raw.get("output_requirements") or {}
+    if output_requirements:
+        global_constraints["output_requirements"] = output_requirements
     active_plan = strip_nested_current_query_plan({
         "round_id": sp.get("round_id", 1),
         "plan_type": sp.get("plan_type", "initial"),
         "action": sp.get("action", action),
         "decomposition_needed": sp.get("decomposition_needed", bool(sub_questions)),
         "sub_questions": sub_questions,
-        "global_constraints": sp.get("global_constraints", {}),
+        "global_constraints": global_constraints,
     })
 
-    return {"question_context": question_context, "active_plan": active_plan}
+    return {
+        "question_context": question_context,
+        "active_plan": active_plan,
+        "next_sub_question_index": next_sub_question_index,
+    }
 
 
 def summarize_plan(active_plan: Dict[str, Any]) -> Dict[str, Any]:
@@ -833,7 +730,17 @@ def summarize_plan(active_plan: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "round_id": active_plan.get("round_id"),
         "plan_type": active_plan.get("plan_type"),
-        "sub_question_ids": [sq.get("sub_question_id") for sq in active_plan.get("sub_questions", [])],
+        "sub_questions": [
+            {
+                key: sq.get(key)
+                for key in (
+                    "sub_question_id", "parent_sub_question_id", "sub_question",
+                    "target_missing", "why_previous_search_failed", "strategy_change", "query_pair"
+                )
+                if sq.get(key) not in (None, "", [])
+            }
+            for sq in active_plan.get("sub_questions", [])
+        ],
         "query_fingerprints": [],
         "created_by": "planner" if active_plan.get("plan_type") == "initial" else "followup_planner",
     }
@@ -849,8 +756,6 @@ def compact_active_plan_for_assessor(active_plan: Dict[str, Any]) -> Dict[str, A
         compact_sub_questions.append({
             "sub_question_id": sq.get("sub_question_id"),
             "sub_question": sq.get("sub_question"),
-            "reason": sq.get("reason"),
-            "required_info_types": sq.get("required_info_types", []),
             "query_pair": sq.get("query_pair", {}),
             "executed_tool_queries": {
                 name: value
@@ -907,8 +812,9 @@ def summarize_evidence_pool(evidence_pool: List[Dict[str, Any]], max_preview_cha
             "sub_question_id": ev.get("source_sub_question_id") or ev.get("sub_question_id"),
             "source_tool": ev.get("source_tool"),
             "title": ev.get("title"),
-            "content_preview": (ev.get("content_preview") or "")[:max_preview_chars],
-            "evidence_quality": ev.get("evidence_quality", "medium"),
+            "content": (ev.get("content") or ev.get("content_preview") or "")[:max_preview_chars],
+            "quality": ev.get("quality", "medium"),
+            "directness": ev.get("directness", "indirect"),
         }
         for ev in evidence_pool
     ]
@@ -1121,16 +1027,18 @@ def merge_coverage_state(
 
 
 def make_query_fingerprint(source_tool: str, query: str) -> str:
-    """Generate query fingerprint for deduplication."""
-    normalized = normalize_query(query)
-    return f"{source_tool}:{normalized}"
+    """Generate a cross-tool query fingerprint (source_tool kept for API compatibility)."""
+    return query_fingerprint(query)
 
 
 def compute_result_stats(raw_results: Dict[str, List], reranked_results: Dict[str, List]) -> Dict[str, Any]:
     """Compute search result statistics."""
     total_raw = sum(len(docs) for docs in raw_results.values())
     total_reranked = sum(len(docs) for docs in reranked_results.values())
-    rerank_failed = total_raw - total_reranked
+    api_failed = sum(
+        1 for docs in reranked_results.values() for doc in docs
+        if doc.get("rerank_error")
+    )
 
     scores = []
     for docs in reranked_results.values():
@@ -1140,9 +1048,10 @@ def compute_result_stats(raw_results: Dict[str, List], reranked_results: Dict[st
                 scores.append(score)
 
     return {
-        "total_results": total_raw,
-        "rerank_success_count": total_reranked,
-        "rerank_failed_count": rerank_failed,
+        "rerank_input_count": total_raw,
+        "rerank_selected_count": total_reranked,
+        "rerank_filtered_count": max(total_raw - total_reranked, 0),
+        "rerank_api_failed_count": api_failed,
         "top_score": max(scores) if scores else None,
     }
 
@@ -1155,9 +1064,18 @@ def summarize_search_round(
 ) -> Dict[str, Any]:
     """Generate search_history_summary entry."""
     executed_queries = []
+    planned_queries = []
 
     for sq in active_plan.get("sub_questions", []):
         sqid = sq.get("sub_question_id")
+        pair = sq.get("query_pair") or {}
+        planned_queries.append({
+            "sub_question_id": sqid,
+            "query_pair": {
+                "keyword_query": pair.get("keyword_query", ""),
+                "semantic_query": pair.get("semantic_query", ""),
+            },
+        })
         tool_queries = sq.get("tool_queries", {})
 
         for source_tool, query_value in tool_queries.items():
@@ -1170,23 +1088,36 @@ def summarize_search_round(
                         "sub_question_id": sqid,
                         "source_tool": source_tool,
                         "query": q,
+                        "normalized_query": normalize_query(q),
+                        **source_metadata(source_tool),
                     })
             else:
                 executed_queries.append({
                     "sub_question_id": sqid,
                     "source_tool": source_tool,
                     "query": query_value,
+                    "normalized_query": normalize_query(query_value),
+                    **source_metadata(source_tool),
                 })
 
-    query_fingerprints = [
+    for item in executed_queries:
+        item["result_count"] = sum(
+            1
+            for doc in raw_results.get(item["sub_question_id"], [])
+            if doc.get("source_tool") == item["source_tool"]
+            and normalize_query(doc.get("query", "")) == item["normalized_query"]
+        )
+
+    query_fingerprints = dedup_list([
         make_query_fingerprint(x["source_tool"], x["query"])
         for x in executed_queries
-    ]
+    ])
 
     result_stats = compute_result_stats(raw_results, reranked_results)
 
     return {
         "round_id": round_id,
+        "planned_queries": planned_queries,
         "executed_queries": executed_queries,
         "query_fingerprints": query_fingerprints,
         "result_stats": result_stats,
@@ -1222,21 +1153,15 @@ def compute_query_overlap_for_plan(
     repeated_queries = 0
 
     for sq in plan.get("sub_questions", []):
-        tool_queries = sq.get("tool_queries", {})
-        for source_tool, query_value in tool_queries.items():
-            if not query_value:
+        pair = sq.get("query_pair") or {}
+        for q in (pair.get("keyword_query"), pair.get("semantic_query")):
+            if not q:
                 continue
-            if isinstance(query_value, list):
-                queries = query_value
+            fp = query_fingerprint(q)
+            if fp in previous_fingerprints:
+                repeated_queries += 1
             else:
-                queries = [query_value]
-
-            for q in queries:
-                fp = make_query_fingerprint(source_tool, q)
-                if fp in previous_fingerprints:
-                    repeated_queries += 1
-                else:
-                    new_queries += 1
+                new_queries += 1
 
     return {
         "new_queries": new_queries,
@@ -1246,61 +1171,20 @@ def compute_query_overlap_for_plan(
 
 
 def build_followup_planner_input(state: Dict[str, Any]) -> Dict[str, Any]:
-    """Build standardized input for Follow-up Planner.
-
-    修改说明（按技术文档）：
-    - 优先从 last_assessment.missing_aspects 获取缺口
-    - 其次从 coverage_state.missing_aspects 获取
-    - 如果都为空，使用 fallback 规则生成 missing_aspects
-    """
+    """Build schema-v3 Follow-up input with complete historical query pairs."""
     last_assessment = state.get("last_assessment", {})
     coverage_state = state.get("coverage_state", {})
-    query_requirements = last_assessment.get("query_requirements", {}) or {}
-    if last_assessment.get("followup"):
-        query_requirements = {**query_requirements, "followup": last_assessment["followup"]}
-    next_round_search_focus = last_assessment.get("next_round_search_focus", "")
-
-    # 优先从 last_assessment 获取 missing_aspects
-    missing_aspects = last_assessment.get("missing_aspects", [])
-
-    # 如果为空，从 coverage_state 获取
+    missing_aspects = last_assessment.get("missing_aspects", []) or coverage_state.get("missing_aspects", [])
     if not missing_aspects:
-        missing_aspects = coverage_state.get("missing_aspects", [])
-
-    # 如果仍为空，使用 fallback 规则（按技术文档）
-    if not missing_aspects:
-        # fallback 1: 从 query_requirements.missing_info_types + must_cover
-        fallback_parts = []
-        if query_requirements:
-            missing_info_types = query_requirements.get("missing_info_types", [])
-            must_cover = query_requirements.get("must_cover", [])
-            fallback_parts.extend(missing_info_types)
-            fallback_parts.extend(must_cover)
-
-        if fallback_parts:
-            missing_aspects = fallback_parts
-
-        # fallback 2: 使用 next_round_search_focus
-        if not missing_aspects and next_round_search_focus:
-            missing_aspects = [next_round_search_focus]
-
-    # 确保 missing_aspects 非空（如果 action=search）
-    # 如果最终还是空，添加警告标记
-    if not missing_aspects:
-        logger.warning(
-            "Follow-up Planner input: missing_aspects is empty despite action=search. "
-            f"query_requirements={query_requirements}, next_round_search_focus={next_round_search_focus}"
-        )
+        logger.warning("Follow-up Planner input has no missing_aspects despite action=search")
+    history = state.get("search_history_summary", []) or []
 
     return {
         "question_context": state.get("question_context", {}),
-        "coverage_state": coverage_state,
-        "last_assessment": {
-            "missing_aspects": missing_aspects,  # 使用处理后的 missing_aspects
-            "next_round_search_focus": next_round_search_focus,
-            "query_requirements": query_requirements,
-        },
-        "search_history_summary": state.get("search_history_summary", []),
+        "global_constraints": (state.get("active_plan") or {}).get("global_constraints", {}),
+        "missing_aspects": missing_aspects,
+        "previous_queries": extract_previous_queries(history),
+        "search_history_summary": history,
         "query_overlap_hints": build_query_overlap_hints(state),
         "round_info": {
             "next_round": state.get("round_id", 1) + 1,
@@ -1323,8 +1207,18 @@ def parse_followup_output(raw: Dict[str, Any], state: Dict[str, Any]) -> Dict[st
     search_plan.setdefault("round_id", next_round)
     search_plan.setdefault("plan_type", "followup")
     search_plan.setdefault("action", "search")
-    search_plan.setdefault("global_constraints", {})
-    search_plan["sub_questions"] = normalize_sub_questions(search_plan.get("sub_questions", []))[:2]
+    search_plan["global_constraints"] = copy.deepcopy(
+        (state.get("active_plan") or {}).get("global_constraints")
+        or (state.get("question_context") or {}).get("global_constraints")
+        or {}
+    )
+    normalized = normalize_sub_questions(search_plan.get("sub_questions", []))[:2]
+    assigned, next_index = assign_sub_question_ids(
+        normalized,
+        start_index=state.get("next_sub_question_index", 1),
+    )
+    search_plan["sub_questions"] = assigned
+    search_plan["next_sub_question_index"] = next_index
 
     return search_plan
 
@@ -1364,7 +1258,7 @@ def slim_docs_for_assessor(docs: List[Dict[str, Any]], max_doc_chars: int = 800)
     """
     slim_docs = []
     for i, d in enumerate(docs):
-        content = d.get("content") or d.get("text") or ""
+        content = clean_evidence_content(d.get("content") or d.get("text") or "", max_doc_chars)
         metadata = d.get("metadata") or {}
         publish_time = (
             d.get("publish_time")
@@ -1377,11 +1271,15 @@ def slim_docs_for_assessor(docs: List[Dict[str, Any]], max_doc_chars: int = 800)
         slim_docs.append({
             "idx": i,
             "doc_id": d.get("doc_id", f"doc_{i}"),
-            "title": (d.get("title") or "")[:120],
+            "title": evidence_title(d)[:160],
             "source_tool": d.get("source_tool", ""),
+            **source_metadata(d.get("source_tool", "")),
+            "source_access": d.get("source_access") or source_access(d),
             "publish_time": str(publish_time)[:30] if publish_time else "",
+            "url": d.get("url"),
             "rerank_score": d.get("rerank_score"),
-            "content": content[:max_doc_chars],
+            "rerank_error": d.get("rerank_error"),
+            "content": content,
         })
 
     return slim_docs
@@ -1539,7 +1437,12 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
 
     # 使用新解析函数标准化输出（按技术文档）
     with ledger.timing_block("parse_output_time"):
-        parsed = parse_planner_output(raw_output, state["question"], current_date)
+        parsed = parse_planner_output(
+            raw_output,
+            state["question"],
+            current_date,
+            max_sub_questions=agent_cfg.get("agent", {}).get("max_sub_questions", 6),
+        )
         question_context = parsed["question_context"]
         active_plan = parsed["active_plan"]
 
@@ -1586,6 +1489,7 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
         # 标准字段
         "question_context": question_context,
         "active_plan": active_plan,
+        "next_sub_question_index": parsed["next_sub_question_index"],
         "round_plans": [summarize_plan(active_plan)],
         "node_traces": [node_trace],
         "max_search_rounds": max_search_rounds,
@@ -1620,6 +1524,9 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
             sub_questions,
             available_tools=list(search_env.tool_registry) if search_env else None,
         )
+        sub_question_ids = [sq.get("sub_question_id") for sq in sub_questions]
+        if not all(sub_question_ids) or len(sub_question_ids) != len(set(sub_question_ids)):
+            raise ValueError(f"sub_question_id must be non-empty and unique: {sub_question_ids}")
         active_plan = {**active_plan, "sub_questions": sub_questions}
 
         top_k_per_tool = agent_cfg.get("agent", {}).get("search_top_k_per_tool", 5)
@@ -1699,10 +1606,25 @@ async def search_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
         raw_results=raw_results_dump,
         reranked_results={},  # 空，待 rerank_node 补充
     )
+    accumulated_history = copy.deepcopy(state.get("search_history_summary", []) or [])
+    accumulated_history.append(round_summary)
     result["search_history_summary"] = {
         "type": "override",
-        "value": [round_summary]
+        "value": accumulated_history,
     }
+    round_plans = copy.deepcopy(state.get("round_plans", []) or [])
+    current_round_id = round_summary["round_id"]
+    updated = False
+    for plan in round_plans:
+        if plan.get("round_id") == current_round_id:
+            plan["query_fingerprints"] = round_summary["query_fingerprints"]
+            updated = True
+            break
+    if not updated:
+        plan = summarize_plan(active_plan)
+        plan["query_fingerprints"] = round_summary["query_fingerprints"]
+        round_plans.append(plan)
+    result["round_plans"] = {"type": "override", "value": round_plans}
 
     return result
 
@@ -1719,10 +1641,17 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
 
     reranker = get_reranker(config)
     agent_cfg = get_agent_config(config)
-    top_k = agent_cfg.get("agent", {}).get("rerank_top_k_per_sub_question", 6)
-    rerank_candidate_pool = agent_cfg.get("agent", {}).get("rerank_candidate_pool", max(top_k * 3, top_k))
+    configured_top_k = agent_cfg.get("agent", {}).get("rerank_top_k_per_sub_question")
+    top_k = configured_top_k or choose_rerank_top_k(
+        state.get("question_context", {}), state.get("active_plan", {})
+    )
+    rerank_candidate_pool = max(
+        agent_cfg.get("agent", {}).get("rerank_candidate_pool", top_k * 3),
+        top_k,
+    )
     max_per_document = agent_cfg.get("evidence", {}).get("max_per_document", 1)
     min_external = agent_cfg.get("evidence", {}).get("min_external_candidates", 1)
+    minimum_score = agent_cfg.get("agent", {}).get("rerank_minimum_score")
 
     # Input preparation
     with ledger.timing_block("input_prepare_time"):
@@ -1757,6 +1686,12 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
                 )
                 if external_supplement:
                     ranked_docs = list(ranked_docs) + [external_supplement]
+            if minimum_score is not None:
+                ranked_docs = [
+                    doc for doc in ranked_docs
+                    if doc.get("rerank_score") is None
+                    or doc.get("rerank_score") >= float(minimum_score)
+                ]
             diverse_docs = diversify_documents(
                 ranked_docs,
                 limit=top_k,
@@ -1834,7 +1769,7 @@ async def rerank_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
 
     # 更新 search_history_summary（补充 result_stats）
     if state.get("search_history_summary"):
-        search_history_summary = state.get("search_history_summary", [])
+        search_history_summary = copy.deepcopy(state.get("search_history_summary", []) or [])
         if search_history_summary:
             last_summary = search_history_summary[-1]
             result_stats = compute_result_stats(raw_results_dump, reranked)
@@ -1866,8 +1801,8 @@ async def evidence_assessor_node(
     2. 更新 evidence_pool
     3. 判断每个 sub_question 是否被覆盖
     4. 判断整体信息是否足够回答原始问题
-    5. 如果不足，输出 missing_aspects、next_round_search_focus、query_requirements
-    6. 如果足够，输出 answer_outline
+    5. 如果不足，只输出 missing_aspects 和 strategy_change
+    6. 如果足够，直接路由至 Markdown Answer Generator
     7. 不生成具体 next_round_query_plan（由 Follow-up Planner 负责）
     """
     ledger = get_timing_ledger()
@@ -1963,6 +1898,7 @@ async def evidence_assessor_node(
         selected_keys_by_subq = {}  # 记录每个 sub_question 选择了哪些 dedup_key
         evidence_quality_by_subq = {}  # 记录每个 sub_question 的 evidence_quality
         evidence_roles_by_subq = {}  # 记录每个 sub_question 的 evidence_roles
+        evidence_directness_by_subq = {}
         reasons_by_subq = {}  # 记录每个 sub_question 的 reasons
 
         # 处理 selected_evidence（支持 evidence_selection 和 selected_evidence 两种字段名）
@@ -1972,6 +1908,7 @@ async def evidence_assessor_node(
             qualities = selection.get("evidence_quality", [])
             roles = selection.get("evidence_roles", [])
             reasons = selection.get("reasons", [])
+            directness_values = selection.get("directness", [])
             docs = reranked.get(sub_question_id, [])
             useful_indices = enforce_selected_evidence_policy(
                 useful_indices,
@@ -1985,6 +1922,7 @@ async def evidence_assessor_node(
             evidence_quality_by_subq[sub_question_id] = qualities
             evidence_roles_by_subq[sub_question_id] = roles
             reasons_by_subq[sub_question_id] = reasons
+            evidence_directness_by_subq[sub_question_id] = directness_values
 
             for idx, doc_idx in enumerate(useful_indices):
                 # 安全检查
@@ -2003,6 +1941,7 @@ async def evidence_assessor_node(
                 reason = reasons[idx] if idx < len(reasons) else "Selected by Evidence Assessor"
                 quality = qualities[idx] if idx < len(qualities) else "medium"
                 role = roles[idx] if idx < len(roles) else "supporting"
+                directness = directness_values[idx] if idx < len(directness_values) else "indirect"
 
                 metadata = doc.get("metadata") or {}
                 evidence = {
@@ -2015,16 +1954,23 @@ async def evidence_assessor_node(
                     "source_doc_id": doc.get("doc_id", f"doc_{doc_idx}"),
                     "source_tool": doc.get("source_tool", "unknown"),
                     "rerank_score": doc.get("rerank_score"),
-                    "title": doc.get("title", ""),
-                    "content": doc.get("content", "")[:500],
-                    "content_preview": doc.get("content", "")[:500],
+                    "title": evidence_title(doc),
+                    "source": doc.get("source") or metadata.get("sourceName") or metadata.get("orgName"),
+                    "content": clean_evidence_content(doc.get("content", ""), max_chars=1200),
                     "reason_to_keep": reason,
-                    "evidence_quality": quality,
-                    "evidence_role": role,
-                    "selection_reason": reason,
+                    "quality": quality if quality in {"high", "medium", "low"} else "medium",
+                    "role": role if role in {"primary", "supporting", "background", "contradictory"} else "supporting",
+                    "directness": directness if directness in {"direct", "indirect", "inferred"} else "indirect",
                     "publish_time": doc.get("publish_time") or metadata.get("publish_time") or metadata.get("pubTs"),
                     "url": doc.get("url"),
-                    "metadata": metadata,
+                    "url_status": "available" if doc.get("url") else "not_available",
+                    "publish_date": doc.get("publish_time") or metadata.get("publish_time") or metadata.get("pubTs"),
+                    **source_metadata(doc.get("source_tool", "unknown")),
+                    "metadata": {
+                        key: metadata.get(key)
+                        for key in ("page", "author", "institution", "orgName", "fileId", "documentId")
+                        if metadata.get(key) not in (None, "", [], {})
+                    },
                     "canonical_doc_key": canonical_document_key(doc),
                     "source_access": doc.get("source_access"),
                 }
@@ -2052,6 +1998,18 @@ async def evidence_assessor_node(
                 ]
                 supporting.extend(ev.get("supporting_sub_question_ids") or [ev.get("sub_question_id")])
                 retained["supporting_sub_question_ids"] = dedup_list([x for x in supporting if x])
+
+        for ev in deduped_evidence:
+            ev["title"] = evidence_title(ev)
+            ev.update(source_metadata(ev.get("source_tool", "unknown")))
+            ev["url_status"] = "available" if ev.get("url") else "not_available"
+            ev["content"] = clean_evidence_content(
+                ev.get("content") or ev.get("content_preview"), max_chars=1200
+            )
+            ev.pop("content_preview", None)
+            if isinstance(ev.get("metadata"), dict):
+                for noisy_key in ("paragraph", "content", "text", "highlightBody", "highlightBodys"):
+                    ev["metadata"].pop(noisy_key, None)
 
         # 建立 retained_key_to_evidence_id 映射（去重后）
         retained_key_to_evidence_id = {
@@ -2136,6 +2094,7 @@ async def evidence_assessor_node(
                 "useful_indices": sel.get("useful_indices", []),
                 "evidence_quality": evidence_quality_by_subq.get(sqid, []),
                 "evidence_roles": evidence_roles_by_subq.get(sqid, []),
+                "directness": evidence_directness_by_subq.get(sqid, []),
                 "reasons": reasons_by_subq.get(sqid, []),
                 "supporting_evidence_ids": dedup_list([
                     retained_key_to_evidence_id.get(key)
@@ -2152,6 +2111,7 @@ async def evidence_assessor_node(
             current_round=current_round,
             max_search_rounds=max_search_rounds,
             force_answer_on_max_round=force_answer_on_max_round,
+            must_cover=(active_plan.get("global_constraints") or {}).get("must_cover", []),
         )
 
         final_assessment = {
@@ -2182,6 +2142,40 @@ async def evidence_assessor_node(
         }
         if assessment.get("followup"):
             final_assessment["followup"] = assessment["followup"]
+
+        history_before_current = (search_history_summary or [])[:-1]
+        previous_query_records = extract_previous_queries(history_before_current)
+        previous_query_texts = [
+            q for item in previous_query_records
+            for q in (item.get("keyword_query"), item.get("semantic_query")) if q
+        ]
+        current_query_texts = [
+            q for sq in active_plan.get("sub_questions", [])
+            for q in (sq.get("query_pair") or {}).values() if q
+        ]
+        overlap_ratio = query_overlap_ratio(current_query_texts, previous_query_texts)
+        prior_missing_count = len((state.get("coverage_state") or {}).get("missing_aspects", []) or [])
+        missing_reduced = max(prior_missing_count - len(final_assessment.get("missing_aspects", [])), 0)
+        search_yield = {
+            "new_evidence_count": len(added_evidence_ids),
+            "new_high_quality_evidence_count": sum(
+                1 for ev in new_evidence if ev.get("quality") == "high"
+            ),
+            "missing_aspects_reduced": missing_reduced,
+            "query_similarity_to_history": overlap_ratio,
+        }
+        if (
+            final_assessment.get("action") == "search"
+            and current_round > 1
+            and not added_evidence_ids
+            and overlap_ratio >= agent_cfg.get("judge", {}).get("no_increment_query_similarity", 0.8)
+        ):
+            final_assessment["action"] = "answer"
+            final_assessment["stop_reason"] = "no_incremental_evidence"
+            final_assessment.setdefault("limitations", []).extend(
+                final_assessment.get("missing_aspects", [])
+            )
+        final_assessment["search_yield"] = search_yield
 
 
     # Logging
@@ -2227,6 +2221,7 @@ async def evidence_assessor_node(
             "evidence_sufficient_answer": final_assessment.get("stop_reason") == "evidence_sufficient",
             "evidence_diversity": evidence_diversity_stats(deduped_evidence),
             "assessor_requested_followup": final_assessment.get("action") == "search",
+            "search_yield": search_yield,
         },
         "created_at": now_iso(),
     }
@@ -2244,11 +2239,12 @@ async def evidence_assessor_node(
     }
 
     # 更新 search_history_summary（补充 Evidence Assessor 输出）
-    search_history_summary = state.get("search_history_summary", [])
+    search_history_summary = copy.deepcopy(state.get("search_history_summary", []) or [])
     if search_history_summary:
         last_summary = search_history_summary[-1]
         last_summary["selected_evidence_ids"] = added_evidence_ids
         last_summary["remaining_missing_aspects"] = final_assessment.get("missing_aspects", [])
+        last_summary["search_yield"] = final_assessment.get("search_yield", {})
         update["search_history_summary"] = {
             "type": "override",
             "value": search_history_summary
@@ -2336,43 +2332,25 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         question_context = state.get("question_context", {})
         last_assessment = state.get("last_assessment", {})
 
-        normalized_question = question_context.get("normalized_question", original_question)
-        next_round_search_focus = last_assessment.get("next_round_search_focus", "")
-        query_requirements = last_assessment.get("query_requirements", {}) or {}
-        if last_assessment.get("followup"):
-            query_requirements = {**query_requirements, "followup": last_assessment["followup"]}
-        missing_aspects = (standardized_input.get("last_assessment", {}) or {}).get("missing_aspects", [])
-
-        # 提取 previous_queries 用于去重
+        missing_aspects = standardized_input.get("missing_aspects", [])
+        previous_query_records = standardized_input.get("previous_queries", [])
         previous_queries = []
+        for item in previous_query_records:
+            previous_queries.extend([item.get("keyword_query", ""), item.get("semantic_query", "")])
+        previous_queries = [q for q in previous_queries if q]
         search_history_summary = state.get("search_history_summary", [])
-        for summary in search_history_summary:
-            for sq in (summary.get("active_plan", {}) or {}).get("sub_questions", []):
-                tool_queries = sq.get("tool_queries", {})
-                for tool_name, query_value in tool_queries.items():
-                    if query_value:
-                        if isinstance(query_value, str):
-                            previous_queries.append(query_value)
-                        elif isinstance(query_value, list):
-                            previous_queries.extend(query_value)
-
-        # 从 search_history_summary 提取 query_fingerprints 用于去重
-        query_overlap_hints = standardized_input.get("query_overlap_hints", {})
-        avoid_fingerprints = set(query_overlap_hints.get("avoid_queries", []))
 
         missing_aspects_json = json.dumps(missing_aspects, ensure_ascii=False, indent=2)
-        query_requirements_json = json.dumps(query_requirements, ensure_ascii=False, indent=2)
         search_history_json = json.dumps(search_history_summary, ensure_ascii=False, indent=2)
-        previous_queries_json = json.dumps(previous_queries, ensure_ascii=False, indent=2)
+        previous_queries_json = json.dumps(previous_query_records, ensure_ascii=False, indent=2)
+        global_constraints_json = json.dumps(standardized_input.get("global_constraints", {}), ensure_ascii=False, indent=2)
 
     # Prompt build（暂时使用原有 prompt 格式，Step 2 修改）
     with ledger.timing_block("prompt_build_time"):
         prompt = FOLLOWUP_PLANNER_PROMPT.format(
             original_question=original_question,
-            normalized_question=normalized_question,
             missing_aspects=missing_aspects_json,
-            next_round_search_focus=next_round_search_focus,
-            query_requirements=query_requirements_json,
+            global_constraints=global_constraints_json,
             search_history=search_history_json,
             previous_queries=previous_queries_json
         )
@@ -2401,55 +2379,17 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         # 使用解析函数标准化输出
         active_plan = parse_followup_output(raw_output, state)
 
-    # Query deduplication check（增强版，使用 query_fingerprints）
+    # Cross-round query-pair deduplication. Tool broadcasting remains in Search.
     with ledger.timing_block("dedup_check_time"):
-        search_env = get_search_env(config)
-        new_sub_questions = convert_queries_to_tool_queries(
-            active_plan.get("sub_questions", []),
-            available_tools=list(search_env.tool_registry) if search_env else None,
-        )
-        normalized_previous = {normalize_query(q) for q in previous_queries}
-
+        previous_fingerprints = {query_fingerprint(q) for q in previous_queries if q}
         deduped_sub_questions = []
-        for sq in new_sub_questions:
-            tool_queries = sq.get("tool_queries", {})
-            deduped_queries = {}
-            has_new_query = False
-
-            for tool_name, query_value in tool_queries.items():
-                if query_value:
-                    if isinstance(query_value, str):
-                        fp = make_query_fingerprint(tool_name, query_value)
-                        norm = normalize_query(query_value)
-
-                        # 双重检查：使用 fingerprint 和 normalized
-                        if fp not in avoid_fingerprints and norm not in normalized_previous:
-                            deduped_queries[tool_name] = query_value
-                            has_new_query = True
-                        else:
-                            deduped_queries[tool_name] = None
-                    elif isinstance(query_value, list):
-                        filtered = []
-                        for q in query_value:
-                            fp = make_query_fingerprint(tool_name, q)
-                            norm = normalize_query(q)
-                            if fp not in avoid_fingerprints and norm not in normalized_previous:
-                                filtered.append(q)
-
-                        if filtered:
-                            deduped_queries[tool_name] = filtered
-                            has_new_query = True
-                        else:
-                            deduped_queries[tool_name] = None
-                else:
-                    deduped_queries[tool_name] = query_value
-
-            if has_new_query:
-                sq["tool_queries"] = deduped_queries
-                # This plan has now been routed and deduplicated.  Removing the
-                # abstract pair prevents search_node from restoring a repeated
-                # endpoint query on a second routing pass.
-                sq.pop("query_pair", None)
+        for sq in active_plan.get("sub_questions", []):
+            pair = sq.get("query_pair") or {}
+            new_fps = {
+                query_fingerprint(pair.get("keyword_query")),
+                query_fingerprint(pair.get("semantic_query")),
+            } - {""}
+            if new_fps and not new_fps.issubset(previous_fingerprints):
                 deduped_sub_questions.append(sq)
 
         # 如果所有 query 都被过滤，生成一个 fallback
@@ -2464,6 +2404,10 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
             )
         else:
             active_plan["sub_questions"] = deduped_sub_questions
+        overlap_ratio = query_overlap_ratio(
+            [q for sq in active_plan.get("sub_questions", []) for q in (sq.get("query_pair") or {}).values()],
+            previous_queries,
+        )
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -2504,6 +2448,7 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
                 active_plan,
                 state.get("search_history_summary", [])
             ),
+            "query_similarity_to_history": overlap_ratio,
         },
         "created_at": now_iso(),
     }
@@ -2512,7 +2457,13 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
     result = {
         "round_id": next_round,
         "active_plan": active_plan,
-        "round_plans": [summarize_plan(active_plan)],
+        "round_plans": {
+            "type": "override",
+            "value": (state.get("round_plans", []) or []) + [summarize_plan(active_plan)],
+        },
+        "next_sub_question_index": active_plan.pop(
+            "next_sub_question_index", state.get("next_sub_question_index", 1)
+        ),
         "node_traces": [node_trace],
         "next_action": "search",
     }
@@ -2536,69 +2487,41 @@ def normalize_query(query: str) -> str:
 
 
 def build_standardized_trajectory(state: Dict[str, Any], final_answer: Optional[Dict[str, Any]] = None, question_id: Optional[str] = None) -> Dict[str, Any]:
-    """Build the canonical training-friendly trajectory from graph state.
-
-    只从 node_traces 和标准字段构建，不再读取 legacy 字段。
-    """
+    """Build the non-redundant schema-v3 training trajectory."""
     question_context = state.get("question_context", {}) or {}
-    active_plan = state.get("active_plan", {}) or {}
-    node_traces = state.get("node_traces", []) or []
-
-    # 从 node_traces 提取各节点 trace
-    planner_traces = [t for t in node_traces if t.get("node_name") == "planner"]
-    assessor_traces = [t for t in node_traces if t.get("node_name") == "evidence_assessor"]
-    followup_traces = [t for t in node_traces if t.get("node_name") == "followup_planner"]
-
-    planner_output = planner_traces[0].get("node_output", {}) if planner_traces else {}
-
-    final_answer = final_answer or state.get("final_answer") or {
-        "evidence_pool": state.get("evidence_pool", []),
-    }
-
-    # 从 last_assessment 获取 missing（作为 limitations）
-    last_assessment = state.get("last_assessment", {})
-    missing = last_assessment.get("missing_aspects", [])
-    if missing:
-        final_answer.setdefault("limitations", missing)
-
+    final_answer = final_answer or state.get("final_answer") or {}
+    last_assessment = state.get("last_assessment", {}) or {}
     return {
         "question_id": question_id or state.get("question_id") or uuid.uuid4().hex[:8],
-        "question": state.get("question"),
-        "question_context": question_context,
-        "active_plan": active_plan,
-        "round_plans": state.get("round_plans", []) or [],
-        "search_history_summary": state.get("search_history_summary", []) or [],
-        "evidence_pool": state.get("evidence_pool", []) or [],
-        "coverage_state": state.get("coverage_state", {}) or {},
-        "last_assessment": state.get("last_assessment", {}) or {},
-        "node_traces": node_traces,
-        "planner": {
-            "input": planner_traces[0].get("node_input", {}) if planner_traces else {},
-            "output": planner_output,
+        "question_context": {
+            "question": state.get("question"),
+            "question_type": question_context.get("question_type"),
+            "entities": question_context.get("entities", []),
+            "time_scope": question_context.get("time_scope", ""),
+            "global_constraints": question_context.get("global_constraints", {}),
+            "output_requirements": question_context.get("output_requirements", {}),
+            "hypotheses_to_verify": question_context.get("hypotheses_to_verify", []),
         },
-        "evidence_assessor": [
-            {
-                "round_id": t.get("round_id"),
-                "input": t.get("node_input", {}),
-                "output": t.get("node_output", {}),
-                "state_delta": t.get("state_delta", {}),
-                "quality_flags": t.get("quality_flags", {}),
-            }
-            for t in assessor_traces
-        ],
-        "followup_planner": [
-            {
-                "round_id": t.get("round_id"),
-                "input": t.get("node_input", {}),
-                "output": t.get("node_output", {}),
-                "state_delta": t.get("state_delta", {}),
-                "quality_flags": t.get("quality_flags", {}),
-            }
-            for t in followup_traces
-        ],
+        "round_plans": state.get("round_plans", []) or [],
+        "search_history": state.get("search_history_summary", []) or [],
+        "evidence_pool": state.get("evidence_pool", []) or [],
+        "assessment": {
+            "action": last_assessment.get("action"),
+            "covered_aspects": last_assessment.get("covered_aspects", []),
+            "missing_aspects": last_assessment.get("missing_aspects", []),
+            "contradictions": last_assessment.get("contradictions", []),
+            "stop_reason": last_assessment.get("stop_reason"),
+            "freshness_status": last_assessment.get("freshness_status", "unknown"),
+            "freshness_reason": last_assessment.get("freshness_reason", ""),
+            "search_yield": last_assessment.get("search_yield", {}),
+        },
         "final_answer": final_answer,
         "total_rounds": state.get("round_id"),
-        "status": state.get("status", "success"),
+        "execution_status": state.get("execution_status", "success"),
+        "answer_status": state.get("answer_status", "partial"),
+        "schema_status": state.get("schema_status", "valid"),
+        "citation_status": state.get("citation_status", "valid"),
+        "schema_version": SCHEMA_VERSION,
     }
 
 
@@ -2620,11 +2543,20 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     with ledger.timing_block("input_prepare_time"):
         answer_input = build_answer_input(state)
         missing = answer_input.get("missing", [])
+        numbered_evidence, evidence_number_map = build_numbered_evidence(answer_input.get("evidence", []))
+        answer_input = {
+            "question": answer_input["question"],
+            "question_type": (state.get("question_context") or {}).get("question_type", "fact_lookup"),
+            "numbered_evidence": numbered_evidence,
+            "remaining_missing_aspects": missing,
+            "output_requirements": (state.get("question_context") or {}).get("output_requirements", {}),
+        }
 
     with ledger.timing_block("prompt_build_time"):
         prompt = ANSWER_OUTLINE_PROMPT.format(
             question=answer_input["question"],
-            evidence_pool=json.dumps(answer_input.get("evidence", []), ensure_ascii=False, indent=2),
+            question_type=answer_input["question_type"],
+            evidence_pool=json.dumps(numbered_evidence, ensure_ascii=False, indent=2),
             missing_section=(
                 f"<known_missing>{json.dumps(missing, ensure_ascii=False)}</known_missing>"
                 if missing else ""
@@ -2645,35 +2577,38 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     ledger.add_time("llm_call_time", llm_elapsed)
 
     with ledger.timing_block("json_parse_time"):
-        generated = parse_json_with_fallback(response.content, fallback={
-            "answer": response.content,
-            "citations": [],
-            "limitations": missing,
-        })
-        valid_evidence_ids = {
-            ev.get("evidence_id")
-            for ev in answer_input.get("evidence", [])
+        answer_text, parse_mode, parse_status = parse_answer_text(response.content)
+        used_numbers, used_evidence_ids = extract_used_evidence(answer_text, evidence_number_map)
+        evidence_by_id = {
+            ev.get("evidence_id"): ev
+            for ev in state.get("evidence_pool", [])
             if ev.get("evidence_id")
         }
-        validated_citations = []
-        for citation in generated.get("citations", []) or []:
-            if not isinstance(citation, dict):
-                continue
-            evidence_ids = [
-                eid for eid in (citation.get("evidence_ids") or [])
-                if eid in valid_evidence_ids
-            ]
-            if evidence_ids:
-                validated_citations.append({
-                    "claim": citation.get("claim", ""),
-                    "evidence_ids": dedup_list(evidence_ids),
-                })
+        citations = []
+        for number in used_numbers:
+            evidence_id = evidence_number_map.get(number)
+            ev = evidence_by_id.get(evidence_id, {})
+            citations.append({
+                "number": number,
+                "evidence_id": evidence_id,
+                "title": evidence_title(ev),
+                "url": ev.get("url"),
+            })
+        stop_reason = (state.get("last_assessment") or {}).get("stop_reason") or "evidence_sufficient"
+        answer_status = derive_answer_status(stop_reason, missing, answer_text)
+        citation_status = (
+            "valid"
+            if (not state.get("evidence_pool") or (used_evidence_ids and len(citations) == len(used_evidence_ids)))
+            else "invalid"
+        )
         final_answer = {
             "schema_version": SCHEMA_VERSION,
-            "answer": generated.get("answer") or "\n".join(generated.get("answer_outline", [])),
-            "citations": validated_citations,
-            "evidence_pool": answer_input.get("evidence", []),
-            "limitations": dedup_list((generated.get("limitations") or []) + missing),
+            "answer": answer_text,
+            "citations": citations,
+            "used_evidence_ids": used_evidence_ids,
+            "limitations": dedup_list([str(x) for x in missing]),
+            "parse_mode": parse_mode,
+            "parse_status": parse_status,
         }
 
     # Trajectory save (真实计时)
@@ -2685,7 +2620,13 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
 
             # 构建标准化 trajectory。旧 rounds 只作为 legacy_rounds 保留，主结构从 node_traces/state 派生。
             trajectory_data = build_standardized_trajectory(
-                state={**state, "status": "success"},
+                state={
+                    **state,
+                    "execution_status": "success",
+                    "answer_status": answer_status,
+                    "schema_status": "valid",
+                    "citation_status": citation_status,
+                },
                 final_answer=final_answer,
             )
 
@@ -2693,11 +2634,11 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
 
     # Logging (真实计时)
     with ledger.timing_block("logging_time"):
-        logger.info(f"Answer generated: evidence_pool_size={len(final_answer.get('evidence_pool', []))}")
+        logger.info("Answer generated: used_evidence=%d", len(used_evidence_ids))
 
     ledger.set_api_time(llm_elapsed)
     ledger.set_output_summary({
-        "evidence_pool_size": len(final_answer.get("evidence_pool", [])),
+        "evidence_pool_size": len(state.get("evidence_pool", [])),
         "answer_length": len(final_answer.get("answer", "")),
     })
     ledger.end_stage()
@@ -2716,7 +2657,9 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
             "final_answer": final_answer,
         },
         "quality_flags": {
-            "evidence_pool_count": len(final_answer.get("evidence_pool", [])),
+            "evidence_pool_count": len(state.get("evidence_pool", [])),
+            "used_evidence_count": len(used_evidence_ids),
+            "citation_status": citation_status,
         },
         "created_at": now_iso(),
     }
@@ -2725,7 +2668,10 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
     standardized_trajectory = build_standardized_trajectory(
         state={
             **state,
-            "status": "success",
+            "execution_status": "success",
+            "answer_status": answer_status,
+            "schema_status": "valid",
+            "citation_status": citation_status,
             "final_answer": final_answer,
             "node_traces": (state.get("node_traces", []) or []) + [node_trace],
         },
@@ -2740,6 +2686,10 @@ async def answer_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[
 
     return {
         "final_answer": final_answer,
+        "execution_status": "success",
+        "answer_status": answer_status,
+        "schema_status": "valid",
+        "citation_status": citation_status,
         "node_traces": [node_trace],
     }
 

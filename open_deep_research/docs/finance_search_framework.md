@@ -1,6 +1,10 @@
-# Finance Search Framework 2.0
+# Finance Search Framework 3.0
 
 ## 1. Design goals
+
+Current scope boundary: all seven enabled search tools are still broadcast for
+every sub-question, and no clarification flow is introduced for ambiguous user
+questions. Those two capabilities are intentionally deferred.
 
 The graph is optimized for real financial Q&A rather than exhaustive report writing:
 
@@ -8,7 +12,7 @@ The graph is optimized for real financial Q&A rather than exhaustive report writ
 2. **The planner describes the information need, not search endpoints.** Each target contains exactly one semantic query and one keyword query.
 3. **Evidence is document-diverse by construction.** One physical document can occupy at most one candidate/evidence slot, even if several tools retrieve it.
 4. **Public/external evidence is observable and reserved.** Every enabled tool is called, including external endpoints; an external candidate/evidence is reserved whenever one is available.
-5. **Every component has a stable, training-friendly contract.** New persisted records use `schema_version = "2.0"`.
+5. **Every component has a stable, training-friendly contract.** New persisted records use `schema_version = "3.0"`.
 
 The implementation keeps the useful upstream `open_deep_research` ideas—a small
 LangGraph state, explicit node boundaries, bounded research loops, concurrent
@@ -42,7 +46,7 @@ flowchart LR
 {
   "question": "用户原始问题",
   "current_date": "2026-06-23",
-  "max_search_rounds": 2
+  "max_search_rounds": 3
 }
 ```
 
@@ -63,15 +67,14 @@ Output (`InitialPlannerOutput`):
 
 ```json
 {
-  "schema_version": "2.0",
-  "normalized_question": "规范化问题",
-  "question_type": "fact",
+  "schema_version": "3.0",
+  "question_type": "fact_lookup",
   "entities": ["实体"],
   "time_scope": "2026Q1",
   "sub_questions": [
     {
-      "id": "SQ1",
-      "question": "单一、可检索的核心目标",
+      "sub_question_id": "SQ1",
+      "sub_question": "单一、可检索的核心目标",
       "query_pair": {
         "semantic_query": "自然语言信息需求",
         "keyword_query": "实体 核心字段 2026Q1"
@@ -85,7 +88,8 @@ Output (`InitialPlannerOutput`):
 
 Hard invariants:
 
-- `sub_questions`: 1 by default, at most 2.
+- `sub_questions`: simple questions default to 1; complex multi-entity/multi-field tasks allow up to 6.
+- IDs are assigned by code and are globally unique across rounds; the model never generates IDs.
 - Exactly two query strings per target.
 - No tool name appears in model-generated queries.
 - Multiple entities requesting the same field stay in one target.
@@ -110,7 +114,7 @@ Search node output:
 
 ```json
 {
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "round_id": 1,
   "results_by_sub_question": {
     "SQ1": ["SearchResult", "..."]
@@ -134,7 +138,7 @@ Output:
 
 ```json
 {
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "round_id": 1,
   "diverse_candidates_by_sub_question": {
     "SQ1": [
@@ -181,7 +185,7 @@ Follow-up output (rare path):
 }
 ```
 
-Evidence Assessor's normalized `action` controls routing directly. Code only enforces structural consistency and the configured maximum-round safety bound; it does not impose an information-gain threshold or reduce the number of follow-ups. Model-selected indices are validated, deduplicated again, and supplemented with the best available external candidate when needed.
+Evidence Assessor's normalized `action` controls routing. Code additionally enforces `must_cover`, the maximum-round bound, and stops repeated zero-yield searches with `no_incremental_evidence`. Model-selected indices are validated, deduplicated again, and supplemented with the best available external candidate when needed.
 
 ### 3.6 Follow-up Planner
 
@@ -194,11 +198,13 @@ Output uses the same `PlannedSearchTarget` contract as the initial planner. It p
 ```json
 {
   "final_answer": {
-    "schema_version": "2.0",
+    "schema_version": "3.0",
     "answer": "可直接展示的 Markdown 答案",
-    "citations": [{"claim": "关键结论", "evidence_ids": ["E_..."]}],
-    "evidence_pool": ["LightEvidence", "..."],
-    "limitations": ["..."]
+    "citations": [{"number": 1, "evidence_id": "E_...", "title": "...", "url": "..."}],
+    "used_evidence_ids": ["E_..."],
+    "limitations": ["..."],
+    "parse_mode": "plain_text",
+    "parse_status": "success"
   },
   "node_traces": ["NodeTrace", "..."]
 }
@@ -210,7 +216,7 @@ Each `node_trace` is a component-level supervised example:
 
 ```json
 {
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "node_name": "planner|search|rerank|evidence_assessor|followup_planner|answer",
   "round_id": 1,
   "node_input": {},
@@ -226,12 +232,12 @@ Recommended dataset views:
 - planner SFT: planner `node_input -> node_output`;
 - assessor SFT/preference: assessor input and normalized decision;
 - query-rewrite SFT: follow-up input and output;
-- answer SFT: question + evidence pool + limitations -> answer + claim-level evidence IDs;
+- answer SFT: question + numbered evidence -> Markdown answer with `[n]` references;
 - end-to-end trajectory: all traces ordered by `(round_id, node order)`.
 
 Recommended quality filters:
 
-- JSON parses and matches schema version 2.0;
+- JSON parses and matches schema version 3.0;
 - `unique_document_count == evidence_count`;
 - `has_external_evidence == true` when external candidates were available;
 - no repeated query fingerprint in a follow-up;

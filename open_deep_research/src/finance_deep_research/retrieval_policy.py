@@ -28,7 +28,8 @@ def normalize_query_pair(value: Mapping[str, Any] | None, fallback: str = "") ->
     """Return exactly one non-empty semantic and keyword query."""
     value = value or {}
     semantic = str(value.get("semantic_query") or value.get("semantic") or fallback).strip()
-    keyword = str(value.get("keyword_query") or value.get("keyword") or fallback).strip()
+    keyword = str(value.get("keyword_query") or value.get("keyword") or fallback).replace("|", " ").strip()
+    keyword = re.sub(r"\s+", " ", keyword)
     return {"semantic_query": semantic, "keyword_query": keyword}
 
 
@@ -36,7 +37,7 @@ def route_query_pair(
     query_pair: Mapping[str, Any],
     available_tools: Iterable[str] | None = None,
 ) -> Dict[str, Any]:
-    """Map a query pair to a compact legacy ``tool_queries`` dictionary.
+    """Map a query pair to the internal seven-tool execution dictionary.
 
     Semantic tools always receive ``semantic_query`` and keyword tools always
     receive ``keyword_query``.  The planner never needs to know endpoint names.

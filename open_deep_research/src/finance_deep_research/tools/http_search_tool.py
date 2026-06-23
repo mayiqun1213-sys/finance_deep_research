@@ -137,7 +137,10 @@ class HttpSearchTool:
             # Extract common fields with fallback keys
             title = self._get_first_existing(
                 item,
-                ["title", "reportTitle", "newsTitle", "name", "secName", "highlightTitle"]
+                [
+                    "title", "reportTitle", "announcementTitle", "newsTitle",
+                    "fileName", "documentTitle", "name", "secName", "highlightTitle"
+                ]
             )
 
             content = self._get_first_existing(
@@ -168,7 +171,9 @@ class HttpSearchTool:
                 ["source", "sourceName", "orgName", "author", "institution"]
             )
 
-            url = self._get_first_existing(item, ["url", "link", "docUrl", "s3Url"])
+            url = self._get_first_existing(
+                item, ["url", "link", "docUrl", "sourceUrl", "downloadUrl", "s3Url"]
+            )
 
             score = self._get_first_existing(
                 item,
