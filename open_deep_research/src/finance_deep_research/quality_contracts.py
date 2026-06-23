@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import re
+from difflib import SequenceMatcher
 from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 
 SCHEMA_VERSION = "3.0"
+QUERY_REPEAT_THRESHOLD = 0.85
 
 
 def normalize_query_text(query: Any) -> str:
@@ -19,6 +21,123 @@ def normalize_query_text(query: Any) -> str:
 def query_fingerprint(query: Any) -> str:
     """Fingerprint query text only; retrieval endpoint is deliberately excluded."""
     return normalize_query_text(query)
+
+
+def normalize_full_query(query: Any) -> str:
+    """Normalize a complete query without truncation for fuzzy comparison."""
+    return "".join(char.lower() for char in str(query or "") if char.isalnum())
+
+
+def calculate_query_similarity(new_query: Any, history_queries: Iterable[Any]) -> float:
+    normalized_new = normalize_full_query(new_query)
+    if not normalized_new:
+        return 1.0
+    normalized_history = [
+        normalize_full_query(item) for item in history_queries if normalize_full_query(item)
+    ]
+    if not normalized_history:
+        return 0.0
+    return max(
+        SequenceMatcher(None, normalized_new, old_query).ratio()
+        for old_query in normalized_history
+    )
+
+
+def query_pairs_similarity_to_history(
+    new_pairs: Sequence[Mapping[str, Any]],
+    history_pairs: Sequence[Mapping[str, Any]],
+) -> Dict[str, Any]:
+    """Compare keyword and semantic queries separately against all prior rounds."""
+    history_keyword = [item.get("keyword_query") for item in history_pairs if item.get("keyword_query")]
+    history_semantic = [item.get("semantic_query") for item in history_pairs if item.get("semantic_query")]
+    similarities: List[Dict[str, float]] = []
+    flat_scores: List[float] = []
+    for pair in new_pairs:
+        keyword_score = calculate_query_similarity(pair.get("keyword_query"), history_keyword)
+        semantic_score = calculate_query_similarity(pair.get("semantic_query"), history_semantic)
+        similarities.append({
+            "keyword_similarity": keyword_score,
+            "semantic_similarity": semantic_score,
+        })
+        flat_scores.extend([keyword_score, semantic_score])
+    return {
+        "query_similarity_to_history": min(flat_scores) if flat_scores else 0.0,
+        "all_queries_repeated": bool(flat_scores) and all(
+            score >= QUERY_REPEAT_THRESHOLD for score in flat_scores
+        ),
+        "per_query_pair": similarities,
+    }
+
+
+def evidence_identity(item: Mapping[str, Any]) -> str:
+    return str(
+        item.get("canonical_key")
+        or item.get("canonical_doc_key")
+        or item.get("source_doc_id")
+        or item.get("evidence_id")
+        or ""
+    )
+
+
+def count_new_evidence(
+    previous_pool: Sequence[Mapping[str, Any]],
+    current_pool: Sequence[Mapping[str, Any]],
+) -> int:
+    previous_keys = {evidence_identity(item) for item in previous_pool if evidence_identity(item)}
+    current_keys = {evidence_identity(item) for item in current_pool if evidence_identity(item)}
+    return len(current_keys - previous_keys)
+
+
+def get_core_missing_subq_ids(
+    coverage: Sequence[Mapping[str, Any]] | Mapping[str, Mapping[str, Any]],
+    original_sub_question_ids: Iterable[str],
+) -> set[str]:
+    original_ids = {str(item) for item in original_sub_question_ids or []}
+    if isinstance(coverage, Mapping):
+        entries = [
+            {**dict(value), "sub_question_id": value.get("sub_question_id") or key}
+            for key, value in coverage.items()
+            if isinstance(value, Mapping)
+        ]
+    else:
+        entries = coverage
+    return {
+        str(item.get("sub_question_id"))
+        for item in entries or []
+        if str(item.get("sub_question_id")) in original_ids
+        and normalize_coverage_label(item.get("status")) == "missing"
+    }
+
+
+def normalize_search_value_decision(
+    assessment: Mapping[str, Any],
+    search_progress: Mapping[str, Any],
+) -> Dict[str, Any]:
+    """Stop only clearly repeated, consecutive no-gain searches."""
+    result = dict(assessment or {})
+    if result.get("action") != "search":
+        return result
+    if (
+        int(search_progress.get("consecutive_no_gain_rounds") or 0) >= 2
+        and int(search_progress.get("new_evidence_count") or 0) == 0
+        and int(search_progress.get("missing_aspects_reduced") or 0) == 0
+    ):
+        result["action"] = "answer"
+        result["stop_reason"] = "search_exhausted"
+        result["decision_reason"] = (
+            "连续多轮未获得新增有效Evidence，核心缺口未减少，继续搜索预期收益较低。"
+        )
+        missing = list(result.get("critical_missing_aspects") or result.get("missing_aspects") or [])
+        result["critical_missing_aspects"] = missing
+        result["missing_aspects"] = missing
+        limitations = list(result.get("answer_limitations") or result.get("limitations") or [])
+        for item in missing:
+            if item not in limitations:
+                limitations.append(item)
+        result["answer_limitations"] = limitations
+        result["limitations"] = limitations
+        result["next_search_strategy"] = ""
+    return result
 
 
 def assign_sub_question_ids(

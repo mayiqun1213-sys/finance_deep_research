@@ -46,6 +46,7 @@ EVIDENCE_ASSESSOR_PROMPT = """
 <evidence_pool>{evidence_pool}</evidence_pool>
 <coverage_state>{coverage_state}</coverage_state>
 <search_history>{search_history}</search_history>
+<search_progress>{search_progress}</search_progress>
 <round_info>current_round={current_round}; max_search_rounds={max_search_rounds}</round_info>
 
 只输出合法 JSON。selected 中各数组必须与 indices 等长：
@@ -105,6 +106,12 @@ coverage 状态只能是：
 10. 存在核心 missing，但没有有效新策略、历史搜索已覆盖合理表达，或信息可能未公开：action=answer，stop_reason=search_exhausted；必须保留 missing。
 11. 不得把所有 answer 都写成 evidence_sufficient。达到最大轮次时使用 max_round_reached；最大轮次只是兜底，不是目标轮数。
 
+搜索收益判断：
+1. 核心 missing 仍存在不代表必须继续搜索。结合 search_progress 判断本轮是否获得新 Evidence、核心缺口是否减少、是否连续无收益，以及当前 Query 是否与历史高度相似。
+2. 当前轮无新增有效 Evidence、核心 missing 未减少、已经连续一轮或多轮无收益，并且无法提出不同的数据源、文件类型或查询方式时，应输出 answer + search_exhausted。
+3. consecutive_no_gain_rounds >= 2 且无法说明下一轮采用什么不同策略时，必须输出 search_exhausted；不得为了等待 max_search_rounds 而继续搜索。
+4. 只有能够在 search_feasibility.strategy_change 中提出明确且不同的新策略时，才能继续 search。缺失信息可能未公开时应停止。
+
 <original_question>{original_question}</original_question>
 <normalized_question>{normalized_question}</normalized_question>
 <sub_questions>{sub_questions}</sub_questions>
@@ -114,6 +121,7 @@ coverage 状态只能是：
 <evidence_pool>{evidence_pool}</evidence_pool>
 <coverage_state>{coverage_state}</coverage_state>
 <search_history>{search_history}</search_history>
+<search_progress>{search_progress}</search_progress>
 <round_info>current_round={current_round}; max_search_rounds={max_search_rounds}</round_info>
 
 只输出合法 JSON。selected 中各数组必须与 indices 等长：

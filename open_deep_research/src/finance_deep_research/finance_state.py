@@ -50,6 +50,7 @@ class FinanceAgentState(TypedDict, total=False):
     next_action: str  # search / answer
     next_sub_question_index: int
     original_sub_question_ids: List[str]
+    consecutive_no_gain_rounds: int
 
     # ========== 标准字段 ==========
 

@@ -3,13 +3,18 @@
 from finance_deep_research.quality_contracts import (
     assign_sub_question_ids,
     build_numbered_evidence,
+    calculate_query_similarity,
     choose_rerank_top_k,
+    count_new_evidence,
     derive_answer_status,
     extract_previous_queries,
     extract_used_evidence,
+    get_core_missing_subq_ids,
     normalize_autonomous_assessment,
+    normalize_search_value_decision,
     parse_answer_text,
     query_fingerprint,
+    query_pairs_similarity_to_history,
     source_metadata,
     uncovered_requirements,
 )
@@ -215,3 +220,69 @@ def test_model_answer_with_missing_and_new_strategy_is_normalized_to_search():
     )
     assert result["action"] == "search"
     assert result["stop_reason"] is None
+
+
+def test_search_yield_counts_only_new_deduplicated_evidence():
+    previous = [{"canonical_doc_key": "doc-a", "evidence_id": "E1"}]
+    current = [
+        {"canonical_doc_key": "doc-a", "evidence_id": "E1"},
+        {"canonical_doc_key": "doc-b", "evidence_id": "E2"},
+    ]
+    assert count_new_evidence(previous, current) == 1
+    assert count_new_evidence(current, current) == 0
+
+
+def test_core_missing_reduction_uses_original_subquestion_ids():
+    coverage = [
+        {"sub_question_id": "SQ1", "status": "missing"},
+        {"sub_question_id": "SQ2", "status": "partial"},
+        {"sub_question_id": "SQ3", "status": "missing"},
+    ]
+    assert get_core_missing_subq_ids(coverage, {"SQ1", "SQ2"}) == {"SQ1"}
+    assert get_core_missing_subq_ids({
+        "SQ1": {"status": "uncovered"},
+        "SQ2": {"status": "partially_covered"},
+    }, {"SQ1", "SQ2"}) == {"SQ1"}
+
+
+def test_query_similarity_uses_full_queries_and_separate_modes():
+    history = [{
+        "keyword_query": "蔚来 2025 1月 2月 3月 4月 5月 交付量",
+        "semantic_query": "蔚来三个品牌2025年1至5月每月交付数据",
+    }]
+    repeated = [{
+        "keyword_query": "蔚来2025 1月2月3月4月5月交付量",
+        "semantic_query": "蔚来三个品牌 2025年1至5月 每月交付数据",
+    }]
+    metrics = query_pairs_similarity_to_history(repeated, history)
+    assert metrics["query_similarity_to_history"] >= 0.85
+    assert metrics["all_queries_repeated"] is True
+    assert calculate_query_similarity("完全不同的数据源查询", [history[0]["semantic_query"]]) < 0.85
+    shared_prefix = "相同前缀" * 25
+    assert calculate_query_similarity(
+        shared_prefix + "公告持股比例" * 20,
+        [shared_prefix + "月度交付数据" * 20],
+    ) < 0.85
+
+
+def test_two_consecutive_no_gain_rounds_force_search_exhausted():
+    assessment = {
+        "action": "search",
+        "critical_missing_aspects": ["SQ1：缺少持股比例"],
+        "missing_aspects": ["SQ1：缺少持股比例"],
+        "answer_limitations": [],
+    }
+    first = normalize_search_value_decision(assessment, {
+        "consecutive_no_gain_rounds": 1,
+        "new_evidence_count": 0,
+        "missing_aspects_reduced": 0,
+    })
+    assert first["action"] == "search"
+    second = normalize_search_value_decision(assessment, {
+        "consecutive_no_gain_rounds": 2,
+        "new_evidence_count": 0,
+        "missing_aspects_reduced": 0,
+    })
+    assert second["action"] == "answer"
+    assert second["stop_reason"] == "search_exhausted"
+    assert second["missing_aspects"] == ["SQ1：缺少持股比例"]

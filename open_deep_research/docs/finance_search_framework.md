@@ -243,6 +243,8 @@ Recommended quality filters:
 - no repeated query fingerprint in a follow-up;
 - retain the Assessor's answer/search decision and rationale for later preference-data construction;
 - distinguish `evidence_sufficient`, `search_exhausted`, and `max_round_reached` stop reasons.
+- calculate search yield from the deduplicated Evidence Pool and original missing sub-question IDs;
+- stop after two consecutive zero-gain rounds, or when the Follow-up Planner produces no query below the `0.85` history-similarity threshold.
 
 Raw API payloads may contain licensed or sensitive fields. Keep them outside SFT records unless data governance explicitly permits them; the compact contracts are the preferred training surface.
 

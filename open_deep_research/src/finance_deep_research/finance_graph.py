@@ -38,16 +38,20 @@ from finance_deep_research.schemas import SCHEMA_VERSION
 from finance_deep_research.quality_contracts import (
     assign_sub_question_ids,
     build_numbered_evidence,
+    count_new_evidence,
     choose_rerank_top_k,
     clean_evidence_content,
     derive_answer_status,
     evidence_title,
     extract_previous_queries,
     extract_used_evidence,
+    get_core_missing_subq_ids,
     parse_answer_text,
     normalize_autonomous_assessment,
+    normalize_search_value_decision,
     query_fingerprint,
     query_overlap_ratio,
+    query_pairs_similarity_to_history,
     source_metadata,
 )
 from finance_deep_research.finance_prompts import (
@@ -865,6 +869,33 @@ def build_evidence_assessor_input(
         if original_sub_questions:
             break
 
+    history = state.get("search_history_summary", []) or []
+    history_before_current = history[:-1] if history else []
+    previous_query_pairs = extract_previous_queries(history_before_current)
+    current_query_pairs = [
+        sq.get("query_pair") or {}
+        for sq in active_plan.get("sub_questions", [])
+    ]
+    query_similarity = query_pairs_similarity_to_history(
+        current_query_pairs,
+        previous_query_pairs,
+    )
+    previous_yield = (state.get("last_assessment") or {}).get("search_yield", {}) or {}
+    previous_coverage = (state.get("coverage_state") or {}).get("by_sub_question", {}) or {}
+    search_progress = {
+        "current_round": state.get("round_id", 1),
+        "new_evidence_count": previous_yield.get("new_evidence_count", 0),
+        "missing_aspects_reduced": previous_yield.get("missing_aspects_reduced", 0),
+        "consecutive_no_gain_rounds": state.get("consecutive_no_gain_rounds", 0),
+        "previous_core_missing_subq_ids": sorted(get_core_missing_subq_ids(
+            previous_coverage,
+            state.get("original_sub_question_ids", []),
+        )),
+        "query_similarity_to_history": query_similarity["query_similarity_to_history"],
+        "all_queries_repeated": query_similarity["all_queries_repeated"],
+        "measurement_scope": "latest_completed_round_before_current_assessment",
+    }
+
     return {
         "question_context": state.get("question_context", {}),
         "active_plan": compact_active_plan,
@@ -880,6 +911,7 @@ def build_evidence_assessor_input(
         "evidence_pool_summary": summarize_evidence_pool(state.get("evidence_pool", [])),
         "coverage_state": compact_coverage_state_for_assessor(state.get("coverage_state", {})),
         "search_history_summary": state.get("search_history_summary", []),
+        "search_progress": search_progress,
         "round_info": {
             "current_round": state.get("round_id", 1),
             "max_search_rounds": state.get("max_search_rounds", 3),
@@ -1887,6 +1919,9 @@ async def evidence_assessor_node(
             evidence_pool=evidence_pool_json,
             coverage_state=coverage_state_json,
             search_history=search_history_json,
+            search_progress=json.dumps(
+                standardized_input.get("search_progress", {}), ensure_ascii=False, indent=2
+            ),
             current_round=state.get("round_id", 1),
             max_search_rounds=max_search_rounds
         )
@@ -2079,10 +2114,13 @@ async def evidence_assessor_node(
             current_round,
         )
 
+        previous_evidence_keys = {evidence_dedup_key(ev) for ev in evidence_pool}
+        actual_new_evidence = [
+            ev for ev in deduped_evidence
+            if evidence_dedup_key(ev) not in previous_evidence_keys
+        ]
         added_evidence_ids = dedup_list([
-            retained_key_to_evidence_id.get(evidence_dedup_key(ev))
-            for ev in new_evidence
-            if retained_key_to_evidence_id.get(evidence_dedup_key(ev))
+            ev.get("evidence_id") for ev in actual_new_evidence if ev.get("evidence_id")
         ])
 
         # 累计 coverage_state 仅用于状态追踪；本轮 node_output 只保留当前 active_plan 的 coverage。
@@ -2176,25 +2214,37 @@ async def evidence_assessor_node(
 
         history_before_current = (search_history_summary or [])[:-1]
         previous_query_records = extract_previous_queries(history_before_current)
-        previous_query_texts = [
-            q for item in previous_query_records
-            for q in (item.get("keyword_query"), item.get("semantic_query")) if q
+        current_query_pairs = [
+            sq.get("query_pair") or {} for sq in active_plan.get("sub_questions", [])
         ]
-        current_query_texts = [
-            q for sq in active_plan.get("sub_questions", [])
-            for q in (sq.get("query_pair") or {}).values() if q
-        ]
-        overlap_ratio = query_overlap_ratio(current_query_texts, previous_query_texts)
-        prior_missing_count = len((state.get("coverage_state") or {}).get("missing_aspects", []) or [])
-        missing_reduced = max(prior_missing_count - len(final_assessment.get("missing_aspects", [])), 0)
+        similarity_metrics = query_pairs_similarity_to_history(
+            current_query_pairs,
+            previous_query_records,
+        )
+        original_ids = state.get("original_sub_question_ids", [])
+        previous_coverage = (state.get("coverage_state") or {}).get("by_sub_question", {}) or {}
+        previous_missing_ids = get_core_missing_subq_ids(previous_coverage, original_ids)
+        current_missing_ids = get_core_missing_subq_ids(coverage_by_sub_question, original_ids)
+        missing_reduced = len(previous_missing_ids - current_missing_ids)
+        verified_new_evidence_count = count_new_evidence(evidence_pool, deduped_evidence)
+        no_gain = verified_new_evidence_count == 0 and missing_reduced == 0
+        consecutive_no_gain_rounds = (
+            state.get("consecutive_no_gain_rounds", 0) + 1 if no_gain else 0
+        )
         search_yield = {
-            "new_evidence_count": len(added_evidence_ids),
+            "new_evidence_count": verified_new_evidence_count,
             "new_high_quality_evidence_count": sum(
-                1 for ev in new_evidence if ev.get("quality") == "high"
+                1 for ev in actual_new_evidence if ev.get("quality") == "high"
             ),
             "missing_aspects_reduced": missing_reduced,
-            "query_similarity_to_history": overlap_ratio,
+            "previous_core_missing_subq_ids": sorted(previous_missing_ids),
+            "current_core_missing_subq_ids": sorted(current_missing_ids),
+            "consecutive_no_gain_rounds": consecutive_no_gain_rounds,
+            "query_similarity_to_history": similarity_metrics["query_similarity_to_history"],
+            "all_queries_repeated": similarity_metrics["all_queries_repeated"],
+            "query_similarity_details": similarity_metrics["per_query_pair"],
         }
+        final_assessment = normalize_search_value_decision(final_assessment, search_yield)
         final_assessment["search_yield"] = search_yield
 
 
@@ -2256,6 +2306,7 @@ async def evidence_assessor_node(
         },
         "last_assessment": final_assessment,
         "coverage_state": coverage_state,
+        "consecutive_no_gain_rounds": consecutive_no_gain_rounds,
         "node_traces": [node_trace],
     }
 
@@ -2324,7 +2375,10 @@ async def sufficiency_judge_node(
 # to prevent any accidental execution of deprecated logic involving next_round_query_plan.
 
 
-async def followup_query_planner_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
+async def followup_query_planner_node(
+    state: FinanceAgentState,
+    config: RunnableConfig,
+) -> Command[Literal["search_node", "answer_node"]]:
     """Plan follow-up queries for the next search round.
 
     修改说明（按技术文档重构）：
@@ -2403,35 +2457,28 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
         # 使用解析函数标准化输出
         active_plan = parse_followup_output(raw_output, state)
 
-    # Cross-round query-pair deduplication. Tool broadcasting remains in Search.
+    # Cross-round fuzzy novelty validation. Tool broadcasting remains unchanged.
     with ledger.timing_block("dedup_check_time"):
-        previous_fingerprints = {query_fingerprint(q) for q in previous_queries if q}
+        generated_sub_questions = list(active_plan.get("sub_questions", []))
         deduped_sub_questions = []
-        for sq in active_plan.get("sub_questions", []):
+        for sq in generated_sub_questions:
             pair = sq.get("query_pair") or {}
-            new_fps = {
-                query_fingerprint(pair.get("keyword_query")),
-                query_fingerprint(pair.get("semantic_query")),
-            } - {""}
-            if new_fps and not new_fps.issubset(previous_fingerprints):
+            novelty = query_pairs_similarity_to_history([pair], previous_query_records)
+            if not novelty["all_queries_repeated"]:
                 deduped_sub_questions.append(sq)
 
-        # 如果所有 query 都被过滤，生成一个 fallback
-        if not deduped_sub_questions:
-            fallback_plan = fallback_followup_plan(state, next_round)
-            deduped_sub_questions = fallback_plan.get("sub_questions", [])
-            active_plan = parse_followup_output(fallback_plan, state)
-
+        no_novel_queries = not deduped_sub_questions
+        active_plan["sub_questions"] = deduped_sub_questions
+        if no_novel_queries:
             logger.warning(
-                "Followup planner: all queries deduplicated or empty, using enhanced fallback for round %s",
+                "Followup planner: no query differs sufficiently from search history at round %s",
                 next_round
             )
-        else:
-            active_plan["sub_questions"] = deduped_sub_questions
-        overlap_ratio = query_overlap_ratio(
-            [q for sq in active_plan.get("sub_questions", []) for q in (sq.get("query_pair") or {}).values()],
-            previous_queries,
+        similarity_metrics = query_pairs_similarity_to_history(
+            [sq.get("query_pair") or {} for sq in generated_sub_questions],
+            previous_query_records,
         )
+        overlap_ratio = similarity_metrics["query_similarity_to_history"]
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -2473,6 +2520,8 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
                 state.get("search_history_summary", [])
             ),
             "query_similarity_to_history": overlap_ratio,
+            "all_queries_repeated": similarity_metrics["all_queries_repeated"],
+            "query_similarity_details": similarity_metrics["per_query_pair"],
         },
         "created_at": now_iso(),
     }
@@ -2489,10 +2538,39 @@ async def followup_query_planner_node(state: FinanceAgentState, config: Runnable
             "next_sub_question_index", state.get("next_sub_question_index", 1)
         ),
         "node_traces": [node_trace],
-        "next_action": "search",
+        "next_action": "search" if not no_novel_queries else "answer",
     }
 
-    return result
+    if no_novel_queries:
+        exhausted_assessment = copy.deepcopy(state.get("last_assessment", {}) or {})
+        missing = list(
+            exhausted_assessment.get("critical_missing_aspects")
+            or exhausted_assessment.get("missing_aspects")
+            or []
+        )
+        exhausted_assessment.update({
+            "action": "answer",
+            "stop_reason": "search_exhausted",
+            "decision_reason": "Follow-up Planner未生成区别于历史搜索的有效Query。",
+            "critical_missing_aspects": missing,
+            "missing_aspects": missing,
+            "missing": missing,
+            "next_search_strategy": "",
+        })
+        limitations = list(
+            exhausted_assessment.get("answer_limitations")
+            or exhausted_assessment.get("limitations")
+            or []
+        )
+        for item in missing:
+            if item not in limitations:
+                limitations.append(item)
+        exhausted_assessment["answer_limitations"] = limitations
+        exhausted_assessment["limitations"] = limitations
+        result["last_assessment"] = exhausted_assessment
+        return Command(goto="answer_node", update=result)
+
+    return Command(goto="search_node", update=result)
 
 
 def normalize_query(query: str) -> str:
@@ -2767,7 +2845,8 @@ def build_finance_deep_researcher(
     builder.add_edge("search_node", "rerank_node")
     builder.add_edge("rerank_node", "evidence_assessor")  # rerank -> evidence_assessor
     # evidence_assessor 使用 Command 路由，不需要显式 add_edge
-    builder.add_edge("followup_query_planner_node", "search_node")  # followup -> search (下一轮)
+    # followup_query_planner_node uses Command to route novel queries to search,
+    # or exhausted repeated queries directly to answer.
     builder.add_edge("answer_node", END)
 
     return builder.compile()
