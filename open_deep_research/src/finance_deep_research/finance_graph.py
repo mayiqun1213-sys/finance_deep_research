@@ -127,16 +127,25 @@ def fallback_evidence_assessment(
     original_question: str,
     current_round: int,
     max_search_rounds: int,
-    raw_text: str = ""
+    raw_text: str = "",
+    original_sub_question_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Fallback for Evidence Assessor when JSON parsing fails."""
+    coverage = [
+        {
+            "sub_question_id": sqid,
+            "status": "missing",
+            "missing_reason": "证据评估结果解析失败，无法确认核心字段是否覆盖",
+        }
+        for sqid in original_sub_question_ids or []
+    ]
     if current_round >= max_search_rounds:
         return {
             "action": "answer",
-            "stop_reason": "max_round_forced",
+            "stop_reason": "max_round_reached",
             "selected": [],
             "retained_evidence_ids": [],
-            "coverage": [],
+            "coverage": coverage,
             "missing": ["证据评估结果解析失败"],
         }
 
@@ -144,8 +153,12 @@ def fallback_evidence_assessment(
         "action": "search",
         "selected": [],
         "retained_evidence_ids": [],
-        "coverage": [],
+        "coverage": coverage,
         "missing": ["当前证据评估失败，尚未形成可验证的核心证据闭环"],
+        "search_feasibility": {
+            "worthwhile": True,
+            "strategy_change": "修正评估输出后，针对原始核心字段重新检索权威来源",
+        },
     }
 
 
@@ -440,6 +453,7 @@ def finalize_evidence_assessment(
         "contradictions": normalized.get("contradictions", []),
         "answer_limitations": normalized.get("answer_limitations", []),
         "limitations": normalized.get("answer_limitations", []),
+        "next_search_strategy": normalized.get("next_search_strategy", ""),
         "freshness_status": assessment.get("freshness_status") or "unknown",
         "freshness_reason": assessment.get("freshness_reason") or "",
     }
@@ -811,7 +825,7 @@ def build_answer_input(state: Dict[str, Any]) -> Dict[str, Any]:
 
     assessment = state.get("last_assessment", {}) or {}
     limitations = assessment.get("answer_limitations") or assessment.get("limitations") or []
-    if assessment.get("stop_reason") == "max_round_forced":
+    if assessment.get("stop_reason") in {"max_round_reached", "max_round_forced"}:
         limitations = dedup_list([
             *limitations,
             *(assessment.get("critical_missing_aspects") or assessment.get("missing_aspects") or []),
@@ -1899,7 +1913,8 @@ async def evidence_assessor_node(
                 original_question=state["question"],
                 current_round=state.get("round_id", 1),
                 max_search_rounds=max_search_rounds,
-                raw_text=response.content
+                raw_text=response.content,
+                original_sub_question_ids=state.get("original_sub_question_ids", []),
             )
         )
         # 将新 Prompt 输出格式映射到内部处理格式
@@ -2147,7 +2162,7 @@ async def evidence_assessor_node(
                     "sub_question_id": cov.get("sub_question_id"),
                     "status": {
                         "partially_covered": "partial",
-                        "uncovered": "not_covered",
+                        "uncovered": "missing",
                     }.get(cov.get("status"), cov.get("status")),
                 }
                 for cov in coverage_by_sub_question
@@ -2156,6 +2171,8 @@ async def evidence_assessor_node(
         }
         if assessment.get("followup"):
             final_assessment["followup"] = assessment["followup"]
+        if assessment.get("search_feasibility"):
+            final_assessment["search_feasibility"] = assessment["search_feasibility"]
 
         history_before_current = (search_history_summary or [])[:-1]
         previous_query_records = extract_previous_queries(history_before_current)
@@ -2220,8 +2237,9 @@ async def evidence_assessor_node(
         "quality_flags": {
             "selected_evidence_count": len(added_evidence_ids),
             "has_incremental_evidence": len(added_evidence_ids) > 0,
-            "max_round_forced_answer": final_assessment.get("stop_reason") == "max_round_forced",
+            "max_round_reached_answer": final_assessment.get("stop_reason") in {"max_round_reached", "max_round_forced"},
             "evidence_sufficient_answer": final_assessment.get("stop_reason") == "evidence_sufficient",
+            "search_exhausted_answer": final_assessment.get("stop_reason") == "search_exhausted",
             "evidence_diversity": evidence_diversity_stats(deduped_evidence),
             "assessor_requested_followup": final_assessment.get("action") == "search",
             "search_yield": search_yield,
@@ -2256,9 +2274,9 @@ async def evidence_assessor_node(
     # 路由只依赖已经规范化后的 action。
     if final_assessment.get("action") == "answer":
         update["next_action"] = "answer"
-        if final_assessment.get("stop_reason") == "max_round_forced":
+        if final_assessment.get("stop_reason") in {"max_round_reached", "max_round_forced"}:
             logger.info(
-                "Evidence Assessor: MAX_ROUND_FORCED_ANSWER at round %s, missing_aspects=%s",
+                "Evidence Assessor: MAX_ROUND_REACHED at round %s, missing_aspects=%s",
                 current_round,
                 final_assessment.get("missing_aspects", []),
             )

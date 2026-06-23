@@ -69,7 +69,8 @@ def test_plain_markdown_and_old_json_are_both_parsed():
 def test_must_cover_and_status_rules():
     assert uncovered_requirements(["营收", "风险"], ["已覆盖营收"]) == ["风险"]
     assert derive_answer_status("evidence_sufficient", [], "ok") == "complete"
-    assert derive_answer_status("max_round_forced", ["风险"], "ok") == "forced"
+    assert derive_answer_status("max_round_reached", ["风险"], "ok") == "forced"
+    assert derive_answer_status("search_exhausted", ["风险"], "ok") == "partial"
 
 
 def test_source_metadata_and_dynamic_top_k():
@@ -110,7 +111,14 @@ def test_partial_original_question_answers_with_limitation():
 
 def test_only_missing_original_question_can_trigger_search():
     result = normalize_autonomous_assessment(
-        assessment={"action": "search", "missing": ["缺少目标公司的核心营收数据"]},
+        assessment={
+            "action": "search",
+            "missing": ["缺少目标公司的核心营收数据"],
+            "search_feasibility": {
+                "worthwhile": True,
+                "strategy_change": "改查公司年度报告的分部收入附注",
+            },
+        },
         coverage=[{
             "sub_question_id": "SQ1",
             "status": "missing",
@@ -148,4 +156,62 @@ def test_max_round_is_safety_bound_not_search_target():
         max_rounds=3,
     )
     assert result["action"] == "answer"
-    assert result["stop_reason"] == "max_round_forced"
+    assert result["stop_reason"] == "max_round_reached"
+    assert result["missing_aspects"] == ["核心事实不可得"]
+
+
+def test_answer_with_core_missing_becomes_search_exhausted_and_preserves_gap():
+    result = normalize_autonomous_assessment(
+        assessment={
+            "action": "answer",
+            "missing": ["缺少三明市目标政策原文"],
+            "search_feasibility": {
+                "worthwhile": False,
+                "reason": "多轮已覆盖政策名称和发布机构，原文可能未公开",
+                "strategy_change": "",
+            },
+        },
+        coverage=[{
+            "sub_question_id": "SQ1",
+            "status": "missing",
+            "missing_reason": "缺少三明市目标政策原文",
+        }],
+        original_sub_question_ids=["SQ1"],
+        current_round=2,
+        max_rounds=3,
+    )
+    assert result["action"] == "answer"
+    assert result["stop_reason"] == "search_exhausted"
+    assert result["missing_aspects"] == ["缺少三明市目标政策原文"]
+    assert "缺少三明市目标政策原文" in result["answer_limitations"]
+
+
+def test_search_without_actionable_strategy_becomes_exhausted():
+    result = normalize_autonomous_assessment(
+        assessment={"action": "search", "missing": ["缺少B站季度数据"]},
+        coverage=[{"sub_question_id": "SQ1", "status": "missing", "reason": "缺少B站季度数据"}],
+        original_sub_question_ids=["SQ1"],
+        current_round=2,
+        max_rounds=3,
+    )
+    assert result["action"] == "answer"
+    assert result["stop_reason"] == "search_exhausted"
+
+
+def test_model_answer_with_missing_and_new_strategy_is_normalized_to_search():
+    result = normalize_autonomous_assessment(
+        assessment={
+            "action": "answer",
+            "missing": ["缺少2023年数据"],
+            "search_feasibility": {
+                "worthwhile": True,
+                "strategy_change": "改查2023年年报及交易所结构化财务字段",
+            },
+        },
+        coverage=[{"sub_question_id": "SQ1", "status": "missing", "reason": "缺少2023年数据"}],
+        original_sub_question_ids=["SQ1"],
+        current_round=1,
+        max_rounds=3,
+    )
+    assert result["action"] == "search"
+    assert result["stop_reason"] is None

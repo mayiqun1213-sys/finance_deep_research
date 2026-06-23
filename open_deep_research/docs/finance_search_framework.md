@@ -242,7 +242,7 @@ Recommended quality filters:
 - `has_external_evidence == true` when external candidates were available;
 - no repeated query fingerprint in a follow-up;
 - retain the Assessor's answer/search decision and rationale for later preference-data construction;
-- separate `max_round_forced` and `evidence_sufficient` stop reasons.
+- distinguish `evidence_sufficient`, `search_exhausted`, and `max_round_reached` stop reasons.
 
 Raw API payloads may contain licensed or sensitive fields. Keep them outside SFT records unless data governance explicitly permits them; the compact contracts are the preferred training surface.
 

@@ -106,7 +106,9 @@ def normalize_coverage_label(status: Any) -> str:
 
 
 def build_answer_limitations(
-    coverage: Sequence[Mapping[str, Any]], stop_reason: str | None = None
+    coverage: Sequence[Mapping[str, Any]],
+    stop_reason: str | None = None,
+    critical_missing_aspects: Sequence[Any] | None = None,
 ) -> List[str]:
     limitations: List[str] = []
     for item in coverage or []:
@@ -115,9 +117,50 @@ def build_answer_limitations(
         reason = item.get("limitation") or item.get("reason")
         if reason and str(reason) not in limitations:
             limitations.append(str(reason))
-    if stop_reason == "max_round_forced":
+    if stop_reason in {"search_exhausted", "max_round_reached", "max_round_forced"}:
+        for item in critical_missing_aspects or []:
+            if item and str(item) not in limitations:
+                limitations.append(str(item))
+    if stop_reason in {"max_round_reached", "max_round_forced"}:
         limitations.append("已达到最大搜索轮次，部分核心信息仍未获取。")
     return limitations
+
+
+def actionable_search_strategy(assessment: Mapping[str, Any]) -> str:
+    """Return a concrete strategy only when the assessor says another search is worthwhile."""
+    raw_feasibility = assessment.get("search_feasibility")
+    feasibility = raw_feasibility if isinstance(raw_feasibility, Mapping) else {}
+    raw_followup = assessment.get("followup")
+    followup = raw_followup if isinstance(raw_followup, Mapping) else {}
+    strategy = (
+        feasibility.get("strategy_change")
+        or feasibility.get("next_search_strategy")
+        or followup.get("strategy_change")
+        or assessment.get("next_search_strategy")
+        or ""
+    )
+    strategy = str(strategy).strip()
+    if not strategy or normalize_query_text(strategy) in {
+        "继续搜索",
+        "补充搜索",
+        "换关键词",
+        "调整关键词",
+        "重试",
+        "无",
+        "none",
+    }:
+        return ""
+
+    worthwhile = feasibility.get("worthwhile")
+    if worthwhile is False or str(worthwhile).strip().lower() in {"false", "no", "0"}:
+        return ""
+    if (
+        worthwhile is True
+        or str(worthwhile).strip().lower() in {"true", "yes", "1"}
+        or assessment.get("action") == "search"
+    ):
+        return strategy
+    return ""
 
 
 def normalize_autonomous_assessment(
@@ -142,29 +185,46 @@ def normalize_autonomous_assessment(
         reason = item.get("missing_reason") or item.get("reason")
         if not reason and index < len(model_missing):
             reason = model_missing[index]
-        if reason and str(reason) not in critical_missing:
+        reason = reason or f"{item.get('sub_question_id')}：原始核心问题缺少必要证据"
+        if str(reason) not in critical_missing:
             critical_missing.append(str(reason))
 
-    action = result.get("action") if result.get("action") in {"answer", "search"} else "answer"
-    if action == "search" and not critical_missing:
+    strategy = actionable_search_strategy(result)
+    if not critical_missing:
         action = "answer"
-        result["decision_reason"] = (
-            "No original core sub-question is missing; partial gaps are answer limitations."
-        )
-
-    if current_round >= max_rounds:
-        action = "answer"
-        stop_reason = "max_round_forced" if critical_missing else "evidence_sufficient"
-    elif action == "answer":
         stop_reason = "evidence_sufficient"
-    else:
+        critical_missing = []
+        if result.get("action") == "search":
+            result["decision_reason"] = (
+                "No original core sub-question is missing; partial gaps are answer limitations."
+            )
+    elif current_round >= max_rounds:
+        action = "answer"
+        stop_reason = "max_round_reached"
+    elif strategy:
+        action = "search"
         stop_reason = None
+    else:
+        action = "answer"
+        stop_reason = "search_exhausted"
+        raw_feasibility = result.get("search_feasibility")
+        feasibility = raw_feasibility if isinstance(raw_feasibility, Mapping) else {}
+        result["decision_reason"] = (
+            result.get("decision_reason")
+            or feasibility.get("reason")
+            or "Original core evidence is missing, but no effective new search strategy remains."
+        )
 
     result["action"] = action
     result["stop_reason"] = stop_reason
-    result["critical_missing_aspects"] = critical_missing if action == "search" or stop_reason == "max_round_forced" else []
+    result["critical_missing_aspects"] = critical_missing
     result["missing_aspects"] = result["critical_missing_aspects"]
-    result["answer_limitations"] = build_answer_limitations(coverage, stop_reason)
+    result["next_search_strategy"] = strategy if action == "search" else ""
+    result["answer_limitations"] = build_answer_limitations(
+        coverage,
+        stop_reason,
+        critical_missing_aspects=critical_missing,
+    )
     return result
 
 
@@ -258,9 +318,9 @@ def extract_used_evidence(answer: str, number_map: Mapping[int, str]) -> Tuple[L
 def derive_answer_status(stop_reason: str, missing_aspects: Sequence[Any], answer: str) -> str:
     if not answer:
         return "failed"
-    if stop_reason == "max_round_forced":
+    if stop_reason in {"max_round_reached", "max_round_forced"}:
         return "forced"
-    if missing_aspects or stop_reason in {"no_incremental_evidence", "partial_answer"}:
+    if missing_aspects or stop_reason in {"search_exhausted", "no_incremental_evidence", "partial_answer"}:
         return "partial"
     return "complete"
 

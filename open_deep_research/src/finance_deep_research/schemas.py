@@ -145,11 +145,14 @@ class LightEvidence(BaseModel):
 class CoverageStatus(BaseModel):
     """Coverage status for a sub-question.
 
-    status 统一使用：covered / partial / not_covered
+    对外 status 统一使用：covered / partial / missing。
     """
 
     sub_question_id: str
-    status: str  # covered / partial / not_covered
+    status: str  # covered / partial / missing
+    reason: Optional[str] = None
+    missing_reason: Optional[str] = None
+    limitation: Optional[str] = None
     missing_entities: List[str] = Field(default_factory=list)
 
 
@@ -174,7 +177,8 @@ class EvidenceAssessorJudgement(BaseModel):
     retained_evidence_ids: List[str] = Field(default_factory=list)
     coverage: List[CoverageStatus] = Field(default_factory=list)
     missing: List[str] = Field(default_factory=list)  # 仅核心缺口
-    stop_reason: Optional[str] = None  # evidence_sufficient / max_round_forced / null
+    stop_reason: Optional[str] = None  # evidence_sufficient / search_exhausted / max_round_reached / null
+    search_feasibility: Optional[Dict[str, Any]] = None
     followup: Optional[Dict[str, Any]] = None
 
 

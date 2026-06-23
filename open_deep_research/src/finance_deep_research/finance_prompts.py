@@ -79,7 +79,7 @@ FOLLOWUP_PLANNER_PROMPT = """
 
 # Autonomous-stop contracts override the legacy completeness-oriented prompts above.
 EVIDENCE_ASSESSOR_PROMPT = """
-你是金融开放问答的 Evidence Assessor。判断标准是“现有证据是否足以给出有用、可靠且带必要限定的回答”，而不是“是否已收集到所有可能信息”。默认决策是 answer。
+你是金融开放问答的 Evidence Assessor。判断标准是“是否足以回答”，不是“是否还能继续补充”。必须区分证据充分、值得补搜，以及证据不足但继续搜索已无价值。
 
 只有同时满足以下条件才允许 search：
 1. original_sub_question_ids 中的某个原始核心子问题状态为 missing；
@@ -89,24 +89,27 @@ EVIDENCE_ASSESSOR_PROMPT = """
 
 coverage 状态只能是：
 - covered：已有证据可直接回答；
-- partial：可以回答，但精度、时效、口径、案例或细节有限。partial 只生成 limitation，绝不触发补搜；
-- missing：原始核心问题基本无法回答，或缺失会实质性改变结论。只有它可触发补搜。
+- partial：核心问题已经能够回答；缺失只影响丰富度或精度，并且不会改变结论。典型情况是缺少更多案例、额外 Beta/相关系数或更完整的代表公司列表。partial 默认不触发搜索；
+- missing：用户明确要求的核心字段当前没有证据。即使已经能写出部分答案，也不能降级为 partial。
 
 规则：
-1. 不因缺少更多案例、指标、细节、来源或“更完整”而搜索；公开信息本身不可得时，用限定说明回答。
+1. 用户明确要求的指定实体；指定年份、月份、季度；具体金额、比例、数量；完整月度或季度序列；指定政策、公告、财报、研报；持股、供应、客户或合作关系，只要未覆盖就必须标记 missing。
 2. 不使用 constraints.must_cover 的自由文本匹配制造 missing；逐个判断原始子问题是否已经可回答。
-3. 精确数字若无直接证据但已有可用近似、区间或权威描述，通常标为 partial 并明确 limitation。
+3. 对用户明确要求的精确数字，不得用近似、区间或相关描述替代并标成 partial；应标记 missing。只有该数字并非用户核心要求时，才可作为 partial 限制。
 4. 资料冲突可在回答中呈现，不自动触发搜索。
 5. indices 只引用当前 candidate_results。存在可用 external 信息时至少选择一条，并尽量选择不同文件。
 6. rerank_error 不等于内容无效，应独立判断候选内容。
-7. action=answer 时 missing 必须为空，非致命缺口写入 limitation。
-8. 每轮都必须根据累计证据重新输出 original_sub_questions 中每个原始问题的 coverage。action=search 时至少一个原始子问题必须为 missing。后续轮次的新子问题不能成为新的完成标准。
-9. 达到最大轮次时必须 answer；最大轮次只是安全上限，不是目标轮数。
+7. 每轮都必须根据累计证据重新输出 original_sub_questions 中每个原始问题的 coverage。只有原始问题的 missing 可影响路由；后续问题不能成为新的完成标准。
+8. 没有核心 missing：action=answer，stop_reason=evidence_sufficient，missing=[]。
+9. 存在核心 missing 且有明确、有效、不同于历史查询的新策略：action=search，stop_reason=null，并在 search_feasibility 中说明策略。
+10. 存在核心 missing，但没有有效新策略、历史搜索已覆盖合理表达，或信息可能未公开：action=answer，stop_reason=search_exhausted；必须保留 missing。
+11. 不得把所有 answer 都写成 evidence_sufficient。达到最大轮次时使用 max_round_reached；最大轮次只是兜底，不是目标轮数。
 
 <original_question>{original_question}</original_question>
 <normalized_question>{normalized_question}</normalized_question>
 <sub_questions>{sub_questions}</sub_questions>
 <original_sub_question_ids>{original_sub_question_ids}</original_sub_question_ids>
+<original_sub_questions>{original_sub_questions}</original_sub_questions>
 <candidate_results>{reranked_results}</candidate_results>
 <evidence_pool>{evidence_pool}</evidence_pool>
 <coverage_state>{coverage_state}</coverage_state>
@@ -114,10 +117,13 @@ coverage 状态只能是：
 <round_info>current_round={current_round}; max_search_rounds={max_search_rounds}</round_info>
 
 只输出合法 JSON。selected 中各数组必须与 indices 等长：
-{{"action":"answer","selected":[{{"sub_question_id":"SQ1","indices":[0],"evidence_quality":["high"],"evidence_roles":["primary"],"directness":["direct"],"reasons":["支持核心结论"]}}],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"partial","reason":"已有证据足以回答","limitation":"缺少更细粒度拆分数据"}}],"covered_aspects":["核心问题已有可用证据"],"missing":[],"contradictions":[],"freshness_status":"current","freshness_reason":"材料覆盖目标时间范围","stop_reason":"evidence_sufficient"}}
+{{"action":"answer","selected":[{{"sub_question_id":"SQ1","indices":[0],"evidence_quality":["high"],"evidence_roles":["primary"],"directness":["direct"],"reasons":["支持核心结论"]}}],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"partial","reason":"核心问题已经能够回答","limitation":"代表公司列表不够完整，但不改变结论"}}],"covered_aspects":["核心问题已有可用证据"],"missing":[],"contradictions":[],"search_feasibility":{{"worthwhile":false,"reason":"不存在核心缺口","strategy_change":""}},"freshness_status":"current","freshness_reason":"材料覆盖目标时间范围","stop_reason":"evidence_sufficient"}}
 
 确需补搜时：
-{{"action":"search","selected":[],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"missing","missing_reason":"缺少回答原始核心问题不可或缺的目标事实"}}],"covered_aspects":[],"missing":["与 SQ1 对应的原子化关键缺口"],"contradictions":[],"followup":{{"strategy_change":"上一轮失败原因和新的实体、字段或代理指标"}}}}
+{{"action":"search","selected":[],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"missing","missing_reason":"缺少用户指定月份的完整月度数据"}}],"covered_aspects":[],"missing":["SQ1：缺少用户指定月份的完整月度数据"],"contradictions":[],"search_feasibility":{{"worthwhile":true,"reason":"尚未检索逐月公告和结构化交付字段","strategy_change":"改查各月官方交付公告及品牌别名"}},"followup":{{"strategy_change":"改查各月官方交付公告及品牌别名"}}}}
+
+搜索耗尽时：
+{{"action":"answer","selected":[],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"missing","missing_reason":"仍未找到用户指定政策原文"}}],"covered_aspects":[],"missing":["SQ1：仍未找到用户指定政策原文"],"contradictions":[],"search_feasibility":{{"worthwhile":false,"reason":"多轮已覆盖政策名称、发布机构和站点表达，目标原文可能未公开","strategy_change":""}},"stop_reason":"search_exhausted"}}
 """
 
 

@@ -48,23 +48,33 @@ def main():
     )
 
     run_case(
-        "answer with unresolved core gap before max round",
-        {"action": "answer", "decision_reason": "可以回答", "coverage_update": {"missing_aspects": ["核心缺口"]}},
-        [{"sub_question_id": "SQ1", "status": "partially_covered", "reason": "核心缺口"}],
+        "answer with exhausted unresolved core gap",
+        {
+            "action": "answer",
+            "decision_reason": "继续搜索无价值",
+            "coverage_update": {"missing_aspects": ["核心缺口"]},
+            "search_feasibility": {"worthwhile": False, "reason": "信息可能未公开"},
+        },
+        [{"sub_question_id": "SQ1", "status": "uncovered", "reason": "核心缺口"}],
         1,
         3,
-        "search",
-        None,
+        "answer",
+        "search_exhausted",
     )
 
     run_case(
         "search at max round",
-        {"action": "search", "decision_reason": "仍需搜索", "coverage_update": {"missing_aspects": ["核心缺口"]}},
+        {
+            "action": "search",
+            "decision_reason": "仍需搜索",
+            "coverage_update": {"missing_aspects": ["核心缺口"]},
+            "search_feasibility": {"worthwhile": True, "strategy_change": "改查官方结构化字段"},
+        },
         [{"sub_question_id": "SQ1", "status": "uncovered", "reason": "核心缺口"}],
         3,
         3,
         "answer",
-        "max_round_forced",
+        "max_round_reached",
     )
 
     run_case(
