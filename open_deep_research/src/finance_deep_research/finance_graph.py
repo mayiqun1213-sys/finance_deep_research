@@ -38,20 +38,20 @@ from finance_deep_research.schemas import SCHEMA_VERSION
 from finance_deep_research.quality_contracts import (
     assign_sub_question_ids,
     build_numbered_evidence,
-    count_new_evidence,
+    calculate_query_similarity,
     choose_rerank_top_k,
     clean_evidence_content,
+    count_new_evidence,
     derive_answer_status,
     evidence_title,
     extract_previous_queries,
     extract_used_evidence,
     get_core_missing_subq_ids,
-    parse_answer_text,
     normalize_autonomous_assessment,
-    normalize_search_value_decision,
+    normalize_coverage_label,
+    parse_answer_text,
     query_fingerprint,
     query_overlap_ratio,
-    query_pairs_similarity_to_history,
     source_metadata,
 )
 from finance_deep_research.finance_prompts import (
@@ -66,7 +66,6 @@ from finance_deep_research.rerank.bge_rerank_client import BgeRerankClient, load
 from finance_deep_research.retrieval_policy import (
     canonical_document_key,
     diversify_documents,
-    enforce_selected_evidence_policy,
     evidence_diversity_stats,
     normalize_query_pair,
     route_query_pair,
@@ -180,8 +179,10 @@ def fallback_followup_plan(state: FinanceAgentState, next_round: int) -> Dict[st
         str(item.get("sub_question_id"))
         for item in last_assessment.get("coverage_by_sub_question", []) or []
         if str(item.get("sub_question_id")) in original_ids
-        and normalize_coverage_status(item.get("status")) == "uncovered"
+        and normalize_coverage_status(item.get("status")) in {"uncovered", "partially_covered"}
     ]
+    if not missing_parent_ids and missing_aspects:
+        missing_parent_ids = sorted(original_ids)
     parent_id = missing_parent_ids[0] if missing_parent_ids else ""
 
     return {
@@ -259,6 +260,217 @@ def normalize_coverage_status(status: Optional[str]) -> str:
     return normalized
 
 
+
+def coverage_entries_to_list(value: Any) -> List[Dict[str, Any]]:
+    """Normalize coverage containers to one stable list-of-dicts contract.
+
+    Runtime state stores ``by_sub_question`` as a dict, while LLM/node outputs
+    use a list.  Mixing the two formats caused missing-reduction calculations
+    to silently miss previously uncovered original questions.
+    """
+    if isinstance(value, list):
+        return [dict(item) for item in value if isinstance(item, dict)]
+    if isinstance(value, dict):
+        normalized: List[Dict[str, Any]] = []
+        for sqid, data in value.items():
+            if not isinstance(data, dict):
+                continue
+            normalized.append({"sub_question_id": str(sqid), **dict(data)})
+        return normalized
+    return []
+
+
+def build_sub_question_parent_map(
+    state: Dict[str, Any],
+    active_plan: Optional[Dict[str, Any]] = None,
+) -> Dict[str, str]:
+    """Build child -> parent mapping from all known plans."""
+    parent_map: Dict[str, str] = {}
+    plans: List[Dict[str, Any]] = []
+    plans.extend(
+        plan for plan in (state.get("round_plans", []) or [])
+        if isinstance(plan, dict)
+    )
+    if isinstance(active_plan, dict):
+        plans.append(active_plan)
+    elif isinstance(state.get("active_plan"), dict):
+        plans.append(state.get("active_plan") or {})
+
+    for plan in plans:
+        for sq in plan.get("sub_questions", []) or []:
+            if not isinstance(sq, dict):
+                continue
+            child = str(sq.get("sub_question_id") or "").strip()
+            parent = str(sq.get("parent_sub_question_id") or "").strip()
+            if child and parent and child != parent:
+                parent_map[child] = parent
+    return parent_map
+
+
+def get_sub_question_lineage(
+    sub_question_id: str,
+    parent_map: Dict[str, str],
+) -> List[str]:
+    """Return the source sub-question followed by all known ancestors."""
+    lineage: List[str] = []
+    current = str(sub_question_id or "").strip()
+    visited = set()
+    while current and current not in visited:
+        lineage.append(current)
+        visited.add(current)
+        current = str(parent_map.get(current) or "").strip()
+    return lineage
+
+
+def normalize_selected_evidence_items(
+    selection: Dict[str, Any],
+    docs: List[Dict[str, Any]],
+    max_evidence: int,
+) -> tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Bind every selected index to its own attributes before any truncation.
+
+    Crucially, this helper never injects a document that the assessor did not
+    select.  Source diversity is already handled in rerank candidate creation;
+    adding an external document after assessment created unreviewed evidence
+    and broke positional alignment between indices/reasons/quality arrays.
+    """
+    indices = ensure_list(selection.get("useful_indices", []))
+    qualities = ensure_list(selection.get("evidence_quality", []))
+    roles = ensure_list(selection.get("evidence_roles", []))
+    reasons = ensure_list(selection.get("reasons", []))
+    directness = ensure_list(selection.get("directness", []))
+
+    issues: List[Dict[str, Any]] = []
+    lengths = {
+        "indices": len(indices),
+        "evidence_quality": len(qualities),
+        "evidence_roles": len(roles),
+        "reasons": len(reasons),
+        "directness": len(directness),
+    }
+    non_empty_attribute_lengths = [
+        lengths[name]
+        for name in ("evidence_quality", "evidence_roles", "reasons", "directness")
+        if lengths[name] > 0
+    ]
+    if any(length != len(indices) for length in non_empty_attribute_lengths):
+        issues.append({"type": "selection_attribute_length_mismatch", "lengths": lengths})
+
+    items: List[Dict[str, Any]] = []
+    seen_indices = set()
+    for pos, raw_index in enumerate(indices):
+        if not isinstance(raw_index, int):
+            issues.append({"type": "non_integer_index", "position": pos, "value": raw_index})
+            continue
+        if raw_index < 0 or raw_index >= len(docs):
+            issues.append({"type": "out_of_range_index", "position": pos, "value": raw_index})
+            continue
+        if raw_index in seen_indices:
+            issues.append({"type": "duplicate_index", "position": pos, "value": raw_index})
+            continue
+        seen_indices.add(raw_index)
+        items.append({
+            "index": raw_index,
+            "quality": qualities[pos] if pos < len(qualities) else "medium",
+            "role": roles[pos] if pos < len(roles) else "supporting",
+            "reason": reasons[pos] if pos < len(reasons) else "Evidence Assessor selected this document",
+            "directness": directness[pos] if pos < len(directness) else "indirect",
+            "selected_by": "evidence_assessor",
+        })
+        if len(items) >= max(0, int(max_evidence)):
+            break
+    return items, issues
+
+
+def ensure_original_coverage_entries(
+    coverage_entries: List[Dict[str, Any]],
+    evidence_pool: List[Dict[str, Any]],
+    original_sub_question_ids: List[str],
+    round_id: int,
+) -> List[Dict[str, Any]]:
+    """Ensure every original question has a current coverage record."""
+    result = [dict(item) for item in coverage_entries if isinstance(item, dict)]
+    existing = {str(item.get("sub_question_id")) for item in result if item.get("sub_question_id")}
+    for sqid in [str(x) for x in original_sub_question_ids or [] if x]:
+        if sqid in existing:
+            continue
+        supporting_ids = find_evidence_ids_for_sub_question(evidence_pool, sqid)
+        result.append({
+            "sub_question_id": sqid,
+            "status": "partially_covered" if supporting_ids else "uncovered",
+            "reason": (
+                "Follow-up evidence supports part of the original question, but the assessor "
+                "did not emit an explicit original-question coverage record."
+                if supporting_ids else
+                "No current evidence is linked to this original question."
+            ),
+            "supporting_evidence_ids": supporting_ids,
+            "round_id": round_id,
+            "is_active": True,
+        })
+    return result
+
+
+def validate_assessment_decision(
+    decision: Dict[str, Any],
+    current_round: int,
+    max_search_rounds: int,
+    force_answer_on_max_round: bool,
+    search_yield: Dict[str, Any],
+    coverage_entries: List[Dict[str, Any]],
+) -> tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """Apply deterministic consistency checks after the assessor decision."""
+    result = dict(decision or {})
+    adjustments: List[Dict[str, Any]] = []
+    missing = ensure_list(result.get("critical_missing_aspects") or result.get("missing_aspects"))
+    statuses = {
+        str(item.get("sub_question_id")): normalize_coverage_status(item.get("status"))
+        for item in coverage_entries or []
+        if isinstance(item, dict) and item.get("sub_question_id")
+    }
+    all_resolved = bool(statuses) and all(
+        status in {"covered", "resolved"} for status in statuses.values()
+    )
+
+    if current_round >= max_search_rounds and force_answer_on_max_round:
+        if result.get("action") != "answer" or result.get("stop_reason") not in {
+            "evidence_sufficient", "max_round_reached", "max_round_forced"
+        }:
+            adjustments.append({"type": "force_answer_at_max_round"})
+        result["action"] = "answer"
+        if result.get("stop_reason") != "evidence_sufficient":
+            result["stop_reason"] = "max_round_reached"
+    elif result.get("action") == "answer":
+        stop_reason = result.get("stop_reason")
+        productive_round = (
+            int(search_yield.get("new_evidence_count", 0) or 0) > 0
+            or int(search_yield.get("missing_aspects_reduced", 0) or 0) > 0
+        )
+        # A productive current round contradicts "search exhausted".  Search
+        # may still continue because there is remaining budget and core gaps.
+        if stop_reason == "search_exhausted" and productive_round and missing:
+            adjustments.append({
+                "type": "search_exhausted_overridden_after_productive_round",
+                "search_yield": dict(search_yield),
+            })
+            result["action"] = "search"
+            result["stop_reason"] = None
+            result["decision_reason"] = (
+                (result.get("decision_reason") or "")
+                + " 当前轮仍获得新增证据或减少核心缺口，不能判定搜索空间已耗尽。"
+            ).strip()
+        elif stop_reason == "evidence_sufficient" and missing and not all_resolved:
+            adjustments.append({"type": "evidence_sufficient_overridden_with_core_missing"})
+            result["action"] = "search"
+            result["stop_reason"] = None
+    elif result.get("action") == "search" and not missing and all_resolved:
+        adjustments.append({"type": "search_overridden_all_original_questions_resolved"})
+        result["action"] = "answer"
+        result["stop_reason"] = "evidence_sufficient"
+
+    return result, adjustments
+
+
 def normalize_coverage_entries(
     coverage_entries: List[Dict[str, Any]],
     evidence_pool: List[Dict[str, Any]],
@@ -277,8 +489,10 @@ def normalize_coverage_entries(
             (item.get("supporting_evidence_ids") or [])
             + find_evidence_ids_for_sub_question(evidence_pool, sqid)
         )
-        if status == "uncovered":
-            supporting_ids = []
+        # Evidence existence and an ``uncovered`` label are inconsistent.
+        # Preserve partial evidence instead of deleting its lineage.
+        if status == "uncovered" and supporting_ids:
+            status = "partially_covered"
         normalized_entries.append({
             "sub_question_id": sqid,
             "status": status,
@@ -419,6 +633,7 @@ def finalize_evidence_assessment(
     force_answer_on_max_round: bool,
     must_cover: Optional[List[str]] = None,
     original_sub_question_ids: Optional[List[str]] = None,
+    search_progress: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Preserve Assessor autonomy; only validate that search has an original core missing."""
     assessment = assessment if isinstance(assessment, dict) else {}
@@ -446,6 +661,7 @@ def finalize_evidence_assessment(
         original_sub_question_ids=original_ids,
         current_round=current_round,
         max_rounds=max_search_rounds,
+        search_progress=search_progress or {},
     )
     return {
         "action": normalized["action"],
@@ -772,7 +988,7 @@ def compact_reranked_results(
         for idx, item in enumerate(results[:top_k]):
             content = item.get("content") or ""
             compact[sub_question_id].append({
-                "index": idx,
+                "idx": idx,
                 "doc_id": item.get("doc_id"),
                 "source_tool": item.get("source_tool"),
                 "query": item.get("query"),
@@ -829,7 +1045,11 @@ def build_answer_input(state: Dict[str, Any]) -> Dict[str, Any]:
 
     assessment = state.get("last_assessment", {}) or {}
     limitations = assessment.get("answer_limitations") or assessment.get("limitations") or []
-    if assessment.get("stop_reason") in {"max_round_reached", "max_round_forced"}:
+    stop_reason = assessment.get("stop_reason")
+    # Any answer produced without an evidence-sufficient stop must expose the
+    # unresolved core gaps to the Answer Generator.  Previously only max-round
+    # stops did this, so search_exhausted answers could look falsely complete.
+    if stop_reason != "evidence_sufficient":
         limitations = dedup_list([
             *limitations,
             *(assessment.get("critical_missing_aspects") or assessment.get("missing_aspects") or []),
@@ -869,33 +1089,6 @@ def build_evidence_assessor_input(
         if original_sub_questions:
             break
 
-    history = state.get("search_history_summary", []) or []
-    history_before_current = history[:-1] if history else []
-    previous_query_pairs = extract_previous_queries(history_before_current)
-    current_query_pairs = [
-        sq.get("query_pair") or {}
-        for sq in active_plan.get("sub_questions", [])
-    ]
-    query_similarity = query_pairs_similarity_to_history(
-        current_query_pairs,
-        previous_query_pairs,
-    )
-    previous_yield = (state.get("last_assessment") or {}).get("search_yield", {}) or {}
-    previous_coverage = (state.get("coverage_state") or {}).get("by_sub_question", {}) or {}
-    search_progress = {
-        "current_round": state.get("round_id", 1),
-        "new_evidence_count": previous_yield.get("new_evidence_count", 0),
-        "missing_aspects_reduced": previous_yield.get("missing_aspects_reduced", 0),
-        "consecutive_no_gain_rounds": state.get("consecutive_no_gain_rounds", 0),
-        "previous_core_missing_subq_ids": sorted(get_core_missing_subq_ids(
-            previous_coverage,
-            state.get("original_sub_question_ids", []),
-        )),
-        "query_similarity_to_history": query_similarity["query_similarity_to_history"],
-        "all_queries_repeated": query_similarity["all_queries_repeated"],
-        "measurement_scope": "latest_completed_round_before_current_assessment",
-    }
-
     return {
         "question_context": state.get("question_context", {}),
         "active_plan": compact_active_plan,
@@ -911,7 +1104,7 @@ def build_evidence_assessor_input(
         "evidence_pool_summary": summarize_evidence_pool(state.get("evidence_pool", [])),
         "coverage_state": compact_coverage_state_for_assessor(state.get("coverage_state", {})),
         "search_history_summary": state.get("search_history_summary", []),
-        "search_progress": search_progress,
+        "search_progress": (state.get("last_assessment") or {}).get("search_progress", {}),
         "round_info": {
             "current_round": state.get("round_id", 1),
             "max_search_rounds": state.get("max_search_rounds", 3),
@@ -954,7 +1147,8 @@ def update_evidence_pool_from_assessment(
                 source_tool=source_item.get("source_tool", "unknown"),
             )
 
-            if evidence_exists(evidence_pool, evidence_id):
+            source_key = (canonical_document_key(source_item),)
+            if any(evidence_dedup_key(ev) == source_key for ev in evidence_pool):
                 continue
 
             content = source_item.get("content") or ""
@@ -1037,8 +1231,8 @@ def merge_coverage_state(
             (item.get("supporting_evidence_ids") or [])
             + find_evidence_ids_for_sub_question(evidence_pool, sqid)
         )
-        if status == "uncovered":
-            supporting_ids = []
+        if status == "uncovered" and supporting_ids:
+            status = "partially_covered"
 
         by_subq[sqid] = {
             "status": status,
@@ -1253,8 +1447,10 @@ def parse_followup_output(raw: Dict[str, Any], state: Dict[str, Any]) -> Dict[st
         str(item.get("sub_question_id"))
         for item in last_coverage
         if str(item.get("sub_question_id")) in original_ids
-        and normalize_coverage_status(item.get("status")) == "uncovered"
+        and normalize_coverage_status(item.get("status")) in {"uncovered", "partially_covered"}
     ]
+    if not missing_original_ids and (state.get("last_assessment") or {}).get("missing_aspects"):
+        missing_original_ids = sorted(original_ids)
     valid_followups = []
     for item in normalized:
         parent_id = str(item.get("parent_sub_question_id") or "")
@@ -1550,6 +1746,7 @@ async def question_planner_node(state: FinanceAgentState, config: RunnableConfig
         "current_date": current_date,
         # 轮次控制
         "round_id": 1,
+        "consecutive_no_gain_rounds": 0,
         "next_action": "search",
     }
 
@@ -1840,228 +2037,257 @@ async def evidence_assessor_node(
     state: FinanceAgentState,
     config: RunnableConfig
 ) -> Command[Literal["answer_node", "followup_query_planner_node"]]:
-    """Evidence Assessor node - 合并 Evidence Selector 和 Sufficiency Judge 的职责。
+    """Select evidence, reconcile coverage, and make a validated route decision.
 
-    修改说明（按技术文档重构）：
-    - 使用 build_evidence_assessor_input() 构建标准化输入（如果存在 question_context 和 active_plan）
-    - 使用 update_evidence_pool_from_assessment() 更新证据池
-    - 使用 merge_coverage_state() 更新覆盖状态
-    - 新增 last_assessment 字段
-    - 调用 append_node_trace() 记录 trace
-    - 兼容新旧两种输入模式
-
-    职责：
-    1. 从 reranked_results 中选择 useful evidence
-    2. 更新 evidence_pool
-    3. 判断每个 sub_question 是否被覆盖
-    4. 判断整体信息是否足够回答原始问题
-    5. 如果不足，只输出 missing_aspects 和 strategy_change
-    6. 如果足够，直接路由至 Markdown Answer Generator
-    7. 不生成具体 next_round_query_plan（由 Follow-up Planner 负责）
+    Framework guarantees implemented here:
+    1. Post-assessment policy never injects unreviewed evidence.
+    2. Evidence selected for a follow-up question also supports its ancestors.
+    3. Existing supporting evidence cannot be erased by an ``uncovered`` label.
+    4. Current-round search yield is computed before final stop validation.
+    5. Raw/parsed model outputs and framework adjustments remain auditable.
     """
     ledger = get_timing_ledger()
     ledger.start_stage("evidence_assessor", state["round_id"])
 
     agent_cfg = get_agent_config(config)
     model_cfg = agent_cfg.get("model", {})
-    max_search_rounds = state.get("max_search_rounds", agent_cfg.get("agent", {}).get("max_search_rounds", 3))
+    current_round = state.get("round_id", 1)
+    max_search_rounds = state.get(
+        "max_search_rounds",
+        agent_cfg.get("agent", {}).get("max_search_rounds", 3),
+    )
     max_doc_chars = agent_cfg.get("assessor", {}).get("max_doc_chars", 800)
-    force_answer_on_max_round = agent_cfg.get("judge", {}).get("force_answer_on_max_round", True)
-    require_external = agent_cfg.get("evidence", {}).get("require_external", True)
-    max_evidence_per_subq = agent_cfg.get("evidence", {}).get("max_per_sub_question", 5)
+    force_answer_on_max_round = agent_cfg.get("judge", {}).get(
+        "force_answer_on_max_round", True
+    )
+    max_evidence_per_subq = agent_cfg.get("evidence", {}).get(
+        "max_per_sub_question", 5
+    )
 
-    # Input preparation - 统一从标准字段读取
     with ledger.timing_block("input_prepare_time"):
-        reranked = state["reranked_results_by_round"][-1] if state.get("reranked_results_by_round") else {}
-        evidence_pool = state.get("evidence_pool", [])
-
-        # 使用标准化输入（按技术文档）
-        question_context = state.get("question_context", {})
-        active_plan = state.get("active_plan", {})
-        sub_questions = active_plan.get("sub_questions", [])
-        coverage_state = state.get("coverage_state", {})
-        search_history_summary = state.get("search_history_summary", [])
-        coverage_state_json = json.dumps(
-            compact_coverage_state_for_assessor(coverage_state),
-            ensure_ascii=False,
-            indent=2,
+        reranked = (
+            state["reranked_results_by_round"][-1]
+            if state.get("reranked_results_by_round") else {}
         )
+        previous_evidence_pool = list(state.get("evidence_pool", []) or [])
+        question_context = state.get("question_context", {}) or {}
+        active_plan = state.get("active_plan", {}) or {}
+        sub_questions = active_plan.get("sub_questions", []) or []
+        coverage_state = state.get("coverage_state", {}) or {}
+        search_history_summary = state.get("search_history_summary", []) or []
+        parent_map = build_sub_question_parent_map(state, active_plan)
 
-        # 构建标准化输入（用于训练样本切分和 node_trace）
-        standardized_input = build_evidence_assessor_input(state, reranked, max_doc_chars)
-
-        # 对 reranked 输入做 slim 处理
+        standardized_input = build_evidence_assessor_input(
+            state, reranked, max_doc_chars
+        )
         slim_reranked = {
             subq_id: slim_docs_for_assessor(docs, max_doc_chars=max_doc_chars)
             for subq_id, docs in reranked.items()
         }
+        normalized_question = question_context.get(
+            "normalized_question", state["question"]
+        )
 
-        reranked_json = json.dumps(slim_reranked, ensure_ascii=False, indent=2)
-        sub_questions_json = json.dumps(sub_questions, ensure_ascii=False, indent=2)
-        evidence_pool_json = json.dumps(evidence_pool, ensure_ascii=False, indent=2)
-        search_history_json = json.dumps(search_history_summary, ensure_ascii=False, indent=2)
-
-        normalized_question = question_context.get("normalized_question", state["question"])
-
-    # Prompt build（暂时使用原有 prompt 格式，Step 2 修改）
     with ledger.timing_block("prompt_build_time"):
         prompt = EVIDENCE_ASSESSOR_PROMPT.format(
             original_question=state["question"],
             normalized_question=normalized_question,
-            sub_questions=sub_questions_json,
+            sub_questions=json.dumps(sub_questions, ensure_ascii=False, indent=2),
             original_sub_question_ids=json.dumps(
                 state.get("original_sub_question_ids", []), ensure_ascii=False
             ),
             original_sub_questions=json.dumps(
-                standardized_input.get("original_sub_questions", []), ensure_ascii=False
+                standardized_input.get("original_sub_questions", []),
+                ensure_ascii=False,
             ),
-            reranked_results=reranked_json,
-            evidence_pool=evidence_pool_json,
-            coverage_state=coverage_state_json,
-            search_history=search_history_json,
+            reranked_results=json.dumps(slim_reranked, ensure_ascii=False, indent=2),
+            evidence_pool=json.dumps(
+                previous_evidence_pool, ensure_ascii=False, indent=2
+            ),
+            coverage_state=json.dumps(
+                compact_coverage_state_for_assessor(coverage_state),
+                ensure_ascii=False,
+                indent=2,
+            ),
+            search_history=json.dumps(
+                search_history_summary, ensure_ascii=False, indent=2
+            ),
             search_progress=json.dumps(
-                standardized_input.get("search_progress", {}), ensure_ascii=False, indent=2
+                standardized_input.get("search_progress", {}), ensure_ascii=False
             ),
-            current_round=state.get("round_id", 1),
-            max_search_rounds=max_search_rounds
+            current_round=current_round,
+            max_search_rounds=max_search_rounds,
         )
         model_base_config = get_model_config(model_cfg)
         assessor_model = configurable_model.with_config({
-            "model": model_cfg.get("assessor_model", model_cfg.get("judge_model", "openai:deepseek-v4-pro")),
-            "max_tokens": model_cfg.get("assessor_model_max_tokens", model_cfg.get("judge_model_max_tokens", 3000)),
+            "model": model_cfg.get(
+                "assessor_model",
+                model_cfg.get("judge_model", "openai:deepseek-v4-pro"),
+            ),
+            "max_tokens": model_cfg.get(
+                "assessor_model_max_tokens",
+                model_cfg.get("judge_model_max_tokens", 3000),
+            ),
             "base_url": model_base_config.get("base_url"),
             "api_key": model_base_config.get("api_key"),
-            "tags": ["langsmith:nostream"]
+            "tags": ["langsmith:nostream"],
         })
 
-    # LLM call
     llm_start = time.perf_counter()
     response = await assessor_model.ainvoke([HumanMessage(content=prompt)])
     llm_elapsed = time.perf_counter() - llm_start
     ledger.add_time("llm_call_time", llm_elapsed)
 
-    # Parse - 使用节点级 fallback
     with ledger.timing_block("parse_time"):
-        assessment = parse_json_with_fallback(
-            response.content,
+        raw_model_output = response.content
+        parsed_output = parse_json_with_fallback(
+            raw_model_output,
             fallback=fallback_evidence_assessment(
                 original_question=state["question"],
-                current_round=state.get("round_id", 1),
+                current_round=current_round,
                 max_search_rounds=max_search_rounds,
-                raw_text=response.content,
-                original_sub_question_ids=state.get("original_sub_question_ids", []),
-            )
+                raw_text=raw_model_output,
+                original_sub_question_ids=state.get(
+                    "original_sub_question_ids", []
+                ),
+            ),
         )
-        # 将新 Prompt 输出格式映射到内部处理格式
-        assessment = normalize_assessor_output(assessment)
+        parsed_output_before_normalization = copy.deepcopy(parsed_output)
+        assessment = normalize_assessor_output(parsed_output)
+        normalized_model_output = copy.deepcopy(assessment)
 
-    # Evidence ID generation and pool update - 支持新旧两种方式
     with ledger.timing_block("evidence_gen_time"):
-        selected_evidence = assessment.get("selected_evidence", []) or assessment.get("evidence_selection", [])
-        new_evidence = []
-        selected_keys_by_subq = {}  # 记录每个 sub_question 选择了哪些 dedup_key
-        evidence_quality_by_subq = {}  # 记录每个 sub_question 的 evidence_quality
-        evidence_roles_by_subq = {}  # 记录每个 sub_question 的 evidence_roles
-        evidence_directness_by_subq = {}
-        reasons_by_subq = {}  # 记录每个 sub_question 的 reasons
+        selected_evidence = (
+            assessment.get("selected_evidence", [])
+            or assessment.get("evidence_selection", [])
+            or []
+        )
+        new_evidence: List[Dict[str, Any]] = []
+        selected_keys_by_subq: Dict[str, List[tuple]] = {}
+        normalized_selected_items_by_subq: Dict[str, List[Dict[str, Any]]] = {}
+        selection_adjustments: List[Dict[str, Any]] = []
 
-        # 处理 selected_evidence（支持 evidence_selection 和 selected_evidence 两种字段名）
         for selection in selected_evidence:
-            sub_question_id = selection.get("sub_question_id")
-            useful_indices = selection.get("useful_indices", [])
-            qualities = selection.get("evidence_quality", [])
-            roles = selection.get("evidence_roles", [])
-            reasons = selection.get("reasons", [])
-            directness_values = selection.get("directness", [])
-            docs = reranked.get(sub_question_id, [])
-            useful_indices = enforce_selected_evidence_policy(
-                useful_indices,
+            if not isinstance(selection, dict):
+                selection_adjustments.append({"type": "non_object_selection"})
+                continue
+            sub_question_id = str(selection.get("sub_question_id") or "").strip()
+            docs = reranked.get(sub_question_id, []) or []
+            selected_items, issues = normalize_selected_evidence_items(
+                selection,
                 docs,
                 max_evidence=max_evidence_per_subq,
-                require_external=require_external,
             )
-            selection["useful_indices"] = useful_indices
+            if issues:
+                selection_adjustments.append({
+                    "sub_question_id": sub_question_id,
+                    "issues": issues,
+                })
+            normalized_selected_items_by_subq[sub_question_id] = selected_items
+            selection["useful_indices"] = [item["index"] for item in selected_items]
 
-            # 记录 quality、roles、reasons
-            evidence_quality_by_subq[sub_question_id] = qualities
-            evidence_roles_by_subq[sub_question_id] = roles
-            reasons_by_subq[sub_question_id] = reasons
-            evidence_directness_by_subq[sub_question_id] = directness_values
-
-            for idx, doc_idx in enumerate(useful_indices):
-                # 安全检查
-                if not isinstance(doc_idx, int):
-                    continue
-                if doc_idx < 0 or doc_idx >= len(docs):
-                    continue
-
+            lineage = get_sub_question_lineage(sub_question_id, parent_map)
+            for item in selected_items:
+                doc_idx = item["index"]
                 doc = docs[doc_idx]
-                evidence_id = make_evidence_id(
-                    round_id=state.get("round_id", 1),
-                    sub_question_id=sub_question_id,
-                    doc_id=doc.get("doc_id", f"doc_{doc_idx}"),
-                    source_tool=doc.get("source_tool", "unknown"),
-                )
-                reason = reasons[idx] if idx < len(reasons) else "Selected by Evidence Assessor"
-                quality = qualities[idx] if idx < len(qualities) else "medium"
-                role = roles[idx] if idx < len(roles) else "supporting"
-                directness = directness_values[idx] if idx < len(directness_values) else "indirect"
-
                 metadata = doc.get("metadata") or {}
                 evidence = {
-                    "evidence_id": evidence_id,
-                    "round_id": state.get("round_id", 1),
+                    "evidence_id": make_evidence_id(
+                        round_id=current_round,
+                        sub_question_id=sub_question_id,
+                        doc_id=doc.get("doc_id", f"doc_{doc_idx}"),
+                        source_tool=doc.get("source_tool", "unknown"),
+                    ),
+                    "round_id": current_round,
                     "sub_question_id": sub_question_id,
                     "source_sub_question_id": sub_question_id,
-                    "supporting_sub_question_ids": [sub_question_id],
+                    "supporting_sub_question_ids": lineage or [sub_question_id],
                     "document_index": doc_idx,
                     "source_doc_id": doc.get("doc_id", f"doc_{doc_idx}"),
                     "source_tool": doc.get("source_tool", "unknown"),
                     "rerank_score": doc.get("rerank_score"),
                     "title": evidence_title(doc),
-                    "source": doc.get("source") or metadata.get("sourceName") or metadata.get("orgName"),
-                    "content": clean_evidence_content(doc.get("content", ""), max_chars=1200),
-                    "reason_to_keep": reason,
-                    "quality": quality if quality in {"high", "medium", "low"} else "medium",
-                    "role": role if role in {"primary", "supporting", "background", "contradictory"} else "supporting",
-                    "directness": directness if directness in {"direct", "indirect", "inferred"} else "indirect",
-                    "publish_time": doc.get("publish_time") or metadata.get("publish_time") or metadata.get("pubTs"),
+                    "source": (
+                        doc.get("source")
+                        or metadata.get("sourceName")
+                        or metadata.get("orgName")
+                    ),
+                    "content": clean_evidence_content(
+                        doc.get("content", ""), max_chars=1200
+                    ),
+                    "reason_to_keep": str(item.get("reason") or ""),
+                    "quality": (
+                        item.get("quality")
+                        if item.get("quality") in {"high", "medium", "low"}
+                        else "medium"
+                    ),
+                    "role": (
+                        item.get("role")
+                        if item.get("role") in {
+                            "primary", "supporting", "background", "contradictory"
+                        }
+                        else "supporting"
+                    ),
+                    "directness": (
+                        item.get("directness")
+                        if item.get("directness") in {"direct", "indirect", "inferred"}
+                        else "indirect"
+                    ),
+                    "selected_by": item.get("selected_by", "evidence_assessor"),
+                    "publish_time": (
+                        doc.get("publish_time")
+                        or metadata.get("publish_time")
+                        or metadata.get("pubTs")
+                    ),
                     "url": doc.get("url"),
                     "url_status": "available" if doc.get("url") else "not_available",
-                    "publish_date": doc.get("publish_time") or metadata.get("publish_time") or metadata.get("pubTs"),
+                    "publish_date": (
+                        doc.get("publish_time")
+                        or metadata.get("publish_time")
+                        or metadata.get("pubTs")
+                    ),
                     **source_metadata(doc.get("source_tool", "unknown")),
                     "metadata": {
                         key: metadata.get(key)
-                        for key in ("page", "author", "institution", "orgName", "fileId", "documentId")
+                        for key in (
+                            "page", "author", "institution", "orgName",
+                            "fileId", "documentId"
+                        )
                         if metadata.get(key) not in (None, "", [], {})
                     },
                     "canonical_doc_key": canonical_document_key(doc),
-                    "source_access": doc.get("source_access"),
+                    "source_access": doc.get("source_access") or source_access(doc),
                 }
-
-                # 记录 dedup_key 用于去重后回填
                 key = evidence_dedup_key(evidence)
                 selected_keys_by_subq.setdefault(sub_question_id, []).append(key)
                 new_evidence.append(evidence)
 
-        # Merge and deduplicate evidence pool
-        merged_evidence = list(evidence_pool) + new_evidence
-        seen_keys = set()
-        deduped_evidence = []
-        evidence_by_key = {}
+        previous_keys = {evidence_dedup_key(ev) for ev in previous_evidence_pool}
+        merged_evidence = previous_evidence_pool + new_evidence
+        evidence_by_key: Dict[tuple, Dict[str, Any]] = {}
+        deduped_evidence: List[Dict[str, Any]] = []
+        quality_rank = {"low": 0, "medium": 1, "high": 2}
+
         for ev in merged_evidence:
             key = evidence_dedup_key(ev)
-            if key not in seen_keys:
-                seen_keys.add(key)
-                deduped_evidence.append(ev)
+            if key not in evidence_by_key:
                 evidence_by_key[key] = ev
-            else:
-                retained = evidence_by_key[key]
-                supporting = retained.get("supporting_sub_question_ids") or [
-                    retained.get("sub_question_id")
-                ]
-                supporting.extend(ev.get("supporting_sub_question_ids") or [ev.get("sub_question_id")])
-                retained["supporting_sub_question_ids"] = dedup_list([x for x in supporting if x])
+                deduped_evidence.append(ev)
+                continue
+            retained = evidence_by_key[key]
+            supporting = ensure_list(retained.get("supporting_sub_question_ids"))
+            supporting.extend(ensure_list(ev.get("supporting_sub_question_ids")))
+            retained["supporting_sub_question_ids"] = dedup_list(
+                [str(x) for x in supporting if x]
+            )
+            if quality_rank.get(ev.get("quality"), 1) > quality_rank.get(
+                retained.get("quality"), 1
+            ):
+                for field in (
+                    "quality", "role", "directness", "reason_to_keep",
+                    "selected_by", "rerank_score"
+                ):
+                    retained[field] = ev.get(field)
 
         for ev in deduped_evidence:
             ev["title"] = evidence_title(ev)
@@ -2072,58 +2298,64 @@ async def evidence_assessor_node(
             )
             ev.pop("content_preview", None)
             if isinstance(ev.get("metadata"), dict):
-                for noisy_key in ("paragraph", "content", "text", "highlightBody", "highlightBodys"):
+                for noisy_key in (
+                    "paragraph", "content", "text", "highlightBody", "highlightBodys"
+                ):
                     ev["metadata"].pop(noisy_key, None)
 
-        # 建立 retained_key_to_evidence_id 映射（去重后）
         retained_key_to_evidence_id = {
             evidence_dedup_key(ev): ev.get("evidence_id")
             for ev in deduped_evidence
             if ev.get("evidence_id")
         }
+        selected_evidence_ids_current_round = dedup_list([
+            retained_key_to_evidence_id.get(key)
+            for keys in selected_keys_by_subq.values()
+            for key in keys
+            if retained_key_to_evidence_id.get(key)
+        ])
+        added_evidence_ids = dedup_list([
+            retained_key_to_evidence_id.get(evidence_dedup_key(ev))
+            for ev in new_evidence
+            if evidence_dedup_key(ev) not in previous_keys
+            and retained_key_to_evidence_id.get(evidence_dedup_key(ev))
+        ])
 
-        # 规范化当前轮 coverage，并回填 supporting_evidence_ids。
         raw_coverage = (
             assessment.get("coverage_by_sub_question")
             or (assessment.get("coverage_update") or {}).get("by_sub_question")
             or []
         )
-
+        raw_coverage = coverage_entries_to_list(raw_coverage)
         for cov in raw_coverage:
-            if not isinstance(cov, dict):
-                continue
-            subq_id = cov.get("sub_question_id")
+            sqid = str(cov.get("sub_question_id") or "").strip()
             cov["status"] = normalize_coverage_status(cov.get("status"))
-            selected_keys = selected_keys_by_subq.get(subq_id, [])
             selected_ids = [
                 retained_key_to_evidence_id.get(key)
-                for key in selected_keys
+                for key in selected_keys_by_subq.get(sqid, [])
                 if retained_key_to_evidence_id.get(key)
             ]
             cov["supporting_evidence_ids"] = dedup_list(
                 selected_ids
-                + find_evidence_ids_for_sub_question(deduped_evidence, subq_id)
+                + find_evidence_ids_for_sub_question(deduped_evidence, sqid)
             )
-            if cov["status"] == "uncovered":
-                cov["supporting_evidence_ids"] = []
+            if cov["status"] == "uncovered" and cov["supporting_evidence_ids"]:
+                cov["status"] = "partially_covered"
+                selection_adjustments.append({
+                    "type": "coverage_upgraded_from_uncovered_due_to_supporting_evidence",
+                    "sub_question_id": sqid,
+                })
 
-        current_round = state.get("round_id", 1)
         coverage_by_sub_question = normalize_coverage_entries(
-            raw_coverage,
+            raw_coverage, deduped_evidence, current_round
+        )
+        coverage_by_sub_question = ensure_original_coverage_entries(
+            coverage_by_sub_question,
             deduped_evidence,
+            state.get("original_sub_question_ids", []),
             current_round,
         )
 
-        previous_evidence_keys = {evidence_dedup_key(ev) for ev in evidence_pool}
-        actual_new_evidence = [
-            ev for ev in deduped_evidence
-            if evidence_dedup_key(ev) not in previous_evidence_keys
-        ]
-        added_evidence_ids = dedup_list([
-            ev.get("evidence_id") for ev in actual_new_evidence if ev.get("evidence_id")
-        ])
-
-        # 累计 coverage_state 仅用于状态追踪；本轮 node_output 只保留当前 active_plan 的 coverage。
         state_copy = {
             "coverage_state": copy.deepcopy(state.get("coverage_state", {})),
             "evidence_pool": deduped_evidence,
@@ -2152,17 +2384,17 @@ async def evidence_assessor_node(
         merge_coverage_state(state_copy, assessment_for_merge, added_evidence_ids)
         coverage_state = state_copy["coverage_state"]
 
-        # 统一选中证据结构，并把 evidence_id 与索引选择对齐。
         normalized_selected_evidence = []
-        for sel in selected_evidence:
-            sqid = sel.get("sub_question_id")
+        for selection in selected_evidence:
+            sqid = str(selection.get("sub_question_id") or "")
+            items = normalized_selected_items_by_subq.get(sqid, [])
             normalized_selected_evidence.append({
                 "sub_question_id": sqid,
-                "useful_indices": sel.get("useful_indices", []),
-                "evidence_quality": evidence_quality_by_subq.get(sqid, []),
-                "evidence_roles": evidence_roles_by_subq.get(sqid, []),
-                "directness": evidence_directness_by_subq.get(sqid, []),
-                "reasons": reasons_by_subq.get(sqid, []),
+                "useful_indices": [item["index"] for item in items],
+                "evidence_quality": [item["quality"] for item in items],
+                "evidence_roles": [item["role"] for item in items],
+                "directness": [item["directness"] for item in items],
+                "reasons": [item["reason"] for item in items],
                 "supporting_evidence_ids": dedup_list([
                     retained_key_to_evidence_id.get(key)
                     for key in selected_keys_by_subq.get(sqid, [])
@@ -2170,7 +2402,63 @@ async def evidence_assessor_node(
                 ]),
             })
 
-        # 先统一 decision 语义，再构造 trajectory，避免 trace 中 action/stop_reason 不一致。
+        history_before_current = search_history_summary[:-1]
+        previous_query_records = extract_previous_queries(history_before_current)
+        previous_query_texts = [
+            q for item in previous_query_records
+            for q in (item.get("keyword_query"), item.get("semantic_query")) if q
+        ]
+        current_query_texts = [
+            q for sq in active_plan.get("sub_questions", [])
+            for q in (sq.get("query_pair") or {}).values() if q
+        ]
+        query_sim = calculate_query_similarity(
+            current_query_texts, previous_query_texts
+        )
+        real_new_evidence = count_new_evidence(
+            previous_evidence_pool, deduped_evidence
+        )
+
+        original_ids = state.get("original_sub_question_ids", []) or []
+        previous_coverage = coverage_entries_to_list(
+            (state.get("coverage_state") or {}).get("by_sub_question", {})
+        )
+        prev_missing_ids = get_core_missing_subq_ids(
+            previous_coverage, original_ids
+        )
+        curr_missing_ids = get_core_missing_subq_ids(
+            coverage_by_sub_question, original_ids
+        )
+        missing_reduced = len(prev_missing_ids - curr_missing_ids)
+
+        consecutive_no_gain = state.get("consecutive_no_gain_rounds", 0)
+        if real_new_evidence == 0 and missing_reduced == 0:
+            consecutive_no_gain += 1
+        else:
+            consecutive_no_gain = 0
+
+        new_key_set = {
+            evidence_dedup_key(ev) for ev in new_evidence
+            if evidence_dedup_key(ev) not in previous_keys
+        }
+        new_high_quality_count = sum(
+            1 for ev in deduped_evidence
+            if evidence_dedup_key(ev) in new_key_set and ev.get("quality") == "high"
+        )
+        search_yield = {
+            "new_evidence_count": real_new_evidence,
+            "new_high_quality_evidence_count": new_high_quality_count,
+            "missing_aspects_reduced": missing_reduced,
+            "query_similarity_to_history": round(query_sim, 3),
+            "consecutive_no_gain_rounds": consecutive_no_gain,
+        }
+        search_progress = {
+            "current_round": current_round,
+            **search_yield,
+            "previous_core_missing_subq_ids": sorted(prev_missing_ids),
+            "current_core_missing_subq_ids": sorted(curr_missing_ids),
+        }
+
         decision_part = finalize_evidence_assessment(
             assessment=assessment,
             current_coverage=coverage_by_sub_question,
@@ -2178,7 +2466,17 @@ async def evidence_assessor_node(
             current_round=current_round,
             max_search_rounds=max_search_rounds,
             force_answer_on_max_round=force_answer_on_max_round,
-            original_sub_question_ids=state.get("original_sub_question_ids", []),
+            must_cover=(active_plan.get("global_constraints") or {}).get("must_cover", []),
+            original_sub_question_ids=original_ids,
+            search_progress=search_progress,
+        )
+        decision_part, decision_adjustments = validate_assessment_decision(
+            decision_part,
+            current_round=current_round,
+            max_search_rounds=max_search_rounds,
+            force_answer_on_max_round=force_answer_on_max_round,
+            search_yield=search_yield,
+            coverage_entries=coverage_by_sub_question,
         )
 
         final_assessment = {
@@ -2186,14 +2484,12 @@ async def evidence_assessor_node(
             **decision_part,
             "selected_evidence": normalized_selected_evidence,
             "coverage_by_sub_question": coverage_by_sub_question,
-            # Canonical persisted contract.  The expanded fields above remain
-            # runtime conveniences; these three are the recommended SFT target.
             "selected": [
                 {
-                    "sub_question_id": sel.get("sub_question_id"),
-                    "indices": sel.get("useful_indices", []),
+                    "sub_question_id": item.get("sub_question_id"),
+                    "indices": item.get("useful_indices", []),
                 }
-                for sel in normalized_selected_evidence
+                for item in normalized_selected_evidence
             ],
             "coverage": [
                 {
@@ -2206,54 +2502,33 @@ async def evidence_assessor_node(
                 for cov in coverage_by_sub_question
             ],
             "missing": decision_part.get("missing_aspects", []),
+            "search_yield": search_yield,
+            "search_progress": search_progress,
         }
         if assessment.get("followup"):
             final_assessment["followup"] = assessment["followup"]
         if assessment.get("search_feasibility"):
             final_assessment["search_feasibility"] = assessment["search_feasibility"]
 
-        history_before_current = (search_history_summary or [])[:-1]
-        previous_query_records = extract_previous_queries(history_before_current)
-        current_query_pairs = [
-            sq.get("query_pair") or {} for sq in active_plan.get("sub_questions", [])
-        ]
-        similarity_metrics = query_pairs_similarity_to_history(
-            current_query_pairs,
-            previous_query_records,
-        )
-        original_ids = state.get("original_sub_question_ids", [])
-        previous_coverage = (state.get("coverage_state") or {}).get("by_sub_question", {}) or {}
-        previous_missing_ids = get_core_missing_subq_ids(previous_coverage, original_ids)
-        current_missing_ids = get_core_missing_subq_ids(coverage_by_sub_question, original_ids)
-        missing_reduced = len(previous_missing_ids - current_missing_ids)
-        verified_new_evidence_count = count_new_evidence(evidence_pool, deduped_evidence)
-        no_gain = verified_new_evidence_count == 0 and missing_reduced == 0
-        consecutive_no_gain_rounds = (
-            state.get("consecutive_no_gain_rounds", 0) + 1 if no_gain else 0
-        )
-        search_yield = {
-            "new_evidence_count": verified_new_evidence_count,
-            "new_high_quality_evidence_count": sum(
-                1 for ev in actual_new_evidence if ev.get("quality") == "high"
-            ),
-            "missing_aspects_reduced": missing_reduced,
-            "previous_core_missing_subq_ids": sorted(previous_missing_ids),
-            "current_core_missing_subq_ids": sorted(current_missing_ids),
-            "consecutive_no_gain_rounds": consecutive_no_gain_rounds,
-            "query_similarity_to_history": similarity_metrics["query_similarity_to_history"],
-            "all_queries_repeated": similarity_metrics["all_queries_repeated"],
-            "query_similarity_details": similarity_metrics["per_query_pair"],
+        assessor_audit = {
+            "raw_model_output": raw_model_output,
+            "parsed_model_output": parsed_output_before_normalization,
+            "normalized_model_output_before_framework": normalized_model_output,
+            "selection_adjustments": selection_adjustments,
+            "decision_adjustments": decision_adjustments,
+            "external_evidence_injection_enabled": False,
+            "parent_map": parent_map,
         }
-        final_assessment = normalize_search_value_decision(final_assessment, search_yield)
-        final_assessment["search_yield"] = search_yield
 
-
-    # Logging
     with ledger.timing_block("logging_time"):
         logger.info(
-            f"Evidence Assessor: round={state.get('round_id')}/{max_search_rounds}, "
-            f"action={final_assessment.get('action')}, selected={len(added_evidence_ids)}, "
-            f"deduped_pool={len(deduped_evidence)}"
+            "Evidence Assessor: round=%s/%s, action=%s, selected=%s, new=%s, pool=%s",
+            current_round,
+            max_search_rounds,
+            final_assessment.get("action"),
+            len(selected_evidence_ids_current_round),
+            len(added_evidence_ids),
+            len(deduped_evidence),
         )
 
     ledger.set_api_time(llm_elapsed)
@@ -2264,73 +2539,74 @@ async def evidence_assessor_node(
     })
     ledger.set_output_summary({
         "decision": final_assessment.get("action"),
-        "selected_evidence_count": len(added_evidence_ids),
+        "selected_evidence_count": len(selected_evidence_ids_current_round),
+        "new_evidence_count": len(added_evidence_ids),
         "deduped_pool_count": len(deduped_evidence),
         "covered_aspects_count": len(final_assessment.get("covered_aspects", [])),
-        "missing_aspects_count": len(final_assessment.get("missing_aspects", []))
+        "missing_aspects_count": len(final_assessment.get("missing_aspects", [])),
     })
     ledger.end_stage()
 
-    # Node trace（新格式，按技术文档）
     node_trace = {
         "schema_version": SCHEMA_VERSION,
         "node_name": "evidence_assessor",
-        "round_id": state.get("round_id", 1),
+        "round_id": current_round,
         "node_input": standardized_input,
         "node_output": final_assessment,
         "state_delta": {
+            "selected_evidence_ids": selected_evidence_ids_current_round,
             "added_evidence_ids": added_evidence_ids,
             "evidence_pool_count": len(deduped_evidence),
-            "updated_coverage_sub_questions": [cov.get("sub_question_id") for cov in coverage_by_sub_question],
+            "updated_coverage_sub_questions": [
+                cov.get("sub_question_id") for cov in coverage_by_sub_question
+            ],
             "next_action": final_assessment.get("action"),
         },
         "quality_flags": {
-            "selected_evidence_count": len(added_evidence_ids),
+            "selected_evidence_count": len(selected_evidence_ids_current_round),
+            "new_evidence_count": len(added_evidence_ids),
             "has_incremental_evidence": len(added_evidence_ids) > 0,
-            "max_round_reached_answer": final_assessment.get("stop_reason") in {"max_round_reached", "max_round_forced"},
-            "evidence_sufficient_answer": final_assessment.get("stop_reason") == "evidence_sufficient",
-            "search_exhausted_answer": final_assessment.get("stop_reason") == "search_exhausted",
+            "max_round_reached_answer": final_assessment.get("stop_reason") in {
+                "max_round_reached", "max_round_forced"
+            },
+            "evidence_sufficient_answer": (
+                final_assessment.get("stop_reason") == "evidence_sufficient"
+            ),
+            "search_exhausted_answer": (
+                final_assessment.get("stop_reason") == "search_exhausted"
+            ),
             "evidence_diversity": evidence_diversity_stats(deduped_evidence),
             "assessor_requested_followup": final_assessment.get("action") == "search",
             "search_yield": search_yield,
+            "assessor_audit": assessor_audit,
         },
         "created_at": now_iso(),
     }
 
-    # 构建 update 字典 - evidence_pool 使用 override 格式
     update = {
         "selected_evidence": final_assessment.get("selected_evidence", []),
-        "evidence_pool": {
-            "type": "override",
-            "value": deduped_evidence
-        },
+        "evidence_pool": {"type": "override", "value": deduped_evidence},
         "last_assessment": final_assessment,
         "coverage_state": coverage_state,
-        "consecutive_no_gain_rounds": consecutive_no_gain_rounds,
+        "consecutive_no_gain_rounds": consecutive_no_gain,
         "node_traces": [node_trace],
     }
 
-    # 更新 search_history_summary（补充 Evidence Assessor 输出）
-    search_history_summary = copy.deepcopy(state.get("search_history_summary", []) or [])
-    if search_history_summary:
-        last_summary = search_history_summary[-1]
-        last_summary["selected_evidence_ids"] = added_evidence_ids
-        last_summary["remaining_missing_aspects"] = final_assessment.get("missing_aspects", [])
-        last_summary["search_yield"] = final_assessment.get("search_yield", {})
+    updated_history = copy.deepcopy(state.get("search_history_summary", []) or [])
+    if updated_history:
+        last_summary = updated_history[-1]
+        last_summary["selected_evidence_ids"] = selected_evidence_ids_current_round
+        last_summary["new_evidence_ids"] = added_evidence_ids
+        last_summary["remaining_missing_aspects"] = final_assessment.get(
+            "missing_aspects", []
+        )
+        last_summary["search_yield"] = search_yield
         update["search_history_summary"] = {
-            "type": "override",
-            "value": search_history_summary
+            "type": "override", "value": updated_history
         }
 
-    # 路由只依赖已经规范化后的 action。
     if final_assessment.get("action") == "answer":
         update["next_action"] = "answer"
-        if final_assessment.get("stop_reason") in {"max_round_reached", "max_round_forced"}:
-            logger.info(
-                "Evidence Assessor: MAX_ROUND_REACHED at round %s, missing_aspects=%s",
-                current_round,
-                final_assessment.get("missing_aspects", []),
-            )
         return Command(goto="answer_node", update=update)
 
     update["next_action"] = "search"
@@ -2375,10 +2651,7 @@ async def sufficiency_judge_node(
 # to prevent any accidental execution of deprecated logic involving next_round_query_plan.
 
 
-async def followup_query_planner_node(
-    state: FinanceAgentState,
-    config: RunnableConfig,
-) -> Command[Literal["search_node", "answer_node"]]:
+async def followup_query_planner_node(state: FinanceAgentState, config: RunnableConfig) -> Dict[str, Any]:
     """Plan follow-up queries for the next search round.
 
     修改说明（按技术文档重构）：
@@ -2457,28 +2730,35 @@ async def followup_query_planner_node(
         # 使用解析函数标准化输出
         active_plan = parse_followup_output(raw_output, state)
 
-    # Cross-round fuzzy novelty validation. Tool broadcasting remains unchanged.
+    # Cross-round query-pair deduplication. Tool broadcasting remains in Search.
     with ledger.timing_block("dedup_check_time"):
-        generated_sub_questions = list(active_plan.get("sub_questions", []))
+        previous_fingerprints = {query_fingerprint(q) for q in previous_queries if q}
         deduped_sub_questions = []
-        for sq in generated_sub_questions:
+        for sq in active_plan.get("sub_questions", []):
             pair = sq.get("query_pair") or {}
-            novelty = query_pairs_similarity_to_history([pair], previous_query_records)
-            if not novelty["all_queries_repeated"]:
+            new_fps = {
+                query_fingerprint(pair.get("keyword_query")),
+                query_fingerprint(pair.get("semantic_query")),
+            } - {""}
+            if new_fps and not new_fps.issubset(previous_fingerprints):
                 deduped_sub_questions.append(sq)
 
-        no_novel_queries = not deduped_sub_questions
-        active_plan["sub_questions"] = deduped_sub_questions
-        if no_novel_queries:
+        # 如果所有 query 都被过滤，生成一个 fallback
+        if not deduped_sub_questions:
+            fallback_plan = fallback_followup_plan(state, next_round)
+            deduped_sub_questions = fallback_plan.get("sub_questions", [])
+            active_plan = parse_followup_output(fallback_plan, state)
+
             logger.warning(
-                "Followup planner: no query differs sufficiently from search history at round %s",
+                "Followup planner: all queries deduplicated or empty, using enhanced fallback for round %s",
                 next_round
             )
-        similarity_metrics = query_pairs_similarity_to_history(
-            [sq.get("query_pair") or {} for sq in generated_sub_questions],
-            previous_query_records,
+        else:
+            active_plan["sub_questions"] = deduped_sub_questions
+        overlap_ratio = query_overlap_ratio(
+            [q for sq in active_plan.get("sub_questions", []) for q in (sq.get("query_pair") or {}).values()],
+            previous_queries,
         )
-        overlap_ratio = similarity_metrics["query_similarity_to_history"]
 
     # Logging
     with ledger.timing_block("logging_time"):
@@ -2520,11 +2800,55 @@ async def followup_query_planner_node(
                 state.get("search_history_summary", [])
             ),
             "query_similarity_to_history": overlap_ratio,
-            "all_queries_repeated": similarity_metrics["all_queries_repeated"],
-            "query_similarity_details": similarity_metrics["per_query_pair"],
         },
         "created_at": now_iso(),
     }
+
+    # Query similarity alone is not proof that the search space is exhausted.
+    # It can terminate only after repeated no-gain rounds; otherwise different
+    # source routing may still return new evidence for a similar query.
+    QUERY_REPEAT_THRESHOLD = 0.85
+    MIN_NO_GAIN_ROUNDS_FOR_EXHAUSTION = agent_cfg.get("agent", {}).get(
+        "min_no_gain_rounds_for_exhaustion", 2
+    )
+    new_query_texts = [
+        q for sq in active_plan.get("sub_questions", [])
+        for q in (sq.get("query_pair") or {}).values() if q
+    ]
+    if new_query_texts and previous_queries:
+        all_similar = all(
+            calculate_query_similarity([q], previous_queries) >= QUERY_REPEAT_THRESHOLD
+            for q in new_query_texts
+        )
+        if (
+            all_similar
+            and state.get("consecutive_no_gain_rounds", 0)
+            >= MIN_NO_GAIN_ROUNDS_FOR_EXHAUSTION
+        ):
+            logger.info(
+                "Follow-up Planner: all %d new queries are similar and no-gain "
+                "has persisted for %d rounds; routing to search_exhausted",
+                len(new_query_texts),
+                state.get("consecutive_no_gain_rounds", 0),
+            )
+            last_assessment = state.get("last_assessment", {})
+            exhausted_assessment = {
+                **last_assessment,
+                "action": "answer",
+                "stop_reason": "search_exhausted",
+                "decision_reason": (
+                    "Follow-up Planner未生成区别于历史搜索的有效Query，"
+                    "所有新Query相似度>=%.2f。" % QUERY_REPEAT_THRESHOLD
+                ),
+            }
+            return Command(
+                goto="answer_node",
+                update={
+                    "last_assessment": exhausted_assessment,
+                    "node_traces": [node_trace],
+                    "next_action": "answer",
+                }
+            )
 
     # 返回结果：只保留标准字段
     result = {
@@ -2538,39 +2862,10 @@ async def followup_query_planner_node(
             "next_sub_question_index", state.get("next_sub_question_index", 1)
         ),
         "node_traces": [node_trace],
-        "next_action": "search" if not no_novel_queries else "answer",
+        "next_action": "search",
     }
 
-    if no_novel_queries:
-        exhausted_assessment = copy.deepcopy(state.get("last_assessment", {}) or {})
-        missing = list(
-            exhausted_assessment.get("critical_missing_aspects")
-            or exhausted_assessment.get("missing_aspects")
-            or []
-        )
-        exhausted_assessment.update({
-            "action": "answer",
-            "stop_reason": "search_exhausted",
-            "decision_reason": "Follow-up Planner未生成区别于历史搜索的有效Query。",
-            "critical_missing_aspects": missing,
-            "missing_aspects": missing,
-            "missing": missing,
-            "next_search_strategy": "",
-        })
-        limitations = list(
-            exhausted_assessment.get("answer_limitations")
-            or exhausted_assessment.get("limitations")
-            or []
-        )
-        for item in missing:
-            if item not in limitations:
-                limitations.append(item)
-        exhausted_assessment["answer_limitations"] = limitations
-        exhausted_assessment["limitations"] = limitations
-        result["last_assessment"] = exhausted_assessment
-        return Command(goto="answer_node", update=result)
-
-    return Command(goto="search_node", update=result)
+    return result
 
 
 def normalize_query(query: str) -> str:
@@ -2845,8 +3140,7 @@ def build_finance_deep_researcher(
     builder.add_edge("search_node", "rerank_node")
     builder.add_edge("rerank_node", "evidence_assessor")  # rerank -> evidence_assessor
     # evidence_assessor 使用 Command 路由，不需要显式 add_edge
-    # followup_query_planner_node uses Command to route novel queries to search,
-    # or exhausted repeated queries directly to answer.
+    builder.add_edge("followup_query_planner_node", "search_node")  # followup -> search (下一轮)
     builder.add_edge("answer_node", END)
 
     return builder.compile()

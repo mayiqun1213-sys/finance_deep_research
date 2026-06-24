@@ -1,0 +1,996 @@
+{
+  "question": "比亚迪2024年和2025年的汇兑损益情况",
+  "total_rounds": 2,
+  "assessor_rounds": 2,
+  "rounds": [
+    {
+      "round_id": 1,
+      "input": {
+        "question_context": {
+          "original_question": "比亚迪2024年和2025年的汇兑损益情况",
+          "question": "比亚迪2024年和2025年的汇兑损益情况",
+          "normalized_question": "比亚迪2024年和2025年的汇兑损益情况",
+          "question_type": "fact_lookup",
+          "intent": "",
+          "entities": [
+            "比亚迪"
+          ],
+          "time_scope": "2024-2025",
+          "current_date": "2026年06月24日",
+          "global_constraints": {
+            "must_cover": [
+              "比亚迪2024年汇兑损益金额",
+              "比亚迪2025年汇兑损益金额"
+            ]
+          },
+          "output_requirements": {
+            "need_table": false,
+            "need_chart": false,
+            "need_image": false
+          },
+          "hypotheses_to_verify": []
+        },
+        "active_plan": {
+          "round_id": 1,
+          "plan_type": "initial",
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ1",
+              "sub_question": "比亚迪2024年和2025年的汇兑损益数据",
+              "query_pair": {
+                "keyword_query": "比亚迪 汇兑损益 2024 2025",
+                "semantic_query": "比亚迪在2024年和2025年的汇兑损益情况"
+              },
+              "executed_tool_queries": {}
+            }
+          ],
+          "global_constraints": {
+            "must_cover": [
+              "比亚迪2024年汇兑损益金额",
+              "比亚迪2025年汇兑损益金额"
+            ],
+            "output_requirements": {
+              "need_table": false,
+              "need_chart": false,
+              "need_image": false
+            }
+          }
+        },
+        "sub_questions": [
+          {
+            "sub_question_id": "SQ1",
+            "sub_question": "比亚迪2024年和2025年的汇兑损益数据",
+            "target_missing": [],
+            "parent_sub_question_id": null
+          }
+        ],
+        "original_sub_question_ids": [
+          "SQ1"
+        ],
+        "original_sub_questions": [
+          {
+            "sub_question_id": "SQ1",
+            "sub_question": "比亚迪2024年和2025年的汇兑损益数据"
+          }
+        ],
+        "reranked_results_slim": {
+          "SQ1": {
+            "doc_count": 5,
+            "docs": [
+              {
+                "idx": 0,
+                "doc_id": "46353072_697",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:52",
+                "rerank_score": 5.114963531494141,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 675,
+                "content": "{'id': '46353072_697', 'research_id': '46353072', 'researchId': 46353072, 'child_para': '比亚迪:2025年半年度报告 \\n 合计111,734,283102,738,734其中：存放在境外的款项总额18,910,60310,382,455于2025年6月30日，本集团存放在境外且资金受到限制的货币资金为人民币179,199千元（2024年12月31日：8,561千元）。2025年6月30日2024年12月31日(未经审计)(经审计)以公允价值计量且其变动计入当期损益的金融资产大额存单及其他产品*30,758,49828,728,349理财产品4,936,00711,783,147', 'parent_para': '比亚迪:2025年半年度报告 \\n 合计111,734,283102,738,734其中：存放在境外的款项总额18,910,60310,382,455于2025年6月30日，本集团存放在境外且资金受到限制的货币资金为人民币179,199千元（2024年12月31日：8,561千元）。2025年6月30日2024年12月31日(未经审计)(经审计)以公允价值计量且其变动计入当期损益的金融资产大额存单及其他产品*30,758,49828,728,349理财产品4,936,00711,783,147', 'publishDate': '2025-08-29T20:23:52', 'score': 0.6973693370819092}"
+              },
+              {
+                "idx": 1,
+                "doc_id": "8557143_1_120.02_0",
+                "title": "",
+                "source_tool": "report_semantic",
+                "source_access": null,
+                "publish_time": "2026-03-29",
+                "rerank_score": 5.5436201095581055,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 613,
+                "content": "分析师：裴婉晓.\n事件：.\n2025年公司营收8,039.6亿元，同比+3.5%；归母净利326.2亿元，同比-19.0%；扣非净利润为294.5亿元，同比-20.4%。2025Q4公司营收2,377.0亿元，同比-13.5%，环比+21.9%；归母净利为92.9亿元，同比-38.2%，环比+18.6%；扣非净利润为89.6亿元，同比-35.1%，环比+30.0%。\n营收及交付量环比改善出口销量环比提升明显.\n收入端：2025Q4公司营收2,377.0亿元，同比-13.5%，环比+21.9%，主要受益销量环比提升明显的影响，2025Q4销量134.2万辆，同比-11.9%，环比+20.5%，其中出口销量34.8万辆，同比+191.7%，环比+49.5%；2025Q4单车ASP13.5万元，环比-0.15万元。\n毛利率环比提升出口占比提升拉动盈利水平.\n毛利端：2025Q4整体毛利率17.4%，综合毛利率同比+0.4pct，环比-0.2 pct；汽车+电池毛利率21.6%，同比+1.8pct，环比+1.0pct；比亚迪电子毛利率4.0%，同比-1.8pct，环比-2.9pct。Q4毛利率同比改善，汽车+电池毛利率同比及环比均有明显改善，主要受益于海外出口部分收入占比提升。2025全年境外收入综合毛利率为19.5%，高于内销毛利率的16.7%，同时境外收入占比从2024年的28.6%提升至2025年38.7%。"
+              },
+              {
+                "idx": 2,
+                "doc_id": "46353072_1086",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:52",
+                "rerank_score": 4.494865417480469,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "{'id': '46353072_1086', 'research_id': '46353072', 'researchId': 46353072, 'child_para': '比亚迪:2025年半年度报告 \\n \\\\n#####表格数据：\\\\n| | | 人民币千元 | 人民币千元 | 人民币千元 |\\\\n| --- | --- | --- | --- | --- |\\\\n| 2025年6月30日(未经审计) | 2025年6月30日(未经审计) | | | |\\\\n| 人民币对美元贬值 | 5% | 1,216,463 | - | 1,216,463 |\\\\n| 人民币对美元升值 | (5%) | (1,216,463) | - | (1,216,463) |\\\\n| 2024年12月31日(经审计) | 2024年12月31日(经审计) | | | |\\\\n| 人民币对美元贬值 | 5% | 1,206,285 | - | 1,206,285 |\\\\n| 人民币对美元升值 | (5%) | (1,206,285) | - | (1,206,285) |\\\\n| *不包括留存收益和外币报表折算差额 | *不包括留存收益和外币报表折算差额 | | | |\\\\n', 'parent_para': '比亚迪:2025年半年度报告 \\n \\\\n#####表格数据：\\\\n| | | 人民币千元 | 人民币千元 | 人民币千元 |\\\\n| --- | --- | --- | --- | --- |\\\\n| 2025年6月30日(未经审计) | 2025年6月30日(未经审计) | | | |\\\\n| 人民币对美元贬值 | 5% | 1,216,463 | - | 1,216,463 |\\\\n| 人民币对美元升值 | (5%) | (1,216,463) | - | (1,216,"
+              },
+              {
+                "idx": 3,
+                "doc_id": "8558439_1_284.26_1",
+                "title": "",
+                "source_tool": "report_semantic",
+                "source_access": null,
+                "publish_time": "2026-03-28",
+                "rerank_score": 4.141532897949219,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "第四季度收益弱于预期，部分受比亚迪电子（BYDElectronics，BYDE）业绩疲软拖累，同时电动汽车（EV）部门利润也低于预期。比亚迪公布第四季度营收为414亿元人民币（同比下降23.3%，环比增长20.7%）。电动汽车及电池业务营收同比下降22.9%，但环比增长24.8%；而比亚迪电子营收同比下降30%，环比下降23%。净利润为95亿元人民币（同比下降37.9%，环比增长16.3%），意味着净利率为4.0%（2024年第四季度为5.6%，2025年第三季度为4.2%）。剔除比亚迪电子后，电动汽车及电池业务净利润同比下降34.9%，但环比增长35.6%；比亚迪电子净利润同比下降73%，环比下降76.9%。每辆车净利润（剔除比亚迪电子）为6800元人民币，尽管销量和产品结构环比有所改善，但仍低于预期，且低于2024年第四季度的9300元，但高于2025年第三季度的6100元。第四季度销量同比下降11.9%，但环比增长20.5%。海外市场占比提升至26.2%（2024年第四季度为7.9%，2025年第三季度为21.1%），高端品牌（腾势、方程豹、仰望）占比升至12.3%（2024年第四季度为4.1%，2025年第三季度为8.3%）。比亚迪第四季度业绩反映出定价压力比预期更严峻。\n研发资本化大幅上升。整体毛利率为17.4%（2024年第四季度为19.7%，2025年第三季度为17.6%），而电动车及电池业务毛利率达21.6%（2024年第四季度为23.1%，2025年第三季度为20.6%）。销售费用增至77亿元人民币，因下半年约12亿元经销商激励在第四季度全额确认。研发费用同比下降至142亿元人民币，但资本化大幅上升，2025年资本化率升至8.6%（2024年为1.8%），2025年下半年达12.8%（2025年上半年为4.2%）。第四季度可能也受到外汇影响。虽然未披露季度"
+              },
+              {
+                "idx": 4,
+                "doc_id": "46353028_169",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:53",
+                "rerank_score": 4.279479026794434,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "{'id': '46353028_169', 'research_id': '46353028', 'researchId': 46353028, 'child_para': '比亚迪:2025年半年度财务报告 \\n 银行承兑汇票115,058,456-154,983,146-与应收票据相关的金融资产转移详见附注十、4。人民币千元五、合并财务报表主要项目注释(续)5.其他应收款2025年6月30日2024年12月31日(未经审计)(经审计)应收股利49,300-其他应收款4,571,6453,616,030合计4,620,9453,616,0302025年6月30日2024年12月31日(未经审计)(经审计)1年以内3,764,5602,633,5521年至2年415,704504,8282年至3年184,672294,2903年以上385,090360,3064,750,0263,792,976', 'parent_para': '比亚迪:2025年半年度财务报告 \\n 银行承兑汇票115,058,456-154,983,146-与应收票据相关的金融资产转移详见附注十、4。人民币千元五、合并财务报表主要项目注释(续)5.其他应收款2025年6月30日2024年12月31日(未经审计)(经审计)应收股利49,300-其他应收款4,571,6453,616,030合计4,620,9453,616,0302025年6月30日2024年12月31日(未经审计)(经审计)1年以内3,764,5602,633,5521年至2年415,704504,8282年至3年184,672294,2903年以上385,090360,3064,750,0263,792,976', 'publishDate': '2025-08-29T20:23:53', 'score': 0.7111461758"
+              }
+            ]
+          }
+        },
+        "candidate_quality": {
+          "SQ1": {
+            "evidence_count": 5,
+            "unique_document_count": 5,
+            "source_family_count": 2,
+            "external_evidence_count": 3,
+            "has_external_evidence": true
+          }
+        },
+        "evidence_pool_summary": [],
+        "coverage_state": {
+          "by_sub_question": {},
+          "covered_aspects": [],
+          "missing_aspects": [],
+          "contradictions": [],
+          "active_sub_question_ids": []
+        },
+        "search_history_summary": [
+          {
+            "round_id": 1,
+            "planned_queries": [
+              {
+                "sub_question_id": "SQ1",
+                "query_pair": {
+                  "keyword_query": "比亚迪 汇兑损益 2024 2025",
+                  "semantic_query": "比亚迪在2024年和2025年的汇兑损益情况"
+                }
+              }
+            ],
+            "executed_queries": [
+              {
+                "sub_question_id": "SQ1",
+                "source_tool": "report_keyword",
+                "query": "比亚迪 汇兑损益 2024 2025",
+                "normalized_query": "比亚迪 汇兑损益 2024 2025",
+                "source_type": "report",
+                "retrieval_mode": "keyword",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ1",
+                "source_tool": "report_semantic",
+                "query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "normalized_query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "source_type": "report",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ1",
+                "source_tool": "announcement_semantic",
+                "query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "normalized_query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "source_type": "announcement",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              }
+            ],
+            "query_fingerprints": [
+              "比亚迪 汇兑损益 2024 2025",
+              "比亚迪在2024年和2025年的汇兑损益情况"
+            ],
+            "result_stats": {
+              "rerank_input_count": 15,
+              "rerank_selected_count": 5,
+              "rerank_filtered_count": 10,
+              "rerank_api_failed_count": 0,
+              "top_score": 5.5436201095581055
+            },
+            "selected_evidence_ids": [],
+            "new_covered_aspects": [],
+            "remaining_missing_aspects": []
+          }
+        ],
+        "search_progress": {},
+        "round_info": {
+          "current_round": 1,
+          "max_search_rounds": 3
+        }
+      },
+      "output": {
+        "action": "search",
+        "stop_reason": null,
+        "decision_reason": "",
+        "selected_evidence": [],
+        "selected": [],
+        "coverage": [
+          {
+            "sub_question_id": "SQ1",
+            "status": "missing"
+          }
+        ],
+        "coverage_by_sub_question": [
+          {
+            "sub_question_id": "SQ1",
+            "status": "uncovered",
+            "reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额",
+            "missing_reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额",
+            "limitation": "",
+            "supporting_evidence_ids": [],
+            "round_id": 1,
+            "is_active": true
+          }
+        ],
+        "missing": [
+          "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额"
+        ],
+        "missing_aspects": [
+          "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额"
+        ],
+        "covered_aspects": [],
+        "contradictions": [],
+        "search_yield": {
+          "new_evidence_count": 0,
+          "new_high_quality_evidence_count": 0,
+          "missing_aspects_reduced": 0,
+          "query_similarity_to_history": 0.0,
+          "consecutive_no_gain_rounds": 1
+        },
+        "search_feasibility": {
+          "worthwhile": true,
+          "reason": "缺失核心数据，且存在未使用的检索方向",
+          "strategy_change": "细化搜索比亚迪2024年年报和2025年半年报/年报中的财务费用明细或汇兑损益科目，使用关键词如“汇兑收益”、“汇兑损失”、“财务费用 汇兑损益”等"
+        }
+      },
+      "quality_flags": {
+        "selected_evidence_count": 0,
+        "new_evidence_count": 0,
+        "has_incremental_evidence": false,
+        "max_round_reached_answer": false,
+        "evidence_sufficient_answer": false,
+        "search_exhausted_answer": false,
+        "evidence_diversity": {
+          "evidence_count": 0,
+          "unique_document_count": 0,
+          "source_family_count": 0,
+          "external_evidence_count": 0,
+          "has_external_evidence": false
+        },
+        "assessor_requested_followup": true,
+        "search_yield": {
+          "new_evidence_count": 0,
+          "new_high_quality_evidence_count": 0,
+          "missing_aspects_reduced": 0,
+          "query_similarity_to_history": 0.0,
+          "consecutive_no_gain_rounds": 1
+        },
+        "assessor_audit": {
+          "raw_model_output": "{\n  \"action\": \"search\",\n  \"selected\": [],\n  \"retained_evidence_ids\": [],\n  \"coverage\": [\n    {\n      \"sub_question_id\": \"SQ1\",\n      \"status\": \"missing\",\n      \"missing_reason\": \"当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额\"\n    }\n  ],\n  \"covered_aspects\": [],\n  \"missing\": [\n    \"SQ1：缺少比亚迪2024年和2025年实际汇兑损益数据\"\n  ],\n  \"contradictions\": [],\n  \"search_feasibility\": {\n    \"worthwhile\": true,\n    \"reason\": \"缺失核心数据，且存在未使用的检索方向\",\n    \"strategy_change\": \"细化搜索比亚迪2024年年报和2025年半年报/年报中的财务费用明细或汇兑损益科目，使用关键词如“汇兑收益”、“汇兑损失”、“财务费用 汇兑损益”等\"\n  },\n  \"followup\": {\n    \"strategy_change\": \"改查比亚迪2024年年报和2025年半年报中的财务费用附注，使用精确财务科目关键词\"\n  }\n}",
+          "parsed_model_output": {
+            "action": "search",
+            "selected": [],
+            "retained_evidence_ids": [],
+            "coverage": [
+              {
+                "sub_question_id": "SQ1",
+                "status": "missing",
+                "missing_reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额"
+              }
+            ],
+            "covered_aspects": [],
+            "missing": [
+              "SQ1：缺少比亚迪2024年和2025年实际汇兑损益数据"
+            ],
+            "contradictions": [],
+            "search_feasibility": {
+              "worthwhile": true,
+              "reason": "缺失核心数据，且存在未使用的检索方向",
+              "strategy_change": "细化搜索比亚迪2024年年报和2025年半年报/年报中的财务费用明细或汇兑损益科目，使用关键词如“汇兑收益”、“汇兑损失”、“财务费用 汇兑损益”等"
+            },
+            "followup": {
+              "strategy_change": "改查比亚迪2024年年报和2025年半年报中的财务费用附注，使用精确财务科目关键词"
+            }
+          },
+          "normalized_model_output_before_framework": {
+            "action": "search",
+            "selected": [],
+            "retained_evidence_ids": [],
+            "coverage": [
+              {
+                "sub_question_id": "SQ1",
+                "status": "missing",
+                "missing_reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额"
+              }
+            ],
+            "covered_aspects": [],
+            "missing": [
+              "SQ1：缺少比亚迪2024年和2025年实际汇兑损益数据"
+            ],
+            "contradictions": [],
+            "search_feasibility": {
+              "worthwhile": true,
+              "reason": "缺失核心数据，且存在未使用的检索方向",
+              "strategy_change": "细化搜索比亚迪2024年年报和2025年半年报/年报中的财务费用明细或汇兑损益科目，使用关键词如“汇兑收益”、“汇兑损失”、“财务费用 汇兑损益”等"
+            },
+            "followup": {
+              "strategy_change": "改查比亚迪2024年年报和2025年半年报中的财务费用附注，使用精确财务科目关键词"
+            },
+            "selected_evidence": [],
+            "evidence_selection": [],
+            "coverage_update": {
+              "by_sub_question": [
+                {
+                  "sub_question_id": "SQ1",
+                  "status": "uncovered",
+                  "reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额",
+                  "missing_reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额",
+                  "limitation": "",
+                  "missing_entities": []
+                }
+              ]
+            },
+            "missing_aspects": [
+              "SQ1：缺少比亚迪2024年和2025年实际汇兑损益数据"
+            ]
+          },
+          "selection_adjustments": [],
+          "decision_adjustments": [],
+          "external_evidence_injection_enabled": false,
+          "parent_map": {}
+        }
+      },
+      "state_delta": {
+        "selected_evidence_ids": [],
+        "added_evidence_ids": [],
+        "evidence_pool_count": 0,
+        "updated_coverage_sub_questions": [
+          "SQ1"
+        ],
+        "next_action": "search"
+      }
+    },
+    {
+      "round_id": 2,
+      "input": {
+        "question_context": {
+          "original_question": "比亚迪2024年和2025年的汇兑损益情况",
+          "question": "比亚迪2024年和2025年的汇兑损益情况",
+          "normalized_question": "比亚迪2024年和2025年的汇兑损益情况",
+          "question_type": "fact_lookup",
+          "intent": "",
+          "entities": [
+            "比亚迪"
+          ],
+          "time_scope": "2024-2025",
+          "current_date": "2026年06月24日",
+          "global_constraints": {
+            "must_cover": [
+              "比亚迪2024年汇兑损益金额",
+              "比亚迪2025年汇兑损益金额"
+            ]
+          },
+          "output_requirements": {
+            "need_table": false,
+            "need_chart": false,
+            "need_image": false
+          },
+          "hypotheses_to_verify": []
+        },
+        "active_plan": {
+          "round_id": 2,
+          "plan_type": "followup",
+          "sub_questions": [
+            {
+              "sub_question_id": "SQ2",
+              "sub_question": "比亚迪2024年财务报表附注中财务费用明细的汇兑收益/损失金额",
+              "query_pair": {
+                "keyword_query": "比亚迪 2024 年报 财务费用 汇兑",
+                "semantic_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+              },
+              "executed_tool_queries": {}
+            },
+            {
+              "sub_question_id": "SQ3",
+              "sub_question": "比亚迪2025年最新财报（如半年报或一季报）中财务费用明细的汇兑损益金额",
+              "query_pair": {
+                "keyword_query": "比亚迪 2025 半年报 财务费用 汇兑",
+                "semantic_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+              },
+              "executed_tool_queries": {}
+            }
+          ],
+          "global_constraints": {
+            "must_cover": [
+              "比亚迪2024年汇兑损益金额",
+              "比亚迪2025年汇兑损益金额"
+            ],
+            "output_requirements": {
+              "need_table": false,
+              "need_chart": false,
+              "need_image": false
+            }
+          }
+        },
+        "sub_questions": [
+          {
+            "sub_question_id": "SQ2",
+            "sub_question": "比亚迪2024年财务报表附注中财务费用明细的汇兑收益/损失金额",
+            "target_missing": [
+              "比亚迪2024年年度报告中财务费用-汇兑收益或汇兑损失的精确数值"
+            ],
+            "parent_sub_question_id": "SQ1"
+          },
+          {
+            "sub_question_id": "SQ3",
+            "sub_question": "比亚迪2025年最新财报（如半年报或一季报）中财务费用明细的汇兑损益金额",
+            "target_missing": [
+              "比亚迪2025年（截至最新已披露报告）财务费用-汇兑收益或汇兑损失的精确数值"
+            ],
+            "parent_sub_question_id": "SQ1"
+          }
+        ],
+        "original_sub_question_ids": [
+          "SQ1"
+        ],
+        "original_sub_questions": [
+          {
+            "sub_question_id": "SQ1",
+            "sub_question": "比亚迪2024年和2025年的汇兑损益数据"
+          }
+        ],
+        "reranked_results_slim": {
+          "SQ2": {
+            "doc_count": 5,
+            "docs": [
+              {
+                "idx": 0,
+                "doc_id": "46353072_63",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:52",
+                "rerank_score": 4.176122188568115,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "{'id': '46353072_63', 'research_id': '46353072', 'researchId': 46353072, 'child_para': \"比亚迪:2025年半年度报告 \\n 财务费用的'本报告期-371,280,948,000.00' 为 '-3,247,033,000.00'，'上年同期-301,126,713,000.00' 为 '69,006,000.00'，'同比增减-23.30%' 为 '-4,805.44%'，'变动原因-主要是新能源汽车业务增长所致' 为 '主要是本期汇兑收益增加所致'。\", 'parent_para': [1, '新型智能产品业务方面，本集团在数据中心领域持续加大研发投入，已构建涵盖AI服务器、液冷系统、电源管理和高速通讯等高壁垒产品的完整布局，为本集团开拓了广阔的增长空间。二零二五年下半年，算力需求的持续增长将成为本集团AI服务器业务高速发展的主要驱动力。同时，数据中心市场正加速迈入液冷时代，液冷产品的市场需求将大幅提升，本集团将积极推进与国内外客户的合作，加速AI数据中心相关新产品的落地，培育新的业务增长引擎。依托世界一流的研发实力、全球化的布局以及垂直整合的优势，本集团将持续开拓具有高增长潜力的新产品类别和新市场，推动业务实现长期可持续发展。主要财务数据同比变动情况单位：元\\\\n#####原始长表格1：\\\\n<table border=\"solid 1px\" data-page=\"20\" data-position=\"[20,37,208,540,459]\"> <tbody> <tr> <td> </td> <td> 本报告期 </td> <td> 上年同期 </td> <td> 同比增减 </td> <td> 变动原因 </td> </tr> <tr> <td> 营业收入 </td> <td> 3"
+              },
+              {
+                "idx": 1,
+                "doc_id": "8628346_1_233_0",
+                "title": "",
+                "source_tool": "report_semantic",
+                "source_access": null,
+                "publish_time": "2026-03-27",
+                "rerank_score": 5.031882286071777,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "比亚迪(A)(002594.SZ): 4Q25简要分析：营业利润符合高盛预测，但净利润因汇兑损失和补贴减少而不及预期.\n比亚迪公布2025年四季度业绩，营业利润符合我们的预期，但净利润不及预期，主要原因是汇兑损失和政府补贴减少。与预期不一致的主要方面：(1)收入较高盛预测低6%（同比下降14%/环比增长22%），可能归因于a)经销商返利高于预期，b)电池外供收入/定价低于预期，c)手机部件收入低于预期，受到大客户个别机型需求变化的影响；(2)毛利润较高盛预测高7%，毛利率达17.4%，高于高盛预测的15.4%，得益于BOM成本控制改善以及高端品牌贡献上升（在2025年四季度批发销量中的占比达12%，而2025年三季度为8%，主要由方程豹推动）；(3)息税前利润符合高盛预测，更高的毛利润被更高的销售费用（环比+26%，较高盛预测高27%）所抵消，原因是公司继续在国内外打造多个品牌带动广告展览费上升；(4)净利润较高盛预测低20%（同比下降38%/环比增长19%），主要原因是汇兑损失（2025年四季度为人民币-16.59亿元，而2024年四季度/2025年三季度实现汇兑收益3.69亿/6.32亿元）以及政府补贴减少（2025年四季度为人民币33亿元，而2024年四季度/2025年三季度为50亿/39亿元）。 我们将于香港时间4月2日上午10点组织由比亚迪管理层参与的投资者电话会。请通过以下链接注册： https://goldmansachszoom.us/webinar/register/WN -aKfOZf9TDWihH-6 FPGIQ 我们预计投资者主要关注：(1)2026年一季度收入/利润趋势以及春节后国内需求复苏趋势；(2)产品战略/待推新车型以及竞争格局展望，尤其关注闪充技术；(3)有关海外扩张的最新进展，尤其是在油价上涨背景下新能源汽车的市场渗透情况；(4)原材料成"
+              },
+              {
+                "idx": 2,
+                "doc_id": "46353028_453",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:53",
+                "rerank_score": 3.9466371536254883,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "{'id': '46353028_453', 'research_id': '46353028', 'researchId': 46353028, 'child_para': '比亚迪:2025年半年度财务报告 \\n 违约金及损失赔款314,991415,661314,991政府补助-387-其他490,14060,464490,140合计805,131476,512805,13156.营业外支出截至2025年6月30日截至2024年6月30日计入非经常性损益止6个月期间止6个月期间(未经审计)(未经审计)非流动资产清理损失455,365438,589455,365捐赠支出23,78911,24823,789其他135,471121,813135,471合计614,625571,650614,625人民币千元五、合并财务报表主要项目注释(续)57.所得税费用截至2025年6月30日截至2024年6月30日', 'parent_para': '比亚迪:2025年半年度财务报告 \\n 违约金及损失赔款314,991415,661314,991政府补助-387-其他490,14060,464490,140合计805,131476,512805,13156.营业外支出截至2025年6月30日截至2024年6月30日计入非经常性损益止6个月期间止6个月期间(未经审计)(未经审计)非流动资产清理损失455,365438,589455,365捐赠支出23,78911,24823,789其他135,471121,813135,471合计614,625571,650614,625人民币千元五、合并财务报表主要项目注释(续)57.所得税费用截至2025年6月30日截至2024年6月30日', 'publishDate': '2025-08-29T20:23:53', 'score': 0.72"
+              },
+              {
+                "idx": 3,
+                "doc_id": "c64f303b-a805-4b1a-ad70-adf85aed03d4",
+                "title": "",
+                "source_tool": "indicator_keyword",
+                "source_access": null,
+                "publish_time": "",
+                "rerank_score": 1.152514934539795,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 604,
+                "content": "{'itemID': 'fdmt_item_rrp_COM0001010303110025941300010046', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '比亚迪:财务摘要:销售费用/营业总收入', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-03-29T20:40:21.000+0800', 'sematicScore': 11.305776596069336, 'highlightItemName': '<em>比亚迪</em>:财务摘要:销售费用/营业总收入', 'indicators': [{'frequencyCode': 'Q', 'highlightName': '比亚迪:财务摘要:销售费用/营业总收入', 'statistic': None, 'unit': '%', 'statType': 'NULL', 'infoSourceCode': '2001', 'unitCode': 'U01001', 'name': '比亚迪:财务摘要:销售费用/营业总收入', 'id': 'COM0001010303110025941300010046', 'infoSource': 'Datayes!', 'isPub': 0, 'frequency': '季'}]}"
+              },
+              {
+                "idx": 4,
+                "doc_id": "8555076_1_150.56_1",
+                "title": "",
+                "source_tool": "report_semantic",
+                "source_access": null,
+                "publish_time": "2026-03-27",
+                "rerank_score": 4.612983703613281,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 674,
+                "content": "比亚迪公布了2025年第四季度业绩，营业利润符合我们的预期，但净利润不及预期，主要受外汇损失和政府补贴减少影响。**主要意外点**：  \n1. **收入**同比/环比下降6%（市场预期为-14%/+22%），可能原因包括：a）经销商返利高于预期；b）对外电池销售的收入/定价低于预期；c）手机零部件收入低于预期，因主要客户对特定机型需求变化；  \n2. **毛利润**同比/环比增长7%（市场预期为-2%），毛利率达17.4%（市场预期15.4%），高于预期——得益于**BOM成本控制改善**，以及**高端品牌贡献提升**（2025年第四季度批发量占比12%，2025年第三季度为8%），主要由方程豹驱动；  \n3. **息税前利润（EBIT）**符合市场预期，因毛利率提升被**销售费用增加**抵消（环比+26%，较市场预期高27%），源于公司持续在国内外打造多品牌的广告及展会费用增加；  \n4. **净利润**同比/环比下降20%（市场预期为-38%/+19%），主要受**外汇损失**（2025年第四季度人民币-16.59亿元，2024年第四季度/2025年第三季度为3.69亿元/6.32亿元）和**政府补贴减少**（2025年第四季度33亿元，2024年第四季度/2025年第三季度为50亿元/39亿元）影响。\n\n\n（注：翻译中对“GSe”统一译为“市场预期”，“BOM”保留行业术语“BOM成本”，“wholesales volume”译为“批发量”，金额单位“Rmb”明确为“人民币”并规范数位表达，确保专业术语准确、逻辑清晰。）"
+              }
+            ]
+          },
+          "SQ3": {
+            "doc_count": 5,
+            "docs": [
+              {
+                "idx": 0,
+                "doc_id": "46353028_453",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:53",
+                "rerank_score": 4.690914630889893,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "{'id': '46353028_453', 'research_id': '46353028', 'researchId': 46353028, 'child_para': '比亚迪:2025年半年度财务报告 \\n 违约金及损失赔款314,991415,661314,991政府补助-387-其他490,14060,464490,140合计805,131476,512805,13156.营业外支出截至2025年6月30日截至2024年6月30日计入非经常性损益止6个月期间止6个月期间(未经审计)(未经审计)非流动资产清理损失455,365438,589455,365捐赠支出23,78911,24823,789其他135,471121,813135,471合计614,625571,650614,625人民币千元五、合并财务报表主要项目注释(续)57.所得税费用截至2025年6月30日截至2024年6月30日', 'parent_para': '比亚迪:2025年半年度财务报告 \\n 违约金及损失赔款314,991415,661314,991政府补助-387-其他490,14060,464490,140合计805,131476,512805,13156.营业外支出截至2025年6月30日截至2024年6月30日计入非经常性损益止6个月期间止6个月期间(未经审计)(未经审计)非流动资产清理损失455,365438,589455,365捐赠支出23,78911,24823,789其他135,471121,813135,471合计614,625571,650614,625人民币千元五、合并财务报表主要项目注释(续)57.所得税费用截至2025年6月30日截至2024年6月30日', 'publishDate': '2025-08-29T20:23:53', 'score': 0.72"
+              },
+              {
+                "idx": 1,
+                "doc_id": "8555076_1_150.56_1",
+                "title": "",
+                "source_tool": "report_semantic",
+                "source_access": null,
+                "publish_time": "2026-03-27",
+                "rerank_score": 4.994418621063232,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 674,
+                "content": "比亚迪公布了2025年第四季度业绩，营业利润符合我们的预期，但净利润不及预期，主要受外汇损失和政府补贴减少影响。**主要意外点**：  \n1. **收入**同比/环比下降6%（市场预期为-14%/+22%），可能原因包括：a）经销商返利高于预期；b）对外电池销售的收入/定价低于预期；c）手机零部件收入低于预期，因主要客户对特定机型需求变化；  \n2. **毛利润**同比/环比增长7%（市场预期为-2%），毛利率达17.4%（市场预期15.4%），高于预期——得益于**BOM成本控制改善**，以及**高端品牌贡献提升**（2025年第四季度批发量占比12%，2025年第三季度为8%），主要由方程豹驱动；  \n3. **息税前利润（EBIT）**符合市场预期，因毛利率提升被**销售费用增加**抵消（环比+26%，较市场预期高27%），源于公司持续在国内外打造多品牌的广告及展会费用增加；  \n4. **净利润**同比/环比下降20%（市场预期为-38%/+19%），主要受**外汇损失**（2025年第四季度人民币-16.59亿元，2024年第四季度/2025年第三季度为3.69亿元/6.32亿元）和**政府补贴减少**（2025年第四季度33亿元，2024年第四季度/2025年第三季度为50亿元/39亿元）影响。\n\n\n（注：翻译中对“GSe”统一译为“市场预期”，“BOM”保留行业术语“BOM成本”，“wholesales volume”译为“批发量”，金额单位“Rmb”明确为“人民币”并规范数位表达，确保专业术语准确、逻辑清晰。）"
+              },
+              {
+                "idx": 2,
+                "doc_id": "46353028_169",
+                "title": "",
+                "source_tool": "announcement_semantic",
+                "source_access": null,
+                "publish_time": "2025-08-29T20:23:53",
+                "rerank_score": 4.624407768249512,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "{'id': '46353028_169', 'research_id': '46353028', 'researchId': 46353028, 'child_para': '比亚迪:2025年半年度财务报告 \\n 银行承兑汇票115,058,456-154,983,146-与应收票据相关的金融资产转移详见附注十、4。人民币千元五、合并财务报表主要项目注释(续)5.其他应收款2025年6月30日2024年12月31日(未经审计)(经审计)应收股利49,300-其他应收款4,571,6453,616,030合计4,620,9453,616,0302025年6月30日2024年12月31日(未经审计)(经审计)1年以内3,764,5602,633,5521年至2年415,704504,8282年至3年184,672294,2903年以上385,090360,3064,750,0263,792,976', 'parent_para': '比亚迪:2025年半年度财务报告 \\n 银行承兑汇票115,058,456-154,983,146-与应收票据相关的金融资产转移详见附注十、4。人民币千元五、合并财务报表主要项目注释(续)5.其他应收款2025年6月30日2024年12月31日(未经审计)(经审计)应收股利49,300-其他应收款4,571,6453,616,030合计4,620,9453,616,0302025年6月30日2024年12月31日(未经审计)(经审计)1年以内3,764,5602,633,5521年至2年415,704504,8282年至3年184,672294,2903年以上385,090360,3064,750,0263,792,976', 'publishDate': '2025-08-29T20:23:53', 'score': 0.7529553771"
+              },
+              {
+                "idx": 3,
+                "doc_id": "4847e667-fea0-4f8a-97b4-a7012d8f0c8a",
+                "title": "",
+                "source_tool": "indicator_keyword",
+                "source_access": null,
+                "publish_time": "",
+                "rerank_score": 2.273005247116089,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 613,
+                "content": "{'itemID': 'fdmt_item_rrp_COM0001010303110025941300010048', 'recallType': 'sematicBgeFinetuneItem', 'itemName': '比亚迪:财务摘要:财务费用/营业总收入', 'size': 1, 'esScore': 1.0, 'updateTime': '2026-03-29T20:40:21.000+0800', 'sematicScore': 11.484825134277344, 'highlightItemName': '<em>比亚迪</em>:财务摘要:<em>财务费用</em>/营业总收入', 'indicators': [{'frequencyCode': 'Q', 'highlightName': '比亚迪:财务摘要:财务费用/营业总收入', 'statistic': None, 'unit': '%', 'statType': 'NULL', 'infoSourceCode': '2001', 'unitCode': 'U01001', 'name': '比亚迪:财务摘要:财务费用/营业总收入', 'id': 'COM0001010303110025941300010048', 'infoSource': 'Datayes!', 'isPub': 0, 'frequency': '季'}]}"
+              },
+              {
+                "idx": 4,
+                "doc_id": "8628346_1_233_0",
+                "title": "",
+                "source_tool": "report_semantic",
+                "source_access": null,
+                "publish_time": "2026-03-27",
+                "rerank_score": 4.818699836730957,
+                "rerank_error": null,
+                "url": null,
+                "content_chars": 800,
+                "content": "比亚迪(A)(002594.SZ): 4Q25简要分析：营业利润符合高盛预测，但净利润因汇兑损失和补贴减少而不及预期.\n比亚迪公布2025年四季度业绩，营业利润符合我们的预期，但净利润不及预期，主要原因是汇兑损失和政府补贴减少。与预期不一致的主要方面：(1)收入较高盛预测低6%（同比下降14%/环比增长22%），可能归因于a)经销商返利高于预期，b)电池外供收入/定价低于预期，c)手机部件收入低于预期，受到大客户个别机型需求变化的影响；(2)毛利润较高盛预测高7%，毛利率达17.4%，高于高盛预测的15.4%，得益于BOM成本控制改善以及高端品牌贡献上升（在2025年四季度批发销量中的占比达12%，而2025年三季度为8%，主要由方程豹推动）；(3)息税前利润符合高盛预测，更高的毛利润被更高的销售费用（环比+26%，较高盛预测高27%）所抵消，原因是公司继续在国内外打造多个品牌带动广告展览费上升；(4)净利润较高盛预测低20%（同比下降38%/环比增长19%），主要原因是汇兑损失（2025年四季度为人民币-16.59亿元，而2024年四季度/2025年三季度实现汇兑收益3.69亿/6.32亿元）以及政府补贴减少（2025年四季度为人民币33亿元，而2024年四季度/2025年三季度为50亿/39亿元）。 我们将于香港时间4月2日上午10点组织由比亚迪管理层参与的投资者电话会。请通过以下链接注册： https://goldmansachszoom.us/webinar/register/WN -aKfOZf9TDWihH-6 FPGIQ 我们预计投资者主要关注：(1)2026年一季度收入/利润趋势以及春节后国内需求复苏趋势；(2)产品战略/待推新车型以及竞争格局展望，尤其关注闪充技术；(3)有关海外扩张的最新进展，尤其是在油价上涨背景下新能源汽车的市场渗透情况；(4)原材料成"
+              }
+            ]
+          }
+        },
+        "candidate_quality": {
+          "SQ2": {
+            "evidence_count": 5,
+            "unique_document_count": 5,
+            "source_family_count": 3,
+            "external_evidence_count": 3,
+            "has_external_evidence": true
+          },
+          "SQ3": {
+            "evidence_count": 5,
+            "unique_document_count": 5,
+            "source_family_count": 3,
+            "external_evidence_count": 3,
+            "has_external_evidence": true
+          }
+        },
+        "evidence_pool_summary": [],
+        "coverage_state": {
+          "by_sub_question": {
+            "SQ1": {
+              "status": "uncovered",
+              "reason": "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额",
+              "supporting_evidence_ids": [],
+              "round_id": 1,
+              "is_active": true
+            }
+          },
+          "covered_aspects": [],
+          "missing_aspects": [
+            "SQ1：缺少比亚迪2024年和2025年实际汇兑损益数据"
+          ],
+          "contradictions": [],
+          "active_sub_question_ids": [
+            "SQ1"
+          ]
+        },
+        "search_history_summary": [
+          {
+            "round_id": 1,
+            "planned_queries": [
+              {
+                "sub_question_id": "SQ1",
+                "query_pair": {
+                  "keyword_query": "比亚迪 汇兑损益 2024 2025",
+                  "semantic_query": "比亚迪在2024年和2025年的汇兑损益情况"
+                }
+              }
+            ],
+            "executed_queries": [
+              {
+                "sub_question_id": "SQ1",
+                "source_tool": "report_keyword",
+                "query": "比亚迪 汇兑损益 2024 2025",
+                "normalized_query": "比亚迪 汇兑损益 2024 2025",
+                "source_type": "report",
+                "retrieval_mode": "keyword",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ1",
+                "source_tool": "report_semantic",
+                "query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "normalized_query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "source_type": "report",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ1",
+                "source_tool": "announcement_semantic",
+                "query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "normalized_query": "比亚迪在2024年和2025年的汇兑损益情况",
+                "source_type": "announcement",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              }
+            ],
+            "query_fingerprints": [
+              "比亚迪 汇兑损益 2024 2025",
+              "比亚迪在2024年和2025年的汇兑损益情况"
+            ],
+            "result_stats": {
+              "rerank_input_count": 15,
+              "rerank_selected_count": 5,
+              "rerank_filtered_count": 10,
+              "rerank_api_failed_count": 0,
+              "top_score": 5.5436201095581055
+            },
+            "selected_evidence_ids": [],
+            "new_covered_aspects": [],
+            "remaining_missing_aspects": [
+              "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额"
+            ],
+            "new_evidence_ids": [],
+            "search_yield": {
+              "new_evidence_count": 0,
+              "new_high_quality_evidence_count": 0,
+              "missing_aspects_reduced": 0,
+              "query_similarity_to_history": 0.0,
+              "consecutive_no_gain_rounds": 1
+            }
+          },
+          {
+            "round_id": 2,
+            "planned_queries": [
+              {
+                "sub_question_id": "SQ2",
+                "query_pair": {
+                  "keyword_query": "比亚迪 2024 年报 财务费用 汇兑",
+                  "semantic_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+                }
+              },
+              {
+                "sub_question_id": "SQ3",
+                "query_pair": {
+                  "keyword_query": "比亚迪 2025 半年报 财务费用 汇兑",
+                  "semantic_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+                }
+              }
+            ],
+            "executed_queries": [
+              {
+                "sub_question_id": "SQ2",
+                "source_tool": "report_keyword",
+                "query": "比亚迪 2024 年报 财务费用 汇兑",
+                "normalized_query": "比亚迪 2024 年报 财务费用 汇兑",
+                "source_type": "report",
+                "retrieval_mode": "keyword",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ2",
+                "source_tool": "report_semantic",
+                "query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+                "normalized_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+                "source_type": "report",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ2",
+                "source_tool": "indicator_keyword",
+                "query": "比亚迪 2024 年报 财务费用 汇兑",
+                "normalized_query": "比亚迪 2024 年报 财务费用 汇兑",
+                "source_type": "indicator",
+                "retrieval_mode": "keyword",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ2",
+                "source_tool": "announcement_semantic",
+                "query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+                "normalized_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+                "source_type": "announcement",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ3",
+                "source_tool": "report_keyword",
+                "query": "比亚迪 2025 半年报 财务费用 汇兑",
+                "normalized_query": "比亚迪 2025 半年报 财务费用 汇兑",
+                "source_type": "report",
+                "retrieval_mode": "keyword",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ3",
+                "source_tool": "report_semantic",
+                "query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+                "normalized_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+                "source_type": "report",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ3",
+                "source_tool": "indicator_keyword",
+                "query": "比亚迪 2025 半年报 财务费用 汇兑",
+                "normalized_query": "比亚迪 2025 半年报 财务费用 汇兑",
+                "source_type": "indicator",
+                "retrieval_mode": "keyword",
+                "result_count": 5
+              },
+              {
+                "sub_question_id": "SQ3",
+                "source_tool": "announcement_semantic",
+                "query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+                "normalized_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+                "source_type": "announcement",
+                "retrieval_mode": "semantic",
+                "result_count": 5
+              }
+            ],
+            "query_fingerprints": [
+              "比亚迪 2024 年报 财务费用 汇兑",
+              "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+              "比亚迪 2025 半年报 财务费用 汇兑",
+              "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少"
+            ],
+            "result_stats": {
+              "rerank_input_count": 40,
+              "rerank_selected_count": 10,
+              "rerank_filtered_count": 30,
+              "rerank_api_failed_count": 0,
+              "top_score": 5.031882286071777
+            },
+            "selected_evidence_ids": [],
+            "new_covered_aspects": [],
+            "remaining_missing_aspects": []
+          }
+        ],
+        "search_progress": {
+          "current_round": 1,
+          "new_evidence_count": 0,
+          "new_high_quality_evidence_count": 0,
+          "missing_aspects_reduced": 0,
+          "query_similarity_to_history": 0.0,
+          "consecutive_no_gain_rounds": 1,
+          "previous_core_missing_subq_ids": [],
+          "current_core_missing_subq_ids": [
+            "SQ1"
+          ]
+        },
+        "round_info": {
+          "current_round": 2,
+          "max_search_rounds": 3
+        }
+      },
+      "output": {
+        "action": "answer",
+        "stop_reason": "search_exhausted",
+        "decision_reason": "连续2轮未获得新增有效Evidence，核心缺口未减少，继续搜索预期收益较低。",
+        "selected_evidence": [],
+        "selected": [],
+        "coverage": [
+          {
+            "sub_question_id": "SQ1",
+            "status": "missing"
+          }
+        ],
+        "coverage_by_sub_question": [
+          {
+            "sub_question_id": "SQ1",
+            "status": "uncovered",
+            "reason": "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。",
+            "missing_reason": "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。",
+            "limitation": "",
+            "supporting_evidence_ids": [],
+            "round_id": 2,
+            "is_active": true
+          }
+        ],
+        "missing": [
+          "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+        ],
+        "missing_aspects": [
+          "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+        ],
+        "covered_aspects": [],
+        "contradictions": [],
+        "search_yield": {
+          "new_evidence_count": 0,
+          "new_high_quality_evidence_count": 0,
+          "missing_aspects_reduced": 0,
+          "query_similarity_to_history": 0.27,
+          "consecutive_no_gain_rounds": 2
+        },
+        "search_feasibility": {
+          "worthwhile": true,
+          "reason": "核心缺失仍然存在，但历史搜索未尝试精确短语如'汇兑收益'、'汇兑损失'结合年份，也未利用indicator_keyword搜索专门的汇兑损益指标。此外，可尝试搜索英文年度报告中'foreign exchange gain/loss'字段。这些方向可能获取官方数据。",
+          "strategy_change": "使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。"
+        }
+      },
+      "quality_flags": {
+        "selected_evidence_count": 0,
+        "new_evidence_count": 0,
+        "has_incremental_evidence": false,
+        "max_round_reached_answer": false,
+        "evidence_sufficient_answer": false,
+        "search_exhausted_answer": true,
+        "evidence_diversity": {
+          "evidence_count": 0,
+          "unique_document_count": 0,
+          "source_family_count": 0,
+          "external_evidence_count": 0,
+          "has_external_evidence": false
+        },
+        "assessor_requested_followup": false,
+        "search_yield": {
+          "new_evidence_count": 0,
+          "new_high_quality_evidence_count": 0,
+          "missing_aspects_reduced": 0,
+          "query_similarity_to_history": 0.27,
+          "consecutive_no_gain_rounds": 2
+        },
+        "assessor_audit": {
+          "raw_model_output": "{\n  \"action\": \"search\",\n  \"selected\": [],\n  \"retained_evidence_ids\": [],\n  \"coverage\": [\n    {\n      \"sub_question_id\": \"SQ1\",\n      \"status\": \"missing\",\n      \"missing_reason\": \"已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。\"\n    }\n  ],\n  \"covered_aspects\": [],\n  \"missing\": [\n    \"SQ1：缺少2024年全年汇兑损益数据以及2025年完整年度或半年报中明确的汇兑损益金额\"\n  ],\n  \"contradictions\": [],\n  \"search_feasibility\": {\n    \"worthwhile\": true,\n    \"reason\": \"核心缺失仍然存在，但历史搜索未尝试精确短语如'汇兑收益'、'汇兑损失'结合年份，也未利用indicator_keyword搜索专门的汇兑损益指标。此外，可尝试搜索英文年度报告中'foreign exchange gain/loss'字段。这些方向可能获取官方数据。\",\n    \"strategy_change\": \"使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。\"\n  },\n  \"followup\": {\n    \"strategy_change\": \"使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。\"\n  }\n}",
+          "parsed_model_output": {
+            "action": "search",
+            "selected": [],
+            "retained_evidence_ids": [],
+            "coverage": [
+              {
+                "sub_question_id": "SQ1",
+                "status": "missing",
+                "missing_reason": "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+              }
+            ],
+            "covered_aspects": [],
+            "missing": [
+              "SQ1：缺少2024年全年汇兑损益数据以及2025年完整年度或半年报中明确的汇兑损益金额"
+            ],
+            "contradictions": [],
+            "search_feasibility": {
+              "worthwhile": true,
+              "reason": "核心缺失仍然存在，但历史搜索未尝试精确短语如'汇兑收益'、'汇兑损失'结合年份，也未利用indicator_keyword搜索专门的汇兑损益指标。此外，可尝试搜索英文年度报告中'foreign exchange gain/loss'字段。这些方向可能获取官方数据。",
+              "strategy_change": "使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。"
+            },
+            "followup": {
+              "strategy_change": "使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。"
+            }
+          },
+          "normalized_model_output_before_framework": {
+            "action": "search",
+            "selected": [],
+            "retained_evidence_ids": [],
+            "coverage": [
+              {
+                "sub_question_id": "SQ1",
+                "status": "missing",
+                "missing_reason": "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+              }
+            ],
+            "covered_aspects": [],
+            "missing": [
+              "SQ1：缺少2024年全年汇兑损益数据以及2025年完整年度或半年报中明确的汇兑损益金额"
+            ],
+            "contradictions": [],
+            "search_feasibility": {
+              "worthwhile": true,
+              "reason": "核心缺失仍然存在，但历史搜索未尝试精确短语如'汇兑收益'、'汇兑损失'结合年份，也未利用indicator_keyword搜索专门的汇兑损益指标。此外，可尝试搜索英文年度报告中'foreign exchange gain/loss'字段。这些方向可能获取官方数据。",
+              "strategy_change": "使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。"
+            },
+            "followup": {
+              "strategy_change": "使用精确短语'汇兑收益'或'汇兑损失'结合'比亚迪 2024'，并利用indicator_keyword搜索指标库中的汇兑损益字段；同时尝试英文查询'BYD 2024 annual report foreign exchange gain'。"
+            },
+            "selected_evidence": [],
+            "evidence_selection": [],
+            "coverage_update": {
+              "by_sub_question": [
+                {
+                  "sub_question_id": "SQ1",
+                  "status": "uncovered",
+                  "reason": "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。",
+                  "missing_reason": "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。",
+                  "limitation": "",
+                  "missing_entities": []
+                }
+              ]
+            },
+            "missing_aspects": [
+              "SQ1：缺少2024年全年汇兑损益数据以及2025年完整年度或半年报中明确的汇兑损益金额"
+            ]
+          },
+          "selection_adjustments": [],
+          "decision_adjustments": [],
+          "external_evidence_injection_enabled": false,
+          "parent_map": {
+            "SQ2": "SQ1",
+            "SQ3": "SQ1"
+          }
+        }
+      },
+      "state_delta": {
+        "selected_evidence_ids": [],
+        "added_evidence_ids": [],
+        "evidence_pool_count": 0,
+        "updated_coverage_sub_questions": [
+          "SQ1"
+        ],
+        "next_action": "answer"
+      }
+    }
+  ]
+}

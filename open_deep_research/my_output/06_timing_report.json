@@ -1,0 +1,451 @@
+{
+  "wall_clock": {
+    "start_time": "2026-06-24T17:00:23.386177",
+    "end_time": "2026-06-24T17:02:02.197750",
+    "total_time": 98.811573818326
+  },
+  "pipeline": {
+    "start_time": "2026-06-24T17:00:23.386196",
+    "end_time": "2026-06-24T17:02:02.197731",
+    "total_time": 98.81153354793787
+  },
+  "stage_stats": {
+    "graph_build": {
+      "count": 1,
+      "total_time": 8.527189493179321e-06,
+      "times": [
+        8.527189493179321e-06
+      ],
+      "avg_time": 8.527189493179321e-06,
+      "min_time": 8.527189493179321e-06,
+      "max_time": 8.527189493179321e-06
+    },
+    "planner": {
+      "count": 1,
+      "total_time": 8.044441439211369,
+      "times": [
+        8.044441439211369
+      ],
+      "avg_time": 8.044441439211369,
+      "min_time": 8.044441439211369,
+      "max_time": 8.044441439211369
+    },
+    "search": {
+      "count": 2,
+      "total_time": 1.6132434830069542,
+      "times": [
+        0.8620332330465317,
+        0.7512102499604225
+      ],
+      "avg_time": 0.8066217415034771,
+      "min_time": 0.7512102499604225,
+      "max_time": 0.8620332330465317
+    },
+    "rerank": {
+      "count": 2,
+      "total_time": 4.162943616509438,
+      "times": [
+        1.101019013673067,
+        3.0619246028363705
+      ],
+      "avg_time": 2.081471808254719,
+      "min_time": 1.101019013673067,
+      "max_time": 3.0619246028363705
+    },
+    "evidence_assessor": {
+      "count": 2,
+      "total_time": 42.312124490737915,
+      "times": [
+        13.762720070779324,
+        28.54940441995859
+      ],
+      "avg_time": 21.156062245368958,
+      "min_time": 13.762720070779324,
+      "max_time": 28.54940441995859
+    },
+    "followup_query_planner": {
+      "count": 1,
+      "total_time": 31.60318399965763,
+      "times": [
+        31.60318399965763
+      ],
+      "avg_time": 31.60318399965763,
+      "min_time": 31.60318399965763,
+      "max_time": 31.60318399965763
+    },
+    "answer": {
+      "count": 1,
+      "total_time": 11.056053664535284,
+      "times": [
+        11.056053664535284
+      ],
+      "avg_time": 11.056053664535284,
+      "min_time": 11.056053664535284,
+      "max_time": 11.056053664535284
+    }
+  },
+  "stage_details": [
+    {
+      "stage": "graph_build",
+      "round_id": 0,
+      "node_start_perf": 29725988.248379122,
+      "node_start_time": "2026-06-24T17:00:23.386200",
+      "node_end_perf": 29725988.24838765,
+      "node_end_time": "2026-06-24T17:00:23.386209",
+      "node_total_time": 8.527189493179321e-06,
+      "api_total_time": 0.0,
+      "internal_breakdown": {
+        "other_time": 8.527189493179321e-06
+      },
+      "parallel_stats": {},
+      "input_summary": {},
+      "output_summary": {
+        "reused": true
+      },
+      "status": "success"
+    },
+    {
+      "stage": "planner",
+      "round_id": 1,
+      "node_start_perf": 29725988.25103024,
+      "node_start_time": "2026-06-24T17:00:23.388852",
+      "node_end_perf": 29725996.29547168,
+      "node_end_time": "2026-06-24T17:00:31.433295",
+      "node_total_time": 8.044441439211369,
+      "api_total_time": 8.044097241014242,
+      "internal_breakdown": {
+        "input_prepare_time": 2.0563602447509766e-06,
+        "prompt_build_time": 0.00010569393634796143,
+        "llm_call_time": 8.044097241014242,
+        "json_parse_time": 3.0547380447387695e-05,
+        "parse_output_time": 0.00012479349970817566,
+        "logging_time": 1.553446054458618e-05,
+        "other_time": 6.557255983352661e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "question_length": 21
+      },
+      "output_summary": {
+        "normalized_question": "比亚迪2024年和2025年的汇兑损益情况",
+        "sub_questions_count": 1
+      },
+      "status": "success"
+    },
+    {
+      "stage": "search",
+      "round_id": 1,
+      "node_start_perf": 29725996.29700747,
+      "node_start_time": "2026-06-24T17:00:31.434830",
+      "node_end_perf": 29725997.159040704,
+      "node_end_time": "2026-06-24T17:00:32.296864",
+      "node_total_time": 0.8620332330465317,
+      "api_total_time": 0.8616062700748444,
+      "internal_breakdown": {
+        "input_prepare_time": 8.976832032203674e-05,
+        "tool_api_time": 0.8616062700748444,
+        "result_normalize_time": 0.00027238577604293823,
+        "logging_time": 5.7034194469451904e-06,
+        "other_time": 5.910545587539673e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "sub_questions_count": 1
+      },
+      "output_summary": {
+        "raw_results_count": 15
+      },
+      "status": "success"
+    },
+    {
+      "stage": "rerank",
+      "round_id": 1,
+      "node_start_perf": 29725997.160784233,
+      "node_start_time": "2026-06-24T17:00:32.298606",
+      "node_end_perf": 29725998.261803247,
+      "node_end_time": "2026-06-24T17:00:33.399627",
+      "node_total_time": 1.101019013673067,
+      "api_total_time": 1.1000343747437,
+      "internal_breakdown": {
+        "input_prepare_time": 2.298504114151001e-06,
+        "rerank_api_time": 1.1009182818233967,
+        "result_collect_time": 4.49642539024353e-06,
+        "logging_time": 1.5430152416229248e-05,
+        "other_time": 7.850676774978638e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "sub_questions_count": 1
+      },
+      "output_summary": {
+        "reranked_results_count": 5
+      },
+      "status": "success"
+    },
+    {
+      "stage": "evidence_assessor",
+      "round_id": 1,
+      "node_start_perf": 29725998.263536815,
+      "node_start_time": "2026-06-24T17:00:33.401359",
+      "node_end_perf": 29726012.026256885,
+      "node_end_time": "2026-06-24T17:00:47.164081",
+      "node_total_time": 13.762720070779324,
+      "api_total_time": 13.759695321321487,
+      "internal_breakdown": {
+        "input_prepare_time": 0.001444455236196518,
+        "prompt_build_time": 0.0008525289595127106,
+        "llm_call_time": 13.759695321321487,
+        "parse_time": 0.000254705548286438,
+        "evidence_gen_time": 0.00034821778535842896,
+        "logging_time": 6.9998204708099365e-06,
+        "other_time": 0.00011784210801124573
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "sub_questions_count": 1,
+        "reranked_docs_count": 5,
+        "max_doc_chars": 800
+      },
+      "output_summary": {
+        "decision": "search",
+        "selected_evidence_count": 0,
+        "new_evidence_count": 0,
+        "deduped_pool_count": 0,
+        "covered_aspects_count": 0,
+        "missing_aspects_count": 1
+      },
+      "status": "success"
+    },
+    {
+      "stage": "followup_query_planner",
+      "round_id": 2,
+      "node_start_perf": 29726012.028162837,
+      "node_start_time": "2026-06-24T17:00:47.165985",
+      "node_end_perf": 29726043.631346837,
+      "node_end_time": "2026-06-24T17:01:18.769171",
+      "node_total_time": 31.60318399965763,
+      "api_total_time": 31.60105998814106,
+      "internal_breakdown": {
+        "input_prepare_time": 0.0007286481559276581,
+        "prompt_build_time": 0.0001434236764907837,
+        "llm_call_time": 31.60105998814106,
+        "parse_time": 0.0002504289150238037,
+        "dedup_check_time": 0.0008830763399600983,
+        "logging_time": 1.370161771774292e-05,
+        "other_time": 0.00010473281145095825
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "missing_aspects_count": 1,
+        "previous_queries_count": 2
+      },
+      "output_summary": {
+        "round_increment": 2,
+        "sub_questions_count": 2,
+        "llm_time": 31.60105998814106
+      },
+      "status": "success"
+    },
+    {
+      "stage": "search",
+      "round_id": 2,
+      "node_start_perf": 29726043.6331066,
+      "node_start_time": "2026-06-24T17:01:18.770929",
+      "node_end_perf": 29726044.38431685,
+      "node_end_time": "2026-06-24T17:01:19.522141",
+      "node_total_time": 0.7512102499604225,
+      "api_total_time": 0.750156857073307,
+      "internal_breakdown": {
+        "input_prepare_time": 0.0001742541790008545,
+        "tool_api_time": 0.750156857073307,
+        "result_normalize_time": 0.0007890388369560242,
+        "logging_time": 9.290874004364014e-06,
+        "other_time": 8.080899715423584e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "sub_questions_count": 2
+      },
+      "output_summary": {
+        "raw_results_count": 40
+      },
+      "status": "success"
+    },
+    {
+      "stage": "rerank",
+      "round_id": 2,
+      "node_start_perf": 29726044.386826813,
+      "node_start_time": "2026-06-24T17:01:19.524649",
+      "node_end_perf": 29726047.448751416,
+      "node_end_time": "2026-06-24T17:01:22.586576",
+      "node_total_time": 3.0619246028363705,
+      "api_total_time": 6.071606930345297,
+      "internal_breakdown": {
+        "input_prepare_time": 4.265457391738892e-06,
+        "rerank_api_time": 3.0617983527481556,
+        "result_collect_time": 6.24731183052063e-06,
+        "logging_time": 1.7039477825164795e-05,
+        "other_time": 9.869784116744995e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "sub_questions_count": 2
+      },
+      "output_summary": {
+        "reranked_results_count": 10
+      },
+      "status": "success"
+    },
+    {
+      "stage": "evidence_assessor",
+      "round_id": 2,
+      "node_start_perf": 29726047.450816683,
+      "node_start_time": "2026-06-24T17:01:22.588639",
+      "node_end_perf": 29726076.000221103,
+      "node_end_time": "2026-06-24T17:01:51.138045",
+      "node_total_time": 28.54940441995859,
+      "api_total_time": 28.54482999816537,
+      "internal_breakdown": {
+        "input_prepare_time": 0.0021317601203918457,
+        "prompt_build_time": 0.0015574544668197632,
+        "llm_call_time": 28.54482999816537,
+        "parse_time": 0.00013791397213935852,
+        "evidence_gen_time": 0.0006496943533420563,
+        "logging_time": 4.0121376514434814e-06,
+        "other_time": 9.35867428779602e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {
+        "sub_questions_count": 2,
+        "reranked_docs_count": 10,
+        "max_doc_chars": 800
+      },
+      "output_summary": {
+        "decision": "answer",
+        "selected_evidence_count": 0,
+        "new_evidence_count": 0,
+        "deduped_pool_count": 0,
+        "covered_aspects_count": 0,
+        "missing_aspects_count": 1
+      },
+      "status": "success"
+    },
+    {
+      "stage": "answer",
+      "round_id": 2,
+      "node_start_perf": 29726076.001374464,
+      "node_start_time": "2026-06-24T17:01:51.139196",
+      "node_end_perf": 29726087.05742813,
+      "node_end_time": "2026-06-24T17:02:02.195251",
+      "node_total_time": 11.056053664535284,
+      "api_total_time": 11.053992841392756,
+      "internal_breakdown": {
+        "input_prepare_time": 1.7005950212478638e-05,
+        "prompt_build_time": 0.00011479109525680542,
+        "llm_call_time": 11.053992841392756,
+        "json_parse_time": 0.0002887137234210968,
+        "trajectory_save_time": 0.001548822969198227,
+        "logging_time": 6.1355531215667725e-06,
+        "other_time": 8.535385131835938e-05
+      },
+      "parallel_stats": {},
+      "input_summary": {},
+      "output_summary": {
+        "evidence_pool_size": 0,
+        "answer_length": 198
+      },
+      "status": "success"
+    }
+  ],
+  "transition_gaps": [
+    {
+      "from": "graph_build",
+      "to": "planner",
+      "round_id_from": 0,
+      "round_id_to": 1,
+      "gap_time": 0.0026425905525684357,
+      "warning": null
+    },
+    {
+      "from": "planner",
+      "to": "search",
+      "round_id_from": 1,
+      "round_id_to": 1,
+      "gap_time": 0.0015357919037342072,
+      "warning": null
+    },
+    {
+      "from": "search",
+      "to": "rerank",
+      "round_id_from": 1,
+      "round_id_to": 1,
+      "gap_time": 0.0017435289919376373,
+      "warning": null
+    },
+    {
+      "from": "rerank",
+      "to": "evidence_assessor",
+      "round_id_from": 1,
+      "round_id_to": 1,
+      "gap_time": 0.0017335675656795502,
+      "warning": null
+    },
+    {
+      "from": "evidence_assessor",
+      "to": "followup_query_planner",
+      "round_id_from": 1,
+      "round_id_to": 2,
+      "gap_time": 0.0019059516489505768,
+      "warning": null
+    },
+    {
+      "from": "followup_query_planner",
+      "to": "search",
+      "round_id_from": 2,
+      "round_id_to": 2,
+      "gap_time": 0.0017597638070583344,
+      "warning": null
+    },
+    {
+      "from": "search",
+      "to": "rerank",
+      "round_id_from": 2,
+      "round_id_to": 2,
+      "gap_time": 0.0025099627673625946,
+      "warning": null
+    },
+    {
+      "from": "rerank",
+      "to": "evidence_assessor",
+      "round_id_from": 2,
+      "round_id_to": 2,
+      "gap_time": 0.002065267413854599,
+      "warning": null
+    },
+    {
+      "from": "evidence_assessor",
+      "to": "answer",
+      "round_id_from": 2,
+      "round_id_to": 2,
+      "gap_time": 0.001153361052274704,
+      "warning": null
+    }
+  ],
+  "timing_summary": {
+    "wall_clock_time": 98.811573818326,
+    "pipeline_total_time": 98.81153354793787,
+    "stage_stats_sum": 98.79199922084808,
+    "pre_pipeline_gap": 1.9866973161697388e-05,
+    "post_pipeline_gap": 2.0403414964675903e-05,
+    "transition_gap_sum": 0.01704978570342064,
+    "unattributed_pipeline_gap": 0.0024845413863658905,
+    "gap_ratio": 0.0001981002500162842,
+    "top_stage_by_time": "followup_query_planner",
+    "top_stage_time": 31.60318399965763,
+    "top_transition_gap": "graph_build -> planner",
+    "top_transition_gap_time": 0.0026425905525684357,
+    "has_negative_gap": false,
+    "has_large_unattributed_gap": false
+  },
+  "timing_warnings": []
+}

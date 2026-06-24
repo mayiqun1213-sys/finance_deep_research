@@ -1,0 +1,309 @@
+{
+  "question_id": "daf463fa",
+  "question_context": {
+    "question": "比亚迪2024年和2025年的汇兑损益情况",
+    "question_type": "fact_lookup",
+    "entities": [
+      "比亚迪"
+    ],
+    "time_scope": "2024-2025",
+    "global_constraints": {
+      "must_cover": [
+        "比亚迪2024年汇兑损益金额",
+        "比亚迪2025年汇兑损益金额"
+      ]
+    },
+    "output_requirements": {
+      "need_table": false,
+      "need_chart": false,
+      "need_image": false
+    },
+    "hypotheses_to_verify": []
+  },
+  "round_plans": [
+    {
+      "round_id": 1,
+      "plan_type": "initial",
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ1",
+          "sub_question": "比亚迪2024年和2025年的汇兑损益数据",
+          "query_pair": {
+            "keyword_query": "比亚迪 汇兑损益 2024 2025",
+            "semantic_query": "比亚迪在2024年和2025年的汇兑损益情况"
+          }
+        }
+      ],
+      "query_fingerprints": [
+        "比亚迪 汇兑损益 2024 2025",
+        "比亚迪在2024年和2025年的汇兑损益情况"
+      ],
+      "created_by": "planner"
+    },
+    {
+      "round_id": 2,
+      "plan_type": "followup",
+      "sub_questions": [
+        {
+          "sub_question_id": "SQ2",
+          "parent_sub_question_id": "SQ1",
+          "sub_question": "比亚迪2024年财务报表附注中财务费用明细的汇兑收益/损失金额",
+          "target_missing": [
+            "比亚迪2024年年度报告中财务费用-汇兑收益或汇兑损失的精确数值"
+          ],
+          "why_critical": "原始问题要求2024年汇兑损益金额，若无此数值则完全无法回答SQ1",
+          "why_previous_search_failed": "上一轮搜索使用的宽泛关键词'汇兑损益'未能命中财报附注中隐藏在'财务费用'明细下的具体数字，且报告检索工具可能未索引表格内部数据",
+          "strategy_change": "改为精准搜索'比亚迪 财务费用 汇兑 2024 年报'，并指定搜索2024年年报全文，利用更细粒度的关键词组合定位附注条目",
+          "query_pair": {
+            "keyword_query": "比亚迪 2024 年报 财务费用 汇兑",
+            "semantic_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "parent_sub_question_id": "SQ1",
+          "sub_question": "比亚迪2025年最新财报（如半年报或一季报）中财务费用明细的汇兑损益金额",
+          "target_missing": [
+            "比亚迪2025年（截至最新已披露报告）财务费用-汇兑收益或汇兑损失的精确数值"
+          ],
+          "why_critical": "原始问题要求2025年汇兑损益金额，若无此数值完全无法回答SQ1",
+          "why_previous_search_failed": "上一轮搜索未区分报告年份和类型，2025年数据可能在半年报中，但搜索词'2025'未结合具体报告类型（如半年报），且未命中相关披露",
+          "strategy_change": "改为搜索2025年半年报或一季报，关键词增加'财务费用_汇兑'，并指定报告类型为半年报或季报，避免与年报混淆",
+          "query_pair": {
+            "keyword_query": "比亚迪 2025 半年报 财务费用 汇兑",
+            "semantic_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+          }
+        }
+      ],
+      "query_fingerprints": [
+        "比亚迪 2024 年报 财务费用 汇兑",
+        "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+        "比亚迪 2025 半年报 财务费用 汇兑",
+        "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少"
+      ],
+      "created_by": "followup_planner"
+    }
+  ],
+  "search_history": [
+    {
+      "round_id": 1,
+      "planned_queries": [
+        {
+          "sub_question_id": "SQ1",
+          "query_pair": {
+            "keyword_query": "比亚迪 汇兑损益 2024 2025",
+            "semantic_query": "比亚迪在2024年和2025年的汇兑损益情况"
+          }
+        }
+      ],
+      "executed_queries": [
+        {
+          "sub_question_id": "SQ1",
+          "source_tool": "report_keyword",
+          "query": "比亚迪 汇兑损益 2024 2025",
+          "normalized_query": "比亚迪 汇兑损益 2024 2025",
+          "source_type": "report",
+          "retrieval_mode": "keyword",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ1",
+          "source_tool": "report_semantic",
+          "query": "比亚迪在2024年和2025年的汇兑损益情况",
+          "normalized_query": "比亚迪在2024年和2025年的汇兑损益情况",
+          "source_type": "report",
+          "retrieval_mode": "semantic",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ1",
+          "source_tool": "announcement_semantic",
+          "query": "比亚迪在2024年和2025年的汇兑损益情况",
+          "normalized_query": "比亚迪在2024年和2025年的汇兑损益情况",
+          "source_type": "announcement",
+          "retrieval_mode": "semantic",
+          "result_count": 5
+        }
+      ],
+      "query_fingerprints": [
+        "比亚迪 汇兑损益 2024 2025",
+        "比亚迪在2024年和2025年的汇兑损益情况"
+      ],
+      "result_stats": {
+        "rerank_input_count": 15,
+        "rerank_selected_count": 5,
+        "rerank_filtered_count": 10,
+        "rerank_api_failed_count": 0,
+        "top_score": 5.5436201095581055
+      },
+      "selected_evidence_ids": [],
+      "new_covered_aspects": [],
+      "remaining_missing_aspects": [
+        "当前证据仅包含外汇敏感性分析，未提供比亚迪2024年和2025年实际汇兑损益（汇兑收益/损失）金额"
+      ],
+      "new_evidence_ids": [],
+      "search_yield": {
+        "new_evidence_count": 0,
+        "new_high_quality_evidence_count": 0,
+        "missing_aspects_reduced": 0,
+        "query_similarity_to_history": 0.0,
+        "consecutive_no_gain_rounds": 1
+      }
+    },
+    {
+      "round_id": 2,
+      "planned_queries": [
+        {
+          "sub_question_id": "SQ2",
+          "query_pair": {
+            "keyword_query": "比亚迪 2024 年报 财务费用 汇兑",
+            "semantic_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+          }
+        },
+        {
+          "sub_question_id": "SQ3",
+          "query_pair": {
+            "keyword_query": "比亚迪 2025 半年报 财务费用 汇兑",
+            "semantic_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？"
+          }
+        }
+      ],
+      "executed_queries": [
+        {
+          "sub_question_id": "SQ2",
+          "source_tool": "report_keyword",
+          "query": "比亚迪 2024 年报 财务费用 汇兑",
+          "normalized_query": "比亚迪 2024 年报 财务费用 汇兑",
+          "source_type": "report",
+          "retrieval_mode": "keyword",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ2",
+          "source_tool": "report_semantic",
+          "query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+          "normalized_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+          "source_type": "report",
+          "retrieval_mode": "semantic",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ2",
+          "source_tool": "indicator_keyword",
+          "query": "比亚迪 2024 年报 财务费用 汇兑",
+          "normalized_query": "比亚迪 2024 年报 财务费用 汇兑",
+          "source_type": "indicator",
+          "retrieval_mode": "keyword",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ2",
+          "source_tool": "announcement_semantic",
+          "query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+          "normalized_query": "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+          "source_type": "announcement",
+          "retrieval_mode": "semantic",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ3",
+          "source_tool": "report_keyword",
+          "query": "比亚迪 2025 半年报 财务费用 汇兑",
+          "normalized_query": "比亚迪 2025 半年报 财务费用 汇兑",
+          "source_type": "report",
+          "retrieval_mode": "keyword",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ3",
+          "source_tool": "report_semantic",
+          "query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+          "normalized_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+          "source_type": "report",
+          "retrieval_mode": "semantic",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ3",
+          "source_tool": "indicator_keyword",
+          "query": "比亚迪 2025 半年报 财务费用 汇兑",
+          "normalized_query": "比亚迪 2025 半年报 财务费用 汇兑",
+          "source_type": "indicator",
+          "retrieval_mode": "keyword",
+          "result_count": 5
+        },
+        {
+          "sub_question_id": "SQ3",
+          "source_tool": "announcement_semantic",
+          "query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少？",
+          "normalized_query": "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+          "source_type": "announcement",
+          "retrieval_mode": "semantic",
+          "result_count": 5
+        }
+      ],
+      "query_fingerprints": [
+        "比亚迪 2024 年报 财务费用 汇兑",
+        "比亚迪2024年年度报告中财务费用明细项的汇兑收益或汇兑损失金额是多少",
+        "比亚迪 2025 半年报 财务费用 汇兑",
+        "比亚迪2025年半年报或一季报中财务费用明细项的汇兑收益或汇兑损失金额是多少"
+      ],
+      "result_stats": {
+        "rerank_input_count": 40,
+        "rerank_selected_count": 10,
+        "rerank_filtered_count": 30,
+        "rerank_api_failed_count": 0,
+        "top_score": 5.031882286071777
+      },
+      "selected_evidence_ids": [],
+      "new_covered_aspects": [],
+      "remaining_missing_aspects": [
+        "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+      ],
+      "new_evidence_ids": [],
+      "search_yield": {
+        "new_evidence_count": 0,
+        "new_high_quality_evidence_count": 0,
+        "missing_aspects_reduced": 0,
+        "query_similarity_to_history": 0.27,
+        "consecutive_no_gain_rounds": 2
+      }
+    }
+  ],
+  "evidence_pool": [],
+  "assessment": {
+    "action": "answer",
+    "covered_aspects": [],
+    "missing_aspects": [
+      "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+    ],
+    "contradictions": [],
+    "stop_reason": "search_exhausted",
+    "freshness_status": "unknown",
+    "freshness_reason": "",
+    "search_yield": {
+      "new_evidence_count": 0,
+      "new_high_quality_evidence_count": 0,
+      "missing_aspects_reduced": 0,
+      "query_similarity_to_history": 0.27,
+      "consecutive_no_gain_rounds": 2
+    }
+  },
+  "final_answer": {
+    "schema_version": "3.0",
+    "answer": "根据现有证据，无法回答比亚迪2024年和2025年的整体汇兑损益情况。\n\n目前可获取的信息仅包含2024年第四季度及2025年第三、四季度的部分汇兑损益数据片段，但缺少以下关键数据：\n*   2024年全年汇总的汇兑损益金额\n*   2025年半年度或年度报告中明确列示的汇兑收益或损失金额\n\n由于无法获取两个完整财年的整体数据，因此无法对比亚迪2024年及2025年的汇兑损益情况做出完整描述。",
+    "citations": [],
+    "used_evidence_ids": [],
+    "limitations": [
+      "已有证据仅提供了2024年四季度和2025年三、四季度的部分汇兑损益数据（来自高盛研报），但缺少2024年全年汇兑损益数字，以及2025年半年报或年报中明确列示的汇兑收益/损失金额。用户要求的是两年整体情况，当前无法回答。"
+    ],
+    "parse_mode": "plain_text",
+    "parse_status": "success"
+  },
+  "total_rounds": 2,
+  "execution_status": "success",
+  "answer_status": "partial",
+  "schema_status": "valid",
+  "citation_status": "valid",
+  "schema_version": "3.0"
+}

@@ -12,6 +12,77 @@ SCHEMA_VERSION = "3.0"
 QUERY_REPEAT_THRESHOLD = 0.85
 
 
+def _normalize_for_similarity(text: str) -> str:
+    """Normalize query text for similarity comparison — keep full text, strip noise."""
+    return "".join(char.lower() for char in text if char.isalnum())
+
+
+def calculate_query_similarity(
+    new_queries: Iterable[str],
+    history_queries: Iterable[str],
+) -> float:
+    """Calculate max SequenceMatcher ratio between new queries and history queries.
+
+    Keyword and semantic queries are compared separately against all historical
+    queries.  Returns the highest similarity found (0.0–1.0).
+    """
+    history_norm = [_normalize_for_similarity(str(q)) for q in history_queries if q]
+    new_norm = [_normalize_for_similarity(str(q)) for q in new_queries if q]
+
+    if not new_norm or not history_norm:
+        return 0.0
+
+    return max(
+        SequenceMatcher(None, nq, hq).ratio()
+        for nq in new_norm
+        for hq in history_norm
+    )
+
+
+def count_new_evidence(
+    previous_pool: Sequence[Mapping[str, Any]],
+    current_pool: Sequence[Mapping[str, Any]],
+) -> int:
+    """Count truly new evidence added to the pool after dedup.
+
+    Uses canonical_key (or source_doc_id) for dedup identity.
+    """
+    previous_keys = {
+        item.get("canonical_key") or item.get("source_doc_id")
+        for item in previous_pool
+        if isinstance(item, dict) and (item.get("canonical_key") or item.get("source_doc_id"))
+    }
+
+    current_keys = {
+        item.get("canonical_key") or item.get("source_doc_id")
+        for item in current_pool
+        if isinstance(item, dict) and (item.get("canonical_key") or item.get("source_doc_id"))
+    }
+
+    return len(current_keys - previous_keys)
+
+
+def get_core_missing_subq_ids(
+    coverage: Sequence[Mapping[str, Any]],
+    original_sub_question_ids: Iterable[str],
+) -> set:
+    """Extract core sub-question IDs that are still missing."""
+    original_ids = {str(x) for x in original_sub_question_ids or []}
+    result: set = set()
+    for item in coverage:
+        if isinstance(item, str):
+            # String items are treated as sub_question_id directly
+            if str(item) in original_ids:
+                result.add(str(item))
+            continue
+        if not isinstance(item, dict):
+            continue
+        subq_id = str(item.get("sub_question_id") or "")
+        if subq_id in original_ids and normalize_coverage_label(item.get("status")) == "missing":
+            result.add(subq_id)
+    return result
+
+
 def normalize_query_text(query: Any) -> str:
     text = str(query or "").lower().strip()
     text = re.sub(r"[^\w\s]", "", text)
@@ -193,11 +264,12 @@ def extract_previous_queries(search_history: Sequence[Mapping[str, Any]]) -> Lis
 
 
 def query_overlap_ratio(new_queries: Iterable[str], previous_queries: Iterable[str]) -> float:
-    previous = {query_fingerprint(q) for q in previous_queries if query_fingerprint(q)}
-    new = [query_fingerprint(q) for q in new_queries if query_fingerprint(q)]
-    if not new:
-        return 1.0
-    return sum(1 for q in new if q in previous) / len(new)
+    """Return max similarity between new and historical queries (0.0–1.0).
+
+    Uses SequenceMatcher for real semantic overlap detection instead of
+    exact fingerprint matching.
+    """
+    return calculate_query_similarity(new_queries, previous_queries)
 
 
 def uncovered_requirements(must_cover: Sequence[Any], covered_aspects: Sequence[Any]) -> List[str]:
@@ -288,8 +360,13 @@ def normalize_autonomous_assessment(
     original_sub_question_ids: Iterable[str],
     current_round: int,
     max_rounds: int,
+    search_progress: Mapping[str, Any] | None = None,
 ) -> Dict[str, Any]:
-    """Keep Assessor autonomy while making search require an original core missing item."""
+    """Keep Assessor autonomy while making search require an original core missing item.
+
+    When search_progress indicates consecutive no-gain rounds, force
+    search_exhausted to prevent wasted cycles.
+    """
     result = dict(assessment or {})
     original_ids = {str(x) for x in original_sub_question_ids or []}
     core_missing: List[Mapping[str, Any]] = [
@@ -308,6 +385,11 @@ def normalize_autonomous_assessment(
         if str(reason) not in critical_missing:
             critical_missing.append(str(reason))
 
+    sp = search_progress or {}
+    no_gain_rounds = int(sp.get("consecutive_no_gain_rounds", 0))
+    new_evidence = int(sp.get("new_evidence_count", 0))
+    missing_reduced = int(sp.get("missing_aspects_reduced", 0))
+
     strategy = actionable_search_strategy(result)
     if not critical_missing:
         action = "answer"
@@ -320,6 +402,14 @@ def normalize_autonomous_assessment(
     elif current_round >= max_rounds:
         action = "answer"
         stop_reason = "max_round_reached"
+    elif no_gain_rounds >= 2 and new_evidence == 0 and missing_reduced == 0:
+        action = "answer"
+        stop_reason = "search_exhausted"
+        result["decision_reason"] = (
+            result.get("decision_reason")
+            or f"连续{no_gain_rounds}轮未获得新增有效Evidence，"
+            "核心缺口未减少，继续搜索预期收益较低。"
+        )
     elif strategy:
         action = "search"
         stop_reason = None

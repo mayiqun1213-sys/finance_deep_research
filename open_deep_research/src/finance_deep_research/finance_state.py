@@ -47,6 +47,7 @@ class FinanceAgentState(TypedDict, total=False):
 
     round_id: int
     max_search_rounds: int
+    consecutive_no_gain_rounds: int  # 连续无收益轮数
     next_action: str  # search / answer
     next_sub_question_index: int
     original_sub_question_ids: List[str]

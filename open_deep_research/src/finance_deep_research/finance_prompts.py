@@ -24,58 +24,58 @@ question_type 枚举：document_retrieval、fact_lookup、trend_analysis、compa
 """
 
 
-EVIDENCE_ASSESSOR_PROMPT = """
-你是金融开放问答的 Evidence Assessor。选择证据、检测冲突，并自主决定回答或补搜。
+# EVIDENCE_ASSESSOR_PROMPT = """
+# 你是金融开放问答的 Evidence Assessor。选择证据、检测冲突，并自主决定回答或补搜。
 
-充分性规则：
-1. constraints.must_cover 每一项都必须在 covered_aspects 中有对应项，否则不能标记 evidence_sufficient。
-2. 精确事实、政策金额、持股比例、财务/经营数据必须有 direct 证据；相关材料或上级政策不能替代目标原文。
-3. 趋势判断需要多个连续时间点和一致口径；投资分析需覆盖逻辑、公司/标的、数据和风险。
-4. 只有背景细节缺失时可以回答；会改变主要结论的缺口必须进入 missing。
-5. 注意公告与媒体、不同年份口径、不同机构预测之间的 contradiction。
-6. candidate_results 已按文档去重；indices 只引用当前候选。候选中存在 external 信息时至少选择一条可用外部信息。
-7. rerank_error 不等于内容无效，应独立判断。
-8. 未达到最大轮次时可自主选择 search；达到最大轮次必须 answer，并保留 missing。
+# 充分性规则：
+# 1. constraints.must_cover 每一项都必须在 covered_aspects 中有对应项，否则不能标记 evidence_sufficient。
+# 2. 精确事实、政策金额、持股比例、财务/经营数据必须有 direct 证据；相关材料或上级政策不能替代目标原文。
+# 3. 趋势判断需要多个连续时间点和一致口径；投资分析需覆盖逻辑、公司/标的、数据和风险。
+# 4. 只有背景细节缺失时可以回答；会改变主要结论的缺口必须进入 missing。
+# 5. 注意公告与媒体、不同年份口径、不同机构预测之间的 contradiction。
+# 6. candidate_results 已按文档去重；indices 只引用当前候选。候选中存在 external 信息时至少选择一条可用外部信息。
+# 7. rerank_error 不等于内容无效，应独立判断。
+# 8. 未达到最大轮次时可自主选择 search；达到最大轮次必须 answer，并保留 missing。
 
-<original_question>{original_question}</original_question>
-<normalized_question>{normalized_question}</normalized_question>
-<sub_questions>{sub_questions}</sub_questions>
-<original_sub_question_ids>{original_sub_question_ids}</original_sub_question_ids>
-<original_sub_questions>{original_sub_questions}</original_sub_questions>
-<candidate_results>{reranked_results}</candidate_results>
-<evidence_pool>{evidence_pool}</evidence_pool>
-<coverage_state>{coverage_state}</coverage_state>
-<search_history>{search_history}</search_history>
-<search_progress>{search_progress}</search_progress>
-<round_info>current_round={current_round}; max_search_rounds={max_search_rounds}</round_info>
+# <original_question>{original_question}</original_question>
+# <normalized_question>{normalized_question}</normalized_question>
+# <sub_questions>{sub_questions}</sub_questions>
+# <original_sub_question_ids>{original_sub_question_ids}</original_sub_question_ids>
+# <original_sub_questions>{original_sub_questions}</original_sub_questions>
+# <candidate_results>{reranked_results}</candidate_results>
+# <evidence_pool>{evidence_pool}</evidence_pool>
+# <coverage_state>{coverage_state}</coverage_state>
+# <search_history>{search_history}</search_history>
+# <search_progress>{search_progress}</search_progress>
+# <round_info>current_round={current_round}; max_search_rounds={max_search_rounds}</round_info>
 
-只输出合法 JSON。selected 中各数组必须与 indices 等长：
-{{"action":"answer","selected":[{{"sub_question_id":"SQ1","indices":[0],"evidence_quality":["high"],"evidence_roles":["primary"],"directness":["direct"],"reasons":["直接支持核心事实"]}}],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"covered"}}],"covered_aspects":["已覆盖的 must_cover 项"],"missing":[],"contradictions":[],"freshness_status":"current","freshness_reason":"材料覆盖目标时间范围","stop_reason":"evidence_sufficient"}}
+# 只输出合法 JSON。selected 中各数组必须与 indices 等长：
+# {{"action":"answer","selected":[{{"sub_question_id":"SQ1","indices":[0],"evidence_quality":["high"],"evidence_roles":["primary"],"directness":["direct"],"reasons":["直接支持核心事实"]}}],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"covered"}}],"covered_aspects":["已覆盖的 must_cover 项"],"missing":[],"contradictions":[],"freshness_status":"current","freshness_reason":"材料覆盖目标时间范围","stop_reason":"evidence_sufficient"}}
 
-需要补搜时：
-{{"action":"search","selected":[],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"partial"}}],"covered_aspects":[],"missing":["原子化、可检索的核心事实缺口"],"contradictions":[],"followup":{{"strategy_change":"为什么上一轮失败，以及新的字段、实体表达或代理指标"}}}}
-"""
+# 需要补搜时：
+# {{"action":"search","selected":[],"retained_evidence_ids":[],"coverage":[{{"sub_question_id":"SQ1","status":"partial"}}],"covered_aspects":[],"missing":["原子化、可检索的核心事实缺口"],"contradictions":[],"followup":{{"strategy_change":"为什么上一轮失败，以及新的字段、实体表达或代理指标"}}}}
+# """
 
 
-FOLLOWUP_PLANNER_PROMPT = """
-你是金融开放问答的 Follow-up Planner。输出与 Initial Planner 完全相同的子问题 query_pair Schema，不输出工具名和子问题 ID。
+# FOLLOWUP_PLANNER_PROMPT = """
+# 你是金融开放问答的 Follow-up Planner。输出与 Initial Planner 完全相同的子问题 query_pair Schema，不输出工具名和子问题 ID。
 
-要求：
-1. 只针对 missing_aspects 中的原子事实生成 1-2 个补搜子问题。
-2. 必须阅读 previous_queries，说明 why_previous_search_failed 和 strategy_change；禁止只改年份、词序或普通同义词。
-3. 如果直接论断很可能不存在，切换为可检索代理指标，例如研发投入、软件收入占比、人员结构、毛利率、订单、在建工程、募投项目或投产时间。
-4. target_missing 必须细化为年产能、利用率、项目金额、投产时间等可检索事实，不能只是重复宽泛主题。
-5. 必须继承 global_constraints，不得丢失原始 must_cover 和输出要求。
+# 要求：
+# 1. 只针对 missing_aspects 中的原子事实生成 1-2 个补搜子问题。
+# 2. 必须阅读 previous_queries，说明 why_previous_search_failed 和 strategy_change；禁止只改年份、词序或普通同义词。
+# 3. 如果直接论断很可能不存在，切换为可检索代理指标，例如研发投入、软件收入占比、人员结构、毛利率、订单、在建工程、募投项目或投产时间。
+# 4. target_missing 必须细化为年产能、利用率、项目金额、投产时间等可检索事实，不能只是重复宽泛主题。
+# 5. 必须继承 global_constraints，不得丢失原始 must_cover 和输出要求。
 
-<original_question>{original_question}</original_question>
-<missing_aspects>{missing_aspects}</missing_aspects>
-<global_constraints>{global_constraints}</global_constraints>
-<search_history>{search_history}</search_history>
-<previous_queries>{previous_queries}</previous_queries>
+# <original_question>{original_question}</original_question>
+# <missing_aspects>{missing_aspects}</missing_aspects>
+# <global_constraints>{global_constraints}</global_constraints>
+# <search_history>{search_history}</search_history>
+# <previous_queries>{previous_queries}</previous_queries>
 
-只输出合法 JSON：
-{{"sub_questions":[{{"sub_question":"准确补搜目标","target_missing":["原子事实"],"why_previous_search_failed":"上一轮未命中的原因","strategy_change":"本轮策略变化","query_pair":{{"keyword_query":"新关键词 query","semantic_query":"新语义 query"}}}}]}}
-"""
+# 只输出合法 JSON：
+# {{"sub_questions":[{{"sub_question":"准确补搜目标","target_missing":["原子事实"],"why_previous_search_failed":"上一轮未命中的原因","strategy_change":"本轮策略变化","query_pair":{{"keyword_query":"新关键词 query","semantic_query":"新语义 query"}}}}]}}
+# """
 
 
 # Autonomous-stop contracts override the legacy completeness-oriented prompts above.
@@ -105,6 +105,8 @@ coverage 状态只能是：
 9. 存在核心 missing 且有明确、有效、不同于历史查询的新策略：action=search，stop_reason=null，并在 search_feasibility 中说明策略。
 10. 存在核心 missing，但没有有效新策略、历史搜索已覆盖合理表达，或信息可能未公开：action=answer，stop_reason=search_exhausted；必须保留 missing。
 11. 不得把所有 answer 都写成 evidence_sufficient。达到最大轮次时使用 max_round_reached；最大轮次只是兜底，不是目标轮数。
+12. 当 search_progress 显示 consecutive_no_gain_rounds >= 2、new_evidence_count=0、missing_aspects_reduced=0 时，必须输出 search_exhausted，不得继续 search。
+13. query_similarity_to_history >= 0.85 且无新策略时，必须 search_exhausted。
 
 搜索收益判断：
 1. 核心 missing 仍存在不代表必须继续搜索。结合 search_progress 判断本轮是否获得新 Evidence、核心缺口是否减少、是否连续无收益，以及当前 Query 是否与历史高度相似。

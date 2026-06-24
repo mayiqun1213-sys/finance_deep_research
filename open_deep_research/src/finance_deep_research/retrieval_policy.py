@@ -4,6 +4,10 @@ The LLM decides *what* to search (a semantic query and a keyword query).
 This module decides *where* to search, how to diversify results, and whether a
 follow-up round is worth its cost.  Keeping those decisions deterministic makes
 the online graph easier to control and the generated trajectories reproducible.
+
+Tool selection is content-aware: core tools (report, announcement) are always
+used; auxiliary tools (news, meeting, indicator) are activated only when the
+query content matches their domain.
 """
 
 from __future__ import annotations
@@ -24,6 +28,92 @@ TOOL_CAPABILITIES: Dict[str, Dict[str, str]] = {
     "announcement_semantic": {"query_mode": "semantic", "source_family": "filing", "access": "external"},
 }
 
+# ── Tool routing policy ────────────────────────────────────────────────
+# Core tools are always activated — they cover the essential finance corpus.
+CORE_TOOLS: List[str] = [
+    "report_keyword",
+    "report_semantic",
+    "announcement_semantic",
+]
+
+# Auxiliary tools are activated only when the query content signals relevance.
+# Patterns are matched against the combined semantic + keyword query text.
+_AUXILIARY_ROUTING: Dict[str, Dict[str, Any]] = {
+    "meeting_semantic": {
+        "trigger_patterns": [
+            "调研", "交流", "会议", "访谈", "路演", "电话会",
+            "业绩会", "说明会", "发布会", "沟通会", "策略会",
+            "管理层", "高管", "CEO", "总裁", "董事长", "董秘", "IR",
+            "纪要", "问答", "Q&A", "投资者关系",
+        ],
+        "description": "会议/调研/管理层交流",
+    },
+    "news_keyword": {
+        "trigger_patterns": [
+            "新闻", "最新", "近期", "今日", "昨日", "上周", "本月",
+            "行情", "涨跌", "股价", "走势", "事件", "突发", "热点",
+            "动态", "快讯", "盘中", "收盘", "开盘",
+        ],
+        "description": "新闻/行情/事件驱动",
+    },
+    "news_semantic": {
+        "trigger_patterns": [
+            "新闻", "最新", "近期", "今日", "昨日", "上周", "本月",
+            "行情", "涨跌", "股价", "走势", "事件", "突发", "热点",
+            "动态", "快讯", "盘中", "收盘", "开盘",
+        ],
+        "description": "新闻/行情/事件驱动",
+    },
+    "indicator_keyword": {
+        "trigger_patterns": [
+            "营收", "利润", "净利润", "毛利率", "净利率", "ROE", "ROA",
+            "PE", "PB", "PS", "EV/EBITDA", "EPS", "股息率",
+            "指标", "数据", "财务", "财报", "年报", "季报", "半年报",
+            "同比", "环比", "增速", "增长率", "产量", "销量", "交付",
+            "产能", "市占率", "份额", "排名", "估值",
+        ],
+        "description": "指标/财务/结构化数据",
+    },
+}
+
+
+def _query_needs_auxiliary_tool(
+    query_pair: Mapping[str, str],
+    tool_name: str,
+) -> bool:
+    """Check whether query content triggers an auxiliary tool."""
+    routing = _AUXILIARY_ROUTING.get(tool_name)
+    if routing is None:
+        return True  # unknown tool → include by default
+
+    combined = (
+        query_pair.get("semantic_query", "")
+        + " "
+        + query_pair.get("keyword_query", "")
+    )
+    patterns = routing.get("trigger_patterns", [])
+    return any(p in combined for p in patterns)
+
+
+def _select_tools(
+    query_pair: Mapping[str, str],
+    available: set,
+) -> List[str]:
+    """Select which tools to activate for a given query_pair.
+
+    Core tools are always included.  Auxiliary tools are included only when
+    the query content signals relevance to their domain.
+    """
+    selected: List[str] = []
+    for tool in CORE_TOOLS:
+        if tool in available:
+            selected.append(tool)
+    for tool in _AUXILIARY_ROUTING:
+        if tool in available and _query_needs_auxiliary_tool(query_pair, tool):
+            selected.append(tool)
+    return selected
+
+
 def normalize_query_pair(value: Mapping[str, Any] | None, fallback: str = "") -> Dict[str, str]:
     """Return exactly one non-empty semantic and keyword query."""
     value = value or {}
@@ -37,16 +127,19 @@ def route_query_pair(
     query_pair: Mapping[str, Any],
     available_tools: Iterable[str] | None = None,
 ) -> Dict[str, Any]:
-    """Map a query pair to the internal seven-tool execution dictionary.
+    """Map a query pair to a ``tool_queries`` dictionary with content-aware routing.
 
-    Semantic tools always receive ``semantic_query`` and keyword tools always
-    receive ``keyword_query``.  The planner never needs to know endpoint names.
+    Core tools (report_keyword, report_semantic, announcement_semantic) are
+    always activated.  Auxiliary tools (news, meeting, indicator) are activated
+    only when the query content signals relevance — see ``_AUXILIARY_ROUTING``
+    for the trigger patterns.
+
+    Returns a dict with ALL known tool keys (None for inactive tools) so
+    downstream code can safely iterate without key errors.
     """
     pair = normalize_query_pair(query_pair)
     available = set(available_tools or TOOL_CAPABILITIES)
-    # Every available endpoint participates for every search target.
-    # Endpoint query_mode is the sole query choice.
-    selected = [tool for tool in TOOL_CAPABILITIES if tool in available]
+    selected = _select_tools(pair, available)
 
     routed: Dict[str, Any] = {tool: None for tool in TOOL_CAPABILITIES}
     for tool in selected:
