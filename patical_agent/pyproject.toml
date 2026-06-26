@@ -1,0 +1,28 @@
+[project]
+name = "patical-agent"
+version = "0.1.0"
+description = "Standalone finance search and rerank tools"
+authors = [
+    { name = "Yiqun Ma" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32.3",
+    "pyyaml>=6.0.0",
+    "pydantic>=2.0.0",
+    "openai>=1.0.0",
+]
+
+[project.scripts]
+patical-search = "patical_agent.cli.search_cli:main"
+patical-rerank = "patical_agent.cli.rerank_cli:main"
+
+[build-system]
+requires = ["setuptools>=73.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["patical_agent"]
+
+[tool.setuptools.package-dir]
+"patical_agent" = "src/patical_agent"

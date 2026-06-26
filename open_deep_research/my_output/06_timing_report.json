@@ -1,101 +1,101 @@
 {
   "wall_clock": {
-    "start_time": "2026-06-24T17:00:23.386177",
-    "end_time": "2026-06-24T17:02:02.197750",
-    "total_time": 98.811573818326
+    "start_time": "2026-06-24T17:08:06.964884",
+    "end_time": "2026-06-24T17:10:12.921044",
+    "total_time": 125.95616134256124
   },
   "pipeline": {
-    "start_time": "2026-06-24T17:00:23.386196",
-    "end_time": "2026-06-24T17:02:02.197731",
-    "total_time": 98.81153354793787
+    "start_time": "2026-06-24T17:08:06.964899",
+    "end_time": "2026-06-24T17:10:12.921027",
+    "total_time": 125.95612631365657
   },
   "stage_stats": {
     "graph_build": {
       "count": 1,
-      "total_time": 8.527189493179321e-06,
+      "total_time": 6.515532732009888e-06,
       "times": [
-        8.527189493179321e-06
+        6.515532732009888e-06
       ],
-      "avg_time": 8.527189493179321e-06,
-      "min_time": 8.527189493179321e-06,
-      "max_time": 8.527189493179321e-06
+      "avg_time": 6.515532732009888e-06,
+      "min_time": 6.515532732009888e-06,
+      "max_time": 6.515532732009888e-06
     },
     "planner": {
       "count": 1,
-      "total_time": 8.044441439211369,
+      "total_time": 8.430844999849796,
       "times": [
-        8.044441439211369
+        8.430844999849796
       ],
-      "avg_time": 8.044441439211369,
-      "min_time": 8.044441439211369,
-      "max_time": 8.044441439211369
+      "avg_time": 8.430844999849796,
+      "min_time": 8.430844999849796,
+      "max_time": 8.430844999849796
     },
     "search": {
       "count": 2,
-      "total_time": 1.6132434830069542,
+      "total_time": 1.2013085186481476,
       "times": [
-        0.8620332330465317,
-        0.7512102499604225
+        0.7538653537631035,
+        0.4474431648850441
       ],
-      "avg_time": 0.8066217415034771,
-      "min_time": 0.7512102499604225,
-      "max_time": 0.8620332330465317
+      "avg_time": 0.6006542593240738,
+      "min_time": 0.4474431648850441,
+      "max_time": 0.7538653537631035
     },
     "rerank": {
       "count": 2,
-      "total_time": 4.162943616509438,
+      "total_time": 6.607789788395166,
       "times": [
-        1.101019013673067,
-        3.0619246028363705
+        4.390810262411833,
+        2.2169795259833336
       ],
-      "avg_time": 2.081471808254719,
-      "min_time": 1.101019013673067,
-      "max_time": 3.0619246028363705
+      "avg_time": 3.303894894197583,
+      "min_time": 2.2169795259833336,
+      "max_time": 4.390810262411833
     },
     "evidence_assessor": {
       "count": 2,
-      "total_time": 42.312124490737915,
+      "total_time": 85.16098452359438,
       "times": [
-        13.762720070779324,
-        28.54940441995859
+        39.064432844519615,
+        46.096551679074764
       ],
-      "avg_time": 21.156062245368958,
-      "min_time": 13.762720070779324,
-      "max_time": 28.54940441995859
+      "avg_time": 42.58049226179719,
+      "min_time": 39.064432844519615,
+      "max_time": 46.096551679074764
     },
     "followup_query_planner": {
       "count": 1,
-      "total_time": 31.60318399965763,
+      "total_time": 19.369285512715578,
       "times": [
-        31.60318399965763
+        19.369285512715578
       ],
-      "avg_time": 31.60318399965763,
-      "min_time": 31.60318399965763,
-      "max_time": 31.60318399965763
+      "avg_time": 19.369285512715578,
+      "min_time": 19.369285512715578,
+      "max_time": 19.369285512715578
     },
     "answer": {
       "count": 1,
-      "total_time": 11.056053664535284,
+      "total_time": 5.1644681096076965,
       "times": [
-        11.056053664535284
+        5.1644681096076965
       ],
-      "avg_time": 11.056053664535284,
-      "min_time": 11.056053664535284,
-      "max_time": 11.056053664535284
+      "avg_time": 5.1644681096076965,
+      "min_time": 5.1644681096076965,
+      "max_time": 5.1644681096076965
     }
   },
   "stage_details": [
     {
       "stage": "graph_build",
       "round_id": 0,
-      "node_start_perf": 29725988.248379122,
-      "node_start_time": "2026-06-24T17:00:23.386200",
-      "node_end_perf": 29725988.24838765,
-      "node_end_time": "2026-06-24T17:00:23.386209",
-      "node_total_time": 8.527189493179321e-06,
+      "node_start_perf": 29726451.82708257,
+      "node_start_time": "2026-06-24T17:08:06.964904",
+      "node_end_perf": 29726451.827089086,
+      "node_end_time": "2026-06-24T17:08:06.964910",
+      "node_total_time": 6.515532732009888e-06,
       "api_total_time": 0.0,
       "internal_breakdown": {
-        "other_time": 8.527189493179321e-06
+        "other_time": 6.515532732009888e-06
       },
       "parallel_stats": {},
       "input_summary": {},
@@ -107,103 +107,103 @@
     {
       "stage": "planner",
       "round_id": 1,
-      "node_start_perf": 29725988.25103024,
-      "node_start_time": "2026-06-24T17:00:23.388852",
-      "node_end_perf": 29725996.29547168,
-      "node_end_time": "2026-06-24T17:00:31.433295",
-      "node_total_time": 8.044441439211369,
-      "api_total_time": 8.044097241014242,
+      "node_start_perf": 29726451.829459023,
+      "node_start_time": "2026-06-24T17:08:06.967281",
+      "node_end_perf": 29726460.260304023,
+      "node_end_time": "2026-06-24T17:08:15.398127",
+      "node_total_time": 8.430844999849796,
+      "api_total_time": 8.43057906627655,
       "internal_breakdown": {
-        "input_prepare_time": 2.0563602447509766e-06,
-        "prompt_build_time": 0.00010569393634796143,
-        "llm_call_time": 8.044097241014242,
-        "json_parse_time": 3.0547380447387695e-05,
-        "parse_output_time": 0.00012479349970817566,
-        "logging_time": 1.553446054458618e-05,
-        "other_time": 6.557255983352661e-05
+        "input_prepare_time": 2.428889274597168e-06,
+        "prompt_build_time": 7.607787847518921e-05,
+        "llm_call_time": 8.43057906627655,
+        "json_parse_time": 2.6747584342956543e-05,
+        "parse_output_time": 9.291991591453552e-05,
+        "logging_time": 1.216307282447815e-05,
+        "other_time": 5.5596232414245605e-05
       },
       "parallel_stats": {},
       "input_summary": {
-        "question_length": 21
+        "question_length": 26
       },
       "output_summary": {
-        "normalized_question": "比亚迪2024年和2025年的汇兑损益情况",
-        "sub_questions_count": 1
+        "normalized_question": "请分析钨矿最新的国家配额以及供给端的变化情况和趋势。",
+        "sub_questions_count": 2
       },
       "status": "success"
     },
     {
       "stage": "search",
       "round_id": 1,
-      "node_start_perf": 29725996.29700747,
-      "node_start_time": "2026-06-24T17:00:31.434830",
-      "node_end_perf": 29725997.159040704,
-      "node_end_time": "2026-06-24T17:00:32.296864",
-      "node_total_time": 0.8620332330465317,
-      "api_total_time": 0.8616062700748444,
+      "node_start_perf": 29726460.26133604,
+      "node_start_time": "2026-06-24T17:08:15.399158",
+      "node_end_perf": 29726461.015201394,
+      "node_end_time": "2026-06-24T17:08:16.153025",
+      "node_total_time": 0.7538653537631035,
+      "api_total_time": 0.7526110447943211,
       "internal_breakdown": {
-        "input_prepare_time": 8.976832032203674e-05,
-        "tool_api_time": 0.8616062700748444,
-        "result_normalize_time": 0.00027238577604293823,
-        "logging_time": 5.7034194469451904e-06,
-        "other_time": 5.910545587539673e-05
+        "input_prepare_time": 9.11317765712738e-05,
+        "tool_api_time": 0.7526110447943211,
+        "result_normalize_time": 0.001087833195924759,
+        "logging_time": 1.0453164577484131e-05,
+        "other_time": 6.489083170890808e-05
       },
       "parallel_stats": {},
       "input_summary": {
-        "sub_questions_count": 1
+        "sub_questions_count": 2
       },
       "output_summary": {
-        "raw_results_count": 15
+        "raw_results_count": 45
       },
       "status": "success"
     },
     {
       "stage": "rerank",
       "round_id": 1,
-      "node_start_perf": 29725997.160784233,
-      "node_start_time": "2026-06-24T17:00:32.298606",
-      "node_end_perf": 29725998.261803247,
-      "node_end_time": "2026-06-24T17:00:33.399627",
-      "node_total_time": 1.101019013673067,
-      "api_total_time": 1.1000343747437,
+      "node_start_perf": 29726461.018066455,
+      "node_start_time": "2026-06-24T17:08:16.155889",
+      "node_end_perf": 29726465.408876717,
+      "node_end_time": "2026-06-24T17:08:20.546701",
+      "node_total_time": 4.390810262411833,
+      "api_total_time": 8.508804321289062,
       "internal_breakdown": {
-        "input_prepare_time": 2.298504114151001e-06,
-        "rerank_api_time": 1.1009182818233967,
-        "result_collect_time": 4.49642539024353e-06,
-        "logging_time": 1.5430152416229248e-05,
-        "other_time": 7.850676774978638e-05
+        "input_prepare_time": 3.91155481338501e-06,
+        "rerank_api_time": 4.3906874023377895,
+        "result_collect_time": 6.485730409622192e-06,
+        "logging_time": 1.71661376953125e-05,
+        "other_time": 9.529665112495422e-05
       },
       "parallel_stats": {},
       "input_summary": {
-        "sub_questions_count": 1
+        "sub_questions_count": 2
       },
       "output_summary": {
-        "reranked_results_count": 5
+        "reranked_results_count": 10
       },
       "status": "success"
     },
     {
       "stage": "evidence_assessor",
       "round_id": 1,
-      "node_start_perf": 29725998.263536815,
-      "node_start_time": "2026-06-24T17:00:33.401359",
-      "node_end_perf": 29726012.026256885,
-      "node_end_time": "2026-06-24T17:00:47.164081",
-      "node_total_time": 13.762720070779324,
-      "api_total_time": 13.759695321321487,
+      "node_start_perf": 29726465.41082814,
+      "node_start_time": "2026-06-24T17:08:20.548651",
+      "node_end_perf": 29726504.475260984,
+      "node_end_time": "2026-06-24T17:08:59.613084",
+      "node_total_time": 39.064432844519615,
+      "api_total_time": 39.06029478088021,
       "internal_breakdown": {
-        "input_prepare_time": 0.001444455236196518,
-        "prompt_build_time": 0.0008525289595127106,
-        "llm_call_time": 13.759695321321487,
-        "parse_time": 0.000254705548286438,
-        "evidence_gen_time": 0.00034821778535842896,
-        "logging_time": 6.9998204708099365e-06,
-        "other_time": 0.00011784210801124573
+        "input_prepare_time": 0.0021428652107715607,
+        "prompt_build_time": 0.001322377473115921,
+        "llm_call_time": 39.06029478088021,
+        "parse_time": 0.00022047758102416992,
+        "evidence_gen_time": 0.00034608691930770874,
+        "logging_time": 4.712492227554321e-06,
+        "other_time": 0.00010154396295547485
       },
       "parallel_stats": {},
       "input_summary": {
-        "sub_questions_count": 1,
-        "reranked_docs_count": 5,
+        "sub_questions_count": 2,
+        "reranked_docs_count": 10,
         "max_doc_chars": 800
       },
       "output_summary": {
@@ -211,7 +211,7 @@
         "selected_evidence_count": 0,
         "new_evidence_count": 0,
         "deduped_pool_count": 0,
-        "covered_aspects_count": 0,
+        "covered_aspects_count": 8,
         "missing_aspects_count": 1
       },
       "status": "success"
@@ -219,73 +219,73 @@
     {
       "stage": "followup_query_planner",
       "round_id": 2,
-      "node_start_perf": 29726012.028162837,
-      "node_start_time": "2026-06-24T17:00:47.165985",
-      "node_end_perf": 29726043.631346837,
-      "node_end_time": "2026-06-24T17:01:18.769171",
-      "node_total_time": 31.60318399965763,
-      "api_total_time": 31.60105998814106,
+      "node_start_perf": 29726504.476798344,
+      "node_start_time": "2026-06-24T17:08:59.614620",
+      "node_end_perf": 29726523.846083857,
+      "node_end_time": "2026-06-24T17:09:18.983908",
+      "node_total_time": 19.369285512715578,
+      "api_total_time": 19.36542985215783,
       "internal_breakdown": {
-        "input_prepare_time": 0.0007286481559276581,
-        "prompt_build_time": 0.0001434236764907837,
-        "llm_call_time": 31.60105998814106,
-        "parse_time": 0.0002504289150238037,
-        "dedup_check_time": 0.0008830763399600983,
-        "logging_time": 1.370161771774292e-05,
-        "other_time": 0.00010473281145095825
+        "input_prepare_time": 0.0015704892575740814,
+        "prompt_build_time": 0.00011075660586357117,
+        "llm_call_time": 19.36542985215783,
+        "parse_time": 0.0002826713025569916,
+        "dedup_check_time": 0.0017800740897655487,
+        "logging_time": 2.389773726463318e-05,
+        "other_time": 8.777156472206116e-05
       },
       "parallel_stats": {},
       "input_summary": {
         "missing_aspects_count": 1,
-        "previous_queries_count": 2
+        "previous_queries_count": 4
       },
       "output_summary": {
         "round_increment": 2,
         "sub_questions_count": 2,
-        "llm_time": 31.60105998814106
+        "llm_time": 19.36542985215783
       },
       "status": "success"
     },
     {
       "stage": "search",
       "round_id": 2,
-      "node_start_perf": 29726043.6331066,
-      "node_start_time": "2026-06-24T17:01:18.770929",
-      "node_end_perf": 29726044.38431685,
-      "node_end_time": "2026-06-24T17:01:19.522141",
-      "node_total_time": 0.7512102499604225,
-      "api_total_time": 0.750156857073307,
+      "node_start_perf": 29726523.84815905,
+      "node_start_time": "2026-06-24T17:09:18.985982",
+      "node_end_perf": 29726524.295602214,
+      "node_end_time": "2026-06-24T17:09:19.433427",
+      "node_total_time": 0.4474431648850441,
+      "api_total_time": 0.44639861956238747,
       "internal_breakdown": {
-        "input_prepare_time": 0.0001742541790008545,
-        "tool_api_time": 0.750156857073307,
-        "result_normalize_time": 0.0007890388369560242,
-        "logging_time": 9.290874004364014e-06,
-        "other_time": 8.080899715423584e-05
+        "input_prepare_time": 0.00017690658569335938,
+        "tool_api_time": 0.44639861956238747,
+        "result_normalize_time": 0.0007737204432487488,
+        "logging_time": 8.903443813323975e-06,
+        "other_time": 8.501484990119934e-05
       },
       "parallel_stats": {},
       "input_summary": {
         "sub_questions_count": 2
       },
       "output_summary": {
-        "raw_results_count": 40
+        "raw_results_count": 35
       },
       "status": "success"
     },
     {
       "stage": "rerank",
       "round_id": 2,
-      "node_start_perf": 29726044.386826813,
-      "node_start_time": "2026-06-24T17:01:19.524649",
-      "node_end_perf": 29726047.448751416,
-      "node_end_time": "2026-06-24T17:01:22.586576",
-      "node_total_time": 3.0619246028363705,
-      "api_total_time": 6.071606930345297,
+      "node_start_perf": 29726524.298264466,
+      "node_start_time": "2026-06-24T17:09:19.436087",
+      "node_end_perf": 29726526.515243992,
+      "node_end_time": "2026-06-24T17:09:21.653068",
+      "node_total_time": 2.2169795259833336,
+      "api_total_time": 3.702562641352415,
       "internal_breakdown": {
-        "input_prepare_time": 4.265457391738892e-06,
-        "rerank_api_time": 3.0617983527481556,
-        "result_collect_time": 6.24731183052063e-06,
-        "logging_time": 1.7039477825164795e-05,
-        "other_time": 9.869784116744995e-05
+        "input_prepare_time": 3.8333237171173096e-06,
+        "rerank_api_time": 2.2168575823307037,
+        "result_collect_time": 5.7220458984375e-06,
+        "logging_time": 1.7773360013961792e-05,
+        "other_time": 9.46149230003357e-05
       },
       "parallel_stats": {},
       "input_summary": {
@@ -299,20 +299,20 @@
     {
       "stage": "evidence_assessor",
       "round_id": 2,
-      "node_start_perf": 29726047.450816683,
-      "node_start_time": "2026-06-24T17:01:22.588639",
-      "node_end_perf": 29726076.000221103,
-      "node_end_time": "2026-06-24T17:01:51.138045",
-      "node_total_time": 28.54940441995859,
-      "api_total_time": 28.54482999816537,
+      "node_start_perf": 29726526.517367043,
+      "node_start_time": "2026-06-24T17:09:21.655190",
+      "node_end_perf": 29726572.61391872,
+      "node_end_time": "2026-06-24T17:10:07.751743",
+      "node_total_time": 46.096551679074764,
+      "api_total_time": 46.08556208014488,
       "internal_breakdown": {
-        "input_prepare_time": 0.0021317601203918457,
-        "prompt_build_time": 0.0015574544668197632,
-        "llm_call_time": 28.54482999816537,
-        "parse_time": 0.00013791397213935852,
-        "evidence_gen_time": 0.0006496943533420563,
-        "logging_time": 4.0121376514434814e-06,
-        "other_time": 9.35867428779602e-05
+        "input_prepare_time": 0.006858639419078827,
+        "prompt_build_time": 0.0016718320548534393,
+        "llm_call_time": 46.08556208014488,
+        "parse_time": 0.00030171871185302734,
+        "evidence_gen_time": 0.002036023885011673,
+        "logging_time": 7.119029760360718e-06,
+        "other_time": 0.00011426582932472229
       },
       "parallel_stats": {},
       "input_summary": {
@@ -325,7 +325,7 @@
         "selected_evidence_count": 0,
         "new_evidence_count": 0,
         "deduped_pool_count": 0,
-        "covered_aspects_count": 0,
+        "covered_aspects_count": 9,
         "missing_aspects_count": 1
       },
       "status": "success"
@@ -333,26 +333,26 @@
     {
       "stage": "answer",
       "round_id": 2,
-      "node_start_perf": 29726076.001374464,
-      "node_start_time": "2026-06-24T17:01:51.139196",
-      "node_end_perf": 29726087.05742813,
-      "node_end_time": "2026-06-24T17:02:02.195251",
-      "node_total_time": 11.056053664535284,
-      "api_total_time": 11.053992841392756,
+      "node_start_perf": 29726572.61598623,
+      "node_start_time": "2026-06-24T17:10:07.753809",
+      "node_end_perf": 29726577.78045434,
+      "node_end_time": "2026-06-24T17:10:12.918277",
+      "node_total_time": 5.1644681096076965,
+      "api_total_time": 5.161875799298286,
       "internal_breakdown": {
-        "input_prepare_time": 1.7005950212478638e-05,
-        "prompt_build_time": 0.00011479109525680542,
-        "llm_call_time": 11.053992841392756,
-        "json_parse_time": 0.0002887137234210968,
-        "trajectory_save_time": 0.001548822969198227,
-        "logging_time": 6.1355531215667725e-06,
-        "other_time": 8.535385131835938e-05
+        "input_prepare_time": 2.3949891328811646e-05,
+        "prompt_build_time": 0.000244874507188797,
+        "llm_call_time": 5.161875799298286,
+        "json_parse_time": 0.0003720223903656006,
+        "trajectory_save_time": 0.0018148794770240784,
+        "logging_time": 9.723007678985596e-06,
+        "other_time": 0.00012686103582382202
       },
       "parallel_stats": {},
       "input_summary": {},
       "output_summary": {
         "evidence_pool_size": 0,
-        "answer_length": 198
+        "answer_length": 85
       },
       "status": "success"
     }
@@ -363,7 +363,7 @@
       "to": "planner",
       "round_id_from": 0,
       "round_id_to": 1,
-      "gap_time": 0.0026425905525684357,
+      "gap_time": 0.002369936555624008,
       "warning": null
     },
     {
@@ -371,7 +371,7 @@
       "to": "search",
       "round_id_from": 1,
       "round_id_to": 1,
-      "gap_time": 0.0015357919037342072,
+      "gap_time": 0.001032017171382904,
       "warning": null
     },
     {
@@ -379,7 +379,7 @@
       "to": "rerank",
       "round_id_from": 1,
       "round_id_to": 1,
-      "gap_time": 0.0017435289919376373,
+      "gap_time": 0.0028650611639022827,
       "warning": null
     },
     {
@@ -387,7 +387,7 @@
       "to": "evidence_assessor",
       "round_id_from": 1,
       "round_id_to": 1,
-      "gap_time": 0.0017335675656795502,
+      "gap_time": 0.001951422542333603,
       "warning": null
     },
     {
@@ -395,7 +395,7 @@
       "to": "followup_query_planner",
       "round_id_from": 1,
       "round_id_to": 2,
-      "gap_time": 0.0019059516489505768,
+      "gap_time": 0.0015373602509498596,
       "warning": null
     },
     {
@@ -403,7 +403,7 @@
       "to": "search",
       "round_id_from": 2,
       "round_id_to": 2,
-      "gap_time": 0.0017597638070583344,
+      "gap_time": 0.0020751915872097015,
       "warning": null
     },
     {
@@ -411,7 +411,7 @@
       "to": "rerank",
       "round_id_from": 2,
       "round_id_to": 2,
-      "gap_time": 0.0025099627673625946,
+      "gap_time": 0.0026622526347637177,
       "warning": null
     },
     {
@@ -419,7 +419,7 @@
       "to": "evidence_assessor",
       "round_id_from": 2,
       "round_id_to": 2,
-      "gap_time": 0.002065267413854599,
+      "gap_time": 0.0021230503916740417,
       "warning": null
     },
     {
@@ -427,23 +427,23 @@
       "to": "answer",
       "round_id_from": 2,
       "round_id_to": 2,
-      "gap_time": 0.001153361052274704,
+      "gap_time": 0.002067510038614273,
       "warning": null
     }
   ],
   "timing_summary": {
-    "wall_clock_time": 98.811573818326,
-    "pipeline_total_time": 98.81153354793787,
-    "stage_stats_sum": 98.79199922084808,
-    "pre_pipeline_gap": 1.9866973161697388e-05,
-    "post_pipeline_gap": 2.0403414964675903e-05,
-    "transition_gap_sum": 0.01704978570342064,
-    "unattributed_pipeline_gap": 0.0024845413863658905,
-    "gap_ratio": 0.0001981002500162842,
-    "top_stage_by_time": "followup_query_planner",
-    "top_stage_time": 31.60318399965763,
-    "top_transition_gap": "graph_build -> planner",
-    "top_transition_gap_time": 0.0026425905525684357,
+    "wall_clock_time": 125.95616134256124,
+    "pipeline_total_time": 125.95612631365657,
+    "stage_stats_sum": 125.9346879683435,
+    "pre_pipeline_gap": 1.6499310731887817e-05,
+    "post_pipeline_gap": 1.852959394454956e-05,
+    "transition_gap_sum": 0.01868380233645439,
+    "unattributed_pipeline_gap": 0.002754542976617813,
+    "gap_ratio": 0.00017048292031818753,
+    "top_stage_by_time": "evidence_assessor",
+    "top_stage_time": 46.096551679074764,
+    "top_transition_gap": "search -> rerank",
+    "top_transition_gap_time": 0.0028650611639022827,
     "has_negative_gap": false,
     "has_large_unattributed_gap": false
   },
