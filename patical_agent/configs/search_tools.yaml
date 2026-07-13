@@ -63,7 +63,7 @@ tools:
     max_results: 10
     query_param: "query"
     use_time_range: true
-    time_range_days: 365
+    time_range_days: 730
     start_param: "pubTsStart"
     end_param: "pubTsEnd"
     fixed_params:
@@ -82,7 +82,7 @@ tools:
     max_results: 5
     query_param: "query"
     use_time_range: true
-    time_range_days: 365
+    time_range_days: 730
     start_param: "pubTsStart"
     end_param: "pubTsEnd"
     fixed_params:
@@ -101,7 +101,7 @@ tools:
     max_results: 5
     query_param: "query"
     use_time_range: true
-    time_range_days: 365
+    time_range_days: 730
     start_param: "pubTsStart"
     end_param: "pubTsEnd"
     fixed_params:
@@ -120,7 +120,7 @@ tools:
     max_results: 5
     query_param: "query"
     use_time_range: true
-    time_range_days: 365
+    time_range_days: 730
     start_param: "pubTsStart"
     end_param: "pubTsEnd"
     fixed_params:

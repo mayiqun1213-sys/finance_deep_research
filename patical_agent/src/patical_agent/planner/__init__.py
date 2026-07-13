@@ -1,6 +1,6 @@
 """Planner package for the Search Agent."""
 
-from patical_agent.planner.models import InitialPlannerOutput, SubQuestion
+from patical_agent.planner.models import InitialPlannerOutput, SearchQuery
 from patical_agent.planner.initial_planner import (
     InitialPlanner,
     InitialPlannerConfig,
@@ -13,7 +13,7 @@ __all__ = [
     "InitialPlanner",
     "InitialPlannerConfig",
     "InitialPlannerOutput",
-    "SubQuestion",
+    "SearchQuery",
     "build_fallback_output",
     "build_initial_planner_node",
     "parse_json_with_fallback",

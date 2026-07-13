@@ -99,6 +99,7 @@ class SearchEnv:
         for subq in sub_questions:
             sub_question_id = subq.get("sub_question_id")
             tool_queries = subq.get("tool_queries", {})
+            time_range = subq.get("time_range")  # optional per-sub-question time range
 
             results_by_sub_question[sub_question_id] = []
 
@@ -123,7 +124,8 @@ class SearchEnv:
                         results = tool.search(
                             query=query,
                             sub_question_id=sub_question_id,
-                            top_k=top_k_per_tool
+                            top_k=top_k_per_tool,
+                            time_range=time_range,
                         )
                         results_by_sub_question[sub_question_id].extend(results)
                         stats["success_tasks"] += 1
@@ -160,6 +162,7 @@ class SearchEnv:
         for subq in query_plan.get("sub_questions", []):
             sub_question_id = subq.get("sub_question_id")
             tool_queries = subq.get("tool_queries", {})
+            time_range = subq.get("time_range")  # optional per-sub-question time range
             results_by_sub_question[sub_question_id] = []
 
             for tool_name, query_value in tool_queries.items():
@@ -175,7 +178,7 @@ class SearchEnv:
                     if not query:
                         continue
 
-                    tasks.append((sub_question_id, tool_name, query, top_k_per_tool))
+                    tasks.append((sub_question_id, tool_name, query, top_k_per_tool, time_range))
                     stats["total_tasks"] += 1
 
         if not tasks:
@@ -183,14 +186,15 @@ class SearchEnv:
 
         def execute_task(task):
             """Execute a single search task."""
-            sub_question_id, tool_name, query, top_k = task
+            sub_question_id, tool_name, query, top_k, time_range = task
             tool = self.tool_registry[tool_name]
             task_start_time = time.time()
             try:
                 results = tool.search(
                     query=query,
                     sub_question_id=sub_question_id,
-                    top_k=top_k
+                    top_k=top_k,
+                    time_range=time_range,
                 )
                 task_elapsed = time.time() - task_start_time
                 return (sub_question_id, results, True, None, task_elapsed, tool_name)

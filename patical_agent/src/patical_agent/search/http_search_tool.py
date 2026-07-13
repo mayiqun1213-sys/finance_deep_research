@@ -32,7 +32,8 @@ class HttpSearchTool:
         self,
         query: str,
         sub_question_id: str = "default",
-        top_k: Optional[int] = None
+        top_k: Optional[int] = None,
+        time_range: Optional[Dict[str, int]] = None,
     ) -> List[SearchResult]:
         """Execute search and return results.
 
@@ -40,6 +41,8 @@ class HttpSearchTool:
             query: Search query string
             sub_question_id: ID of the sub-question this search belongs to
             top_k: Maximum number of results to return
+            time_range: Optional dict with 'pubTsStart' and 'pubTsEnd' Unix timestamps
+                        to override the tool's default time range config.
 
         Returns:
             List of SearchResult objects
@@ -47,7 +50,7 @@ class HttpSearchTool:
         method = self.config.get("method", "GET").upper()
         url = self.config["url"]
         timeout = self.config.get("timeout", 10)
-        params = self._build_params(query)
+        params = self._build_params(query, time_range=time_range)
 
         logger.debug("%s - method=%s, url=%s, params=%s", self.name, method, url, params)
 
@@ -82,8 +85,14 @@ class HttpSearchTool:
             top_k=top_k or self.config.get("max_results", 5)
         )
 
-    def _build_params(self, query: str) -> Dict[str, Any]:
-        """Build request parameters from config and query."""
+    def _build_params(self, query: str, time_range: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
+        """Build request parameters from config and query.
+
+        Args:
+            query: Search query string
+            time_range: Optional dict with 'pubTsStart'/'pubTsEnd' Unix timestamps.
+                        If provided, overrides the tool's default time range config.
+        """
         query_param = self.config.get("query_param", "query")
 
         params = dict(self.config.get("fixed_params", {}))
@@ -91,15 +100,23 @@ class HttpSearchTool:
 
         # Add time range for semantic searches
         if self.config.get("use_time_range", False):
-            start_param = self.config.get("start_param", "pubTsStart")
-            end_param = self.config.get("end_param", "pubTsEnd")
-            days = int(self.config.get("time_range_days", 365))
+            if time_range and "pubTsStart" in time_range and "pubTsEnd" in time_range:
+                # Use time range from query_plan (computed by EffectivenessHelper)
+                start_param = self.config.get("start_param", "pubTsStart")
+                end_param = self.config.get("end_param", "pubTsEnd")
+                params[start_param] = time_range["pubTsStart"]
+                params[end_param] = time_range["pubTsEnd"]
+            else:
+                # Fallback: use tool's default time_range_days
+                start_param = self.config.get("start_param", "pubTsStart")
+                end_param = self.config.get("end_param", "pubTsEnd")
+                days = int(self.config.get("time_range_days", 365))
 
-            end_ts = int(time.time())
-            start_ts = end_ts - days * 24 * 3600
+                end_ts = int(time.time())
+                start_ts = end_ts - days * 24 * 3600
 
-            params[start_param] = start_ts
-            params[end_param] = end_ts
+                params[start_param] = start_ts
+                params[end_param] = end_ts
 
         return params
 

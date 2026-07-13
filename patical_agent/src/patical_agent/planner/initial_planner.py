@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Dict, List, Optional
 
-from patical_agent.planner.models import InitialPlannerOutput, SubQuestion
+from patical_agent.planner.models import InitialPlannerOutput, SearchQuery
 from patical_agent.planner.prompts import (
     INITIAL_PLANNER_SYSTEM_PROMPT,
     INITIAL_PLANNER_USER_PROMPT,
@@ -75,7 +75,7 @@ def parse_json_with_fallback(
     if fallback is not None:
         return fallback
 
-    return {"sub_questions": []}
+    return {"search_queries": []}
 
 
 # ---------------------------------------------------------------------------
@@ -83,18 +83,17 @@ def parse_json_with_fallback(
 # ---------------------------------------------------------------------------
 
 def build_fallback_output(original_question: str) -> InitialPlannerOutput:
-    """Build a fallback output wrapping the original question as a single sub-question.
+    """Build a fallback output wrapping the original question as a single search query.
 
     This is only used when the LLM call fails entirely (network error, etc.).
     It should never be used as a substitute for proper planning.
     """
     return InitialPlannerOutput(
-        sub_questions=[
-            SubQuestion(
-                sub_question_id="SQ1",
-                question=original_question,
-                keyword_query=original_question,
-                semantic_query=original_question,
+        normalized_question=original_question,
+        search_queries=[
+            SearchQuery(
+                query_id="SQ1",
+                query=original_question,
             )
         ]
     )
@@ -120,7 +119,7 @@ class InitialPlannerConfig:
         default_factory=lambda: os.environ.get("PLANNER_API_KEY", "")
     )
     max_tokens: int = 4000
-    temperature: float = 0.1
+    temperature: float = 0.0
     max_retries: int = 1
     response_format: Optional[Dict[str, Any]] = field(
         default_factory=lambda: {"type": "json_object"}
@@ -136,7 +135,7 @@ class InitialPlanner:
         client = OpenAI(base_url="...", api_key="...")
         planner = InitialPlanner(client)
         result = planner.plan("宁德时代在欧洲的产能布局如何？")
-        # result.sub_questions -> [SubQuestion(...), ...]
+        # result.search_queries -> [SearchQuery(...), ...]
     """
 
     def __init__(
@@ -162,14 +161,14 @@ class InitialPlanner:
         original_question: str,
         current_date: Optional[str] = None,
     ) -> InitialPlannerOutput:
-        """Decompose a user question into atomic sub-questions.
+        """Decompose a user question into atomic search queries.
 
         Args:
             original_question: The user's raw question
             current_date: Optional date string for time reference (default: today)
 
         Returns:
-            InitialPlannerOutput with validated sub_questions
+            InitialPlannerOutput with validated search_queries
 
         Raises:
             ValueError: If original_question is empty
@@ -244,7 +243,7 @@ class InitialPlanner:
         current_date: str
     ) -> list:
         """Build the message list for the LLM call."""
-        system = INITIAL_PLANNER_SYSTEM_PROMPT.format(current_date=current_date)
+        system = INITIAL_PLANNER_SYSTEM_PROMPT.replace("{current_date}", current_date)
         user = INITIAL_PLANNER_USER_PROMPT.format(original_question=original_question)
         return [
             {"role": "system", "content": system},
@@ -314,66 +313,75 @@ class InitialPlanner:
         """
         parsed = parse_json_with_fallback(raw_text)
 
-        # Validate required key
-        if "sub_questions" not in parsed:
+        # Validate required keys
+        if "normalized_question" not in parsed or not parsed.get("normalized_question"):
             raise ValueError(
-                f"LLM output missing 'sub_questions' key. "
+                f"LLM output missing 'normalized_question' key. "
+                f"Keys found: {list(parsed.keys())}"
+            )
+        if "search_queries" not in parsed:
+            raise ValueError(
+                f"LLM output missing 'search_queries' key. "
                 f"Keys found: {list(parsed.keys())}"
             )
 
-        sub_questions_raw = parsed["sub_questions"]
-        if not isinstance(sub_questions_raw, list):
+        normalized_question = str(parsed.get("normalized_question") or "").strip()
+        search_queries_raw = parsed["search_queries"]
+        if not isinstance(search_queries_raw, list):
             raise ValueError(
-                f"'sub_questions' must be a list, got {type(sub_questions_raw)}"
+                f"'search_queries' must be a list, got {type(search_queries_raw)}"
             )
 
-        if len(sub_questions_raw) == 0:
-            raise ValueError("'sub_questions' list is empty")
+        if len(search_queries_raw) == 0:
+            raise ValueError("'search_queries' list is empty")
 
-        # Build SubQuestion list with validation
-        sub_questions = []
-        for i, sq_raw in enumerate(sub_questions_raw):
+        # Build SearchQuery list with validation
+        search_queries = []
+        for i, sq_raw in enumerate(search_queries_raw):
             if not isinstance(sq_raw, dict):
                 raise ValueError(
-                    f"sub_question[{i}] must be a dict, got {type(sq_raw)}"
+                    f"search_query[{i}] must be a dict, got {type(sq_raw)}"
                 )
 
             # Validate required fields exist
             missing = []
-            for field in ["sub_question_id", "question", "keyword_query", "semantic_query"]:
+            for field in ["query_id", "query"]:
                 if field not in sq_raw or not sq_raw[field]:
                     missing.append(field)
 
             if missing:
                 raise ValueError(
-                    f"sub_question[{i}] missing required fields: {missing}"
+                    f"search_query[{i}] missing required fields: {missing}"
                 )
 
-            sub_questions.append(SubQuestion(**sq_raw))
+            search_queries.append(SearchQuery(**sq_raw))
 
-        output = InitialPlannerOutput(sub_questions=sub_questions)
+        output = InitialPlannerOutput(
+            normalized_question=normalized_question,
+            search_queries=search_queries,
+        )
 
         # Validate continuity
         if not output.validate_continuity():
-            # Auto-fix: renumber sub_question_ids
+            # Auto-fix: renumber query_ids
             logger.warning(
-                "sub_question_ids not contiguous, auto-fixing. "
+                "query_ids not contiguous, auto-fixing. "
                 "Got: %s",
-                [sq.sub_question_id for sq in sub_questions]
+                [sq.query_id for sq in search_queries]
             )
-            for i, sq in enumerate(sub_questions):
-                sq.sub_question_id = f"SQ{i + 1}"
+            for i, sq in enumerate(search_queries):
+                sq.query_id = f"SQ{i + 1}"
 
         # Validate non-empty queries
         if not output.validate_non_empty_queries():
             raise ValueError(
-                "Some sub_questions have empty question/keyword_query/semantic_query"
+                "Some search_queries have empty query fields"
             )
 
         logger.info(
-            "InitialPlanner parsed %d sub_questions: %s",
-            len(sub_questions),
-            [sq.sub_question_id for sq in sub_questions]
+            "InitialPlanner parsed %d search_queries: %s",
+            len(search_queries),
+            [sq.query_id for sq in search_queries]
         )
 
         return output
@@ -383,8 +391,15 @@ class InitialPlanner:
     # ------------------------------------------------------------------
 
     def to_dict_list(self, output: InitialPlannerOutput) -> List[Dict[str, Any]]:
-        """Convert InitialPlannerOutput to a list of dicts for downstream state."""
-        return [sq.model_dump() for sq in output.sub_questions]
+        """Convert InitialPlannerOutput search_queries to a list of dicts for downstream state."""
+        return [sq.model_dump() for sq in output.search_queries]
+
+    def to_state_dict(self, output: InitialPlannerOutput) -> Dict[str, Any]:
+        """Convert InitialPlannerOutput to a state patch for downstream graph nodes."""
+        return {
+            "normalized_question": output.normalized_question,
+            "search_queries": self.to_dict_list(output),
+        }
 
 
 # ---------------------------------------------------------------------------
@@ -413,7 +428,7 @@ def build_initial_planner_node(
     """
 
     async def initial_planner_node(state: Dict[str, Any]) -> Dict[str, Any]:
-        """LangGraph node: reads original_question, writes sub_questions.
+        """LangGraph node: reads original_question, writes search_queries.
 
         Raises:
             ValueError: If original_question is missing from state.
@@ -424,7 +439,7 @@ def build_initial_planner_node(
         if not original_question:
             raise ValueError(
                 "initial_planner_node: 'original_question' is missing or empty in state. "
-                "The Initial Planner requires a non-empty question to produce sub_questions."
+                "The Initial Planner requires a non-empty question to produce search_queries."
             )
 
         output = await planner.aplan(
@@ -432,8 +447,6 @@ def build_initial_planner_node(
             current_date=current_date,
         )
 
-        return {
-            "sub_questions": planner.to_dict_list(output),
-        }
+        return planner.to_state_dict(output)
 
     return initial_planner_node
